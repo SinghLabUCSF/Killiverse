@@ -6,13 +6,26 @@ import plotly.express as px
 import numpy as np
 import plotly.io as pio
 import dash_ag_grid as dag
+import plotly.graph_objects as go
 
 dash.register_page(__name__)
 
 df = pd.read_csv('/Users/abhinav_mittal/Desktop/Killiverse/assets/normalized_counts_and_log2fc_and_padj.csv')
 df.dropna(inplace=True)
+
+# Find the smallest non-zero value
+min_nonzero = df['PreD_D6d_pps_padj'][df['PreD_D6d_pps_padj'] != 0].min()
+
+# Replace zeros with the smallest non-zero value
+df['PreD_D6d_pps_padj'] = df['PreD_D6d_pps_padj'].replace(0, min_nonzero)
+
 df['p_padj'] = -np.log10(df['PreD_D6d_pps_padj'])
-df['color'] = df['PreD_D6d_pps_padj'].apply(lambda x: 'red' if x < .05 else 'blue')
+
+df['color'] = 'magenta'
+df.loc[(df['PreD_D6d_pps_log2fc'] > 0) & (df['PreD_D6d_pps_padj'] < 0.05), 'color'] = 'upregulated'
+df.loc[(df['PreD_D6d_pps_log2fc'] < 0) & (df['PreD_D6d_pps_padj'] < 0.05), 'color'] = 'downregulated'
+df.loc[(df['PreD_D6d_pps_padj'] > 0.05), 'color'] = 'not significant'
+
 df = df.sort_values(by='gene', ascending=True)
 
 df_transposed = df.set_index('gene').T
@@ -50,6 +63,15 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                 placeholder="Select an option...",
                 clearable=False, 
                 id='drop-down-condition'
+            ),
+            html.Br(),
+             dcc.Dropdown(
+                df['gene'],
+                ['hmox1','sephs1','rpa1','stard10'],
+                id='drop-down-genes-volcano',
+                multi=True,
+                style={'width': '60%'},  
+                placeholder="Select genes"
             ),
             html.Br(),
             dbc.RadioItems(
@@ -93,21 +115,21 @@ ma_plot = dbc.Tab(label='MA plot', children=[
 heatmap = dbc.Tab(label='Heatmap', children=[
             html.Br(),
             dcc.Dropdown(
-                df['gene'],
-                ['adm','hmox1'],
-                id='drop-down-genes',
-                multi=True,
-                style={'width': '60%'},  
-                placeholder="Select genes"
-            ),
-            html.Br(),
-            dcc.Dropdown(
                 df.columns[df.columns.str.match('.*_pps$')],
-                ['D1m2_pps', 'PreD1_pps'],
+                ['D1m1_pps','D1m2_pps','PreD2_pps','PreD3_pps'],
                 id='drop-down-conditions',
                 multi=True,  
                 style={'width': '60%'},
                 placeholder="Select conditions"
+            ),
+            html.Br(),
+            dcc.Dropdown(
+                df['gene'],
+                ['hmox1','sephs1','rpa1','stard10'],
+                id='drop-down-genes',
+                multi=True,
+                style={'width': '60%'},  
+                placeholder="Select genes"
             ),
             html.Br(),
             dcc.Graph(id="heatmap-normalized-gene-expression",
@@ -173,6 +195,8 @@ box_plot = dbc.Tab(label='Box plot', children=[
                       style={'width': '75%', 'height': '70vh'}),
         ])
 
+
+
 summary = dbc.Tab(label='Summary', children=[
     html.Div([
     html.Br(),
@@ -212,8 +236,15 @@ layout = html.Div([
 )
 def update_ma_plot(value_drop_down, value_radio):
     m = value_drop_down.replace("log2fc","padj")
+    # Find the smallest non-zero value
+    min_nonzero = df[m][df[m] != 0].min()
+    # Replace zeros with the smallest non-zero value
+    df[m] = df[m].replace(0, min_nonzero)
     df['p_padj'] = -np.log10(df[m])
-    df['color'] = df[m].apply(lambda x: 'red' if float(x) < float(value_radio) else 'blue')
+    df.loc[(df[value_drop_down] > 0) & (df[m] < float(value_radio)), 'color'] = 'upregulated'
+    df.loc[(df[value_drop_down] < 0) & (df[m] < float(value_radio)), 'color'] = 'downregulated'
+    df.loc[(df[m] > float(value_radio)), 'color'] = 'not significant'
+   # df['color'] = df[m].apply(lambda x: 'red' if float(x) < float(value_radio) else 'green')
     col1 = value_drop_down.split('_')[0]+'_pps'
     col2 = value_drop_down.split('_')[1]+'_pps'
     df['mean'] = df[[value_drop_down.split('_')[0]+'1_pps', 
@@ -238,8 +269,9 @@ def update_ma_plot(value_drop_down, value_radio):
                     }
             )
     figure.update_layout(
+    legend_title_text='',
     legend={
-        'x': 0.5,  # Horizontal position (0 to 1)
+        'x': 0.37,  # Horizontal position (0 to 1)
         'y': 1,  # Vertical position (0 to 1)
         'xanchor': 'left',  # Horizontal anchor ('left', 'center', 'right')
         'yanchor': 'bottom',    # Vertical anchor ('top', 'middle', 'bottom')
@@ -260,12 +292,21 @@ def update_ma_plot(value_drop_down, value_radio):
 @callback(
     Output('volcano-plot','figure'),
     [Input('drop-down-condition','value'),
-    Input('radio-p-value','value')]
+    Input('radio-p-value','value'),
+    Input('drop-down-genes-volcano','value')]
 )
-def update_volcano_plot(value_drop_down, value_radio):
+def update_volcano_plot(value_drop_down, value_radio, value_genes):
     m = value_drop_down.replace("log2fc","padj")
+    # Find the smallest non-zero value
+    min_nonzero = df[m][df[m] != 0].min()
+    # Replace zeros with the smallest non-zero value
+    df[m] = df[m].replace(0, min_nonzero)
     df['p_padj'] = -np.log10(df[m])
-    df['color'] = df[m].apply(lambda x: 'red' if float(x) < float(value_radio) else 'blue')
+    
+    df.loc[(df[value_drop_down] > 0) & (df[m] < float(value_radio)), 'color'] = 'upregulated'
+    df.loc[(df[value_drop_down] < 0) & (df[m] < float(value_radio)), 'color'] = 'downregulated'
+    df.loc[(df[m] > float(value_radio)), 'color'] = 'not significant'
+
     figure=px.scatter(
                     df,
                     x=value_drop_down, 
@@ -281,8 +322,9 @@ def update_volcano_plot(value_drop_down, value_radio):
                     }
             )
     figure.update_layout(
+    legend_title_text='',
     legend={
-        'x': 0.5,  # Horizontal position (0 to 1)
+        'x': 0.37,  # Horizontal position (0 to 1)
         'y': 1,  # Vertical position (0 to 1)
         'xanchor': 'left',  # Horizontal anchor ('left', 'center', 'right')
         'yanchor': 'bottom',    # Vertical anchor ('top', 'middle', 'bottom')
@@ -298,6 +340,26 @@ def update_volcano_plot(value_drop_down, value_radio):
         linecolor='black',  # Black y-axis
         gridcolor='lightgray'  # Light gray grid lines
     ))
+
+    if(len(value_genes)>0):
+        df_select = df.loc[df['gene'].isin(value_genes)]
+        figure.add_trace(go.Scatter(
+            x=df_select[value_drop_down],
+            y=df_select['p_padj'],
+            mode="markers+text",
+            text=df_select['gene'],
+            textposition="top center",
+            showlegend=False,
+            hoverinfo='skip',
+            marker=dict(
+                color='rgba(255, 0, 0, 0.01)',
+                size=7,
+                line=dict(
+                    color='Gray',
+                    width=1.2
+                )
+            ),
+        ))
     return figure
 
 @callback(

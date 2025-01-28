@@ -23,9 +23,10 @@ row_1 = dbc.Row(
         dbc.Col(dbc.Card(card_content, color="primary", outline=True)),
     ],
     className="mb-4",
+    style={"width": "50%"},
 )
 
 layout = html.Div([
-    html.H2(["List of studies in form of cards"]),
+    html.Br(),
     row_1
 ])

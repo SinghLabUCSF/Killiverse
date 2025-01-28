@@ -5,6 +5,7 @@ dash.register_page(__name__)
 
 layout = html.Div([
     html.Div([ 
+        html.Br(),
         html.H4('Email: Param.Singh@ucsf.edu'),
         html.H4('513 Parnassus Ave, MSB, S1364'),
         html.H4('San Francisco, CA 94143')
