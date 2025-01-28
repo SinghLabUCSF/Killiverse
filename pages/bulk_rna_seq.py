@@ -10,7 +10,8 @@ import plotly.graph_objects as go
 
 dash.register_page(__name__)
 
-df = pd.read_csv('/Users/abhinav_mittal/Desktop/Killiverse/assets/normalized_counts_and_log2fc_and_padj.csv')
+#df = pd.read_csv('/Users/abhinav_mittal/Desktop/Killiverse/assets/normalized_counts_and_log2fc_and_padj.csv')
+df = pd.read_csv('./assets/normalized_counts_and_log2fc_and_padj.csv')
 df.dropna(inplace=True)
 
 # Find the smallest non-zero value
@@ -65,7 +66,7 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                 id='drop-down-condition'
             ),
             html.Br(),
-             dcc.Dropdown(
+            dcc.Dropdown(
                 df['gene'],
                 ['hmox1','sephs1','rpa1','stard10'],
                 id='drop-down-genes-volcano',
@@ -97,6 +98,15 @@ ma_plot = dbc.Tab(label='MA plot', children=[
                 placeholder="Select an option...",
                 clearable=False, 
                 id='drop-down-condition-ma-plot'),
+            html.Br(),
+            dcc.Dropdown(
+                df['gene'],
+                ['ccng1','rplp1','cenpn'],
+                multi=True,
+                style={'width': '60%'},  
+                placeholder="Select genes",
+                id='drop-down-genes-ma',
+            ),
             html.Br(),
             dbc.RadioItems(
                 options=[
@@ -195,8 +205,6 @@ box_plot = dbc.Tab(label='Box plot', children=[
                       style={'width': '75%', 'height': '70vh'}),
         ])
 
-
-
 summary = dbc.Tab(label='Summary', children=[
     html.Div([
     html.Br(),
@@ -232,9 +240,10 @@ layout = html.Div([
 @callback(
     Output('ma-plot','figure'),
     [Input('drop-down-condition-ma-plot','value'),
-    Input('radio-p-value-ma-plot','value')]
+    Input('radio-p-value-ma-plot','value'),
+    Input('drop-down-genes-ma','value')]
 )
-def update_ma_plot(value_drop_down, value_radio):
+def update_ma_plot(value_drop_down, value_radio, value_genes):
     m = value_drop_down.replace("log2fc","padj")
     # Find the smallest non-zero value
     min_nonzero = df[m][df[m] != 0].min()
@@ -244,7 +253,7 @@ def update_ma_plot(value_drop_down, value_radio):
     df.loc[(df[value_drop_down] > 0) & (df[m] < float(value_radio)), 'color'] = 'upregulated'
     df.loc[(df[value_drop_down] < 0) & (df[m] < float(value_radio)), 'color'] = 'downregulated'
     df.loc[(df[m] > float(value_radio)), 'color'] = 'not significant'
-   # df['color'] = df[m].apply(lambda x: 'red' if float(x) < float(value_radio) else 'green')
+   
     col1 = value_drop_down.split('_')[0]+'_pps'
     col2 = value_drop_down.split('_')[1]+'_pps'
     df['mean'] = df[[value_drop_down.split('_')[0]+'1_pps', 
@@ -253,7 +262,7 @@ def update_ma_plot(value_drop_down, value_radio):
                      value_drop_down.split('_')[1]+'1_pps', 
                      value_drop_down.split('_')[1]+'2_pps', 
                      value_drop_down.split('_')[1]+'3_pps']].mean(axis=1)
-   # print(df['mean'])
+ 
     figure=px.scatter(
                     df,
                     x='mean', 
@@ -287,6 +296,25 @@ def update_ma_plot(value_drop_down, value_radio):
         linecolor='black',  # Black y-axis
         gridcolor='lightgray'  # Light gray grid lines
     ))
+    if(len(value_genes)>0):
+        df_select = df.loc[df['gene'].isin(value_genes)]
+        figure.add_trace(go.Scatter(
+            x=df_select['mean'],
+            y=df_select[value_drop_down],
+            mode="markers+text",
+            text=df_select['gene'],
+            textposition="top center",
+            showlegend=False,
+            hoverinfo='skip',
+            marker=dict(
+                color='rgba(255, 0, 0, 0.01)',
+                size=7,
+                line=dict(
+                    color='Gray',
+                    width=1.2
+                )
+            ),
+        ))
     return figure
 
 @callback(
