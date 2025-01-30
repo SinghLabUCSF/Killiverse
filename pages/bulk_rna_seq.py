@@ -1,5 +1,5 @@
 import dash
-from dash import Dash, html, dcc, Input, Output, callback, State
+from dash import Dash, html, dcc, Input, Output, callback, State, ctx
 import dash_bootstrap_components as dbc
 import pandas as pd
 import plotly.express as px
@@ -7,11 +7,13 @@ import numpy as np
 import plotly.io as pio
 import dash_ag_grid as dag
 import plotly.graph_objects as go
+import json
 
 dash.register_page(__name__)
 
-#df = pd.read_csv('/Users/abhinav_mittal/Desktop/Killiverse/assets/normalized_counts_and_log2fc_and_padj.csv')
 df = pd.read_csv('./assets/normalized_counts_and_log2fc_and_padj.csv')
+
+# Remove rows with NaN values
 df.dropna(inplace=True)
 
 # Find the smallest non-zero value
@@ -278,6 +280,7 @@ def update_ma_plot(value_drop_down, value_radio, value_genes):
                     }
             )
     figure.update_layout(
+    uirevision=True,
     legend_title_text='',
     legend={
         'x': 0.37,  # Horizontal position (0 to 1)
@@ -318,10 +321,31 @@ def update_ma_plot(value_drop_down, value_radio, value_genes):
     return figure
 
 @callback(
-    Output('volcano-plot','figure'),
-    [Input('drop-down-condition','value'),
-    Input('radio-p-value','value'),
-    Input('drop-down-genes-volcano','value')]
+        Output('drop-down-genes-ma','value'),
+        [Input('ma-plot','clickData'),
+        Input('drop-down-genes-ma','value')]
+)
+def add_genes_to_drop_down_ma(value_clicks, value_drop_down):
+    trigger_id = ctx.triggered[0]["prop_id"].split(".")[0]
+    #print(trigger_id)
+    if trigger_id == "ma-plot":
+        if value_clicks != None:
+            item_to_add = value_clicks['points'][0]['hovertext']
+            #print(item_to_add)
+            if item_to_add not in value_drop_down:
+                value_drop_down.append(item_to_add)
+            # elif item_to_add in value_drop_down:
+            #    value_drop_down.remove(item_to_add)
+    return value_drop_down    
+
+
+@callback(
+        Output('volcano-plot','figure'), 
+    [
+        Input('drop-down-condition','value'),
+        Input('radio-p-value','value'),
+        Input('drop-down-genes-volcano','value')
+    ]
 )
 def update_volcano_plot(value_drop_down, value_radio, value_genes):
     m = value_drop_down.replace("log2fc","padj")
@@ -350,6 +374,7 @@ def update_volcano_plot(value_drop_down, value_radio, value_genes):
                     }
             )
     figure.update_layout(
+    uirevision=True,
     legend_title_text='',
     legend={
         'x': 0.37,  # Horizontal position (0 to 1)
@@ -389,6 +414,24 @@ def update_volcano_plot(value_drop_down, value_radio, value_genes):
             ),
         ))
     return figure
+
+@callback(
+        Output('drop-down-genes-volcano','value'),
+        [Input('volcano-plot','clickData'),
+        Input('drop-down-genes-volcano','value')]
+)
+def add_genes_to_drop_down_volcano(value_clicks, value_drop_down):
+    trigger_id = ctx.triggered[0]["prop_id"].split(".")[0]
+    #print(trigger_id)
+    if trigger_id == "volcano-plot":
+        if value_clicks != None:
+            item_to_add = value_clicks['points'][0]['hovertext']
+            #print(item_to_add)
+            if item_to_add not in value_drop_down:
+                value_drop_down.append(item_to_add)
+            # elif item_to_add in value_drop_down:
+            #    value_drop_down.remove(item_to_add)
+    return value_drop_down    
 
 @callback(
         Output("heatmap-normalized-gene-expression", "figure"), 
