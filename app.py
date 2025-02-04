@@ -44,10 +44,9 @@ app.layout = html.Div([
     html.Div([navbar]),
     html.Div([dash.page_container], style ={'padding-left':'1.5em','padding-right':'1.5em'}),
     html.Div([footer])
-]
-)
+])
 
 if __name__ == '__main__':
-    #app.run(debug=True)
+      app.run(debug=True)
     # For deployment on Google Cloud Run
-    app.run(debug=False, host="0.0.0.0", port=8080)
+    #  app.run(debug=False, host="0.0.0.0", port=8080)

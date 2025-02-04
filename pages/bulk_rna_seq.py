@@ -85,10 +85,34 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                 inline=True,
                 value=0.01,
                 id="radio-p-value"),
-                dcc.Graph(
+            html.Br(),
+            html.H5(["log2(fold change)"]),
+            dbc.RadioItems(
+                options=[
+                    {"label": "> 0.5 ", "value": 0.5},
+                    {"label": "> 1.0", "value": 1.0},
+                    {"label": "> 2.0", "value": 2.0}],
+                inline=True,
+                value=1.0,
+                id="radio-log2fc"),
+            dcc.Graph(
                     id='volcano-plot',
                     style={'width': '75%', 
-                       'height': '70vh'})
+                       'height': '70vh'}),
+            html.Br(),
+            dag.AgGrid(
+                id="grid-gene-expression-volcano-plot",
+                rowData=df.to_dict("records"),
+                columnDefs=[{"field": i} for i in df.columns],
+                defaultColDef={"resizable": True, "sortable": True, "filter": True},
+                columnSize="sizeToFit",
+                csvExportParams={"fileName": "Killiverse_gene_expression.csv", },
+                dashGridOptions={"pagination": True, 
+                                 "paginationPageSizeSelector": False, 
+                                 "animateRows": False,
+                                 "rowSelection":"multiple"},
+                style={'width': '75%', 'height': '70vh'}),
+            html.Br()
             ])
 
 ma_plot = dbc.Tab(label='MA plot', children=[
@@ -188,10 +212,12 @@ table = dbc.Tab(label='Table', children=[
 box_plot = dbc.Tab(label='Box plot', children=[
             html.Br(),
             dcc.Dropdown(
-                df.columns[df.columns.str.match('.*_pps_log2fc')],
-                'PreD_D1m_pps_log2fc',
+                #df.columns[df.columns.str.match('.*_pps$')],
+                ['D1m','D3d','D6d','PreD','NonD'],
+                ['D1m','D3d','D6d'],
                 style={'width': '60%'},
                 clearable=False, 
+                multi=True,
                 id='drop-down-conditions-for-bargraph',
             ),
             html.Br(),
@@ -229,7 +255,7 @@ layout = html.Div([
         dbc.Tabs([
             summary,
             volcano_plot,
-            ma_plot,
+            #ma_plot,
             heatmap,
             table,
             box_plot
@@ -238,7 +264,8 @@ layout = html.Div([
     html.Br(),
     html.Br()
 ])
-    
+
+"""
 @callback(
     Output('ma-plot','figure'),
     [Input('drop-down-condition-ma-plot','value'),
@@ -319,7 +346,8 @@ def update_ma_plot(value_drop_down, value_radio, value_genes):
             ),
         ))
     return figure
-
+"""
+"""
 @callback(
         Output('drop-down-genes-ma','value'),
         [Input('ma-plot','clickData'),
@@ -337,17 +365,18 @@ def add_genes_to_drop_down_ma(value_clicks, value_drop_down):
             # elif item_to_add in value_drop_down:
             #    value_drop_down.remove(item_to_add)
     return value_drop_down    
-
+"""
 
 @callback(
         Output('volcano-plot','figure'), 
     [
         Input('drop-down-condition','value'),
         Input('radio-p-value','value'),
-        Input('drop-down-genes-volcano','value')
+        Input('drop-down-genes-volcano','value'),
+        Input('radio-log2fc','value')
     ]
 )
-def update_volcano_plot(value_drop_down, value_radio, value_genes):
+def update_volcano_plot(value_drop_down, value_radio, value_genes, value_log2fc):
     m = value_drop_down.replace("log2fc","padj")
     # Find the smallest non-zero value
     min_nonzero = df[m][df[m] != 0].min()
@@ -358,6 +387,7 @@ def update_volcano_plot(value_drop_down, value_radio, value_genes):
     df.loc[(df[value_drop_down] > 0) & (df[m] < float(value_radio)), 'color'] = 'upregulated'
     df.loc[(df[value_drop_down] < 0) & (df[m] < float(value_radio)), 'color'] = 'downregulated'
     df.loc[(df[m] > float(value_radio)), 'color'] = 'not significant'
+    df.loc[(abs(df[value_drop_down]) < float(value_log2fc)), 'color'] = 'not significant'
 
     figure=px.scatter(
                     df,
@@ -366,6 +396,7 @@ def update_volcano_plot(value_drop_down, value_radio, value_genes):
                     labels={value_drop_down:"log2(foldchange)","p_padj":"-log10(p)"}, 
                     opacity=0.35,
                     color="color",
+                    color_discrete_map={'upregulated': '#E45756', 'downregulated': '#17BECF', 'not significant': 'gray'},
                     hover_name='gene',
                     hover_data={
                         'color':False,
@@ -453,6 +484,34 @@ def update_heatmap(list_of_conditions,list_of_genes):
     return fig
 
 @callback(
+        [Output('grid-gene-expression-volcano-plot', 'columnDefs'),
+         Output('grid-gene-expression-volcano-plot', "rowData")],
+        [Input('drop-down-condition','value'),
+         Input('volcano-plot', 'selectedData')]
+)
+def update_volcano_plot_grid(condition, selected_data):
+    print("-----------------------")
+    print(selected_data)
+    if(selected_data!=None and len(selected_data['points']) != 0):
+        gene_list = [item["hovertext"] for item in selected_data['points'] if item.get("hovertext") is not None]
+        filtered_df = df[df['gene'].isin(gene_list)]
+        rows = filtered_df.to_dict("records")
+    else:    
+        rows = df.to_dict("records")  # Show all rows if nothing is selected 
+    #print(rows)
+    print("-----------------------")
+    
+    first = condition.split("_")[0]
+    first_columns = [col for col in df.columns if col.startswith(first) and col.endswith('_pps')]
+    second = condition.split("_")[1]
+    second_columns = [col for col in df.columns if col.startswith(second) and col.endswith('_pps')]
+    padj = [condition.replace("log2fc","padj")]
+    all_columns = ['gene'] + first_columns + second_columns + [condition] + padj
+    columns = [{"field": i} for i in all_columns]
+
+    return columns, rows
+
+@callback(
     Output("grid-gene-expression", "exportDataAsCsv"),
     Input("button-download-csv", "n_clicks"),
 )
@@ -492,6 +551,7 @@ def update_item_dropdown(condition):
 def update_grid(conditions):
     return [{"field": i} for i in conditions]
 
+"""
 @callback(
     Output('bargraph-normalized-gene-expression', 'figure'),
     [Input('drop-down-conditions-for-bargraph','value'),
@@ -513,6 +573,50 @@ def update_box_plot(contrast, genes):
     figure.update_layout(
     legend={
         'x': 0.5,  # Horizontal position (0 to 1)
+        'y': 1,  # Vertical position (0 to 1)
+        'xanchor': 'left',  # Horizontal anchor ('left', 'center', 'right')
+        'yanchor': 'bottom',    # Vertical anchor ('top', 'middle', 'bottom')
+        'orientation': 'h' 
+    },
+    autosize=True,
+    plot_bgcolor='#FAF9F6',  # White background
+    xaxis=dict(
+        linecolor='black',  # Black x-axis
+        gridcolor='lightgray'  # Light gray grid lines
+    ),
+    yaxis=dict(
+        linecolor='black',  # Black y-axis
+        gridcolor='lightgray'  # Light gray grid lines
+    ))
+    return figure
+"""
+
+@callback(
+    Output('bargraph-normalized-gene-expression', 'figure'),
+    [Input('drop-down-conditions-for-bargraph','value'),
+     Input('drop-down-genes-for-bargraph', 'value')]
+)
+def update_box_plot(conditions, genes):
+    if conditions==None or len(genes)==0:
+        return {} 
+    for i in range(len(conditions)):
+        conditions[i] = conditions[i] + '_pps'
+    if type(genes)==str:
+        cols = [genes] + ['condition']
+    else:
+        cols = genes + ['condition']
+    df_tmp = df_transposed[cols].copy()
+    df_tmp = df_tmp[df_tmp['condition'].isin(conditions)]
+    figure = px.box(df_tmp,color='condition')
+    figure.update_traces(boxpoints='all', 
+                         jitter=0.3, 
+                         pointpos=0.0,
+                         marker=dict(opacity=1, size=10),
+                         hoverinfo='skip', 
+                         hovertemplate=None)
+    figure.update_layout(
+    legend={
+        'x': 0.2,  # Horizontal position (0 to 1)
         'y': 1,  # Vertical position (0 to 1)
         'xanchor': 'left',  # Horizontal anchor ('left', 'center', 'right')
         'yanchor': 'bottom',    # Vertical anchor ('top', 'middle', 'bottom')
