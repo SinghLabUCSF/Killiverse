@@ -12,13 +12,11 @@ navbar = dbc.Nav(
         dbc.Row(
             [
                 dbc.Col(html.Img(src="assets/killifish_stowers.png", height="40px")),
-         #       dbc.Col(dbc.NavbarBrand("Killiverse"), className="bg-light text-dark p-2")
             ],
             align="center",
             className="g-0",
         ),
         href="/"),
-     #  dbc.NavItem(dbc.Col(html.Img(src="assets/killifish_stowers.png", height="40px"))),
         dbc.NavItem(dbc.NavLink("Datasets", href="/")),
         dbc.NavItem(dbc.NavLink("Contact", href="/contact")),
         dbc.NavItem(dbc.NavLink("Help", href="/help")),
@@ -28,8 +26,8 @@ navbar = dbc.Nav(
 )
 
 footer = html.Footer(
-            "© Param Singh Lab @ UCSF",
-            className="bg-dark text-white text-center py-3",
+            "© Param Singh Lab @ University of California, San Francisco",
+            className="bg-secondary text-white text-center py-3",
             style={
                 'position': 'fixed',
                 'left': '0',

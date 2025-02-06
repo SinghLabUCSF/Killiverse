@@ -29,7 +29,9 @@ df.loc[(df['PreD_D6d_pps_log2fc'] > 0) & (df['PreD_D6d_pps_padj'] < 0.05), 'colo
 df.loc[(df['PreD_D6d_pps_log2fc'] < 0) & (df['PreD_D6d_pps_padj'] < 0.05), 'color'] = 'downregulated'
 df.loc[(df['PreD_D6d_pps_padj'] > 0.05), 'color'] = 'not significant'
 
-df = df.sort_values(by='gene', ascending=True)
+#df = df.sort_values(by='gene', ascending=True)
+df = df.sort_values('gene', key=lambda x: x.str.lower())
+
 
 df_transposed = df.set_index('gene').T
 df_transposed = df_transposed[df_transposed.index.str.contains('pps', na=False)]
@@ -149,104 +151,144 @@ ma_plot = dbc.Tab(label='MA plot', children=[
             ])
 
 heatmap = dbc.Tab(label='Heatmap', children=[
-            html.Br(),
-            dcc.Dropdown(
-                df.columns[df.columns.str.match('.*_pps$')],
-                ['D1m1_pps','D1m2_pps','PreD2_pps','PreD3_pps'],
-                id='drop-down-conditions',
-                multi=True,  
-                style={'width': '60%'},
-                placeholder="Select conditions"
-            ),
-            html.Br(),
-            dcc.Dropdown(
-                df['gene'],
-                ['hmox1','sephs1','rpa1','stard10'],
-                id='drop-down-genes',
-                multi=True,
-                style={'width': '60%'},  
-                placeholder="Select genes"
-            ),
-            html.Br(),
-            dcc.Graph(id="heatmap-normalized-gene-expression",
-                      style={'width': '75%', 
-                    'height': '70vh'})
+            html.Div([
+                dbc.Row([
+                    dbc.Col([
+                        dcc.Graph(id="heatmap-normalized-gene-expression",
+                            style={
+                                #'width': '75%', 
+                                'height': '85vh'
+                            }
+                        )
+                    ], width=9),
+                    dbc.Col([
+                        html.Br(),
+                        html.Br(),
+                        "Select conditions from the menu",
+                        dcc.Dropdown(
+                            df.columns[df.columns.str.match('.*_pps$')],
+                            ['D1m1_pps','D1m2_pps','PreD2_pps','PreD3_pps'],
+                            id='drop-down-conditions',
+                            multi=True,  
+                       #    style={'width': '60%'},
+                            placeholder="Select conditions"),
+                        html.Br(),
+                        "Select genes from the menu",
+                        dcc.Dropdown(
+                            df['gene'],
+                            ['hmox1','sephs1','rpa1','stard10'],
+                            id='drop-down-genes',
+                            multi=True,
+                         #  style={'width': '60%'},  
+                            placeholder="Select genes"),
+                    ])
+                ])
+            ])
         ])
 
 table = dbc.Tab(label='Table', children=[
-            html.Br(),
-            dcc.Dropdown(
-                df.columns[df.columns.str.match('.*_pps_log2fc')],
-                'PreD_D1m_pps_log2fc',
-                clearable=False,
-                style={'width': '60%'},
-                id='drop-down-condition-for-table'
-            ),
-            html.Br(),
-            dcc.Dropdown(
-                df.columns,
-                ['PreD1_pps'],
-                clearable=False,
-                multi=True,
-                style={'width': '60%'},
-                id='drop-down-columns-for-table'
-            ),
-            html.Br(),
-            dcc.Input(id="input-page-size", type="number", min=1, max=len(df), value=20, debounce=True),
-            dag.AgGrid(
-                id="grid-gene-expression",
-                rowData=df.to_dict("records"),
-                columnDefs=[{"field": i} for i in df.columns],
-                defaultColDef={"resizable": True, "sortable": True, "filter": True},
-                columnSize="sizeToFit",
-                csvExportParams={"fileName": "Killiverse_gene_expression.csv", },
-                dashGridOptions={"pagination": True, 
-                                 "paginationPageSizeSelector": False, 
-                                 "animateRows": False,
-                                 "rowSelection":"multiple"},
-                style={'width': '75%', 'height': '60vh'}
-            ),
-            html.Button("Download CSV", id="button-download-csv", n_clicks=0),
+    html.Div([
+        dbc.Row([
+            dbc.Col([
+                html.Br(),
+                "Enter no. of records per page ",
+                dcc.Input(id="input-page-size", type="number", min=1, max=len(df), value=20, debounce=True),
+                dag.AgGrid(
+                    id="grid-gene-expression",
+                    rowData=df.to_dict("records"),
+                    columnDefs=[{"field": i} for i in df.columns],
+                    defaultColDef={"resizable": True, "sortable": True, "filter": True},
+                    columnSize="sizeToFit",
+                    csvExportParams={"fileName": "Killiverse_gene_expression.csv", },
+                    dashGridOptions={"pagination": True, 
+                        "paginationPageSizeSelector": False, 
+                        "animateRows": False,
+                        "rowSelection":"multiple"},
+                    style={
+                        'height': '73vh'
+                    }
+                ),
+                html.Button("Download CSV", id="button-download-csv", n_clicks=0),
+            ], width=9),
+            dbc.Col([
+                html.Br(),
+                html.Br(),
+                "Select conditions",
+                dcc.Dropdown(
+                    df.columns[df.columns.str.match('.*_pps_log2fc')],
+                    'PreD_D1m_pps_log2fc',
+                    clearable=False,
+                #    style={'width': '60%'},
+                    id='drop-down-condition-for-table'
+                ),
+                html.Br(),
+                "Select columns from the menu",
+                dcc.Dropdown(
+                     df.columns,
+                    ['PreD1_pps'],
+                    clearable=False,
+                    multi=True,
+                #    style={'width': '60%'},
+                    id='drop-down-columns-for-table'
+                ),
+            ]),
         ])
+    ])       
+])
 
 box_plot = dbc.Tab(label='Box plot', children=[
-            html.Br(),
-            dcc.Dropdown(
-                #df.columns[df.columns.str.match('.*_pps$')],
-                ['D1m','D3d','D6d','PreD','NonD'],
-                ['D1m','D3d','D6d'],
-                style={'width': '60%'},
-                clearable=False, 
-                multi=True,
-                id='drop-down-conditions-for-bargraph',
-            ),
-            html.Br(),
-            dcc.Dropdown(
-                df['gene'],
-                ['adm','dio1','morn5'],
-                multi=True,
-                style={'width': '60%'},
-                id='drop-down-genes-for-bargraph',
-            ),
-            html.Br(),
-            dcc.Graph(id="bargraph-normalized-gene-expression",
-                      style={'width': '75%', 'height': '70vh'}),
+    html.Div([
+        dbc.Row([
+            dbc.Col([
+                dcc.Graph(id="bargraph-normalized-gene-expression",
+                    style={
+                        #'width': '75%', 
+                        'height': '85vh'}),
+            ], width=9),
+            dbc.Col([
+                html.Br(),
+                html.Br(),
+                "Select conditions from the menu",
+                dcc.Dropdown(
+                    ['D1m','D3d','D6d','PreD','NonD'],
+                    ['D1m','D3d','D6d'],
+                #    style={'width': '60%'},
+                    clearable=False, 
+                    multi=True,
+                    id='drop-down-conditions-for-bargraph',
+                ),
+                html.Br(),
+                "Select genes from the menu",
+                dcc.Dropdown(
+                    df['gene'],
+                    ['adm','dio1','morn5'],
+                    multi=True,
+                  #  style={'width': '60%'},
+                    id='drop-down-genes-for-bargraph',
+                )
+            ])
         ])
+    ])
+]) 
+
 
 summary = dbc.Tab(label='Summary', children=[
     html.Div([
-    html.Br(),
-    html.H5(["Diapause is a state of suspended development that helps organisms survive extreme environments."]),
-    html.H5(["How diapause protects living organisms is largely unknown. Using the African turquoise killifish"]),  
-    html.H5(["(Nothobranchius furzeri), we show that diapause preserves complex organisms for extremely long"]),
-    html.H5(["periods of time without trade-offs for subsequent adult growth, fertility, and life span. Transcriptome"]),
-    html.H5(["analyses indicate that diapause is an active state, with dynamic regulation of metabolism and"]),
-    html.H5(["organ development genes. The most up-regulated genes in diapause include Polycomb complex members."]),
-    html.H5(["The chromatin mark regulated by Polycomb, H3K27me3, is maintained at key developmental genes in"]),
-    html.H5(["diapause, and the Polycomb member CBX7 mediates repression of metabolism and muscle genes in diapause."]),
-    html.H5(["CBX7 is functionally required for muscle preservation and diapause maintenance."]),
-    html.H5(["Thus, vertebrate diapause is a state of suspended life that is actively maintained by specific chromatin"]),
-    html.H5(["regulators, and this has implications for long-term organism preservation."])])
+        html.Br(),
+        html.H6("""
+             Diapause is a state of suspended development that helps organisms survive extreme environments.
+            How diapause protects living organisms is largely unknown. Using the African turquoise killifish  
+            (Nothobranchius furzeri), we show that diapause preserves complex organisms for extremely long
+            periods of time without trade-offs for subsequent adult growth, fertility, and life span. Transcriptome
+            analyses indicate that diapause is an active state, with dynamic regulation of metabolism and
+            organ development genes. The most up-regulated genes in diapause include Polycomb complex members.
+            The chromatin mark regulated by Polycomb, H3K27me3, is maintained at key developmental genes in
+            diapause, and the Polycomb member CBX7 mediates repression of metabolism and muscle genes in diapause.
+            CBX7 is functionally required for muscle preservation and diapause maintenance.
+            Thus, vertebrate diapause is a state of suspended life that is actively maintained by specific chromatin
+            regulators, and this has implications for long-term organism preservation.
+            """)
+    ])
 ])
 
 layout = html.Div([
@@ -490,17 +532,13 @@ def update_heatmap(list_of_conditions,list_of_genes):
          Input('volcano-plot', 'selectedData')]
 )
 def update_volcano_plot_grid(condition, selected_data):
-    print("-----------------------")
-    print(selected_data)
+    #print(selected_data)
     if(selected_data!=None and len(selected_data['points']) != 0):
         gene_list = [item["hovertext"] for item in selected_data['points'] if item.get("hovertext") is not None]
         filtered_df = df[df['gene'].isin(gene_list)]
         rows = filtered_df.to_dict("records")
     else:    
         rows = df.to_dict("records")  # Show all rows if nothing is selected 
-    #print(rows)
-    print("-----------------------")
-    
     first = condition.split("_")[0]
     first_columns = [col for col in df.columns if col.startswith(first) and col.endswith('_pps')]
     second = condition.split("_")[1]

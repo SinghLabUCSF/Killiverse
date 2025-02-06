@@ -2,7 +2,7 @@ import dash
 from dash import html, dcc, callback, Input, Output
 
 dash.register_page(__name__)
-
+"""
 layout = html.Div([
     html.Div([ 
         html.Br(),
@@ -11,3 +11,10 @@ layout = html.Div([
         html.H4('San Francisco, CA 94143')
     ])
 ])
+"""
+
+layout = dcc.Markdown('''              
+  Email: Param.Singh@ucsf.edu   
+  513 Parnassus Ave, MSB, S1364   
+  San Francisco, CA 94143 
+''')
