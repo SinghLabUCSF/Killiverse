@@ -59,63 +59,84 @@ df_rounded_up[columns_to_round] = df_rounded_up[columns_to_round].map(
 
 df = df_rounded_up
 
-volcano_plot = dbc.Tab(label='Volcano plot', children=[    
-            html.Br(),     
-            dcc.Dropdown(
-                df.columns[df.columns.str.match('.*_pps_log2fc')],
-                'PreD_D6d_pps_log2fc',
-                style={'width': '40%'},
-                placeholder="Select an option...",
-                clearable=False, 
-                id='drop-down-condition'
-            ),
-            html.Br(),
-            dcc.Dropdown(
-                df['gene'],
-                ['hmox1','sephs1','rpa1','stard10'],
-                id='drop-down-genes-volcano',
-                multi=True,
-                style={'width': '60%'},  
-                placeholder="Select genes"
-            ),
-            html.Br(),
-            dbc.RadioItems(
-                options=[
-                    {"label": "p < 0.05", "value": 0.05},
-                    {"label": "p < 0.01", "value": 0.01},
-                    {"label": "p < 0.001", "value": 0.001}],
-                inline=True,
-                value=0.01,
-                id="radio-p-value"),
-            html.Br(),
-            html.H5(["log2(fold change)"]),
-            dbc.RadioItems(
-                options=[
-                    {"label": "> 0.5 ", "value": 0.5},
-                    {"label": "> 1.0", "value": 1.0},
-                    {"label": "> 2.0", "value": 2.0}],
-                inline=True,
-                value=1.0,
-                id="radio-log2fc"),
-            dcc.Graph(
+volcano_plot = dbc.Tab(label='Volcano plot', children=[   
+    html.Div([
+        dbc.Row([ 
+            dbc.Col([
+                dcc.Graph(
                     id='volcano-plot',
-                    style={'width': '75%', 
-                       'height': '70vh'}),
-            html.Br(),
-            dag.AgGrid(
-                id="grid-gene-expression-volcano-plot",
-                rowData=df.to_dict("records"),
-                columnDefs=[{"field": i} for i in df.columns],
-                defaultColDef={"resizable": True, "sortable": True, "filter": True},
-                columnSize="sizeToFit",
-                csvExportParams={"fileName": "Killiverse_gene_expression.csv", },
-                dashGridOptions={"pagination": True, 
-                                 "paginationPageSizeSelector": False, 
-                                 "animateRows": False,
-                                 "rowSelection":"multiple"},
-                style={'width': '75%', 'height': '70vh'}),
-            html.Br()
-            ])
+                    style={
+                   #     'width': '75%', 
+                        'height': '85vh'
+                    }
+                ),
+                html.Br(),
+                dag.AgGrid(
+                    id="grid-gene-expression-volcano-plot",
+                    rowData=df.to_dict("records"),
+                    columnDefs=[{"field": i} for i in df.columns],
+                    defaultColDef={"resizable": True, "sortable": True, "filter": True},
+                    columnSize="sizeToFit",
+                    csvExportParams={"fileName": "Killiverse_gene_expression.csv", },
+                    dashGridOptions={"pagination": True, 
+                    "paginationPageSizeSelector": False, 
+                    "animateRows": False,
+                    "rowSelection":"multiple"},
+                    style={
+                    'height': '70vh'
+                    }
+                ),
+                html.Br()
+            ], width = 9),            
+            dbc.Col([
+                html.Br(),
+                html.Br(),
+                "Select a condition",
+                dcc.Dropdown(
+                    df.columns[df.columns.str.match('.*_pps_log2fc')],
+                    'PreD_D6d_pps_log2fc',
+                    placeholder="Select an option...",
+                    clearable=False, 
+                    id='drop-down-condition'
+                ),
+                html.Br(),
+                "Select genes",
+                dcc.Dropdown(
+                    df['gene'],
+                    ['hmox1','sephs1','rpa1','stard10'],
+                    multi=True,
+                   # style={'width': '60%'},  
+                    placeholder="Select genes",
+                    id='drop-down-genes-volcano',
+                ),
+                html.Br(),
+                "Select adjusted p-value",
+                dbc.RadioItems(
+                    options=[
+                        {"label": "p < 0.05", "value": 0.05},
+                        {"label": "p < 0.01", "value": 0.01},
+                        {"label": "p < 0.001", "value": 0.001}],
+                    inline=True,
+                    value=0.01,
+                    id="radio-p-value"
+                ),
+                #html.Br(),
+                html.Hr(),
+                html.H1(html.Center("or")),
+                "Select cutoff for log2(fold change)",
+                dbc.RadioItems(
+                    options=[
+                        {"label": "> 0.5 ", "value": 0.5},
+                        {"label": "> 1.0", "value": 1.0},
+                        {"label": "> 2.0", "value": 2.0}],
+                    inline=True,
+                    value=1.0,
+                    id="radio-log2fc"
+                ),
+            ])           
+        ])
+    ])    
+])
 
 ma_plot = dbc.Tab(label='MA plot', children=[
             html.Br(),
@@ -164,7 +185,7 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                     dbc.Col([
                         html.Br(),
                         html.Br(),
-                        "Select conditions from the menu",
+                        "Select conditions",
                         dcc.Dropdown(
                             df.columns[df.columns.str.match('.*_pps$')],
                             ['D1m1_pps','D1m2_pps','PreD2_pps','PreD3_pps'],
@@ -173,7 +194,7 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                        #    style={'width': '60%'},
                             placeholder="Select conditions"),
                         html.Br(),
-                        "Select genes from the menu",
+                        "Select genes",
                         dcc.Dropdown(
                             df['gene'],
                             ['hmox1','sephs1','rpa1','stard10'],
@@ -213,7 +234,7 @@ table = dbc.Tab(label='Table', children=[
             dbc.Col([
                 html.Br(),
                 html.Br(),
-                "Select conditions",
+                "Select a condition",
                 dcc.Dropdown(
                     df.columns[df.columns.str.match('.*_pps_log2fc')],
                     'PreD_D1m_pps_log2fc',
@@ -222,7 +243,7 @@ table = dbc.Tab(label='Table', children=[
                     id='drop-down-condition-for-table'
                 ),
                 html.Br(),
-                "Select columns from the menu",
+                "Select columns",
                 dcc.Dropdown(
                      df.columns,
                     ['PreD1_pps'],
@@ -248,7 +269,7 @@ box_plot = dbc.Tab(label='Box plot', children=[
             dbc.Col([
                 html.Br(),
                 html.Br(),
-                "Select conditions from the menu",
+                "Select conditions",
                 dcc.Dropdown(
                     ['D1m','D3d','D6d','PreD','NonD'],
                     ['D1m','D3d','D6d'],
@@ -258,7 +279,7 @@ box_plot = dbc.Tab(label='Box plot', children=[
                     id='drop-down-conditions-for-bargraph',
                 ),
                 html.Br(),
-                "Select genes from the menu",
+                "Select genes",
                 dcc.Dropdown(
                     df['gene'],
                     ['adm','dio1','morn5'],
@@ -270,7 +291,6 @@ box_plot = dbc.Tab(label='Box plot', children=[
         ])
     ])
 ]) 
-
 
 summary = dbc.Tab(label='Summary', children=[
     html.Div([
