@@ -3,8 +3,13 @@ import dash
 from dash import Dash, html, dcc, Input, Output, callback, State
 import dash_bootstrap_components as dbc
 import plotly.express as px
+from flask_compress import Compress
+
 
 app = Dash(__name__, use_pages=True, external_stylesheets=[dbc.themes.BOOTSTRAP])
+
+server = app.server  # Get the underlying Flask server
+Compress(server)  # Enable Gzip compression
 
 navbar = dbc.Nav(
     [
@@ -46,5 +51,5 @@ app.layout = html.Div([
 
 if __name__ == '__main__':
       app.run(debug=True)
-    # For deployment on Google Cloud Run
-    #  app.run(debug=False, host="0.0.0.0", port=8080)
+    #  For deployment on Google Cloud Run
+    #   app.run(debug=False, host="0.0.0.0", port=8080)

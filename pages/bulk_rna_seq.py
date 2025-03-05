@@ -66,7 +66,6 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                 dcc.Graph(
                     id='volcano-plot',
                     style={
-                   #     'width': '75%', 
                         'height': '85vh'
                     }
                 ),
@@ -104,12 +103,18 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                 dcc.Dropdown(
                     df['gene'],
                     ['hmox1','sephs1','rpa1','stard10'],
-                    multi=True,
-                   # style={'width': '60%'},  
+                    multi=True, 
                     placeholder="Select genes",
                     id='drop-down-genes-volcano',
                 ),
+                dbc.Row([
+                    dbc.Col(dcc.Clipboard(
+                        id='gene-list-dd-copy-volcano', 
+                        style={"fontSize":20}), width=1),
+                ]),
+  
                 html.Br(),
+
                 "Select adjusted p-value",
                 dbc.RadioItems(
                     options=[
@@ -120,9 +125,8 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                     value=0.01,
                     id="radio-p-value"
                 ),
-                #html.Br(),
-                html.Hr(),
-                html.H1(html.Center("or")),
+                html.Br(),
+                
                 "Select cutoff for log2(fold change)",
                 dbc.RadioItems(
                     options=[
@@ -202,6 +206,32 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                             multi=True,
                          #  style={'width': '60%'},  
                             placeholder="Select genes"),
+                        dbc.Row([
+                            dbc.Row([
+                                dbc.Col(dcc.Clipboard(
+                                    id='gene-list-dd-copy', 
+                                    style={"fontSize":20}), width=1),
+                                dbc.Col(html.Button("Plot", 
+                                    id="plot-genes-drop-down-button", 
+                                    n_clicks=0)),
+                            ])
+                        ]),
+                 
+                        html.H3(html.Center("or")),
+                
+                        "Paste genes as CSV",
+                        dcc.Textarea(
+                            id='textarea-genes',
+                            value='',
+                            style={'width': '100%', 'height': 200}),
+                        dbc.Row([
+                            dbc.Col(dcc.Clipboard(
+                                id='gene-list-text-copy', 
+                                style={"fontSize":20}), width=1),
+                            dbc.Col(html.Button("Plot", 
+                                   id="plot-genes-text-area-button", 
+                                   n_clicks=0)),
+                        ])
                     ])
                 ])
             ])
@@ -251,7 +281,7 @@ table = dbc.Tab(label='Table', children=[
                     multi=True,
                 #    style={'width': '60%'},
                     id='drop-down-columns-for-table'
-                ),
+                )
             ]),
         ])
     ])       
@@ -467,24 +497,25 @@ def update_volcano_plot(value_drop_down, value_radio, value_genes, value_log2fc)
                     }
             )
     figure.update_layout(
-    uirevision=True,
-    legend_title_text='',
-    legend={
-        'x': 0.37,  # Horizontal position (0 to 1)
-        'y': 1,  # Vertical position (0 to 1)
-        'xanchor': 'left',  # Horizontal anchor ('left', 'center', 'right')
-        'yanchor': 'bottom',    # Vertical anchor ('top', 'middle', 'bottom')
-        'orientation': 'h' 
-    },
-    autosize=True,
-    plot_bgcolor='#FAF9F6',  # White background
-    xaxis=dict(
-        linecolor='black',  # Black x-axis
-        gridcolor='lightgray'  # Light gray grid lines
-    ),
-    yaxis=dict(
-        linecolor='black',  # Black y-axis
-        gridcolor='lightgray'  # Light gray grid lines
+        modebar_remove=['lasso'],
+        uirevision=True,
+        legend_title_text='',
+        legend={
+            'x': 0.37,  # Horizontal position (0 to 1)
+            'y': 1,  # Vertical position (0 to 1)
+            'xanchor': 'left',  # Horizontal anchor ('left', 'center', 'right')
+            'yanchor': 'bottom',    # Vertical anchor ('top', 'middle', 'bottom')
+            'orientation': 'h' 
+        },
+        autosize=True,
+        plot_bgcolor='#FAF9F6',  # White background
+        xaxis=dict(
+            linecolor='black',  # Black x-axis
+            gridcolor='lightgray'  # Light gray grid lines
+        ),
+        yaxis=dict(
+            linecolor='black',  # Black y-axis
+            gridcolor='lightgray'  # Light gray grid lines
     ))
 
     if(len(value_genes)>0):
@@ -528,23 +559,51 @@ def add_genes_to_drop_down_volcano(value_clicks, value_drop_down):
 
 @callback(
         Output("heatmap-normalized-gene-expression", "figure"), 
-        [Input("drop-down-conditions", "value"),
-         Input("drop-down-genes", "value")]
+        [Input("plot-genes-drop-down-button", "n_clicks"), Input("plot-genes-text-area-button", "n_clicks")],
+        [State("drop-down-conditions", "value"), State("drop-down-genes", "value"), State("textarea-genes", "value")]
 )
-def update_heatmap(list_of_conditions,list_of_genes):
-    if(len(list_of_conditions) == 0 or len(list_of_genes) == 0):
-        return {}
+def update_heatmap(clicks_dd, clicks_ta, list_of_conditions, list_of_genes_dd, list_of_genes_ta):
+
+    trigger_id = ctx.triggered_id
+    
+    list_of_genes = list_of_genes_ta
+    list_of_genes = list_of_genes.replace(" ","")
+    list_of_genes = list_of_genes.replace("\n","")
+    list_of_genes = list_of_genes.replace("\t","")
+    list_of_genes = list_of_genes.split(",")
+    list_of_genes = list(set(list_of_genes))
+    
+    elements_to_remove = []
+    for i in range(len(list_of_genes)):
+        if list_of_genes[i] not in df['gene'].tolist():
+            elements_to_remove.append(list_of_genes[i])
+    for i in elements_to_remove:
+        list_of_genes.remove(i)
+
     df_data = df.loc[df['gene'].isin(list_of_genes), list_of_conditions]
-
-    # Compute row-wise mean and std, then apply z-score formula
     zscores_df = df_data.sub(df_data.mean(axis=1), axis=0).div(df_data.std(axis=1), axis=0)
+    fig_1 = px.imshow(zscores_df, 
+                y=list_of_genes,
+                labels=dict(x="Conditions", y="Genes", color="z-score"),
+                aspect='auto')
+    fig_1.update_layout(modebar_remove=['select', 'lasso'])
+     
+    list_of_genes = list_of_genes_dd
 
-    fig = px.imshow(zscores_df, 
+    df_data = df.loc[df['gene'].isin(list_of_genes), list_of_conditions]
+    zscores_df = df_data.sub(df_data.mean(axis=1), axis=0).div(df_data.std(axis=1), axis=0)
+    fig_2 = px.imshow(zscores_df, 
                     y=list_of_genes,
                     labels=dict(x="Conditions", y="Genes", color="z-score"),
                     aspect='auto')
+    fig_2.update_layout(modebar_remove=['select', 'lasso'])
+    
+    if(trigger_id == 'plot-genes-text-area-button'): 
+        fig = fig_1 
+    else:
+        fig = fig_2
     return fig
-
+    
 @callback(
         [Output('grid-gene-expression-volcano-plot', 'columnDefs'),
          Output('grid-gene-expression-volcano-plot', "rowData")],
@@ -673,21 +732,66 @@ def update_box_plot(conditions, genes):
                          hoverinfo='skip', 
                          hovertemplate=None)
     figure.update_layout(
-    legend={
-        'x': 0.2,  # Horizontal position (0 to 1)
-        'y': 1,  # Vertical position (0 to 1)
-        'xanchor': 'left',  # Horizontal anchor ('left', 'center', 'right')
-        'yanchor': 'bottom',    # Vertical anchor ('top', 'middle', 'bottom')
-        'orientation': 'h' 
-    },
-    autosize=True,
-    plot_bgcolor='#FAF9F6',  # White background
-    xaxis=dict(
-        linecolor='black',  # Black x-axis
-        gridcolor='lightgray'  # Light gray grid lines
-    ),
-    yaxis=dict(
-        linecolor='black',  # Black y-axis
-        gridcolor='lightgray'  # Light gray grid lines
-    ))
+        modebar_remove=['select', 'lasso'],
+        legend={
+            'x': 0.2,  # Horizontal position (0 to 1)
+            'y': 1,  # Vertical position (0 to 1)
+            'xanchor': 'left',  # Horizontal anchor ('left', 'center', 'right')
+            'yanchor': 'bottom',    # Vertical anchor ('top', 'middle', 'bottom')
+            'orientation': 'h' 
+        },
+        #autosize=True,
+        plot_bgcolor='#FAF9F6',  # White background
+        xaxis=dict(
+            linecolor='black',  # Black x-axis
+            gridcolor='lightgray'  # Light gray grid lines
+        ),
+        yaxis=dict(
+            linecolor='black',  # Black y-axis
+            gridcolor='lightgray'  # Light gray grid lines
+        ))
+    figure.update_yaxes(type='log')
     return figure
+
+@callback(
+    Output('gene-list-text-copy', "content"),
+    Input('gene-list-text-copy', "n_clicks"),
+    State('textarea-genes', "value"),
+)
+def custom_copy(n_clicks, value):
+    return value
+
+@callback(
+    Output('gene-list-dd-copy', "content"),
+    Input('gene-list-dd-copy', "n_clicks"),
+    State("drop-down-genes", "value"),
+)
+def custom_copy_text_area(n_clicks, value):
+    #print(value)
+    str_to_return = ""    
+    for i in value:
+        str_to_return = str_to_return + i + ","
+    str_to_return = str_to_return[:-1]
+    return str_to_return
+
+"""
+@callback(
+    Output('gene-list-text-copy-volcano', "content"),
+    Input('gene-list-text-copy-volcano', "n_clicks"),
+    State('textarea-genes-volcano', "value"),
+)
+def custom_copy(n_clicks, value):
+    return value
+"""
+
+@callback(
+    Output('gene-list-dd-copy-volcano', "content"),
+    Input('gene-list-dd-copy-volcano', "n_clicks"),
+    State('drop-down-genes-volcano', "value"),
+)
+def custom_copy_list(n_clicks, value):
+    str_to_return = ""    
+    for i in value:
+        str_to_return = str_to_return + i + ","
+    str_to_return = str_to_return[:-1]
+    return str_to_return
