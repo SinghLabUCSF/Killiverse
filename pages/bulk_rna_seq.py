@@ -316,6 +316,17 @@ box_plot = dbc.Tab(label='Box plot', children=[
                     multi=True,
                   #  style={'width': '60%'},
                     id='drop-down-genes-for-bargraph',
+                ),
+                dcc.Clipboard(
+                    id='gene-list-dd-copy-boxplot', 
+                    style={"fontSize":20}
+                ),
+                html.Br(),
+                "Scale",
+                dcc.RadioItems(
+                    ['Linear', 'Log'], 
+                    'Linear', 
+                    id='radio-item-yaxis-scale',
                 )
             ])
         ])
@@ -711,9 +722,10 @@ def update_box_plot(contrast, genes):
 @callback(
     Output('bargraph-normalized-gene-expression', 'figure'),
     [Input('drop-down-conditions-for-bargraph','value'),
-     Input('drop-down-genes-for-bargraph', 'value')]
+     Input('drop-down-genes-for-bargraph', 'value'),
+     Input('radio-item-yaxis-scale', 'value')]
 )
-def update_box_plot(conditions, genes):
+def update_box_plot(conditions, genes, radio_value):
     if conditions==None or len(genes)==0:
         return {} 
     for i in range(len(conditions)):
@@ -723,6 +735,10 @@ def update_box_plot(conditions, genes):
     else:
         cols = genes + ['condition']
     df_tmp = df_transposed[cols].copy()
+    
+    # This is done to resolve the issue of log(0) = infinity
+    df_tmp.replace(0.0, 0.01, inplace=True)
+
     df_tmp = df_tmp[df_tmp['condition'].isin(conditions)]
     figure = px.box(df_tmp,color='condition')
     figure.update_traces(boxpoints='all', 
@@ -734,7 +750,7 @@ def update_box_plot(conditions, genes):
     figure.update_layout(
         modebar_remove=['select', 'lasso'],
         legend={
-            'x': 0.2,  # Horizontal position (0 to 1)
+            'x': 0.3,  # Horizontal position (0 to 1)
             'y': 1,  # Vertical position (0 to 1)
             'xanchor': 'left',  # Horizontal anchor ('left', 'center', 'right')
             'yanchor': 'bottom',    # Vertical anchor ('top', 'middle', 'bottom')
@@ -750,7 +766,8 @@ def update_box_plot(conditions, genes):
             linecolor='black',  # Black y-axis
             gridcolor='lightgray'  # Light gray grid lines
         ))
-    figure.update_yaxes(type='log')
+    if(radio_value=='Log'):
+        figure.update_yaxes(type='log')
     return figure
 
 @callback(
@@ -788,6 +805,18 @@ def custom_copy(n_clicks, value):
     Output('gene-list-dd-copy-volcano', "content"),
     Input('gene-list-dd-copy-volcano', "n_clicks"),
     State('drop-down-genes-volcano', "value"),
+)
+def custom_copy_list(n_clicks, value):
+    str_to_return = ""    
+    for i in value:
+        str_to_return = str_to_return + i + ","
+    str_to_return = str_to_return[:-1]
+    return str_to_return
+
+@callback(
+    Output('gene-list-dd-copy-boxplot', "content"),
+    Input('gene-list-dd-copy-boxplot', "n_clicks"),
+    State('drop-down-genes-for-bargraph', "value"),
 )
 def custom_copy_list(n_clicks, value):
     str_to_return = ""    
