@@ -9,6 +9,8 @@ import dash_ag_grid as dag
 import plotly.graph_objects as go
 import json
 
+pd.set_option('future.no_silent_downcasting', True) 
+
 dash.register_page(__name__)
 
 df = pd.read_csv('./assets/normalized_counts_and_log2fc_and_padj.csv')
@@ -175,6 +177,71 @@ ma_plot = dbc.Tab(label='MA plot', children=[
                        'height': '70vh'})
             ])
 
+size = [20, 40, 60, 80, 100, 80, 60, 40, 20, 40]
+
+bubbleplot = dbc.Tab(label='Bubbleplot', children=[
+                html.Div([
+                    dbc.Row([
+                        dbc.Col([
+                            dcc.Graph(id="bubbleplot-normalized-gene-expression",
+                                style={
+                                    #'width': '75%', 
+                                    'height': '85vh'
+                                }
+                            )
+                        ], width=9),
+                    dbc.Col([
+                        html.Br(),
+                        html.Br(),
+                        "Select conditions",
+                        dcc.Dropdown(
+                            df.columns[df.columns.str.match('.*_pps$')],
+                            ['D1m1_pps','D1m2_pps','PreD2_pps','PreD3_pps'],
+                            id='drop-down-conditions-bubbleplot',
+                            multi=True,  
+                       #    style={'width': '60%'},
+                            placeholder="Select conditions"
+                        ),
+                        html.Br(),
+                        "Select genes",
+                        dcc.Dropdown(
+                            df['gene'],
+                            ['hmox1','sephs1','rpa1','stard10'],
+                            id='drop-down-genes-bubbleplot',
+                            multi=True,
+                         #  style={'width': '60%'},  
+                            placeholder="Select genes"),
+                        dbc.Row([
+                            dbc.Row([
+                                dbc.Col(dcc.Clipboard(
+                                id='gene-list-dd-copy-bubbleplot', 
+                                    style={"fontSize":20}), width=1),
+                                dbc.Col(html.Button("Plot", 
+                                    id="plot-genes-drop-down-button-bubbleplot", 
+                                    n_clicks=0)),
+                            ])
+                        ]),
+                 
+                        html.H3(html.Center("or")),
+                
+                        "Paste genes as CSV",
+                        dcc.Textarea(
+                            id='textarea-genes-bubbleplot',
+                            value='',
+                            style={'width': '100%', 'height': 200}),
+                        dbc.Row([
+                            dbc.Col(dcc.Clipboard(
+                                id='gene-list-text-copy-bubbleplot', 
+                                style={"fontSize":20}), width=1),
+                            dbc.Col(html.Button("Plot", 
+                                   id="plot-genes-text-area-button-bubbleplot", 
+                                   n_clicks=0)),
+                        ])
+                    ])
+                ])
+    ])
+])
+
 heatmap = dbc.Tab(label='Heatmap', children=[
             html.Div([
                 dbc.Row([
@@ -312,7 +379,7 @@ box_plot = dbc.Tab(label='Box plot', children=[
                 "Select genes",
                 dcc.Dropdown(
                     df['gene'],
-                    ['adm','dio1','morn5'],
+                    ['adm','aadat','aagab','aak1'],
                     multi=True,
                   #  style={'width': '60%'},
                     id='drop-down-genes-for-bargraph',
@@ -359,6 +426,7 @@ layout = html.Div([
             summary,
             volcano_plot,
             #ma_plot,
+            bubbleplot,
             heatmap,
             table,
             box_plot
