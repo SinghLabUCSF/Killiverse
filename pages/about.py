@@ -19,33 +19,65 @@ row_heading = html.Div(
     ]
 )
 
-badge_species_0 = html.I(dbc.Badge("Nothobranchius furzeri",color="white",text_color="primary",className="border me-1"))
-badge_organ_0_0 = dbc.Badge("Brain",color="white",text_color="primary",className="border me-1")
-badge_organ_0_1 = dbc.Badge("Liver",color="white",text_color="primary",className="border me-1")
-badge_sex_0     = dbc.Badge("Male",color="white",text_color="primary",className="border me-1")
-badge_library_prep_0 = dbc.Badge("Bulk RNA-seq",color="white",text_color="primary",className="border me-1")
-badge_condition_0 = dbc.Badge("normal",color="white",text_color="primary",className="border me-1")
-badge_theme_0 = dbc.Badge("Aging",color="white",text_color="primary",className="border me-1")
+badge_species_00 = dbc.Badge("GRZ",color="white",text_color="primary",className="border me-1")
+badge_organ_00_0 = dbc.Badge("embryo",color="white",text_color="primary",className="border me-1")
+badge_sex_00     = dbc.Badge("not determined",color="white",text_color="primary",className="border me-1")
+badge_library_prep_00 = dbc.Badge("bulk RNA-seq",color="white",text_color="primary",className="border me-1")
+badge_condition_00_0 = dbc.Badge("normal",color="white",text_color="primary",className="border me-1")
+badge_condition_00_1 = dbc.Badge("diapause",color="white",text_color="primary",className="border me-1")
+badge_condition_00_2 = dbc.Badge("pre-diapause",color="white",text_color="primary",className="border me-1")
 
-row_info_1 = html.Div(
+
+badge_theme_00 = dbc.Badge("development",color="white",text_color="primary",className="border me-1")
+
+row_info_00 = html.Div(
     [
         dbc.Row(
             [
-                dbc.Col(html.Div([badge_species_0])),
-                dbc.Col(html.Div([badge_organ_0_0, badge_organ_0_1, badge_organ_0_0, badge_organ_0_1, badge_organ_0_0, badge_organ_0_1, badge_organ_0_0, badge_organ_0_1])),
-                dbc.Col(html.Div([badge_sex_0])),
-                dbc.Col(html.Div([badge_library_prep_0])),
-                dbc.Col(html.Div([badge_condition_0])),
-                dbc.Col(html.Div([badge_theme_0])),                 
+                dbc.Col(html.Div([badge_species_00])),
+                dbc.Col(html.Div([badge_organ_00_0])),
+                dbc.Col(html.Div([badge_sex_00])),
+                dbc.Col(html.Div([badge_library_prep_00])),
+                dbc.Col(html.Div([badge_condition_00_0, badge_condition_00_1, badge_condition_00_2])),
+                dbc.Col(html.Div([badge_theme_00])),                 
             ]
         ),
     ]
 ) 
 
-card_content_1 = [
+badge_species_01 = dbc.Badge("GRZ",color="white",text_color="primary",className="border me-1")
+
+badge_tissue_0_01 = dbc.Badge("kidney",color="white",text_color="primary",className="border me-1")
+badge_tissue_1_01 = dbc.Badge("liver",color="white",text_color="primary",className="border me-1")
+badge_tissue_2_01 = dbc.Badge("spleen",color="white",text_color="primary",className="border me-1")
+badge_tissue_3_01 = dbc.Badge("blood",color="white",text_color="primary",className="border me-1")
+
+badge_sex_0_01     = dbc.Badge("male",color="white",text_color="primary",className="border me-1")
+badge_sex_1_01     = dbc.Badge("female",color="white",text_color="primary",className="border me-1")
+
+badge_library_prep_01 = dbc.Badge("scRNA-seq",color="white",text_color="primary",className="border me-1")
+badge_condition_01 = dbc.Badge("normal",color="white",text_color="primary",className="border me-1")
+badge_theme_01 = dbc.Badge("aging",color="white",text_color="primary",className="border me-1")
+
+row_info_01 = html.Div(
+    [
+        dbc.Row(
+            [
+                dbc.Col(html.Div([badge_species_01])),
+                dbc.Col(html.Div([badge_tissue_0_01,badge_tissue_1_01,badge_tissue_2_01,badge_tissue_3_01])),
+                dbc.Col(html.Div([badge_sex_0_01, badge_sex_1_01])),
+                dbc.Col(html.Div([badge_library_prep_01])),
+                dbc.Col(html.Div([badge_condition_01])),
+                dbc.Col(html.Div([badge_theme_01])),                 
+            ]
+        ),
+    ]
+) 
+
+card_content_00 = [
     dbc.CardBody(
         [
-            html.H5(dcc.Link("Vertebrate diapause preserves organisms long term through Polycomb complex members", href="bulk-rna-seq"), className="card-title"),
+            html.H5(dcc.Link("Vertebrate diapause preserves organisms long term through Polycomb complex members", href="bulk-rna-seq-00"), className="card-title"),
             html.P(
                 ["""Diapause is a state of suspended development that helps organisms survive extreme environments.
                 How diapause protects living organisms is largely unknown. Using the African turquoise killifish """,
@@ -61,44 +93,42 @@ card_content_1 = [
                 className="card-text",
             ),
             row_heading,
-            row_info_1,
+            row_info_00,
         ],
     )]
 
-card_content_2 = [
+card_content_01 = [
     dbc.CardBody(
         [
-            html.H5("Widespread sex-dimorphism in aging and age-related diseases", className="card-title"),
+            html.H5(dcc.Link("Widespread sex dimorphism across single-cell transcriptomes of adult African turquoise killifish tissues", href="sc-rna-seq-01" ), className="card-title"),
             html.P(
-                ["""Although aging is a conserved phenomenon across evolutionary distant species, aspects of the aging 
-                 process have been found to differ between males and females of the same species. Indeed, observations 
-                 across mammalian studies have revealed the existence of longevity and health disparities between sexes, 
-                 including in humans (i.e. with a female or male advantage). However, the underlying mechanisms for these 
-                 sex differences in health and lifespan remain poorly understood, and it is unclear which aspects of this 
-                 dimorphism stem from hormonal differences (i.e. predominance of estrogens vs. androgens) or from karyotypic 
-                 differences (i.e. XX vs. XY sex chromosome complement). In this review, we discuss the state of the knowledge 
-                 in terms of sex-dimorphism in various aspects of aging, and in human age-related diseases. Where the interplay 
-                 between sex differences and age-related differences has not been explored fully, we present the state of the 
-                 field, to highlight important future research directions. We also discuss various dietary, drug or genetic 
-                 interventions that were shown to improve longevity in a sex-dimorphic fashion. Finally, emerging tools and 
-                 models that can be leveraged to decipher the mechanisms underlying sex differences in aging are also briefly 
-                 discussed."""],
+                ["""The African turquoise killifish (Nothobranchius furzeri), the shortest-lived vertebrate that can be bred in captivity, 
+                 is an emerging model organism for aging research. Here, we describe a multitissue, single-cell gene expression atlas of 
+                 female and male blood, kidney, liver, and spleen. We annotate 22 cell types, define marker genes, and infer differentiation 
+                 trajectories. We find pervasive sex-dimorphic gene expression across cell types. Sex-dimorphic genes tend to be linked to 
+                 lipid metabolism, consistent with clear differences in lipid storage in female vs. male turquoise killifish livers. We use 
+                 machine learning to predict sex using single-cell gene expression and identify potential markers for molecular sex identity. 
+                 As a proof of principle, we show that our atlas can be used to deconvolute existing bulk RNA sequencing (RNA-seq) data to 
+                 obtain accurate estimates of cell type proportions. This atlas can be a resource to the community that could be leveraged to 
+                 develop cell-type-specific expression in transgenic animals."""],
                 className="card-text",
             ),
+            row_heading,
+            row_info_01,
         ],
     ),
 ]
 
-row_1 = dbc.Row(
+row_00 = dbc.Row(
     [
-        dbc.Col(dbc.Card(card_content_1, color="primary", outline=True)),
+        dbc.Col(dbc.Card(card_content_00, color="primary", outline=True)),
     ],
     className="mb-4",
 )
 
-row_2 = dbc.Row(
+row_01 = dbc.Row(
     [
-        dbc.Col(dbc.Card(card_content_2, color="primary", outline=True)),
+        dbc.Col(dbc.Card(card_content_01, color="primary", outline=True)),
     ],
     className="mb-4",
 )
@@ -152,21 +182,13 @@ accordion = dbc.Container([
             ),
         ],
         always_open=True,
-    #    style={
-        #    'position': 'fixed',
-         #   "width": "40%"
-     #   }
     )
 ])
 
 list_of_cards = html.Div([
     html.Br(),
-    row_1,
-    row_2,
-    row_1,
-    row_2,
-    row_1,
-    row_2,
+    row_00,
+    row_01,
     html.Br(),
     html.Br()
 ])
@@ -176,6 +198,5 @@ layout = html.Div([
         dbc.Col(accordion),
         dbc.Col(list_of_cards, width=9)
     ]
-      #justify='start'
         )
 ])
