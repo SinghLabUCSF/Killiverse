@@ -46,7 +46,7 @@ footer = html.Footer(
 app.layout = html.Div([
     html.Div([navbar]),
     html.Div([dash.page_container], style ={'padding-left':'1.5em','padding-right':'1.5em'}),
-    html.Div([footer])
+  #  html.Div([footer])
 ])
 
 if __name__ == '__main__':
