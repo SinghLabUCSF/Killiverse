@@ -9,6 +9,8 @@ import dash_ag_grid as dag
 import plotly.graph_objects as go
 import json
 import sys
+import requests
+import os
 from pympler import asizeof
 
 import scanpy as sc
@@ -32,8 +34,16 @@ umap_df = pd.read_csv("./assets/study_1/umap_coordinates.csv", index_col=0)
 # Load cell metadata
 cell_metadata = pd.read_csv("./assets/study_1/cell_metadata.csv", index_col=0)
 
+response = requests.get("https://ucsf.box.com/shared/static/3fnr51nsvyo3782bj8xljdz1fjgm35vy")
+
+with open("./assets/study_1/expression_matrix.mtx", "wb") as file:
+    file.write(response.content)
+
 # Load expression matrix
 expression_matrix = mmread("./assets/study_1/expression_matrix.mtx").tocsc()
+
+# remove expression matrix to keep the application light weight
+os.remove("./assets/study_1/expression_matrix.mtx")
 
 # Load gene names
 gene_names = pd.read_csv("./assets/study_1/gene_names.csv", index_col=0).values.flatten()
