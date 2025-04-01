@@ -368,7 +368,10 @@ table = dbc.Tab(label='Table', children=[
             ])       
         ])
 
-layout = html.Div([
+
+
+def load_content():
+    return html.Div([
         html.Div([
         html.Br(style={"margin": "0", "padding": "0"}),
         dbc.Tabs([
@@ -378,10 +381,11 @@ layout = html.Div([
             barplot,
             table    
         ])
-    ]),
-    html.Br(),
-    html.Br()
-])
+        ]),
+        html.Br(),
+        html.Br()
+    ])
+layout = load_content
 
 @callback(
     Output("grid-gene-expression-01", "exportDataAsCsv"),

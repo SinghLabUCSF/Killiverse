@@ -43,6 +43,7 @@ footer = html.Footer(
         )
 
 landing_page_layout = html.Div([
+    dcc.Location(id='url', refresh=False),
     html.Div([navbar]),
     dcc.Loading(
         id="loading-landing",
