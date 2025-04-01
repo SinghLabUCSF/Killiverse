@@ -5,7 +5,6 @@ import dash_bootstrap_components as dbc
 import plotly.express as px
 from flask_compress import Compress
 
-
 app = Dash(__name__, use_pages=True, external_stylesheets=[dbc.themes.BOOTSTRAP])
 
 server = app.server  # Get the underlying Flask server
@@ -43,11 +42,19 @@ footer = html.Footer(
             }
         )
 
-app.layout = html.Div([
+landing_page_layout = html.Div([
     html.Div([navbar]),
-    html.Div([dash.page_container], style ={'padding-left':'1.5em','padding-right':'1.5em'}),
-  #  html.Div([footer])
+    dcc.Loading(
+        id="loading-landing",
+        type="circle",
+        style={"position": "fixed", "top": "50%", "left": "50%", "transform": "translate(-50%, -50%)"},
+        children=[  
+            html.Div(id="page-content", children=[dash.page_container], style={'padding-left': '1.5em', 'padding-right': '1.5em'})
+        ]
+    )
 ])
+
+app.layout = landing_page_layout
 
 if __name__ == '__main__':
       app.run(debug=True)

@@ -27,7 +27,6 @@ badge_condition_00_0 = dbc.Badge("normal",color="white",text_color="primary",cla
 badge_condition_00_1 = dbc.Badge("diapause",color="white",text_color="primary",className="border me-1")
 badge_condition_00_2 = dbc.Badge("pre-diapause",color="white",text_color="primary",className="border me-1")
 
-
 badge_theme_00 = dbc.Badge("development",color="white",text_color="primary",className="border me-1")
 
 row_info_00 = html.Div(
@@ -46,15 +45,12 @@ row_info_00 = html.Div(
 ) 
 
 badge_species_01 = dbc.Badge("GRZ",color="white",text_color="primary",className="border me-1")
-
 badge_tissue_0_01 = dbc.Badge("kidney",color="white",text_color="primary",className="border me-1")
 badge_tissue_1_01 = dbc.Badge("liver",color="white",text_color="primary",className="border me-1")
 badge_tissue_2_01 = dbc.Badge("spleen",color="white",text_color="primary",className="border me-1")
 badge_tissue_3_01 = dbc.Badge("blood",color="white",text_color="primary",className="border me-1")
-
 badge_sex_0_01     = dbc.Badge("male",color="white",text_color="primary",className="border me-1")
 badge_sex_1_01     = dbc.Badge("female",color="white",text_color="primary",className="border me-1")
-
 badge_library_prep_01 = dbc.Badge("scRNA-seq",color="white",text_color="primary",className="border me-1")
 badge_condition_01 = dbc.Badge("normal",color="white",text_color="primary",className="border me-1")
 badge_theme_01 = dbc.Badge("aging",color="white",text_color="primary",className="border me-1")
@@ -193,10 +189,12 @@ list_of_cards = html.Div([
     html.Br()
 ])
 
-layout = html.Div([
-    dbc.Row([
-        dbc.Col(accordion),
-        dbc.Col(list_of_cards, width=9)
-    ]
+
+layout = html.Div(
+            children=[
+                dbc.Row([
+                    dbc.Col(accordion),
+                    dbc.Col(list_of_cards, width=9)
+                ])
+            ]
         )
-])
