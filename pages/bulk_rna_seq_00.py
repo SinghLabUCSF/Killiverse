@@ -8,57 +8,22 @@ import plotly.io as pio
 import dash_ag_grid as dag
 import plotly.graph_objects as go
 import json
+import time
 
 pd.set_option('future.no_silent_downcasting', True) 
 
 dash.register_page(__name__, title="Vertebrate diapause preserves organisms long term through Polycomb complex members")
 
-df = pd.read_csv('./assets/normalized_counts_and_log2fc_and_padj.csv')
+bulk_df_00 = None
 
-# Remove rows with NaN values
-df.dropna(inplace=True)
+column_names_00 = []
+with open('./assets/study_0/column_names.json', 'r') as f:
+    column_names_00 = json.load(f)
 
-# Find the smallest non-zero value
-min_nonzero = df['PreD_D6d_pps_padj'][df['PreD_D6d_pps_padj'] != 0].min()
+gene_list_00 = []
+with open('./assets/study_0/gene_list.json', 'r') as f:
+    gene_list_00 = json.load(f)
 
-# Replace zeros with the smallest non-zero value
-df['PreD_D6d_pps_padj'] = df['PreD_D6d_pps_padj'].replace(0, min_nonzero)
-
-df['p_padj'] = -np.log10(df['PreD_D6d_pps_padj'])
-
-df['color'] = 'magenta'
-df.loc[(df['PreD_D6d_pps_log2fc'] > 0) & (df['PreD_D6d_pps_padj'] < 0.05), 'color'] = 'upregulated'
-df.loc[(df['PreD_D6d_pps_log2fc'] < 0) & (df['PreD_D6d_pps_padj'] < 0.05), 'color'] = 'downregulated'
-df.loc[(df['PreD_D6d_pps_padj'] > 0.05), 'color'] = 'not significant'
-
-#df = df.sort_values(by='gene', ascending=True)
-df = df.sort_values('gene', key=lambda x: x.str.lower())
-
-df_transposed = df.set_index('gene').T
-df_transposed = df_transposed[df_transposed.index.str.contains('pps', na=False)]
-df_transposed = df_transposed.reset_index()
-df_transposed.rename(columns={'index': 'condition'}, inplace=True)
-df_transposed['condition'] = df_transposed['condition'].str.replace(r'D1m\d_pps', 'D1m_pps', regex=True)
-df_transposed['condition'] = df_transposed['condition'].str.replace(r'D3d\d_pps', 'D3d_pps', regex=True)
-df_transposed['condition'] = df_transposed['condition'].str.replace(r'D6d\d_pps', 'D6d_pps', regex=True)
-df_transposed['condition'] = df_transposed['condition'].str.replace(r'NonD\d_pps', 'NonD_pps', regex=True)
-df_transposed['condition'] = df_transposed['condition'].str.replace(r'PreD\d_pps', 'PreD_pps', regex=True)
-
-# Copy the DataFrame
-df_rounded_up = df.copy()
-
-# Identify numeric columns that do NOT end with _padj
-columns_to_round = [
-    col for col in df.select_dtypes(include=['number']).columns 
-    if not col.endswith('_padj')
-]
-
-# Apply rounding to selected numeric columns
-df_rounded_up[columns_to_round] = df_rounded_up[columns_to_round].map(
-    lambda x: np.ceil(x * 10) / 10
-)
-
-df = df_rounded_up
 
 volcano_plot = dbc.Tab(label='Volcano plot', children=[   
     html.Div([
@@ -77,8 +42,9 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                 html.Br(),
                 dag.AgGrid(
                     id="grid-gene-expression-volcano-plot-00",
-                    rowData=df.to_dict("records"),
-                    columnDefs=[{"field": i} for i in df.columns],
+                    rowData=[],
+                    columnDefs=[],
+                    #columnDefs=[{"field": i} for i in column_names_00],
                     defaultColDef={"resizable": True, "sortable": True, "filter": True},
                     columnSize="sizeToFit",
                     csvExportParams={"fileName": "Killiverse_gene_expression.csv", },
@@ -97,7 +63,7 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                 html.Br(),
                 "Select a condition",
                 dcc.Dropdown(
-                    df.columns[df.columns.str.match('.*_pps_log2fc')],
+                    [col for col in column_names_00 if col.endswith('_pps_log2fc')],
                     'PreD_D6d_pps_log2fc',
                     placeholder="Select an option...",
                     clearable=False, 
@@ -106,7 +72,7 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                 html.Br(),
                 "Select genes",
                 dcc.Dropdown(
-                    df['gene'],
+                    gene_list_00,
                     ['hmox1','sephs1','rpa1','stard10'],
                     multi=True, 
                     placeholder="Select genes",
@@ -141,15 +107,22 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                     value=1.0,
                     id="radio-log2fc-00"
                 ),
+
+                html.Br(),
+                html.Button("Plot", 
+                        id="plot-button-volcanoplot-00", 
+                        n_clicks=0)
+
             ])           
         ])
     ])    
 ])
 
+"""
 ma_plot = dbc.Tab(label='MA plot', children=[
             html.Br(),
             dcc.Dropdown(
-                df.columns[df.columns.str.match('.*_pps_log2fc')],
+                bulk_df_00_header.columns[bulk_df_00_header.columns.str.match('.*_pps_log2fc')],
                 'PreD_D6d_pps_log2fc',
                 style={'width': '40%'},
                 placeholder="Select an option...",
@@ -157,7 +130,7 @@ ma_plot = dbc.Tab(label='MA plot', children=[
                 id="drop-down-condition-ma-plot-00"),
             html.Br(),
             dcc.Dropdown(
-                df['gene'],
+                bulk_df_00['gene'],
                 ['ccng1','rplp1','cenpn'],
                 multi=True,
                 style={'width': '60%'},  
@@ -179,8 +152,6 @@ ma_plot = dbc.Tab(label='MA plot', children=[
                        'height': '70vh'})
             ])
 
-size = [20, 40, 60, 80, 100, 80, 60, 40, 20, 40]
-
 bubbleplot = dbc.Tab(label='Bubbleplot', children=[
                 html.Div([
                     dbc.Row([
@@ -201,7 +172,7 @@ bubbleplot = dbc.Tab(label='Bubbleplot', children=[
                         html.Br(),
                         "Select conditions",
                         dcc.Dropdown(
-                            df.columns[df.columns.str.match('.*_pps$')],
+                            bulk_df_00.columns[bulk_df_00.columns.str.match('.*_pps$')],
                             ['D1m1_pps','D1m2_pps','PreD2_pps','PreD3_pps'],
                             id='drop-down-conditions-bubbleplot',
                             multi=True,  
@@ -211,7 +182,7 @@ bubbleplot = dbc.Tab(label='Bubbleplot', children=[
                         html.Br(),
                         "Select genes",
                         dcc.Dropdown(
-                            df['gene'],
+                            bulk_df_00['gene'],
                             ['hmox1','sephs1','rpa1','stard10'],
                             id="drop-down-genes-bubbleplot-00",
                             multi=True,
@@ -245,6 +216,7 @@ bubbleplot = dbc.Tab(label='Bubbleplot', children=[
                 ])
     ])
 ])
+"""
 
 heatmap = dbc.Tab(label='Heatmap', children=[
             html.Div([
@@ -255,8 +227,7 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                                 'displaylogo': False,
                                 'toImageButtonOptions': {'format': 'svg'}  
                             },
-                            style={
-                                #'width': '75%', 
+                            style={ 
                                 'height': '90vh'
                             }
                         )
@@ -266,20 +237,19 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                         html.Br(),
                         "Select conditions",
                         dcc.Dropdown(
-                            df.columns[df.columns.str.match('.*_pps$')],
+                           # bulk_df_00.columns[bulk_df_00.columns.str.match('.*_pps$')],
+                            [col for col in column_names_00 if col.endswith('_pps')],
                             ['D1m1_pps','D1m2_pps','PreD2_pps','PreD3_pps'],
                             id="drop-down-conditions-00",
                             multi=True,  
-                       #    style={'width': '60%'},
                             placeholder="Select conditions"),
                         html.Br(),
                         "Select genes",
                         dcc.Dropdown(
-                            df['gene'],
+                            gene_list_00,
                             ['hmox1','sephs1','rpa1','stard10'],
                             id="drop-down-genes-00",
                             multi=True,
-                         #  style={'width': '60%'},  
                             placeholder="Select genes"),
                         html.Div(style={"height": "10px"}),
                         dbc.Row([
@@ -311,52 +281,6 @@ heatmap = dbc.Tab(label='Heatmap', children=[
             ])
         ])
 
-table = dbc.Tab(label='Table', children=[
-    html.Div([
-        dbc.Row([
-            dbc.Col([
-                html.Br(),
-                "Enter no. of records per page ",
-                dcc.Input(id="input-page-size-00", type="number", min=1, max=len(df), value=20, debounce=True),
-                dag.AgGrid(
-                    id="grid-gene-expression-00",
-                    rowData=df.to_dict("records"),
-                    columnDefs=[{"field": i} for i in df.columns],
-                    defaultColDef={"resizable": True, "sortable": True, "filter": True},
-                    columnSize="sizeToFit",
-                    csvExportParams={"fileName": "Killiverse_gene_expression.csv", },
-                    dashGridOptions={"pagination": True, 
-                        "paginationPageSizeSelector": False, 
-                        "animateRows": False,
-                        "rowSelection":"multiple"},
-                    style={'height': '75vh'}
-                ),
-                html.Button("Download CSV", id="button-download-csv-00", n_clicks=0),
-            ], width=9),
-            dbc.Col([
-                html.Br(),
-                html.Br(),
-                "Select a condition",
-                dcc.Dropdown(
-                    df.columns[df.columns.str.match('.*_pps_log2fc')],
-                    'PreD_D1m_pps_log2fc',
-                    clearable=False,
-                    id="drop-down-condition-for-table-00"
-                ),
-                html.Br(),
-                "Select columns",
-                dcc.Dropdown(
-                     df.columns,
-                    ['PreD1_pps'],
-                    clearable=False,
-                    multi=True,
-                    id="drop-down-columns-for-table-00"
-                )
-            ]),
-        ])
-    ])       
-])
-
 box_plot = dbc.Tab(label='Box plot', children=[
     html.Div([
         dbc.Row([
@@ -385,8 +309,9 @@ box_plot = dbc.Tab(label='Box plot', children=[
                 html.Br(),
                 "Select genes",
                 dcc.Dropdown(
-                    df['gene'],
-                    ['adm','aadat','aagab','aak1'],
+         #           bulk_df_00['gene'],
+                    gene_list_00,
+                    ['adm','aadat','aagab'],
                     multi=True,
                   #  style={'width': '60%'},
                     id="drop-down-genes-for-bargraph-00",
@@ -401,11 +326,65 @@ box_plot = dbc.Tab(label='Box plot', children=[
                     ['Linear', 'Log'], 
                     'Linear', 
                     id="radio-item-yaxis-scale-00",
-                )
+                ),
+                html.Br(),
+                html.Button("Plot", 
+                        id="plot-button-boxplot-00", 
+                        n_clicks=0)
             ])
         ])
     ])
 ]) 
+
+table = dbc.Tab(label='Table', children=[
+    html.Div([
+        dbc.Row([
+            dbc.Col([
+                html.Br(),
+                "Enter no. of records per page ",
+                dcc.Input(id="input-page-size-00", type="number", min=1, max=200, value=20, debounce=True),
+                dag.AgGrid(
+                    id="grid-gene-expression-00",
+                    rowData=[],
+                    columnDefs=[],
+                    defaultColDef={"resizable": True, "sortable": True, "filter": True},
+                    columnSize="sizeToFit",
+                    csvExportParams={"fileName": "Killiverse_gene_expression.csv", },
+                    dashGridOptions={"pagination": True, 
+                        "paginationPageSizeSelector": False, 
+                        "animateRows": False,
+                        "rowSelection":"multiple"},
+                    style={'height': '75vh'}
+                ),
+                html.Button("Download CSV", id="button-download-csv-00", n_clicks=0),
+            ], width=9),
+            dbc.Col([
+                html.Br(),
+                html.Br(),
+                "Select a condition",
+                dcc.Dropdown(
+                    [col for col in column_names_00 if col.endswith('_pps_log2fc')],
+                    'PreD_D1m_pps_log2fc',
+                    clearable=False,
+                    id="drop-down-condition-for-table-00"
+                ),
+                html.Br(),
+                "Select columns",
+                dcc.Dropdown(
+                    [],
+                    [],
+                    clearable=False,
+                    multi=True,
+                    id="drop-down-columns-for-table-00"
+                ),
+                html.Br(),
+                html.Button("View", 
+                    id="plot-button-table-00", 
+                    n_clicks=0)
+            ]),
+        ])
+    ])       
+])
 
 summary = dbc.Tab(label='Summary', children=[
     html.Div([
@@ -434,47 +413,117 @@ summary = dbc.Tab(label='Summary', children=[
     ])
 ])
 
-layout = html.Div([
-        html.Div([
-        html.Br(style={"margin": "0", "padding": "0"}),
-        dbc.Tabs([
-            summary,
-            volcano_plot,
-            #ma_plot,
-            #bubbleplot,
-            heatmap,
-            table,
-            box_plot
+layout = html.Div(id="layout-00", children=[
+            dcc.Store(id="store-flag-00", data={"completed": False}),    
+            html.Br(style={"margin": "0", "padding": "0"}),
+            dbc.Tabs([
+                summary,
+                volcano_plot,
+                heatmap,
+                table,
+                box_plot
+            ]),
+            html.Br(),
+            html.Br()
         ])
-    ]),
-    html.Br(),
-    html.Br()
-])
+
+@callback(
+    [Output("store-flag-00", "data"),
+     Output("plot-button-boxplot-00", "n_clicks"),
+     Output("plot-button-volcanoplot-00", "n_clicks"),
+     Output("plot-button-table-00", "n_clicks"),
+     Output("plot-genes-drop-down-button-00", "n_clicks")],
+    Input("layout-00", "id"), 
+    [State("store-flag-00", "data"),
+     State("plot-button-boxplot-00", "n_clicks"),
+     State("plot-button-volcanoplot-00", "n_clicks"),
+     State("plot-button-table-00", "n_clicks"),
+     State("plot-genes-drop-down-button-00", "n_clicks")]
+)
+def load_file(layout_id, flag, boxplot_clicks, volcanoplot_clicks, table_clicks, heatmap_clicks):
+    global bulk_df_00
+    global column_names_00
+#    if not flag["running"] and bulk_df_00 is None:
+    if bulk_df_00 is None:
+            
+            df = pd.read_csv('./assets/study_0/normalized_counts_and_log2fc_and_padj.csv')
+
+            # Remove rows with NaN values
+            df.dropna(inplace=True)
+
+            # Find the smallest non-zero value
+            min_nonzero = df['PreD_D6d_pps_padj'][df['PreD_D6d_pps_padj'] != 0].min()
+
+            # Replace zeros with the smallest non-zero value
+            df['PreD_D6d_pps_padj'] = df['PreD_D6d_pps_padj'].replace(0, min_nonzero)
+
+            df['p_padj'] = -np.log10(df['PreD_D6d_pps_padj'])
+
+            df['color'] = 'magenta'
+            df.loc[(df['PreD_D6d_pps_log2fc'] > 0) & (df['PreD_D6d_pps_padj'] < 0.05), 'color'] = 'upregulated'
+            df.loc[(df['PreD_D6d_pps_log2fc'] < 0) & (df['PreD_D6d_pps_padj'] < 0.05), 'color'] = 'downregulated'
+            df.loc[(df['PreD_D6d_pps_padj'] > 0.05), 'color'] = 'not significant'
+
+            #df = df.sort_values(by='gene', ascending=True)
+            df = df.sort_values('gene', key=lambda x: x.str.lower())
+
+            # Copy the DataFrame
+            df_rounded_up = df.copy()
+
+            # Identify numeric columns that do NOT end with _padj
+            columns_to_round = [
+                col for col in df.select_dtypes(include=['number']).columns 
+                if not col.endswith('_padj')
+            ]
+
+            # Apply rounding to selected numeric columns
+            df_rounded_up[columns_to_round] = df_rounded_up[columns_to_round].map(
+                lambda x: np.ceil(x * 10) / 10
+            )
+
+            bulk_df_00 = df_rounded_up.copy()
+            """
+            gene_list = df['gene'].tolist()
+            with open('gene_list.json', 'w') as f:
+                 json.dump(gene_list, f)
+            """
+
+            """
+            column_names = bulk_df_00.columns.tolist()
+            with open('column_names.json', 'w') as f:
+                json.dump(column_names, f)
+            """
+            # print("inside load file")
+            flag["completed"] = True
+            return flag, 1, 1, 1, 1
+    return flag, boxplot_clicks, volcanoplot_clicks, table_clicks, heatmap_clicks
 
 @callback(
         Output("volcano-plot-00","figure"), 
+        [Input("plot-button-volcanoplot-00", "n_clicks"),
+        Input("drop-down-genes-volcano-00","value")],
     [
-        Input("drop-down-condition-00","value"),
-        Input("radio-p-value-00","value"),
-        Input("drop-down-genes-volcano-00","value"),
-        Input("radio-log2fc-00","value")
+        State("drop-down-condition-00","value"),
+        State("radio-p-value-00","value"),
+        State("radio-log2fc-00","value")
     ]
 )
-def update_volcano_plot(value_drop_down, value_radio, value_genes, value_log2fc):
+def update_volcano_plot(clicks, value_genes, value_drop_down, value_radio,  value_log2fc):
+    global bulk_df_00
     m = value_drop_down.replace("log2fc","padj")
     # Find the smallest non-zero value
-    min_nonzero = df[m][df[m] != 0].min()
+    min_nonzero = bulk_df_00[m][bulk_df_00[m] != 0].min()
     # Replace zeros with the smallest non-zero value
-    df[m] = df[m].replace(0, min_nonzero)
-    df['p_padj'] = -np.log10(df[m])
+    bulk_df_00[m] = bulk_df_00[m].replace(0, min_nonzero)
+    bulk_df_00['p_padj'] = -np.log10(bulk_df_00[m])
     
-    df.loc[(df[value_drop_down] > 0) & (df[m] < float(value_radio)), 'color'] = 'upregulated'
-    df.loc[(df[value_drop_down] < 0) & (df[m] < float(value_radio)), 'color'] = 'downregulated'
-    df.loc[(df[m] > float(value_radio)), 'color'] = 'not significant'
-    df.loc[(abs(df[value_drop_down]) < float(value_log2fc)), 'color'] = 'not significant'
+    bulk_df_00.loc[(bulk_df_00[value_drop_down] > 0) & (bulk_df_00[m] < float(value_radio)), 'color'] = 'upregulated'
+    bulk_df_00.loc[(bulk_df_00[value_drop_down] < 0) & (bulk_df_00[m] < float(value_radio)), 'color'] = 'downregulated'
+    bulk_df_00.loc[(bulk_df_00[m] > float(value_radio)), 'color'] = 'not significant'
+    bulk_df_00.loc[(abs(bulk_df_00[value_drop_down]) < float(value_log2fc)), 'color'] = 'not significant'
 
     figure=px.scatter(
-                    df,
+                    bulk_df_00,
                     x=value_drop_down, 
                     y="p_padj",
                     labels={value_drop_down:"log2(foldchange)","p_padj":"-log10(p)"}, 
@@ -511,7 +560,7 @@ def update_volcano_plot(value_drop_down, value_radio, value_genes, value_log2fc)
     ))
 
     if(len(value_genes)>0):
-        df_select = df.loc[df['gene'].isin(value_genes)]
+        df_select = bulk_df_00.loc[bulk_df_00['gene'].isin(value_genes)]
         figure.add_trace(go.Scatter(
             x=df_select[value_drop_down],
             y=df_select['p_padj'],
@@ -533,8 +582,8 @@ def update_volcano_plot(value_drop_down, value_radio, value_genes, value_log2fc)
 
 @callback(
         Output("drop-down-genes-volcano-00","value"),
-        [Input("volcano-plot-00","clickData"),
-        Input("drop-down-genes-volcano-00","value")]
+        [Input("volcano-plot-00","clickData")],
+        State("drop-down-genes-volcano-00","value")
 )
 def add_genes_to_drop_down_volcano(value_clicks, value_drop_down):
     trigger_id = ctx.triggered[0]["prop_id"].split(".")[0]
@@ -550,90 +599,128 @@ def add_genes_to_drop_down_volcano(value_clicks, value_drop_down):
     return value_drop_down    
 
 @callback(
-        Output("heatmap-normalized-gene-expression-00", "figure"), 
-        [Input("plot-genes-drop-down-button-00", "n_clicks"), Input("plot-genes-text-area-button-00", "n_clicks")],
-        [State("drop-down-conditions-00", "value"), State("drop-down-genes-00", "value"), State("textarea-genes-00", "value")]
-)
-def update_heatmap(clicks_dd, clicks_ta, list_of_conditions, list_of_genes_dd, list_of_genes_ta):
-    #print(list_of_genes_ta)
-    trigger_id = ctx.triggered_id
-    
-    list_of_genes = list_of_genes_ta
-    list_of_genes = list_of_genes.replace(" ","")
-    list_of_genes = list_of_genes.replace("\n","")
-    list_of_genes = list_of_genes.replace("\t","")
-    list_of_genes = list_of_genes.split(",")
-    list_of_genes = list(set(list_of_genes))
-    
-    elements_to_remove = []
-    for i in range(len(list_of_genes)):
-        if list_of_genes[i] not in df['gene'].tolist():
-            elements_to_remove.append(list_of_genes[i])
-    for i in elements_to_remove:
-        list_of_genes.remove(i)
-
-    df_data = df.loc[df['gene'].isin(list_of_genes), list_of_conditions]
-    zscores_df = df_data.sub(df_data.mean(axis=1), axis=0).div(df_data.std(axis=1), axis=0)
-    fig_1 = px.imshow(zscores_df, 
-                y=list_of_genes,
-                labels=dict(x="Conditions", y="Genes", color="z-score"),
-                aspect='auto')
-    #fig_1.update_layout(modebar_remove=['select', 'lasso'])
-    fig_1.update_layout(
-        yaxis=dict(
-            tickfont=dict(
-                style="italic",  # Italicizes text
-            )
-        )
-    )
-     
-    list_of_genes = list_of_genes_dd
-
-    df_data = df.loc[df['gene'].isin(list_of_genes), list_of_conditions]
-    zscores_df = df_data.sub(df_data.mean(axis=1), axis=0).div(df_data.std(axis=1), axis=0)
-    fig_2 = px.imshow(zscores_df, 
-                    y=list_of_genes,
-                    labels=dict(x="Conditions", y="Genes", color="z-score"),
-                    aspect='auto')
-    #fig_2.update_layout(modebar_remove=['select', 'lasso'])
-
-    fig_2.update_layout(
-        yaxis=dict(
-            tickfont=dict(
-                style="italic",  # Italicizes text
-            )
-        )
-    )
-    
-    if(trigger_id == "plot-genes-text-area-button-00"): 
-        fig = fig_1 
-    else:
-        fig = fig_2
-    return fig
-    
-@callback(
         [Output("grid-gene-expression-volcano-plot-00", "columnDefs"),
          Output("grid-gene-expression-volcano-plot-00", "rowData")],
         [Input("drop-down-condition-00","value"),
          Input("volcano-plot-00", "selectedData")]
 )
 def update_volcano_plot_grid(condition, selected_data):
-    #print(selected_data)
-    if(selected_data!=None and len(selected_data['points']) != 0):
-        gene_list = [item["hovertext"] for item in selected_data['points'] if item.get("hovertext") is not None]
-        filtered_df = df[df['gene'].isin(gene_list)]
-        rows = filtered_df.to_dict("records")
-    else:    
-        rows = df.to_dict("records")  # Show all rows if nothing is selected 
-    first = condition.split("_")[0]
-    first_columns = [col for col in df.columns if col.startswith(first) and col.endswith('_pps')]
-    second = condition.split("_")[1]
-    second_columns = [col for col in df.columns if col.startswith(second) and col.endswith('_pps')]
-    padj = [condition.replace("log2fc","padj")]
-    all_columns = ['gene'] + first_columns + second_columns + [condition] + padj
-    columns = [{"field": i} for i in all_columns]
+    global bulk_df_00
+    if bulk_df_00 is None:
+        return [],[]
+    else:
+        if(selected_data!=None and len(selected_data['points']) != 0):
+            gene_list = [item["hovertext"] for item in selected_data['points'] if item.get("hovertext") is not None]
+            filtered_df = bulk_df_00[bulk_df_00['gene'].isin(gene_list)]
+            rows = filtered_df.to_dict("records")
+        else:    
+            rows = bulk_df_00.to_dict("records")  # Show all rows if nothing is selected 
+        first = condition.split("_")[0]
+        first_columns = [col for col in bulk_df_00.columns if col.startswith(first) and col.endswith('_pps')]
+        second = condition.split("_")[1]
+        second_columns = [col for col in bulk_df_00.columns if col.startswith(second) and col.endswith('_pps')]
+        padj = [condition.replace("log2fc","padj")]
+        all_columns = ['gene'] + first_columns + second_columns + [condition] + padj
+        columns = [{"field": i} for i in all_columns]
 
-    return columns, rows
+        return columns, rows
+
+@callback(
+    Output("gene-list-dd-copy-volcano-00", "content"),
+    Input("gene-list-dd-copy-volcano-00", "n_clicks"),
+    State("drop-down-genes-volcano-00", "value"),
+)
+def custom_copy_list(n_clicks, value):
+    str_to_return = ""    
+    for i in value:
+        str_to_return = str_to_return + i + ","
+    str_to_return = str_to_return[:-1]
+    return str_to_return
+
+@callback(
+        Output("heatmap-normalized-gene-expression-00", "figure"), 
+        [Input("plot-genes-drop-down-button-00", "n_clicks"), Input("plot-genes-text-area-button-00", "n_clicks")],
+        [State("drop-down-conditions-00", "value"), State("drop-down-genes-00", "value"), State("textarea-genes-00", "value")]
+)
+def update_heatmap(clicks_dd, clicks_ta, list_of_conditions, list_of_genes_dd, list_of_genes_ta):
+   
+    global bulk_df_00
+    if bulk_df_00 is None:
+        return px.imshow(np.array([[]]))
+    else:
+        trigger_id = ctx.triggered_id
+        
+        list_of_genes = list_of_genes_ta
+        list_of_genes = list_of_genes.replace(" ","")
+        list_of_genes = list_of_genes.replace("\n","")
+        list_of_genes = list_of_genes.replace("\t","")
+        list_of_genes = list_of_genes.split(",")
+        list_of_genes = list(set(list_of_genes))
+        
+        elements_to_remove = []
+        for i in range(len(list_of_genes)):
+            if list_of_genes[i] not in bulk_df_00['gene'].tolist():
+                elements_to_remove.append(list_of_genes[i])
+        for i in elements_to_remove:
+            list_of_genes.remove(i)
+
+        df_data = bulk_df_00.loc[bulk_df_00['gene'].isin(list_of_genes), list_of_conditions]
+        zscores_df = df_data.sub(df_data.mean(axis=1), axis=0).div(df_data.std(axis=1), axis=0)
+        fig_1 = px.imshow(zscores_df, 
+                    y=list_of_genes,
+                    labels=dict(x="Conditions", y="Genes", color="z-score"),
+                    aspect='auto')
+        fig_1.update_layout(
+            yaxis=dict(
+                tickfont=dict(
+                    style="italic",  # Italicizes text
+                )
+            )
+        )
+        
+        list_of_genes = list_of_genes_dd
+
+        df_data = bulk_df_00.loc[bulk_df_00['gene'].isin(list_of_genes), list_of_conditions]
+        zscores_df = df_data.sub(df_data.mean(axis=1), axis=0).div(df_data.std(axis=1), axis=0)
+        fig_2 = px.imshow(zscores_df, 
+                        y=list_of_genes,
+                        labels=dict(x="Conditions", y="Genes", color="z-score"),
+                        aspect='auto')
+
+        fig_2.update_layout(
+            yaxis=dict(
+                tickfont=dict(
+                    style="italic",  # Italicizes text
+                )
+            )
+        )
+        
+        if(trigger_id == "plot-genes-text-area-button-00"): 
+            fig = fig_1 
+        else:
+            fig = fig_2
+        return fig
+
+@callback(
+    Output("gene-list-dd-copy-00", "content"),
+    Input("gene-list-dd-copy-00", "n_clicks"),
+    State("drop-down-genes-00", "value"),
+)
+def custom_copy(n_clicks, value):
+    str_to_return = ""    
+    for i in value:
+        str_to_return = str_to_return + i + ","
+    str_to_return = str_to_return[:-1]
+    return str_to_return
+
+@callback(
+    Output("gene-list-text-copy-00", "content"),
+    Input("gene-list-text-copy-00", "n_clicks"),
+    State("textarea-genes-00", "value"),
+)
+def custom_copy(n_clicks, value):
+    return value
+
 
 @callback(
     Output("grid-gene-expression-00", "exportDataAsCsv"),
@@ -661,27 +748,55 @@ def update_page_size(page_size, grid_options):
 )
 def update_item_dropdown(condition):
     first = condition.split("_")[0]
-    first_columns = [col for col in df.columns if col.startswith(first) and col.endswith('_pps')]
+    first_columns = [col for col in column_names_00 if col.startswith(first) and col.endswith('_pps')]
     second = condition.split("_")[1]
-    second_columns = [col for col in df.columns if col.startswith(second) and col.endswith('_pps')]
+    second_columns = [col for col in column_names_00 if col.startswith(second) and col.endswith('_pps')]
     padj = [condition.replace("log2fc","padj")]
     all_columns = ['gene'] + first_columns + second_columns + [condition] + padj
-    return all_columns, all_columns  
+    return all_columns, all_columns
 
 @callback(
     Output("grid-gene-expression-00", "columnDefs"),
-    Input("drop-down-columns-for-table-00", "value")
+    Output("grid-gene-expression-00", "rowData"),
+    Input("plot-button-table-00", "n_clicks"),
+    State("drop-down-columns-for-table-00", "value"),
+    State("grid-gene-expression-00", "rowData")
 )
-def update_grid(conditions):
-    return [{"field": i} for i in conditions]
-
+def update_grid(clicks, conditions, rowdata):
+    global bulk_df_00
+    global column_names_00
+    if bulk_df_00 is not None:
+        return [{'field': f} for f in conditions], bulk_df_00.to_dict("records")
+    else:
+        return [],[]
+  
 @callback(
     Output("bargraph-normalized-gene-expression-00", "figure"),
-    [Input("drop-down-conditions-for-bargraph-00","value"),
-     Input("drop-down-genes-for-bargraph-00", "value"),
-     Input("radio-item-yaxis-scale-00", "value")]
+    Input("plot-button-boxplot-00", "n_clicks"),
+    [State("drop-down-conditions-for-bargraph-00","value"),
+     State("drop-down-genes-for-bargraph-00", "value"),
+     State("radio-item-yaxis-scale-00", "value"),
+     State("store-flag-00", "data")]
 )
-def update_box_plot(conditions, genes, radio_value):
+def update_box_plot(clicks, conditions, genes, radio_value, flag):
+    #global bulk_df_00
+    #if bulk_df_00 is None or flag["completed"] == False:
+    #    return px.box()
+    """
+    df_transposed = bulk_df_00.copy()
+    df_transposed = df_transposed.set_index('gene').T
+    df_transposed = df_transposed[df_transposed.index.str.contains('pps', na=False)]
+    df_transposed = df_transposed.reset_index()
+    df_transposed.rename(columns={'index': 'condition'}, inplace=True)
+    df_transposed['condition'] = df_transposed['condition'].str.replace(r'D1m\d_pps', 'D1m_pps', regex=True)
+    df_transposed['condition'] = df_transposed['condition'].str.replace(r'D3d\d_pps', 'D3d_pps', regex=True)
+    df_transposed['condition'] = df_transposed['condition'].str.replace(r'D6d\d_pps', 'D6d_pps', regex=True)
+    df_transposed['condition'] = df_transposed['condition'].str.replace(r'NonD\d_pps', 'NonD_pps', regex=True)
+    df_transposed['condition'] = df_transposed['condition'].str.replace(r'PreD\d_pps', 'PreD_pps', regex=True)
+    
+    df_transposed.to_json('df_transposed_00.json', orient='columns')
+    """
+    df_transposed = pd.read_json('./assets/study_0/df_transposed_00.json', orient='columns')
     if conditions==None or len(genes)==0:
         return {} 
     for i in range(len(conditions)):
@@ -732,39 +847,6 @@ def update_box_plot(conditions, genes, radio_value):
     return figure
 
 @callback(
-    Output("gene-list-text-copy-00", "content"),
-    Input("gene-list-text-copy-00", "n_clicks"),
-    State("textarea-genes-00", "value"),
-)
-def custom_copy(n_clicks, value):
-    return value
-
-@callback(
-    Output("gene-list-dd-copy-00", "content"),
-    Input("gene-list-dd-copy-00", "n_clicks"),
-    State("drop-down-genes-00", "value"),
-)
-def custom_copy_text_area(n_clicks, value):
-    #print(value)
-    str_to_return = ""    
-    for i in value:
-        str_to_return = str_to_return + i + ","
-    str_to_return = str_to_return[:-1]
-    return str_to_return
-
-@callback(
-    Output("gene-list-dd-copy-volcano-00", "content"),
-    Input("gene-list-dd-copy-volcano-00", "n_clicks"),
-    State("drop-down-genes-volcano-00", "value"),
-)
-def custom_copy_list(n_clicks, value):
-    str_to_return = ""    
-    for i in value:
-        str_to_return = str_to_return + i + ","
-    str_to_return = str_to_return[:-1]
-    return str_to_return
-
-@callback(
     Output("gene-list-dd-copy-boxplot-00", "content"),
     Input("gene-list-dd-copy-boxplot-00", "n_clicks"),
     State("drop-down-genes-for-bargraph-00", "value"),
@@ -786,7 +868,7 @@ def custom_copy(n_clicks, value):
     return value
 """
 
-"""
+"""    
 @callback(
     Output('bargraph-normalized-gene-expression', 'figure'),
     [Input('drop-down-conditions-for-bargraph','value'),
@@ -826,7 +908,7 @@ def update_box_plot(contrast, genes):
     return figure
 """
 
-"""
+"""    
 @callback(
     Output('ma-plot','figure'),
     [Input('drop-down-condition-ma-plot','value'),
@@ -908,8 +990,8 @@ def update_ma_plot(value_drop_down, value_radio, value_genes):
         ))
     return figure
 """
-
-"""
+    
+"""    
 @callback(
         Output('drop-down-genes-ma','value'),
         [Input('ma-plot','clickData'),
