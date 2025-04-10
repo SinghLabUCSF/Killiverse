@@ -15,7 +15,7 @@ navbar = dbc.Nav(
         html.A(
         dbc.Row(
             [
-                dbc.Col(html.Img(src="assets/killifish_stowers.png", height="40px")),
+                dbc.Col(html.Img(src="assets/other/killifish_stowers.png", height="40px")),
             ],
             align="center",
             className="g-0",
@@ -42,22 +42,19 @@ footer = html.Footer(
             }
         )
 
-landing_page_layout = html.Div([
-    dcc.Location(id='url', refresh=False),
+app.layout = html.Div([ 
     html.Div([navbar]),
     dcc.Loading(
         id="loading-landing",
         type="circle",
         style={"position": "fixed", "top": "50%", "left": "50%", "transform": "translate(-50%, -50%)"},
         children=[  
-            html.Div(id="page-content", children=[dash.page_container], style={'padding-left': '1.5em', 'padding-right': '1.5em'})
+            html.Div(id="page-content", children=dash.page_container, style={'padding-left': '1.5em', 'padding-right': '1.5em'})
         ]
     )
 ])
 
-app.layout = landing_page_layout
-
 if __name__ == '__main__':
-      app.run(debug=True)
+     app.run(debug=True)
     #  For deployment on Google Cloud Run
-    #   app.run(debug=False, host="0.0.0.0", port=8080)
+    # app.run(debug=False, host="0.0.0.0", port=8080)
