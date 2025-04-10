@@ -1,5 +1,5 @@
 import dash
-from dash import Dash, html, dcc, Input, Output, callback, State, ctx
+from dash import Dash, html, dcc, Input, Output, callback, State, ctx, exceptions
 import dash_bootstrap_components as dbc
 import pandas as pd
 import plotly.express as px
@@ -7,16 +7,17 @@ import numpy as np
 import plotly.io as pio
 import dash_ag_grid as dag
 import plotly.graph_objects as go
-import json
+#import json
 import sys
 import requests
 import os
-from pympler import asizeof
+#import humanize
+#from pympler import asizeof
 
 import scanpy as sc
 import scipy.sparse as sp
 from scipy.io import mmread
-import matplotlib.pyplot as plt
+#import matplotlib.pyplot as plt
 
 dash.register_page(__name__, title="Widespread sex-dimorphism in aging and age-related diseases")
 
@@ -28,51 +29,12 @@ custom_colors = (
     px.colors.qualitative.Dark24   
 )  
 
-# Load UMAP coordinates
-umap_df = pd.read_csv("./assets/study_1/umap_coordinates.csv", index_col=0)
+colorscales = px.colors.named_colorscales()
 
-# Load cell metadata
-cell_metadata = pd.read_csv("./assets/study_1/cell_metadata.csv", index_col=0)
-
-response = requests.get("https://ucsf.box.com/shared/static/3fnr51nsvyo3782bj8xljdz1fjgm35vy")
-
-with open("./assets/study_1/expression_matrix.mtx", "wb") as file:
-    file.write(response.content)
-
-# Load expression matrix
-expression_matrix = mmread("./assets/study_1/expression_matrix.mtx").tocsc()
-
-# remove expression matrix to keep the application light weight
-os.remove("./assets/study_1/expression_matrix.mtx")
+umap_df = None
 
 # Load gene names
-gene_names = pd.read_csv("./assets/study_1/gene_names.csv", index_col=0).values.flatten()
-
-# Load cell names
-cell_names = pd.read_csv("./assets/study_1/cell_names.csv", index_col=0).values.flatten()
-
-# Create AnnData object
-adata = sc.AnnData(X=expression_matrix.T)  # Transpose to match scanpy format
-adata.var_names = gene_names
-adata.obs_names = cell_names
-adata.obs = cell_metadata
-adata.obsm["X_umap"] = umap_df.values
-
-# Save AnnData object
-# adata.write("converted_seurat.h5ad")
-
-# Convert UMAP and metadata to DataFrame
-umap_df = pd.DataFrame(adata.obsm["X_umap"], columns=["UMAP1", "UMAP2"])
-umap_df["cell_type"] = adata.obs["Annotation_v1"].values
-umap_df["Sex"] = adata.obs["Sex"].values
-umap_df["Tissue"] = adata.obs["Tissue"].values
-umap_df["cell_id"] = adata.obs_names  # Add cell IDs
-umap_df = umap_df.set_index('cell_id') # To match index with adata
-expression_df = adata.to_df()  # Extract gene expression
-expression_df = expression_df.reindex(umap_df.index)
-umap_df = umap_df.merge(expression_df, left_index=True, right_index=True, how="left")
-
-colorscales = px.colors.named_colorscales()
+gene_list = pd.read_csv("./assets/study_1/gene_names.csv", index_col=0).values.flatten().tolist()
 
 summary = dbc.Tab(label='Summary', children=[
     html.Div([
@@ -160,7 +122,8 @@ umap = dbc.Tab(label='UMAP', children=[
                             html.Br(),
                             "Select genes",
                             dcc.Dropdown(
-                                options=adata.var_names.tolist(),
+                                #options=adata.var_names.tolist(),
+                                options=gene_list,
                                 value=['ncf1', 'ncf2', 'ncf4'],
                                 multi=True,
                                 clearable=False, 
@@ -225,7 +188,7 @@ bubbleplot = dbc.Tab(label='Bubble plot', children=[
                             "Add genes",
                             dcc.Dropdown(
                             #   options=[{"label": gene, "value": gene} for gene in adata.var_names],
-                                options=adata.var_names.tolist(),
+                                options=gene_list,
                                 value=['ncf1','ncf2','ncf4'],
                                 multi=True,
                                 clearable=False, 
@@ -351,7 +314,7 @@ table = dbc.Tab(label='Table', children=[
                         html.Br(),
                         "Select genes",
                         dcc.Dropdown(
-                            options=adata.var_names.tolist(),
+                            options=gene_list,
                             value=['ncf1','ncf2','ncf4'],
                             multi=True,
                             clearable=False, 
@@ -359,7 +322,7 @@ table = dbc.Tab(label='Table', children=[
                         ),
                         html.Br(),
                         dbc.Row([
-                            dbc.Col(html.Button("Plot", 
+                            dbc.Col(html.Button("View", 
                                 id="plot-genes-button-table-01", 
                                 n_clicks=0)),
                         ]),
@@ -368,57 +331,66 @@ table = dbc.Tab(label='Table', children=[
             ])       
         ])
 
-
-
-def load_content():
-    return html.Div([
-        html.Div([
-        html.Br(style={"margin": "0", "padding": "0"}),
-        dbc.Tabs([
-            summary,
-            umap,
-            bubbleplot,
-            barplot,
-            table    
+layout = html.Div(id="layout-01", children=[
+            dcc.Store(id="store-flag-01", data={"running": False}),
+            html.Div([
+                html.Br(style={"margin": "0", "padding": "0"}),
+                    dbc.Tabs([
+                        summary,
+                        umap,
+                        bubbleplot,
+                        barplot,
+                        table    
+                    ])
+            ]),
+            html.Br(),
+            html.Br()
         ])
-        ]),
-        html.Br(),
-        html.Br()
-    ])
-layout = load_content
+
+# Load data when user visits this page
 
 @callback(
-    Output("grid-gene-expression-01", "exportDataAsCsv"),
-    Input("button-download-csv-01", "n_clicks"),
+    [Output("store-flag-01", "data"),
+    Output("plot-conditions-drop-down-umap-01", "n_clicks"),
+    Output("plot-genes-drop-down-bubble-plot-01", "n_clicks"),
+    Output("plot-bar-plot-01", "n_clicks"),
+    Output("plot-genes-button-table-01", "n_clicks")],
+    Input("layout-01", "id"), 
+    [State("store-flag-01", "data"),
+    State("plot-conditions-drop-down-umap-01", "n_clicks"),
+    State("plot-genes-drop-down-bubble-plot-01", "n_clicks"),
+    State("plot-bar-plot-01", "n_clicks"),
+    State("plot-genes-button-table-01", "n_clicks")]
 )
-def export_data_as_csv(n_clicks):
-    if n_clicks:
-        return True
-    return False
-
-@callback(
-    Output("grid-gene-expression-01", "dashGridOptions"),
-    Input("input-page-size-01", "value"),
-    State("grid-gene-expression-01", "dashGridOptions"),
-)
-def update_page_size(page_size, grid_options):
-    page_size = 1 if page_size is None else page_size
-    grid_options["paginationPageSize"] = page_size
-    return grid_options
+def load_file(layout_id, flag, umap_clicks, bubble_plot_clicks, bar_plot_clicks, table_clicks):
+    #print("load")
+    global umap_df
+    if not flag["running"] and umap_df is None:
+            #print("inside again")
+            flag["running"] = True 
+            umap_df = pd.read_parquet("./assets/study_1/umap_df_01.parquet", engine="pyarrow")
+            flag["running"] = False 
+            return flag, 1, 1, 1, 1
+    return flag, umap_clicks, bubble_plot_clicks, bar_plot_clicks, table_clicks    
 
 @callback(
         [Output("grid-gene-expression-01","rowData"),
-         Output("grid-gene-expression-01","columnDefs")],
-         Input("plot-genes-button-table-01","n_clicks"),
+        Output("grid-gene-expression-01","columnDefs")],
+        [Input("plot-genes-button-table-01","n_clicks")],
         [State("drop-down-condition-for-table-01", "value"),
-         State("drop-down-genes-for-table-01", "value")]
+        State("drop-down-genes-for-table-01", "value")],
 )
-def update_grid(click,conditions, genes):
-    
+def update_grid(click, conditions, genes):
+    global umap_df
+    if umap_df is None:
+   #     print("no df data")
+        return [],[]
     if(conditions==[]): return [],[]
 
     #List of genes
     gene_columns = genes
+
+    #umap_df = pd.read_json(df_data)
 
     # Group by 'condition'
     grouped = umap_df.groupby(conditions)
@@ -447,6 +419,79 @@ def update_grid(click,conditions, genes):
     # print(result)
 
     return result.to_dict("records"),[{"field": i} for i in result]
+
+"""
+# Load UMAP coordinates
+umap_df = pd.read_csv("./assets/study_1/umap_coordinates.csv", index_col=0)
+
+# Load cell metadata
+cell_metadata = pd.read_csv("./assets/study_1/cell_metadata.csv", index_col=0)
+
+response = requests.get("https://ucsf.box.com/shared/static/3fnr51nsvyo3782bj8xljdz1fjgm35vy")
+
+with open("./assets/study_1/expression_matrix.mtx", "wb") as file:
+    file.write(response.content)
+
+# remove expression matrix to keep the application light weight
+os.remove("./assets/study_1/expression_matrix.mtx")
+
+# Load gene names
+gene_names = pd.read_csv("./assets/study_1/gene_names.csv", index_col=0).values.flatten()
+
+# Load cell names
+cell_names = pd.read_csv("./assets/study_1/cell_names.csv", index_col=0).values.flatten()
+
+# Load expression matrix
+expression_matrix = mmread("./assets/study_1/expression_matrix.mtx").tocsc()
+
+print("line 440")
+
+# Create AnnData object
+adata = sc.AnnData(X=expression_matrix.T)  # Transpose to match scanpy format
+adata.var_names = gene_names
+adata.obs_names = cell_names
+adata.obs = cell_metadata
+adata.obsm["X_umap"] = umap_df.values
+
+# Save AnnData object
+# adata.write("converted_seurat.h5ad")
+
+# Convert UMAP and metadata to DataFrame
+umap_df = pd.DataFrame(adata.obsm["X_umap"], columns=["UMAP1", "UMAP2"])
+umap_df["cell_type"] = adata.obs["Annotation_v1"].values
+umap_df["Sex"] = adata.obs["Sex"].values
+umap_df["Tissue"] = adata.obs["Tissue"].values
+umap_df["cell_id"] = adata.obs_names  # Add cell IDs
+umap_df = umap_df.set_index('cell_id') # To match index with adata
+expression_df = adata.to_df()  # Extract gene expression
+expression_df = expression_df.reindex(umap_df.index)
+print("line 461")
+umap_df = umap_df.merge(expression_df, left_index=True, right_index=True, how="left")
+print("line 462")
+print(humanize.naturalsize(umap_df.memory_usage(deep=True).sum()))
+umap_df.to_parquet("./assets/study_1/umap_df_01.parquet", compression="snappy")
+data_for_df = umap_df.to_json(date_format='iso', orient='split')
+print("line 464")
+"""        
+         
+@callback(
+    Output("grid-gene-expression-01", "exportDataAsCsv"),
+    Input("button-download-csv-01", "n_clicks"),
+)
+def export_data_as_csv(n_clicks):
+    if n_clicks:
+        return True
+    return False
+
+@callback(
+    Output("grid-gene-expression-01", "dashGridOptions"),
+    Input("input-page-size-01", "value"),
+    State("grid-gene-expression-01", "dashGridOptions"),
+)
+def update_page_size(page_size, grid_options):
+    page_size = 1 if page_size is None else page_size
+    grid_options["paginationPageSize"] = page_size
+    return grid_options
 
 @callback(
     Output("gene-list-drop-down-copy-bubble-plot-01", "content"),
@@ -503,12 +548,17 @@ def update_dd(x_value):
 
 @callback(
         Output("bar-plot-01","figure"),
-        Input("plot-bar-plot-01","n_clicks"),
+        [Input("plot-bar-plot-01","n_clicks")],
+  #       Input("stored-data", "data")],
         [State("condition-selector-bar-plot-x-01", "value"),
         State("condition-selector-bar-plot-y-01", "value"),
-        State("radio-bar-plot-01", "value")]
+        State("radio-bar-plot-01", "value")],
 )
 def update_bar_plot(clicks, x_value, y_value, radio_value):
+    global umap_df
+    if umap_df is None:
+        return px.scatter() 
+    #umap_df = pd.DataFrame(df_data)
     df_for_bar_plot = (
         umap_df
         .groupby([x_value, y_value])
@@ -533,17 +583,23 @@ def update_bar_plot(clicks, x_value, y_value, radio_value):
         return fig_1
     else:
         return fig_2                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          
-
+        
 @callback(
         Output("bubble-plot-01","figure"),
         [Input("plot-genes-drop-down-bubble-plot-01", "n_clicks"),
          Input("plot-genes-text-area-button-01", "n_clicks")],
+        # Input("stored-data", "data")],
         [State("condition-selector-bubble-plot-01", "value"), 
          State("gene-selector-bubble-plot-01", "value"),
-         State("textarea-genes-01", "value")]
+         State("textarea-genes-01", "value")],
 )
 def update_bubbleplot(nclciks_dd, nclciks_ta, condition, dd_genes, ta_value):
+    global umap_df
+    if umap_df is None:
+        return px.scatter() 
+        
     trigger_id = ctx.triggered_id
+    
 
     conditions = umap_df[condition].unique()
 
@@ -584,7 +640,7 @@ def update_bubbleplot(nclciks_dd, nclciks_ta, condition, dd_genes, ta_value):
   
     elements_to_remove = []
     for i in range(len(ta_genes)):
-        if ta_genes[i] not in adata.var_names.tolist():
+        if ta_genes[i] not in gene_list:
             elements_to_remove.append(ta_genes[i])
     for i in elements_to_remove:
         ta_genes.remove(i)
@@ -627,16 +683,26 @@ def update_bubbleplot(nclciks_dd, nclciks_ta, condition, dd_genes, ta_value):
     [Input("plot-conditions-drop-down-umap-01","n_clicks"), 
      Input("plot-genes-drop-down-umap-01", "n_clicks"),
      Input("plot-genes-text-area-button-umap-01", "n_clicks")],
-    [State("slider-marker-size-umap-01","value"), 
+     [State("umap-plot-01", "figure"),
+ #    Input("store-data-01", "data")],
+     State("slider-marker-size-umap-01","value"), 
      State("colorscale-selector-01", "value"), 
      State("condition-selector-01", "value"),
      State("gene-selector-01","value"),
-     State("textarea-genes-umap-01", "value")]
+     State("textarea-genes-umap-01", "value")],
 )
-def update_umap(n_clicks_condition, n_clicks_gene, n_clicks_ta, 
+def update_umap(n_clicks_condition, n_clicks_gene, n_clicks_ta, relay_data,
                 marker_size_slider, colorscale_value, condition_value, 
                 genes_dd, ta_value):
-    
+ #   if not df_data:
+ #       return px.scatter()
+    global umap_df
+    if umap_df is None:
+#        print("no df data for umap")
+        return px.scatter()
+   # print(relay_data)
+  
+ #   umap_df = pd.DataFrame(df_data)
     ta_genes = ta_value
     ta_genes = ta_genes.replace(" ","")
     ta_genes = ta_genes.replace("\n","")
@@ -646,7 +712,7 @@ def update_umap(n_clicks_condition, n_clicks_gene, n_clicks_ta,
   
     elements_to_remove = []
     for i in range(len(ta_genes)):
-        if ta_genes[i] not in adata.var_names.tolist():
+        if ta_genes[i] not in gene_list:
             elements_to_remove.append(ta_genes[i])
     for i in elements_to_remove:
         ta_genes.remove(i)
@@ -654,13 +720,13 @@ def update_umap(n_clicks_condition, n_clicks_gene, n_clicks_ta,
     fig_condition = px.scatter(
         umap_df, x="UMAP1", y="UMAP2",
         color=condition_value,  
-    #   color_continuous_scale=colorscale_value,  # Adjust color scheme
         opacity=0.7,
         color_discrete_sequence=custom_colors,
         hover_data={"UMAP1": False, "UMAP2": False, "cell_type":True, "Sex":True, "Tissue":True}
     )
     fig_condition.update_layout(coloraxis_colorbar=dict(title="Expression"), uirevision=True)
-    fig_condition.update_traces(marker_size=marker_size_slider)
+    fig_condition.update_traces(marker_size=marker_size_slider, visible=True)
+    
     
     # Columns to average
     umap_df['avg_expr'] = umap_df[genes_dd].mean(axis=1)
@@ -673,7 +739,7 @@ def update_umap(n_clicks_condition, n_clicks_gene, n_clicks_ta,
         hover_data={"UMAP1": False, "UMAP2": False, "cell_type":True, "Sex":True, "Tissue":True}
     )
     fig_gene_1.update_layout(coloraxis_colorbar=dict(title="avg. expression"), uirevision=True)
-    fig_gene_1.update_traces(marker_size=marker_size_slider)
+    fig_gene_1.update_traces(marker_size=marker_size_slider, visible=True)
 
     # plot for text area genes
     umap_df['avg_expr'] = umap_df[ta_genes].mean(axis=1)
@@ -686,7 +752,7 @@ def update_umap(n_clicks_condition, n_clicks_gene, n_clicks_ta,
     )
 
     fig_gene_2.update_layout(coloraxis_colorbar=dict(title="avg. expression"), uirevision=True)
-    fig_gene_2.update_traces(marker_size=marker_size_slider)
+    fig_gene_2.update_traces(marker_size=marker_size_slider, visible=True)
 
     trigger_id = ctx.triggered_id
 
@@ -696,4 +762,14 @@ def update_umap(n_clicks_condition, n_clicks_gene, n_clicks_ta,
         fig = fig_gene_2
     else:
         fig = fig_condition
+    
+    # Iterate over all traces and set 'visible' to True
+    # if len(fig["data"]) > 1:
+    #    print(fig["data"])
+    #    for trace in range(len(fig["data"])):
+    #        fig["data"][trace]['visible'] = True  # Set all traces to visible
+
+   # with open('data.json', 'w') as f:
+   #     json.dump(fig["data"], f)
+
     return fig
