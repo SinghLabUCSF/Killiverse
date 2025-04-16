@@ -34,7 +34,7 @@ colorscales = px.colors.named_colorscales()
 umap_df = None
 
 # Load gene names
-gene_list = pd.read_csv("./assets/study_1/gene_names.csv", index_col=0).values.flatten().tolist()
+gene_list = pd.read_csv("./assets/study_01/gene_names.csv", index_col=0).values.flatten().tolist()
 
 summary = dbc.Tab(label='Summary', children=[
     html.Div([
@@ -368,7 +368,7 @@ def load_file(layout_id, flag, umap_clicks, bubble_plot_clicks, bar_plot_clicks,
     if not flag["running"] and umap_df is None:
             #print("inside again")
             flag["running"] = True 
-            umap_df = pd.read_parquet("./assets/study_1/umap_df_01.parquet", engine="pyarrow")
+            umap_df = pd.read_parquet("./assets/study_01/umap_df_01.parquet", engine="pyarrow")
             flag["running"] = False 
             return flag, 1, 1, 1, 1
     return flag, umap_clicks, bubble_plot_clicks, bar_plot_clicks, table_clicks    
@@ -422,27 +422,27 @@ def update_grid(click, conditions, genes):
 
 """
 # Load UMAP coordinates
-umap_df = pd.read_csv("./assets/study_1/umap_coordinates.csv", index_col=0)
+umap_df = pd.read_csv("./assets/study_01/umap_coordinates.csv", index_col=0)
 
 # Load cell metadata
-cell_metadata = pd.read_csv("./assets/study_1/cell_metadata.csv", index_col=0)
+cell_metadata = pd.read_csv("./assets/study_01/cell_metadata.csv", index_col=0)
 
 response = requests.get("https://ucsf.box.com/shared/static/3fnr51nsvyo3782bj8xljdz1fjgm35vy")
 
-with open("./assets/study_1/expression_matrix.mtx", "wb") as file:
+with open("./assets/study_01/expression_matrix.mtx", "wb") as file:
     file.write(response.content)
 
 # remove expression matrix to keep the application light weight
-os.remove("./assets/study_1/expression_matrix.mtx")
+os.remove("./assets/study_01/expression_matrix.mtx")
 
 # Load gene names
-gene_names = pd.read_csv("./assets/study_1/gene_names.csv", index_col=0).values.flatten()
+gene_names = pd.read_csv("./assets/study_01/gene_names.csv", index_col=0).values.flatten()
 
 # Load cell names
-cell_names = pd.read_csv("./assets/study_1/cell_names.csv", index_col=0).values.flatten()
+cell_names = pd.read_csv("./assets/study_01/cell_names.csv", index_col=0).values.flatten()
 
 # Load expression matrix
-expression_matrix = mmread("./assets/study_1/expression_matrix.mtx").tocsc()
+expression_matrix = mmread("./assets/study_01/expression_matrix.mtx").tocsc()
 
 print("line 440")
 
@@ -469,7 +469,7 @@ print("line 461")
 umap_df = umap_df.merge(expression_df, left_index=True, right_index=True, how="left")
 print("line 462")
 print(humanize.naturalsize(umap_df.memory_usage(deep=True).sum()))
-umap_df.to_parquet("./assets/study_1/umap_df_01.parquet", compression="snappy")
+umap_df.to_parquet("./assets/study_01/umap_df_01.parquet", compression="snappy")
 data_for_df = umap_df.to_json(date_format='iso', orient='split')
 print("line 464")
 """        
