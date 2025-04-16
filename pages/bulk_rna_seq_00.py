@@ -17,11 +17,11 @@ dash.register_page(__name__, title="Vertebrate diapause preserves organisms long
 bulk_df_00 = None
 
 column_names_00 = []
-with open('./assets/study_0/column_names.json', 'r') as f:
+with open('./assets/study_00/column_names.json', 'r') as f:
     column_names_00 = json.load(f)
 
 gene_list_00 = []
-with open('./assets/study_0/gene_list.json', 'r') as f:
+with open('./assets/study_00/gene_list.json', 'r') as f:
     gene_list_00 = json.load(f)
 
 
@@ -446,7 +446,7 @@ def load_file(layout_id, flag, boxplot_clicks, volcanoplot_clicks, table_clicks,
 #    if not flag["running"] and bulk_df_00 is None:
     if bulk_df_00 is None:
             
-            df = pd.read_csv('./assets/study_0/normalized_counts_and_log2fc_and_padj.csv')
+            df = pd.read_csv('./assets/study_00/normalized_counts_and_log2fc_and_padj.csv')
 
             # Remove rows with NaN values
             df.dropna(inplace=True)
@@ -796,7 +796,7 @@ def update_box_plot(clicks, conditions, genes, radio_value, flag):
     
     df_transposed.to_json('df_transposed_00.json', orient='columns')
     """
-    df_transposed = pd.read_json('./assets/study_0/df_transposed_00.json', orient='columns')
+    df_transposed = pd.read_json('./assets/study_00/df_transposed_00.json', orient='columns')
     if conditions==None or len(genes)==0:
         return {} 
     for i in range(len(conditions)):
@@ -906,107 +906,4 @@ def update_box_plot(contrast, genes):
         gridcolor='lightgray'  # Light gray grid lines
     ))
     return figure
-"""
-
-"""    
-@callback(
-    Output('ma-plot','figure'),
-    [Input('drop-down-condition-ma-plot','value'),
-    Input('radio-p-value-ma-plot','value'),
-    Input('drop-down-genes-ma','value')]
-)
-def update_ma_plot(value_drop_down, value_radio, value_genes):
-    m = value_drop_down.replace("log2fc","padj")
-    # Find the smallest non-zero value
-    min_nonzero = df[m][df[m] != 0].min()
-    # Replace zeros with the smallest non-zero value
-    df[m] = df[m].replace(0, min_nonzero)
-    df['p_padj'] = -np.log10(df[m])
-    df.loc[(df[value_drop_down] > 0) & (df[m] < float(value_radio)), 'color'] = 'upregulated'
-    df.loc[(df[value_drop_down] < 0) & (df[m] < float(value_radio)), 'color'] = 'downregulated'
-    df.loc[(df[m] > float(value_radio)), 'color'] = 'not significant'
-   
-    col1 = value_drop_down.split('_')[0]+'_pps'
-    col2 = value_drop_down.split('_')[1]+'_pps'
-    df['mean'] = df[[value_drop_down.split('_')[0]+'1_pps', 
-                     value_drop_down.split('_')[0]+'2_pps', 
-                     value_drop_down.split('_')[0]+'3_pps', 
-                     value_drop_down.split('_')[1]+'1_pps', 
-                     value_drop_down.split('_')[1]+'2_pps', 
-                     value_drop_down.split('_')[1]+'3_pps']].mean(axis=1)
- 
-    figure=px.scatter(
-                    df,
-                    x='mean', 
-                    y=value_drop_down,
-                    labels={value_drop_down:"log2(foldchange)"}, 
-                    opacity=0.35,
-                    color="color",
-                    hover_name='gene',
-                    hover_data={
-                        'color':False,
-                        value_drop_down:False,
-                        'mean':False
-                    }
-            )
-    figure.update_layout(
-    uirevision=True,
-    legend_title_text='',
-    legend={
-        'x': 0.37,  # Horizontal position (0 to 1)
-        'y': 1,  # Vertical position (0 to 1)
-        'xanchor': 'left',  # Horizontal anchor ('left', 'center', 'right')
-        'yanchor': 'bottom',    # Vertical anchor ('top', 'middle', 'bottom')
-        'orientation': 'h' 
-    },
-    autosize=True,
-    plot_bgcolor='#FAF9F6',  # White background
-    xaxis=dict(
-        linecolor='black',  # Black x-axis
-        gridcolor='lightgray'  # Light gray grid lines
-    ),
-    yaxis=dict(
-        linecolor='black',  # Black y-axis
-        gridcolor='lightgray'  # Light gray grid lines
-    ))
-    if(len(value_genes)>0):
-        df_select = df.loc[df['gene'].isin(value_genes)]
-        figure.add_trace(go.Scatter(
-            x=df_select['mean'],
-            y=df_select[value_drop_down],
-            mode="markers+text",
-            text=df_select['gene'],
-            textposition="top center",
-            showlegend=False,
-            hoverinfo='skip',
-            marker=dict(
-                color='rgba(255, 0, 0, 0.01)',
-                size=7,
-                line=dict(
-                    color='Gray',
-                    width=1.2
-                )
-            ),
-        ))
-    return figure
-"""
-    
-"""    
-@callback(
-        Output('drop-down-genes-ma','value'),
-        [Input('ma-plot','clickData'),
-        Input('drop-down-genes-ma','value')]
-)
-def add_genes_to_drop_down_ma(value_clicks, value_drop_down):
-    trigger_id = ctx.triggered[0]["prop_id"].split(".")[0]
-    #print(trigger_id)
-    if trigger_id == "ma-plot":
-        if value_clicks != None:
-            item_to_add = value_clicks['points'][0]['hovertext']
-            #print(item_to_add)
-            if item_to_add not in value_drop_down:
-                value_drop_down.append(item_to_add)
-            # elif item_to_add in value_drop_down:
-            #    value_drop_down.remove(item_to_add)
-    return value_drop_down    
 """
