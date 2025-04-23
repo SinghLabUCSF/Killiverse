@@ -4,6 +4,8 @@ import dash_bootstrap_components as dbc
 
 dash.register_page(__name__, path='/')
 
+#------------------------------------------------STUDY_00------------------------------------------------------------
+
 row_heading = html.Div(
     [
         dbc.Row(
@@ -19,15 +21,14 @@ row_heading = html.Div(
     ]
 )
 
-badge_species_00 = dbc.Badge("GRZ",color="white",text_color="primary",className="border me-1")
-badge_organ_00_0 = dbc.Badge("embryo",color="white",text_color="primary",className="border me-1")
-badge_sex_00     = dbc.Badge("not determined",color="white",text_color="primary",className="border me-1")
-badge_library_prep_00 = dbc.Badge("bulk RNA-seq",color="white",text_color="primary",className="border me-1")
-badge_condition_00_0 = dbc.Badge("normal",color="white",text_color="primary",className="border me-1")
-badge_condition_00_1 = dbc.Badge("diapause",color="white",text_color="primary",className="border me-1")
-badge_condition_00_2 = dbc.Badge("pre-diapause",color="white",text_color="primary",className="border me-1")
-
-badge_theme_00 = dbc.Badge("development",color="white",text_color="primary",className="border me-1")
+badge_species_00        = dbc.Badge("GRZ",color="white",text_color="primary",className="border me-1")
+badge_organ_00_0        = dbc.Badge("embryo",color="white",text_color="primary",className="border me-1")
+badge_sex_00            = dbc.Badge("not determined",color="white",text_color="primary",className="border me-1")
+badge_library_prep_00   = dbc.Badge("bulk RNA-seq",color="white",text_color="primary",className="border me-1")
+badge_condition_00_0    = dbc.Badge("without diapause",color="white",text_color="primary",className="border me-1")
+badge_condition_00_1    = dbc.Badge("diapause",color="white",text_color="primary",className="border me-1")
+badge_condition_00_2    = dbc.Badge("pre-diapause",color="white",text_color="primary",className="border me-1")
+badge_theme_00          = dbc.Badge("development",color="white",text_color="primary",className="border me-1")
 
 row_info_00 = html.Div(
     [
@@ -39,32 +40,6 @@ row_info_00 = html.Div(
                 dbc.Col(html.Div([badge_library_prep_00])),
                 dbc.Col(html.Div([badge_condition_00_0, badge_condition_00_1, badge_condition_00_2])),
                 dbc.Col(html.Div([badge_theme_00])),                 
-            ]
-        ),
-    ]
-) 
-
-badge_species_01 = dbc.Badge("GRZ",color="white",text_color="primary",className="border me-1")
-badge_tissue_0_01 = dbc.Badge("kidney",color="white",text_color="primary",className="border me-1")
-badge_tissue_1_01 = dbc.Badge("liver",color="white",text_color="primary",className="border me-1")
-badge_tissue_2_01 = dbc.Badge("spleen",color="white",text_color="primary",className="border me-1")
-badge_tissue_3_01 = dbc.Badge("blood",color="white",text_color="primary",className="border me-1")
-badge_sex_0_01     = dbc.Badge("male",color="white",text_color="primary",className="border me-1")
-badge_sex_1_01     = dbc.Badge("female",color="white",text_color="primary",className="border me-1")
-badge_library_prep_01 = dbc.Badge("scRNA-seq",color="white",text_color="primary",className="border me-1")
-badge_condition_01 = dbc.Badge("normal",color="white",text_color="primary",className="border me-1")
-badge_theme_01 = dbc.Badge("aging",color="white",text_color="primary",className="border me-1")
-
-row_info_01 = html.Div(
-    [
-        dbc.Row(
-            [
-                dbc.Col(html.Div([badge_species_01])),
-                dbc.Col(html.Div([badge_tissue_0_01,badge_tissue_1_01,badge_tissue_2_01,badge_tissue_3_01])),
-                dbc.Col(html.Div([badge_sex_0_01, badge_sex_1_01])),
-                dbc.Col(html.Div([badge_library_prep_01])),
-                dbc.Col(html.Div([badge_condition_01])),
-                dbc.Col(html.Div([badge_theme_01])),                 
             ]
         ),
     ]
@@ -93,6 +68,41 @@ card_content_00 = [
         ],
     )]
 
+row_00 = dbc.Row(
+    [
+        dbc.Col(dbc.Card(card_content_00, color="primary", outline=True)),
+    ],
+    className="mb-4",
+)
+
+#----------------------------------------------------STUDY_01--------------------------------------------------------
+
+badge_species_01        = dbc.Badge("GRZ",color="white",text_color="primary",className="border me-1")
+badge_tissue_0_01       = dbc.Badge("blood",color="white",text_color="primary",className="border me-1")
+badge_tissue_1_01       = dbc.Badge("kidney",color="white",text_color="primary",className="border me-1")
+badge_tissue_2_01       = dbc.Badge("liver",color="white",text_color="primary",className="border me-1")
+badge_tissue_3_01       = dbc.Badge("spleen",color="white",text_color="primary",className="border me-1")
+badge_sex_0_01          = dbc.Badge("male",color="white",text_color="primary",className="border me-1")
+badge_sex_1_01          = dbc.Badge("female",color="white",text_color="primary",className="border me-1")
+badge_library_prep_01   = dbc.Badge("scRNA-seq",color="white",text_color="primary",className="border me-1")
+badge_condition_01      = dbc.Badge("6 weeks",color="white",text_color="primary",className="border me-1")
+badge_theme_01          = dbc.Badge("aging",color="white",text_color="primary",className="border me-1")
+
+row_info_01 = html.Div(
+    [
+        dbc.Row(
+            [
+                dbc.Col(html.Div([badge_species_01])),
+                dbc.Col(html.Div([badge_tissue_0_01,badge_tissue_1_01,badge_tissue_2_01,badge_tissue_3_01])),
+                dbc.Col(html.Div([badge_sex_0_01, badge_sex_1_01])),
+                dbc.Col(html.Div([badge_library_prep_01])),
+                dbc.Col(html.Div([badge_condition_01])),
+                dbc.Col(html.Div([badge_theme_01])),                 
+            ]
+        ),
+    ]
+) 
+
 card_content_01 = [
     dbc.CardBody(
         [
@@ -115,19 +125,198 @@ card_content_01 = [
     ),
 ]
 
-row_00 = dbc.Row(
-    [
-        dbc.Col(dbc.Card(card_content_00, color="primary", outline=True)),
-    ],
-    className="mb-4",
-)
-
 row_01 = dbc.Row(
     [
         dbc.Col(dbc.Card(card_content_01, color="primary", outline=True)),
     ],
     className="mb-4",
 )
+
+#----------------------------------------------STUDY_02--------------------------------------------------------------
+
+badge_species_02        = dbc.Badge("MZM 04/10",color="white",text_color="primary",className="border me-1")
+badge_tissue_0_02       = dbc.Badge("brain",color="white",text_color="primary",className="border me-1")
+badge_sex_0_02          = dbc.Badge("male",color="white",text_color="primary",className="border me-1")
+badge_library_prep_02   = dbc.Badge("bulk RNA-seq",color="white",text_color="primary",className="border me-1")
+badge_condition_02      = dbc.Badge("normal",color="white",text_color="primary",className="border me-1")
+badge_theme_02          = dbc.Badge("aging",color="white",text_color="primary",className="border me-1")
+
+row_info_02 = html.Div(
+    [
+        dbc.Row(
+            [
+                dbc.Col(html.Div([badge_species_02])),
+                dbc.Col(html.Div([badge_tissue_0_02])),
+                dbc.Col(html.Div([badge_sex_0_02])),
+                dbc.Col(html.Div([badge_library_prep_02])),
+                dbc.Col(html.Div([badge_condition_02])),
+                dbc.Col(html.Div([badge_theme_02])),                 
+            ]
+        ),
+    ]
+) 
+
+card_content_02 = [
+    dbc.CardBody(
+        [
+            html.H5(dcc.Link("RNA-seq of the aging brain in the short-lived fish N. furzeri – conserved pathways and novel genes associated with neurogenesis", href="/" ), className="card-title"),
+            html.P(
+                ["""The brains of teleost fish show extensive adult neurogenesis and neuronal regeneration. The patterns of gene regulation during fish brain aging are unknown. 
+                 The short-lived teleost fish Nothobranchius furzeri shows markers of brain aging including reduced learning performances, gliosis, and reduced adult neurogenesis. 
+                 We used RNA-seq to quantify genome-wide transcript regulation and sampled five different time points to characterize whole-genome transcript regulation during 
+                 brain aging of N. furzeri. Comparison with human datasets revealed conserved up-regulation of ribosome, lysosome, and complement activation and conserved 
+                 down-regulation of synapse, mitochondrion, proteasome, and spliceosome. Down-regulated genes differ in their temporal profiles: neurogenesis and extracellular 
+                 matrix genes showed rapid decay, synaptic and axonal genes a progressive decay. A substantial proportion of differentially expressed genes (~40%) showed inversion 
+                 of their temporal profiles in the last time point: spliceosome and proteasome showed initial down-regulation and stress-response genes initial up-regulation. 
+                 Extensive regulation was detected for chromatin remodelers of the DNMT and CBX families as well as members of the polycomb complex and was mirrored by an 
+                 up-regulation of the H3K27me3 epigenetic mark. Network analysis showed extensive coregulation of cell cycle/DNA synthesis genes with the uncharacterized zinc-finger 
+                 protein ZNF367 as central hub. In situ hybridization showed that ZNF367 is expressed in neuronal stem cell niches of both embryonic zebrafish and adult N. furzeri. 
+                 Other genes down-regulated with age, not previously associated with adult neurogenesis and with similar patterns of expression are AGR2, DNMT3A, KRCP, MEX3A, 
+                 SCML4, and CBX1. CBX7, on the other hand, was up-regulated with age."""],
+                className="card-text",
+            ),
+            row_heading,
+            row_info_02,
+        ],
+    ),
+]
+
+row_02 = dbc.Row(
+    [
+        dbc.Col(dbc.Card(card_content_02, color="primary", outline=True)),
+    ],
+    className="mb-4",
+)
+
+#----------------------------------------------STUDY_03--------------------------------------------------------------
+
+badge_species_03        = dbc.Badge("GRZ",color="white",text_color="primary",className="border me-1")
+
+badge_tissue_0_03       = dbc.Badge("brain",color="white",text_color="primary",className="border me-1")
+badge_tissue_1_03       = dbc.Badge("heart",color="white",text_color="primary",className="border me-1")
+badge_tissue_2_03       = dbc.Badge("muscle",color="white",text_color="primary",className="border me-1")
+badge_tissue_3_03       = dbc.Badge("spleen",color="white",text_color="primary",className="border me-1")
+
+badge_sex_0_03          = dbc.Badge("male",color="white",text_color="primary",className="border me-1")
+badge_sex_1_03          = dbc.Badge("female",color="white",text_color="primary",className="border me-1")
+
+badge_library_prep_03   = dbc.Badge("bulk RNA-seq",color="white",text_color="primary",className="border me-1")
+
+badge_condition_0_03      = dbc.Badge("6 weeks",color="white",text_color="primary",className="border me-1")
+badge_condition_1_03      = dbc.Badge("16 weeks",color="white",text_color="primary",className="border me-1")
+
+
+badge_theme_03          = dbc.Badge("aging",color="white",text_color="primary",className="border me-1")
+
+row_info_03 = html.Div(
+    [
+        dbc.Row(
+            [
+                dbc.Col(html.Div([badge_species_03])),
+                dbc.Col(html.Div([badge_tissue_0_03, badge_tissue_1_03, badge_tissue_2_03, badge_tissue_3_03])),
+                dbc.Col(html.Div([badge_sex_0_03, badge_sex_1_03])),
+                dbc.Col(html.Div([badge_library_prep_03])),
+                dbc.Col(html.Div([badge_condition_0_03, badge_condition_1_03])),
+                dbc.Col(html.Div([badge_theme_03])),                 
+            ]
+        ),
+    ]
+) 
+
+card_content_03 = [
+    dbc.CardBody(
+        [
+            html.H5(dcc.Link("Transcriptomes of aging brain, heart, muscle, and spleen from female and male African turquoise killifish", href="bulk-rna-seq-02" ), className="card-title"),
+            html.P(
+                ["""The African turquoise killifish is an emerging vertebrate model organism with great potential for aging research due to its naturally short lifespan. 
+                 Thus far, turquoise killifish aging ‘omic’ studies have examined a single organ, single sex and/or evaluated samples from non-reference strains. Here, 
+                 we describe a resource dataset of ribosomal RNA-depleted RNA-seq libraries generated from the brain, heart, muscle, and spleen from both sexes, as well 
+                 as young and old animals, in the reference GRZ turquoise killifish strain. We provide basic quality control steps and demonstrate the utility of our 
+                 dataset by performing differential gene expression and gene ontology analyses by age and sex. Importantly, we show that age has a greater impact than sex 
+                 on transcriptional landscapes across probed tissues. Finally, we confirm transcription of transposable elements (TEs), which are highly abundant and increase 
+                 in expression with age in brain tissue. This dataset will be a useful resource for exploring gene and TE expression as a function of both age and sex in a 
+                 powerful naturally short-lived vertebrate model."""],
+                className="card-text",
+            ),
+            row_heading,
+            row_info_03,
+        ],
+    ),
+]
+
+row_03 = dbc.Row(
+    [
+        dbc.Col(dbc.Card(card_content_03, color="primary", outline=True)),
+    ],
+    className="mb-4",
+)
+
+#----------------------------------------------STUDY_04------------------------------------------------------
+
+badge_species_04        = dbc.Badge("GRZ",color="white",text_color="primary",className="border me-1")
+
+badge_tissue_0_04       = dbc.Badge("liver",color="white",text_color="primary",className="border me-1")
+
+badge_sex_0_04          = dbc.Badge("male",color="white",text_color="primary",className="border me-1")
+badge_sex_1_04          = dbc.Badge("female",color="white",text_color="primary",className="border me-1")
+
+badge_library_prep_04   = dbc.Badge("bulk RNA-seq",color="white",text_color="primary",className="border me-1")
+
+badge_condition_0_04      = dbc.Badge("5 weeks",color="white",text_color="primary",className="border me-1")
+badge_condition_1_04      = dbc.Badge("25 weeks",color="white",text_color="primary",className="border me-1")
+badge_condition_2_04      = dbc.Badge("dnd1 mutant",color="white",text_color="primary",className="border me-1")
+
+badge_theme_00_04          = dbc.Badge("aging",color="white",text_color="primary",className="border me-1")
+
+row_info_04 = html.Div(
+    [
+        dbc.Row(
+            [
+                dbc.Col(html.Div([badge_species_04])),
+                dbc.Col(html.Div([badge_tissue_0_04])),
+                dbc.Col(html.Div([badge_sex_0_04, badge_sex_1_04])),
+                dbc.Col(html.Div([badge_library_prep_04])),
+                dbc.Col(html.Div([badge_condition_0_04, badge_condition_1_04, badge_condition_2_04])),
+                dbc.Col(html.Div([badge_theme_00_04])),                 
+            ]
+        ),
+    ]
+) 
+
+card_content_04 = [
+    dbc.CardBody(
+        [
+            html.H5(dcc.Link("The killifish germline regulates longevity and somatic repair in a sex-specific manner", href="bulk-rna-seq-03" ), className="card-title"),
+            html.P(
+                ["""Classical evolutionary theories propose tradeoffs among reproduction, damage repair and lifespan. However, the specific role of the
+                germline in shaping vertebrate aging remains largely unknown. In this study, we used the turquoise killifish (Nothobranchius furzeri) 
+                 to genetically arrest germline development at discrete stages and examine how different modes of infertility impact life history. We 
+                 first constructed a comprehensive single-cell gonadal atlas, providing cell-type-specific markers for downstream phenotypic analysis. 
+                 We show here that germline depletion—but not arresting germline differentiation—enhances damage repair in female killifish. Conversely, 
+                 germline-depleted males instead showed an extension in lifespan and rejuvenated metabolic functions. Through further transcriptomic 
+                 nalysis, we highlight enrichment of pro-longevity pathways and genes in germline-depleted male killifish and demonstrate functional 
+                 conservation of how these factors may regulate longevity in germline-depleted Caenorhabditis elegans. Our results, therefore, 
+                 demonstrate that different germline manipulation paradigms can yield pronounced sexually dimorphic phenotypes, implying alternative 
+                 responses to classical evolutionary tradeoffs."""],
+                className="card-text",
+            ),
+            row_heading,
+            row_info_04,
+        ],
+    ),
+]
+
+row_04 = dbc.Row(
+    [
+        dbc.Col(dbc.Card(card_content_04, color="primary", outline=True)),
+    ],
+    className="mb-4",
+)
+
+#------------------------------------------------------------------------------------------------------------
+
+
+
 
 # Drop downs for organ, strain, disease, cell type, sex, 
 # library preparation protocol, age
@@ -185,10 +374,12 @@ list_of_cards = html.Div([
     html.Br(),
     row_00,
     row_01,
+    row_03,
+    row_04,
+    #row_02,
     html.Br(),
     html.Br()
 ])
-
 
 layout = html.Div(
             children=[
