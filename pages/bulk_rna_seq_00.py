@@ -118,106 +118,6 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
     ])    
 ])
 
-"""
-ma_plot = dbc.Tab(label='MA plot', children=[
-            html.Br(),
-            dcc.Dropdown(
-                bulk_df_00_header.columns[bulk_df_00_header.columns.str.match('.*_pps_log2fc')],
-                'PreD_D6d_pps_log2fc',
-                style={'width': '40%'},
-                placeholder="Select an option...",
-                clearable=False, 
-                id="drop-down-condition-ma-plot-00"),
-            html.Br(),
-            dcc.Dropdown(
-                bulk_df_00['gene'],
-                ['ccng1','rplp1','cenpn'],
-                multi=True,
-                style={'width': '60%'},  
-                placeholder="Select genes",
-                id="drop-down-genes-ma-00",
-            ),
-            html.Br(),
-            dbc.RadioItems(
-                options=[
-                    {"label": "p < 0.05", "value": 0.05},
-                    {"label": "p < 0.01", "value": 0.01},
-                    {"label": "p < 0.001", "value": 0.001}],
-                inline=True,
-                value=0.01,
-                id="radio-p-value-ma-plot-00"),
-            dcc.Graph(
-                id="ma-plot-00",
-                style={'width': '75%', 
-                       'height': '70vh'})
-            ])
-
-bubbleplot = dbc.Tab(label='Bubbleplot', children=[
-                html.Div([
-                    dbc.Row([
-                        dbc.Col([
-                            dcc.Graph(id="bubbleplot-normalized-gene-expression-00",
-                                config={
-                                    'displaylogo': False,
-                                    'toImageButtonOptions': {'format': 'svg'}  
-                                },
-                                style={
-                                    #'width': '75%', 
-                                    'height': '90vh'
-                                }
-                            )
-                        ], width=9),
-                    dbc.Col([
-                        html.Br(),
-                        html.Br(),
-                        "Select conditions",
-                        dcc.Dropdown(
-                            bulk_df_00.columns[bulk_df_00.columns.str.match('.*_pps$')],
-                            ['D1m1_pps','D1m2_pps','PreD2_pps','PreD3_pps'],
-                            id='drop-down-conditions-bubbleplot',
-                            multi=True,  
-                       #    style={'width': '60%'},
-                            placeholder="Select conditions"
-                        ),
-                        html.Br(),
-                        "Select genes",
-                        dcc.Dropdown(
-                            bulk_df_00['gene'],
-                            ['hmox1','sephs1','rpa1','stard10'],
-                            id="drop-down-genes-bubbleplot-00",
-                            multi=True,
-                         #  style={'width': '60%'},  
-                            placeholder="Select genes"),
-                        html.Div(style={"height": "10px"}),
-                        dbc.Row([
-                            dbc.Col(dcc.Clipboard(
-                            id='gene-list-dd-copy-bubbleplot', 
-                                style={"fontSize":20}), width=1),
-                            dbc.Col(html.Button("Plot", 
-                                id="plot-genes-drop-down-button-bubbleplot-00", 
-                                n_clicks=0)),
-                        ]),  
-                        html.H3(html.Center("or")),
-                        "Paste genes as CSV",
-                        dcc.Textarea(
-                            id="textarea-genes-bubbleplot-00",
-                            value='',
-                            style={'width': '100%', 'height': 200}),
-                        html.Div(style={"height": "10px"}),
-                        dbc.Row([
-                            dbc.Col(dcc.Clipboard(
-                                id="gene-list-text-copy-bubbleplot-00", 
-                                style={"fontSize":20}), width=1),
-                            dbc.Col(html.Button("Plot", 
-                                   id="plot-genes-text-area-button-bubbleplot-00", 
-                                   n_clicks=0)),
-                        ])
-                    ])
-                ])
-    ])
-])
-"""
-
 heatmap = dbc.Tab(label='Heatmap', children=[
             html.Div([
                 dbc.Row([
@@ -602,19 +502,16 @@ def add_genes_to_drop_down_volcano(value_clicks, value_drop_down):
         [Output("grid-gene-expression-volcano-plot-00", "columnDefs"),
          Output("grid-gene-expression-volcano-plot-00", "rowData")],
         [Input("drop-down-condition-00","value"),
-         Input("volcano-plot-00", "selectedData")]
+         Input("volcano-plot-00", "selectedData"),
+         Input("store-flag-00", "data")]
 )
-def update_volcano_plot_grid(condition, selected_data):
+def update_volcano_plot_grid(condition, selected_data, flag_data):
     global bulk_df_00
+    #print("yoyoyo")
+    #print(selected_data)
     if bulk_df_00 is None:
         return [],[]
     else:
-        if(selected_data!=None and len(selected_data['points']) != 0):
-            gene_list = [item["hovertext"] for item in selected_data['points'] if item.get("hovertext") is not None]
-            filtered_df = bulk_df_00[bulk_df_00['gene'].isin(gene_list)]
-            rows = filtered_df.to_dict("records")
-        else:    
-            rows = bulk_df_00.to_dict("records")  # Show all rows if nothing is selected 
         first = condition.split("_")[0]
         first_columns = [col for col in bulk_df_00.columns if col.startswith(first) and col.endswith('_pps')]
         second = condition.split("_")[1]
@@ -622,7 +519,14 @@ def update_volcano_plot_grid(condition, selected_data):
         padj = [condition.replace("log2fc","padj")]
         all_columns = ['gene'] + first_columns + second_columns + [condition] + padj
         columns = [{"field": i} for i in all_columns]
-
+        rows = []
+        if(selected_data!=None and len(selected_data['points']) != 0):
+            gene_list = [item["hovertext"] for item in selected_data['points'] if item.get("hovertext") is not None]
+            filtered_df = bulk_df_00[bulk_df_00['gene'].isin(gene_list)]
+            rows = filtered_df.to_dict("records")
+        else:    
+            rows = bulk_df_00.to_dict("records")  # Show all rows if nothing is selected 
+            
         return columns, rows
 
 @callback(
@@ -720,7 +624,6 @@ def custom_copy(n_clicks, value):
 )
 def custom_copy(n_clicks, value):
     return value
-
 
 @callback(
     Output("grid-gene-expression-00", "exportDataAsCsv"),
