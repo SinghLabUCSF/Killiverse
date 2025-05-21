@@ -190,23 +190,23 @@ row_02 = dbc.Row(
 
 #----------------------------------------------STUDY_03--------------------------------------------------------------
 
-badge_species_03        = dbc.Badge("GRZ",color="white",text_color="primary",className="border me-1")
+badge_species_03        = dbc.Badge("GRZ",color="white",text_color="secondary",className="border me-1")
 
-badge_tissue_0_03       = dbc.Badge("brain",color="white",text_color="primary",className="border me-1")
-badge_tissue_1_03       = dbc.Badge("heart",color="white",text_color="primary",className="border me-1")
-badge_tissue_2_03       = dbc.Badge("muscle",color="white",text_color="primary",className="border me-1")
-badge_tissue_3_03       = dbc.Badge("spleen",color="white",text_color="primary",className="border me-1")
+badge_tissue_0_03       = dbc.Badge("brain",color="white",text_color="secondary",className="border me-1")
+badge_tissue_1_03       = dbc.Badge("heart",color="white",text_color="secondary",className="border me-1")
+badge_tissue_2_03       = dbc.Badge("muscle",color="white",text_color="secondary",className="border me-1")
+badge_tissue_3_03       = dbc.Badge("spleen",color="white",text_color="secondary",className="border me-1")
 
-badge_sex_0_03          = dbc.Badge("male",color="white",text_color="primary",className="border me-1")
-badge_sex_1_03          = dbc.Badge("female",color="white",text_color="primary",className="border me-1")
+badge_sex_0_03          = dbc.Badge("male",color="white",text_color="secondary",className="border me-1")
+badge_sex_1_03          = dbc.Badge("female",color="white",text_color="secondary",className="border me-1")
 
-badge_library_prep_03   = dbc.Badge("bulk RNA-seq",color="white",text_color="primary",className="border me-1")
+badge_library_prep_03   = dbc.Badge("bulk RNA-seq",color="white",text_color="secondary",className="border me-1")
 
-badge_condition_0_03      = dbc.Badge("6 weeks",color="white",text_color="primary",className="border me-1")
-badge_condition_1_03      = dbc.Badge("16 weeks",color="white",text_color="primary",className="border me-1")
+badge_condition_0_03      = dbc.Badge("6 weeks",color="white",text_color="secondary",className="border me-1")
+badge_condition_1_03      = dbc.Badge("16 weeks",color="white",text_color="secondary",className="border me-1")
 
 
-badge_theme_03          = dbc.Badge("aging",color="white",text_color="primary",className="border me-1")
+badge_theme_03          = dbc.Badge("aging",color="white",text_color="secondary",className="border me-1")
 
 row_info_03 = html.Div(
     [
@@ -228,14 +228,10 @@ card_content_03 = [
         [
             html.H5(dcc.Link("Transcriptomes of aging brain, heart, muscle, and spleen from female and male African turquoise killifish", href="bulk-rna-seq-02" ), className="card-title"),
             html.P(
-                ["""The African turquoise killifish is an emerging vertebrate model organism with great potential for aging research due to its naturally short lifespan. 
-                 Thus far, turquoise killifish aging ‘omic’ studies have examined a single organ, single sex and/or evaluated samples from non-reference strains. Here, 
-                 we describe a resource dataset of ribosomal RNA-depleted RNA-seq libraries generated from the brain, heart, muscle, and spleen from both sexes, as well 
-                 as young and old animals, in the reference GRZ turquoise killifish strain. We provide basic quality control steps and demonstrate the utility of our 
-                 dataset by performing differential gene expression and gene ontology analyses by age and sex. Importantly, we show that age has a greater impact than sex 
-                 on transcriptional landscapes across probed tissues. Finally, we confirm transcription of transposable elements (TEs), which are highly abundant and increase 
-                 in expression with age in brain tissue. This dataset will be a useful resource for exploring gene and TE expression as a function of both age and sex in a 
-                 powerful naturally short-lived vertebrate model."""],
+                 ["""RNA-seq datasets were generated from brain, heart, muscle, and spleen tissues of the African turquoise killifish (GRZ strain). 
+                  Samples were collected from both young (6-week-old) and old (16-week-old) male and female fish. Each age and sex group included 
+                  4-5 biological replicates The authors observed pronounced age-related changes in gene expression across all tissues, with 
+                  relatively modest differences between sexes."""],
                 className="card-text",
             ),
             row_heading,
@@ -253,20 +249,20 @@ row_03 = dbc.Row(
 
 #----------------------------------------------STUDY_04------------------------------------------------------
 
-badge_species_04        = dbc.Badge("GRZ",color="white",text_color="primary",className="border me-1")
+badge_species_04        = dbc.Badge("GRZ",color="white",text_color="secondary",className="border me-1")
 
-badge_tissue_0_04       = dbc.Badge("liver",color="white",text_color="primary",className="border me-1")
+badge_tissue_0_04       = dbc.Badge("liver",color="white",text_color="secondary",className="border me-1")
 
-badge_sex_0_04          = dbc.Badge("male",color="white",text_color="primary",className="border me-1")
-badge_sex_1_04          = dbc.Badge("female",color="white",text_color="primary",className="border me-1")
+badge_sex_0_04          = dbc.Badge("male",color="white",text_color="secondary",className="border me-1")
+badge_sex_1_04          = dbc.Badge("female",color="white",text_color="secondary",className="border me-1")
 
-badge_library_prep_04   = dbc.Badge("bulk RNA-seq",color="white",text_color="primary",className="border me-1")
+badge_library_prep_04   = dbc.Badge("bulk RNA-seq",color="white",text_color="secondary",className="border me-1")
 
-badge_condition_0_04      = dbc.Badge("5 weeks",color="white",text_color="primary",className="border me-1")
-badge_condition_1_04      = dbc.Badge("25 weeks",color="white",text_color="primary",className="border me-1")
-badge_condition_2_04      = dbc.Badge("dnd1 mutant",color="white",text_color="primary",className="border me-1")
+badge_condition_0_04      = dbc.Badge("5 weeks",color="white",text_color="secondary",className="border me-1")
+badge_condition_1_04      = dbc.Badge("25 weeks",color="white",text_color="secondary",className="border me-1")
+badge_condition_2_04      = dbc.Badge("dnd1 mutant",color="white",text_color="secondary",className="border me-1")
 
-badge_theme_00_04          = dbc.Badge("aging",color="white",text_color="primary",className="border me-1")
+badge_theme_00_04          = dbc.Badge("aging",color="white",text_color="secondary",className="border me-1")
 
 row_info_04 = html.Div(
     [
@@ -288,16 +284,8 @@ card_content_04 = [
         [
             html.H5(dcc.Link("The killifish germline regulates longevity and somatic repair in a sex-specific manner", href="bulk-rna-seq-03" ), className="card-title"),
             html.P(
-                ["""Classical evolutionary theories propose tradeoffs among reproduction, damage repair and lifespan. However, the specific role of the
-                germline in shaping vertebrate aging remains largely unknown. In this study, we used the turquoise killifish (Nothobranchius furzeri) 
-                 to genetically arrest germline development at discrete stages and examine how different modes of infertility impact life history. We 
-                 first constructed a comprehensive single-cell gonadal atlas, providing cell-type-specific markers for downstream phenotypic analysis. 
-                 We show here that germline depletion—but not arresting germline differentiation—enhances damage repair in female killifish. Conversely, 
-                 germline-depleted males instead showed an extension in lifespan and rejuvenated metabolic functions. Through further transcriptomic 
-                 nalysis, we highlight enrichment of pro-longevity pathways and genes in germline-depleted male killifish and demonstrate functional 
-                 conservation of how these factors may regulate longevity in germline-depleted Caenorhabditis elegans. Our results, therefore, 
-                 demonstrate that different germline manipulation paradigms can yield pronounced sexually dimorphic phenotypes, implying alternative 
-                 responses to classical evolutionary tradeoffs."""],
+                ["""RNA-seq datasets were generated from livers of fish grouped by sex (male or female), genotype (WT or dnd1 Δ4/Δ4), and age (5 or 25 weeks). 
+                 Each experimental group included 3-4 individual fish. Authors highlight sexually dimorphic phenotypes in response to germline manipulation. """],
                 className="card-text",
             ),
             row_heading,
@@ -342,7 +330,8 @@ dropdown_filters = html.Div([
     html.Br(),
     "Age or development stage",
     dcc.Dropdown(['diapause', '4 months', '1 month', 'pre-diapause', '2 months'], [], placeholder='Select age/development stage', multi=True, id='age-dropdown'),
-
+    html.Br(),
+    dbc.Button("Search", id="filter-button", className="me-2", n_clicks=0),
     html.Div(id='dd-filters')
 ])
 
@@ -353,17 +342,6 @@ accordion = dbc.Container([
             dbc.AccordionItem(
                 dropdown_filters,
                 title="Search by filters",
-            ),
-            dbc.AccordionItem(
-                #"This is the content of the second section",
-                html.Div([dcc.Input(id="search-metadata", 
-                                    type="text", 
-                                    placeholder="Enter keyword to search", 
-                                    size='30', 
-                                    style={'marginRight':'10px'}), 
-                        dbc.Button("Search", 
-                                   id="example-button", className="me-2", n_clicks=0)]),
-                title="Search by text",
             ),
         ],
         always_open=True,
