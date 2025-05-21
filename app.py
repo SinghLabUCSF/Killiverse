@@ -4,6 +4,7 @@ from dash import Dash, html, dcc, Input, Output, callback, State
 import dash_bootstrap_components as dbc
 import plotly.express as px
 from flask_compress import Compress
+import shared
 
 app = Dash(__name__, use_pages=True, external_stylesheets=[dbc.themes.BOOTSTRAP])
 
@@ -42,6 +43,8 @@ footer = html.Footer(
             }
         )
 
+
+
 app.layout = html.Div([ 
     html.Div([navbar]),
     dcc.Loading(
@@ -55,6 +58,6 @@ app.layout = html.Div([
 ])
 
 if __name__ == '__main__':
-     app.run(debug=True)
-    #  For deployment on Google Cloud Run
+    app.run(debug=True)
+    # For deployment on Google Cloud Run
     # app.run(debug=False, host="0.0.0.0", port=8080)
