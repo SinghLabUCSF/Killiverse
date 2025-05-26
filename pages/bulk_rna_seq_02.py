@@ -24,11 +24,6 @@ with open('./assets/study_02/column_names.json', 'r') as f:
 
 gene_list_02 = shared.gene_list
 
-"""
-gene_list_02 = []
-with open('./assets/genes_ncbi_grz_refseq_2014.json', 'r') as f:
-    gene_list_02 = json.load(f)
-"""
 #--------------------------------------------------------------------------------
 
 summary = dbc.Tab(label='Summary', children=[
@@ -414,7 +409,7 @@ def load_file(layout_id, flag_data):
         State("radio-log2fc-02","value")
     ]
 )
-def update_volcano_plot(clicks, value_genes, value_drop_down, value_p,  value_log2fc):
+def update_volcano_plot(clicks, value_genes, value_drop_down, value_p, value_log2fc):
     global bulk_df_02
     if bulk_df_02 is None:
         return go.Figure()
