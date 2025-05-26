@@ -31,7 +31,7 @@ custom_colors = (
 
 colorscales = px.colors.named_colorscales()
 
-umap_df = None
+umap_df_01 = None
 
 # Load gene names
 gene_list = pd.read_csv("./assets/study_01/gene_names.csv", index_col=0).values.flatten().tolist()
@@ -66,7 +66,7 @@ summary = dbc.Tab(label='Summary', children=[
         
         html.Br(),
 
-        html.A("DOI:https://doi.org/10.1016/j.celrep.2023.113237", 
+        html.A("DOI: https://doi.org/10.1016/j.celrep.2023.113237", 
                href="https://doi.org/10.1016/j.celrep.2023.113237", 
                target="_blank")
         
@@ -332,7 +332,7 @@ table = dbc.Tab(label='Table', children=[
         ])
 
 layout = html.Div(id="layout-01", children=[
-            dcc.Store(id="store-flag-01", data={"running": False}),
+            dcc.Store(id="store-flag-01", data=[{"completed": False}]),
             html.Div([
                 html.Br(style={"margin": "0", "padding": "0"}),
                     dbc.Tabs([
@@ -350,28 +350,17 @@ layout = html.Div(id="layout-01", children=[
 # Load data when user visits this page
 
 @callback(
-    [Output("store-flag-01", "data"),
-    Output("plot-conditions-drop-down-umap-01", "n_clicks"),
-    Output("plot-genes-drop-down-bubble-plot-01", "n_clicks"),
-    Output("plot-bar-plot-01", "n_clicks"),
-    Output("plot-genes-button-table-01", "n_clicks")],
+    Output("store-flag-01", "data"),
     Input("layout-01", "id"), 
-    [State("store-flag-01", "data"),
-    State("plot-conditions-drop-down-umap-01", "n_clicks"),
-    State("plot-genes-drop-down-bubble-plot-01", "n_clicks"),
-    State("plot-bar-plot-01", "n_clicks"),
-    State("plot-genes-button-table-01", "n_clicks")]
+    [State("store-flag-01", "data")]
 )
-def load_file(layout_id, flag, umap_clicks, bubble_plot_clicks, bar_plot_clicks, table_clicks):
-    #print("load")
-    global umap_df
-    if not flag["running"] and umap_df is None:
-            #print("inside again")
-            flag["running"] = True 
-            umap_df = pd.read_parquet("./assets/study_01/umap_df_01.parquet", engine="pyarrow")
-            flag["running"] = False 
-            return flag, 1, 1, 1, 1
-    return flag, umap_clicks, bubble_plot_clicks, bar_plot_clicks, table_clicks    
+def load_file(layout_id, flag_data):
+    global umap_df_01
+    if umap_df_01 is None:
+            umap_df_01 = pd.read_parquet("./assets/study_01/umap_df_01.parquet", engine="pyarrow") 
+            flag_data =[{"completed":True}]
+            return flag_data
+    return flag_data    
 
 @callback(
         [Output("grid-gene-expression-01","rowData"),
@@ -381,8 +370,8 @@ def load_file(layout_id, flag, umap_clicks, bubble_plot_clicks, bar_plot_clicks,
         State("drop-down-genes-for-table-01", "value")],
 )
 def update_grid(click, conditions, genes):
-    global umap_df
-    if umap_df is None:
+    global umap_df_01
+    if umap_df_01 is None:
    #     print("no df data")
         return [],[]
     if(conditions==[]): return [],[]
@@ -393,7 +382,7 @@ def update_grid(click, conditions, genes):
     #umap_df = pd.read_json(df_data)
 
     # Group by 'condition'
-    grouped = umap_df.groupby(conditions)
+    grouped = umap_df_01.groupby(conditions)
 
     # Calculate number of cells
     number_of_cells = grouped.size().rename("number_of_cells")
@@ -555,12 +544,12 @@ def update_dd(x_value):
         State("radio-bar-plot-01", "value")],
 )
 def update_bar_plot(clicks, x_value, y_value, radio_value):
-    global umap_df
-    if umap_df is None:
+    global umap_df_01
+    if umap_df_01 is None:
         return px.scatter() 
     #umap_df = pd.DataFrame(df_data)
     df_for_bar_plot = (
-        umap_df
+        umap_df_01
         .groupby([x_value, y_value])
         .size()
         .reset_index(name="Counts")  # Rename the count column
@@ -594,19 +583,19 @@ def update_bar_plot(clicks, x_value, y_value, radio_value):
          State("textarea-genes-01", "value")],
 )
 def update_bubbleplot(nclciks_dd, nclciks_ta, condition, dd_genes, ta_value):
-    global umap_df
-    if umap_df is None:
+    global umap_df_01
+    if umap_df_01 is None:
         return px.scatter() 
         
     trigger_id = ctx.triggered_id
     
 
-    conditions = umap_df[condition].unique()
+    conditions = umap_df_01[condition].unique()
 
     dd_df = pd.DataFrame()
     dd_df = pd.DataFrame([
-        (g, c, (umap_df.loc[umap_df[condition] == c, g] > 0).sum() / (umap_df[condition] == c).sum(),
-        umap_df.loc[(umap_df[condition] == c) & (umap_df[g] > 0), g].mean()) 
+        (g, c, (umap_df_01.loc[umap_df_01[condition] == c, g] > 0).sum() / (umap_df_01[condition] == c).sum(),
+        umap_df_01.loc[(umap_df_01[condition] == c) & (umap_df_01[g] > 0), g].mean()) 
         for g in dd_genes for c in conditions], 
         columns=["Gene", "Condition", "Size", "Expression"]
     )
@@ -647,8 +636,8 @@ def update_bubbleplot(nclciks_dd, nclciks_ta, condition, dd_genes, ta_value):
     
     ta_df = pd.DataFrame()
     ta_df = pd.DataFrame([
-        (g, c, (umap_df.loc[umap_df[condition] == c, g] > 0).sum() / (umap_df[condition] == c).sum(),
-        umap_df.loc[(umap_df[condition] == c) & (umap_df[g] > 0), g].mean()) 
+        (g, c, (umap_df_01.loc[umap_df_01[condition] == c, g] > 0).sum() / (umap_df_01[condition] == c).sum(),
+        umap_df_01.loc[(umap_df_01[condition] == c) & (umap_df_01[g] > 0), g].mean()) 
         for g in ta_genes for c in conditions], 
         columns=["Gene", "Condition", "Size", "Expression"]
     )
@@ -694,15 +683,10 @@ def update_bubbleplot(nclciks_dd, nclciks_ta, condition, dd_genes, ta_value):
 def update_umap(n_clicks_condition, n_clicks_gene, n_clicks_ta, relay_data,
                 marker_size_slider, colorscale_value, condition_value, 
                 genes_dd, ta_value):
- #   if not df_data:
- #       return px.scatter()
-    global umap_df
-    if umap_df is None:
-#        print("no df data for umap")
+    global umap_df_01
+    if umap_df_01 is None:
         return px.scatter()
-   # print(relay_data)
-  
- #   umap_df = pd.DataFrame(df_data)
+
     ta_genes = ta_value
     ta_genes = ta_genes.replace(" ","")
     ta_genes = ta_genes.replace("\n","")
@@ -718,7 +702,7 @@ def update_umap(n_clicks_condition, n_clicks_gene, n_clicks_ta, relay_data,
         ta_genes.remove(i)
 
     fig_condition = px.scatter(
-        umap_df, x="UMAP1", y="UMAP2",
+        umap_df_01, x="UMAP1", y="UMAP2",
         color=condition_value,  
         opacity=0.7,
         color_discrete_sequence=custom_colors,
@@ -729,10 +713,10 @@ def update_umap(n_clicks_condition, n_clicks_gene, n_clicks_ta, relay_data,
     
     
     # Columns to average
-    umap_df['avg_expr'] = umap_df[genes_dd].mean(axis=1)
+    umap_df_01['avg_expr'] = umap_df_01[genes_dd].mean(axis=1)
 
     fig_gene_1 = px.scatter(
-        umap_df, x="UMAP1", y="UMAP2",
+        umap_df_01, x="UMAP1", y="UMAP2",
         color='avg_expr',  # Color by gene expression
         color_continuous_scale=colorscale_value,  # Adjust color scheme
         opacity=0.7,
@@ -742,9 +726,9 @@ def update_umap(n_clicks_condition, n_clicks_gene, n_clicks_ta, relay_data,
     fig_gene_1.update_traces(marker_size=marker_size_slider, visible=True)
 
     # plot for text area genes
-    umap_df['avg_expr'] = umap_df[ta_genes].mean(axis=1)
+    umap_df_01['avg_expr'] = umap_df_01[ta_genes].mean(axis=1)
     fig_gene_2 = px.scatter(
-        umap_df, x="UMAP1", y="UMAP2",
+        umap_df_01, x="UMAP1", y="UMAP2",
         color='avg_expr',  # Color by gene expression
         color_continuous_scale=colorscale_value,  # Adjust color scheme
         opacity=0.7,
