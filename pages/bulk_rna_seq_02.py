@@ -129,14 +129,9 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                 html.Br(),
 
                 "Select cutoff for log2(fold change)",
-                dbc.RadioItems(
-                    options=[
-                        {"label": "> 0.5 ", "value": 0.5},
-                        {"label": "> 1.0", "value": 1.0},
-                        {"label": "> 2.0", "value": 2.0}],
-                    inline=True,
-                    value=1.0,
-                    id="radio-log2fc-02"
+                dcc.Slider(0, 6, 0.5,
+                    value=2,
+                    id="slider-log2fc-02"
                 ),
 
                 html.Br(),
@@ -406,7 +401,7 @@ def load_file(layout_id, flag_data):
     [   
         State("drop-down-condition-02","value"),
         State("radio-p-value-02","value"),
-        State("radio-log2fc-02","value")
+        State("slider-log2fc-02","value")
     ]
 )
 def update_volcano_plot(clicks, value_genes, value_drop_down, value_p, value_log2fc):
