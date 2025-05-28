@@ -1,0 +1,65 @@
+
+        
+[
+    {
+        "Strain": ["GRZ"],
+        "Tissue": ["embryo"],
+        "Sex": ["not determined"],
+        "Library": ["bulk RNA-seq"],
+        "Condition": ["without diapause", "diapause", "pre-diapause"],
+        "Theme": ["development"],
+        "title": ["Vertebrate diapause preserves organisms long term through Polycomb complex members"],
+        "href": ["bulk-rna-seq-00"],
+        "description": [
+            "RNA-seq datasets from embryos in pre-diapause, diapause (3 days, 6 days and 1 month), and without diapause stages. According to the authors, Polycomb complex members are up-regulated in diapause. Transcriptome analysis indicates dynamic regulation of metabolism and organ development."
+        ]
+    },
+
+    {
+        "Strain": ["GRZ"],
+        "Tissue": ["blood","kidney","liver","spleen"],
+        "Sex": ["male","female"],
+        "Library": ["scRNA-seq"],
+        "Condition": ["6 weeks"],
+        "Theme": ["aging"],
+        "title": ["Widespread sex dimorphism across single-cell transcriptomes of adult African turquoise killifish tissues"],
+        "href": ["sc-rna-seq-01"],
+        "description": [
+            "Multitissue, single-cell gene expression atlas of female and male blood, kidney, liver, and spleen. Authors have annotated 22 cell types. The authors report widespread sex-dimorphic gene expression, particularly in genes associated with lipid metabolism."
+        ]
+    },
+
+    {
+        "Strain": ["GRZ"],
+        "Tissue": ["brain","heart","muscle","spleen"],
+        "Sex": ["male","female"],
+        "Library": ["bulk RNA-seq"],
+        "Condition": ["6 weeks", "16 weeks"],
+        "Theme": ["aging"],
+        "title": ["Transcriptomes of aging brain, heart, muscle, and spleen from female and male African turquoise killifish"],
+        "href": ["bulk-rna-seq-02"],
+        "description": [
+            "RNA-seq datasets were generated from brain, heart, muscle, and spleen tissues of the African turquoise killifish (GRZ strain). Samples were collected from both young (6-week-old) and old (16-week-old) male and female fish. Each age and sex group included 4-5 biological replicates The authors observed pronounced age-related changes in gene expression across all tissues, with relatively modest differences between sexes."
+        ]
+    },
+
+    {
+        "Strain": ["GRZ"],
+        "Tissue": ["liver"],
+        "Sex": ["male","female"],
+        "Library": ["bulk RNA-seq"],
+        "Condition": ["5 weeks", "25 weeks", "dnd1 mutant"],
+        "Theme": ["aging"],
+        "title": ["The killifish germline regulates longevity and somatic repair in a sex-specific manner"],
+        "href": ["bulk-rna-seq-03"],
+        "description": [
+            "RNA-seq datasets were generated from livers of fish grouped by sex (male or female), genotype (WT or dnd1 Δ4/Δ4), and age (5 or 25 weeks). Each experimental group included 3-4 individual fish. Authors highlight sexually dimorphic phenotypes in response to germline manipulation."
+        ]
+    }
+]
+
+
+
+
+
+
