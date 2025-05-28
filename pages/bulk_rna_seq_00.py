@@ -23,6 +23,8 @@ with open('./assets/study_00/column_names.json', 'r') as f:
 
 gene_list_00 = shared.gene_list
 
+#------------------------------------------------------------------------------
+
 volcano_plot = dbc.Tab(label='Volcano plot', children=[   
     html.Div([
         dbc.Row([ 
@@ -95,16 +97,11 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                 ),
 
                 html.Br(),
-
+  
                 "Select cutoff for log2(fold change)",
-                dbc.RadioItems(
-                    options=[
-                        {"label": "> 0.5 ", "value": 0.5},
-                        {"label": "> 1.0", "value": 1.0},
-                        {"label": "> 2.0", "value": 2.0}],
-                    inline=True,
-                    value=1.0,
-                    id="radio-log2fc-00"
+                dcc.Slider(0, 6, 0.5,
+                    value=2,
+                    id="slider-log2fc-00"
                 ),
 
                 html.Br(),
@@ -328,6 +325,7 @@ layout = html.Div(id="layout-00", children=[
             html.Br(),
             html.Br()
         ])
+
 #------------------------------------------------------------------------------
 
 @callback(
@@ -395,6 +393,7 @@ def load_file(layout_id, flag_data):
     return flag_data
 
 #------------------------------------------------------------------------------
+
 @callback(
         Output("volcano-plot-00","figure"), 
         [Input("plot-button-volcanoplot-00", "n_clicks"),
@@ -402,7 +401,7 @@ def load_file(layout_id, flag_data):
     [
         State("drop-down-condition-00","value"),
         State("radio-p-value-00","value"),
-        State("radio-log2fc-00","value")
+        State("slider-log2fc-00","value")
     ]
 )
 def update_volcano_plot(clicks, value_genes, value_drop_down, value_p,  value_log2fc):
@@ -555,6 +554,7 @@ def custom_copy_list(n_clicks, value):
         str_to_return = str_to_return + i + ","
     str_to_return = str_to_return[:-1]
     return str_to_return
+
 #------------------------------------------------------------------------------
 
 @callback(
@@ -658,7 +658,9 @@ def custom_copy(n_clicks, value):
 )
 def custom_copy(n_clicks, value):
     return value
+
 #------------------------------------------------------------------------------
+
 @callback(
     Output("grid-gene-expression-00", "exportDataAsCsv"),
     Input("button-download-csv-00", "n_clicks"),
@@ -705,7 +707,9 @@ def update_grid(clicks, conditions, rowdata):
         return [{'field': f} for f in conditions], bulk_df_00.to_dict("records")
     else:
         return [],[]
+
 # --------------------------------------------------------------------------------------------------- 
+
 @callback(
     Output("bargraph-normalized-gene-expression-00", "figure"),
     Input("plot-button-boxplot-00", "n_clicks"),
@@ -798,4 +802,5 @@ def custom_copy_list(n_clicks, value):
         str_to_return = str_to_return + i + ","
     str_to_return = str_to_return[:-1]
     return str_to_return
+
 #------------------------------------------------------------------------------
