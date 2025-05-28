@@ -21,9 +21,7 @@ column_names_03 = []
 with open('./assets/study_03/column_names.json', 'r') as f:
     column_names_03 = json.load(f)
 
-gene_list_03 = []
 gene_list_03 = shared.gene_list
-
 
 #--------------------------------------------------------------------------------
 
@@ -126,14 +124,10 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                 html.Br(),
 
                 "Select cutoff for log2(fold change)",
-                dbc.RadioItems(
-                    options=[
-                        {"label": "> 0.5 ", "value": 0.5},
-                        {"label": "> 1.0", "value": 1.0},
-                        {"label": "> 2.0", "value": 2.0}],
-                    inline=True,
-                    value=1.0,
-                    id="radio-log2fc-03"
+
+                dcc.Slider(0, 6, 0.5,
+                    value=2,
+                    id="slider-log2fc-03"
                 ),
 
                 html.Br(),
@@ -401,7 +395,8 @@ def load_file(layout_id, flag_data):
     [
         State("drop-down-condition-03","value"),
         State("radio-p-value-03","value"),
-        State("radio-log2fc-03","value")
+    #    State("radio-log2fc-03","value")
+        State("slider-log2fc-03","value")
     ]
 )
 def update_volcano_plot(clicks, value_genes, value_drop_down, value_p, value_log2fc):
@@ -679,7 +674,7 @@ def update_item_dropdown(condition):
     first = condition.split("_vs_")[0]
     first_columns = [col for col in column_names_03 if col.startswith(first) and col.endswith(("_1","_2","_3","_4"))]  
 
-    second = condition.split("_vs_")[1].replace("_log2FC","")
+    second = condition.split("_vs_")[1]
     second_columns = [col for col in column_names_03 if col.startswith(second) and col.endswith(("_1","_2","_3","_4"))]
 
     all_columns = ['gene_id'] + first_columns + second_columns + [condition+"_log2FC"] + [condition+"_padj"]
@@ -779,8 +774,6 @@ def update_box_plot(clicks, conditions, genes, radio_value):
         figure.update_yaxes(type='log')
     return figure
 
-
-
 @callback(
     Output("gene-list-dd-copy-boxplot-03", "content"),
     Input("gene-list-dd-copy-boxplot-03", "n_clicks"),
@@ -792,3 +785,5 @@ def custom_copy_list(n_clicks, value):
         str_to_return = str_to_return + i + ","
     str_to_return = str_to_return[:-1]
     return str_to_return
+
+#--------------------------------------------------------------------------------
