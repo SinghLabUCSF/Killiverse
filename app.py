@@ -22,7 +22,9 @@ navbar = dbc.Nav(
             className="g-0",
         ),
         href="/"),
-        dbc.NavItem(dbc.NavLink("Datasets", href="/")),
+        # First argument provides tab title. Eg. "Datasets" for "/datasets"
+        dbc.NavItem(dbc.NavLink("About", href="/")),
+        dbc.NavItem(dbc.NavLink("Datasets", href="/datasets")),
         dbc.NavItem(dbc.NavLink("Contact", href="/contact")),
         dbc.NavItem(dbc.NavLink("Help", href="/help")),
     ],
