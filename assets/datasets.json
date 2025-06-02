@@ -55,7 +55,94 @@
         "description": [
             "RNA-seq datasets were generated from livers of fish grouped by sex (male or female), genotype (WT or dnd1 Δ4/Δ4), and age (5 or 25 weeks). Each experimental group included 3-4 individual fish. Authors highlight sexually dimorphic phenotypes in response to germline manipulation."
         ]
+    },
+
+    {
+        "Strain": ["GRZ"],
+        "Tissue": ["intestine"],
+        "Sex": ["male"],
+        "Library": ["bulk RNA-seq"],
+        "Condition": ["6 weeks", "16 weeks", "Old microbiota transfer (Omt)", "Young microbiota transfer (Ymt)"],
+        "Theme": ["aging"],
+        "title": ["Regulation of life span by the gut microbiota in the short-lived African turquoise killifish"],
+        "href": ["bulk-rna-seq-04"],
+        "description": [
+            "RNA-seq datasets were generated from intestines of four young (6-weeks-old), four old (16-weeks-old), four old fish receiving 6-week-old donor fish gut content (Ymt) and four old fish receiving 9.5-week-old fish gut content (Omt). Old fish received gut content during their middle age (9.5 weeks). Authors note enhanced transcritional signature of defense response to bactreria in old fish who received gut content from young fish (Ymt). "
+        ]
+    },
+
+    {
+        "Strain": ["GRZ"],
+        "Tissue": ["brain", "liver"],
+        "Sex": ["male","female"],
+        "Library": ["bulk RNA-seq"],
+        "Condition": ["dietary restriction", "ad libitum", "9 weeks"],
+        "Theme": ["aging"],
+        "title": ["An automated feeding system for the African killifish reveals effects of dietary restriction on lifespan and allows scalable assessment of associative learning"],
+        "href": ["bulk-rna-seq-05"],
+        "description": [
+            "RNA-seq datasets were generated from brains and livers when the fish were 9 weeks of age and had been subjected to the assigned diet regimes for 5 weeks. Acoording to the authors, dietary restriction impacts transcriptomes of killifish livers in sex-specific manner. "
+        ]
+    },
+
+    {
+        "Strain": ["GRZ"],
+        "Tissue": ["visceral adipose tissue"],
+        "Sex": ["male"],
+        "Library": ["bulk RNA-seq"],
+        "Condition": ["7 weeks", "18 weeks"],
+        "Theme": ["aging"],
+        "title": ["Refeeding-associated AMPKγ1 complex activity is a hallmark of health and longevity"],
+        "href": ["bulk-rna-seq-06"],
+        "description": [
+            "RNA-seq datasets were generated from the visceral adipose tissue of young (7 weeks) and old (18 weeks) well-fed and fasted male fish. Additional RNA-seq datasets were obtained from young and old male fish carrying the UBI:γ1(R70Q) mutation, which leads to chronic activation of AMPKγ1. The authors report that the transcriptomic profiles in old males with the UBI:γ1(R70Q) mutation suggest maintained tissue homeostasis."
+        ]
+    },
+
+
+    {
+        "Strain": ["GRZ"],
+        "Tissue": ["liver", "muscle"],
+        "Sex": ["male","female"],
+        "Library": ["bulk RNA-seq"],
+        "Condition": ["6.5 weeks", "15 weeks", "fasted", "fully fed", "APRT mutant"],
+        "Theme": ["aging"],
+        "title": ["Genetic perturbation of AMP biosynthesis extends lifespan and restores metabolic health in a naturally short-lived vertebrate"],
+        "href": ["bulk-rna-seq-07"],
+        "description": [
+            "RNA-seq datasets were generated from liver and muscle tissues of wild-type and APRT-mutant fish, spanning both young (6.5 weeks) and old (15 weeks), male and female, fasted and fully fed individuals. Authors note rejuvnated metabolism in old mutants as a result of AMPK activation."
+        ]
+    },
+
+    {
+        "Strain": ["MZM-04/10"],
+        "Tissue": ["brain"],
+        "Sex": ["male"],
+        "Library": ["bulk RNA-seq"],
+        "Condition": ["5 weeks","12 weeks", "20 weeks", "27 weeks", "39 weeks"],
+        "Theme": ["aging"],
+        "title": ["RNA-seq of the aging brain in the short-lived fish N. furzeri - conserved pathways and novel genes associated with neurogenesis"],
+        "href": ["bulk-rna-seq-08"],
+        "description": [
+            "RNA-seq datasets from male animals in 5 age-groups (5, 12, 20, 27, and 39 weeks). These ages correspond to sexual maturity, young adult, adult, median lifespan, and old (30% survivorship) in MZM-04/10 strain."
+        ]
+    },
+
+    {
+        "Strain": ["GRZ"],
+        "Tissue": ["embryo"],
+        "Sex": ["not determined"],
+        "Library": ["bulk RNA-seq"],
+        "Condition": ["pre-diapause", "diapause", "without diapause"],
+        "Theme": ["aging"],
+        "title": ["Evolution of diapause in the African turquoise killifish by remodeling the ancient gene regulatory landscape"],
+        "href": ["bulk-rna-seq-09"],
+        "description": [
+            "RNA-seq datasets were generated from embryos in various stages of development - pre-diapause, 6-day diapause, 1 month diapause, and 1 day old developing (without diapause). Authors note upregulated expression of ancient paralogs during diapause."
+        ]
     }
+     
+
 ]
 
 
