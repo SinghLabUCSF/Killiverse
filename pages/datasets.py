@@ -1,5 +1,5 @@
 import dash
-from dash import html, dcc, callback, Output, Input, State
+from dash import html, dcc, callback, Output, Input, State, ctx
 import dash_bootstrap_components as dbc
 import json
 
@@ -80,7 +80,7 @@ row_00 = dbc.Row(
 # Drop downs for tissue, strain, condition, sex, ibrary preparation protocol, theme
 
 dropdown_filters = html.Div([
-    "Strain",
+    html.Span([html.I("N. furzeri "), "strain"]),
     dcc.Dropdown([], [], placeholder='Select strains', multi=True, id='strain-dropdown'),
     html.Br(),
     "Tissue",
@@ -98,7 +98,9 @@ dropdown_filters = html.Div([
     "Theme",
     dcc.Dropdown([], [], placeholder='Select conditions', multi=True, id='theme-dropdown'),
     html.Br(),
-    dbc.Button("Search", id="filter-button", className="me-2", n_clicks=0),
+    dbc.Row([dbc.Col(dbc.Button("Search", id="filter-button", className="me-2", n_clicks=0),width="auto"), 
+             dbc.Col(dbc.Button("Clear", id="clear-button", className="me-2", n_clicks=0), width="auto")]),
+    
     html.Div(id='dd-filters')
 ])
 
@@ -227,8 +229,19 @@ def filter(datasets_dict, criteria_dict):
 #--------------------------------show datasets on button click-----------------------
 
 @callback(
-    Output("list-of-cards","children"),
-    Input("filter-button","n_clicks"),
+    [
+        Output("list-of-cards","children"),
+        Output("strain-dropdown","value"),
+        Output("tissue-dropdown","value"),
+        Output("sex-dropdown","value"),
+        Output("library-dropdown","value"),
+        Output("condition-dropdown","value"),
+        Output("theme-dropdown","value")
+    ],
+    [   
+        Input("filter-button","n_clicks"),
+        Input("clear-button","n_clicks")
+    ],
     [
         State("list-of-cards","children"),
         State("strain-dropdown","value"),
@@ -239,31 +252,36 @@ def filter(datasets_dict, criteria_dict):
         State("theme-dropdown","value"),
     ]
 )
-def filter_datasets(clicks, cards, strain, tissue, sex, library, condition, theme):
+def filter_datasets(filter_clicks, clear_clicks, cards, strain, tissue, sex, library, condition, theme):
     global datasets
 
     if datasets is None:
-         return cards
-         
-    elif datasets is not None:
+         return cards, [], [], [], [], [], []
+    
+    if datasets is not None:
         
         all_datasets_cards = [html.Br()]
+
         for i in datasets:
             all_datasets_cards.append(render_dict_to_card(i))
 
-        if clicks == 0:
-            return all_datasets_cards
-        elif clicks > 0:
+        if ctx.triggered_id == "clear-button":
+            return all_datasets_cards, [], [], [], [], [], []
+
+        if filter_clicks == 0:
+            return all_datasets_cards, [], [], [], [], [], []
+       # elif filter_clicks > 0:
+        elif filter_clicks > 0:
             criteria= {"Strain":strain, "Tissue":tissue, "Sex":sex, "Library":library, "Condition":condition, "Theme":theme}
             # if no criteria selected from drop down menus
             all_empty = all(value == [] for value in criteria.values())
             if(all_empty): 
-                return all_datasets_cards
+                return all_datasets_cards, strain, tissue, sex, library, condition, theme
             else:
                 tmp_cards = [html.Br()]
                 datasets_to_render = filter(datasets, criteria)
                 for i in datasets_to_render:
                     tmp_cards.append(render_dict_to_card(i))
-                return tmp_cards
+                return tmp_cards, strain, tissue, sex, library, condition, theme
     
 #------------------------------------------------------------------------------------         
