@@ -13,15 +13,15 @@ Compress(server)  # Enable Gzip compression
 
 navbar = dbc.Nav(
     [
-        html.A(
-        dbc.Row(
-            [
-                dbc.Col(html.Img(src="assets/other/killifish_stowers.png", height="40px")),
-            ],
-            align="center",
-            className="g-0",
-        ),
-        href="/"),
+      #  html.A(
+      #  dbc.Row(
+      #      [
+      #          dbc.Col(html.Img(src="assets/other/verse5.svg", height="40px")),
+      #      ],
+      #      align="center",
+      #      className="g-0",
+      #  ),
+      #  href="/"),
         # First argument provides tab title. Eg. "Datasets" for "/datasets"
         dbc.NavItem(dbc.NavLink("About", href="/")),
         dbc.NavItem(dbc.NavLink("Datasets", href="/datasets")),
@@ -36,6 +36,7 @@ footer = html.Footer(
             "© Param Singh Lab @ University of California, San Francisco",
             className="bg-secondary text-white text-center py-3",
             style={
+         #       "backgroundColor": "#ed1c24",
                 'position': 'fixed',
                 'left': '0',
                 'bottom': '0',
@@ -44,8 +45,6 @@ footer = html.Footer(
                 'zIndex': '1000',  # Ensure it stays on top
             }
         )
-
-
 
 app.layout = html.Div([ 
     html.Div([navbar]),
@@ -56,7 +55,8 @@ app.layout = html.Div([
         children=[  
             html.Div(id="page-content", children=dash.page_container, style={'padding-left': '1.5em', 'padding-right': '1.5em'})
         ]
-    )
+    ),
+  #  html.Div([footer])
 ])
 
 if __name__ == '__main__':
