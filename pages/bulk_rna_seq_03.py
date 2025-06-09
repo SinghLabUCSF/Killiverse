@@ -223,7 +223,7 @@ table = dbc.Tab(label='Table', children=[
                     style={'height': '75vh'}
                 ),
                 html.Button("Download CSV", id="button-download-csv-03", n_clicks=0),
-            ], width=9),
+            ], width=8),
             dbc.Col([
                 html.Br(),
                 html.Br(),
