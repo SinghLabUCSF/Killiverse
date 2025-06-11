@@ -141,6 +141,7 @@ layout = html.Div(
                 dcc.Store(id="store-flag-datasets", data=[{"completed": False}]), 
                 dbc.Row([
                     accordion,
+                    #accordion,
                     list_of_cards
                 ])
             ]
