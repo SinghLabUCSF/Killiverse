@@ -33,16 +33,16 @@ summary = dbc.Tab(label='Summary', children=[
     html.Div([
         html.Br(),
         dcc.Markdown('''
-                Late-life-initiated dietary interventions show limited efficacy in extending longevity or mitigating frailty, 
-                yet the underlying causes remain unclear. Here we studied the age-related fasting response of the short-lived 
-                killifish _Nothobranchius_ _furzeri_. Transcriptomic analysis uncovered the existence of a fasting-like transcriptional 
-                program in the adipose tissue of old fish that overrides the feeding response, setting the tissue in persistent 
-                metabolic quiescence. The fasting–refeeding cycle triggers an inverse oscillatory expression of genes encoding 
-                the AMP-activated protein kinase (AMPK) regulatory subunits _Prkag1_ (γ1) and _Prkag2_ (γ2) in young individuals. 
-                Aging blunts such regulation, resulting in reduced _Prkag1_ expression. Transgenic fish with sustained AMPKγ1 
-                countered the fasting-like transcriptional program, exhibiting a more youthful feeding and fasting response 
-                in older age, improved metabolic health and longevity. Accordingly, Prkag1 expression declines with age in human 
-                tissues and is associated with multimorbidity and multidimensional frailty risk. Thus, selective activation of 
+                Late-life-initiated dietary interventions show limited efficacy in extending longevity or mitigating frailty,
+                yet the underlying causes remain unclear. Here we studied the age-related fasting response of the short-lived
+                killifish _Nothobranchius_ _furzeri_. Transcriptomic analysis uncovered the existence of a fasting-like transcriptional
+                program in the adipose tissue of old fish that overrides the feeding response, setting the tissue in persistent
+                metabolic quiescence. The fasting-refeeding cycle triggers an inverse oscillatory expression of genes encoding
+                the AMP-activated protein kinase (AMPK) regulatory subunits _Prkag1_ (γ1) and _Prkag2_ (γ2) in young individuals.
+                Aging blunts such regulation, resulting in reduced _Prkag1_ expression. Transgenic fish with sustained AMPKγ1
+                countered the fasting-like transcriptional program, exhibiting a more youthful feeding and fasting response
+                in older age, improved metabolic health and longevity. Accordingly, Prkag1 expression declines with age in human
+                tissues and is associated with multimorbidity and multidimensional frailty risk. Thus, selective activation of
                 AMPKγ1 prevents metabolic quiescence and preserves healthy aging in vertebrates, offering potential avenues for intervention.
             '''),
         html.A("DOI: 10.1038/s43587-023-00521-y", 
@@ -63,6 +63,8 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                     id="volcano-plot-06",
                     config={
                         'displaylogo': False,
+                        'scrollZoom': True,
+                        'displayModeBar': True,
                         'toImageButtonOptions': {'format': 'svg'}  
                     },
                     style={
@@ -117,6 +119,7 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                 "Select adjusted p-value",
                 dbc.RadioItems(
                     options=[
+                        {"label": "p < 0.1", "value": 0.1},
                         {"label": "p < 0.05", "value": 0.05},
                         {"label": "p < 0.01", "value": 0.01},
                         {"label": "p < 0.001", "value": 0.001}],
@@ -151,6 +154,8 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                         dcc.Graph(id="heatmap-normalized-gene-expression-06",
                             config={
                                 'displaylogo': False,
+                                'scrollZoom': True,
+                                'displayModeBar': True,
                                 'toImageButtonOptions': {'format': 'svg'}  
                             },
                             style={ 
@@ -265,6 +270,8 @@ box_plot = dbc.Tab(label='Box plot', children=[
                 dcc.Graph(id="bargraph-normalized-gene-expression-06",
                     config={
                         'displaylogo': False,
+                        'scrollZoom': True,
+                        'displayModeBar': True,
                         'toImageButtonOptions': {'format': 'svg'}  
                     },
                     style={

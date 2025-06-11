@@ -33,6 +33,8 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                     id="volcano-plot-00",
                     config={
                         'displaylogo': False,
+                        'scrollZoom': True,
+                        'displayModeBar': True,
                         'toImageButtonOptions': {'format': 'svg'}  
                     },
                     style={
@@ -88,6 +90,7 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                 "Select adjusted p-value",
                 dbc.RadioItems(
                     options=[
+                        {"label": "p < 0.1", "value": 0.1},
                         {"label": "p < 0.05", "value": 0.05},
                         {"label": "p < 0.01", "value": 0.01},
                         {"label": "p < 0.001", "value": 0.001}],
@@ -121,6 +124,8 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                         dcc.Graph(id="heatmap-normalized-gene-expression-00",
                             config={
                                 'displaylogo': False,
+                                'scrollZoom': True,
+                                'displayModeBar': True,
                                 'toImageButtonOptions': {'format': 'svg'}  
                             },
                             style={ 
@@ -184,6 +189,8 @@ box_plot = dbc.Tab(label='Box plot', children=[
                 dcc.Graph(id="bargraph-normalized-gene-expression-00",
                     config={
                         'displaylogo': False,
+                        'scrollZoom': True,
+                        'displayModeBar': True,
                         'toImageButtonOptions': {'format': 'svg'}  
                     },
                     style={
@@ -286,10 +293,10 @@ table = dbc.Tab(label='Table', children=[
 summary = dbc.Tab(label='Summary', children=[
     html.Div([
         html.Br(),
-        html.H6("""
-             Diapause is a state of suspended development that helps organisms survive extreme environments.
-            How diapause protects living organisms is largely unknown. Using the African turquoise killifish  
-            (Nothobranchius furzeri), we show that diapause preserves complex organisms for extremely long
+        dcc.Markdown('''
+            Diapause is a state of suspended development that helps organisms survive extreme environments.
+            How diapause protects living organisms is largely unknown. Using the African turquoise killifish
+            (_Nothobranchius furzeri_), we show that diapause preserves complex organisms for extremely long
             periods of time without trade-offs for subsequent adult growth, fertility, and life span. Transcriptome
             analyses indicate that diapause is an active state, with dynamic regulation of metabolism and
             organ development genes. The most up-regulated genes in diapause include Polycomb complex members.
@@ -298,8 +305,7 @@ summary = dbc.Tab(label='Summary', children=[
             CBX7 is functionally required for muscle preservation and diapause maintenance.
             Thus, vertebrate diapause is a state of suspended life that is actively maintained by specific chromatin
             regulators, and this has implications for long-term organism preservation.
-            """),
-        html.Br(),
+            '''),
         html.A("DOI: 10.1126/science.aaw2601", 
                href="https://www.science.org/doi/10.1126/science.aaw2601", 
                target="_blank"),

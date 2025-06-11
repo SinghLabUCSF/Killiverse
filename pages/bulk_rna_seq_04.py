@@ -37,8 +37,8 @@ summary = dbc.Tab(label='Summary', children=[
                 modulating vertebrate life span. Recolonizing the gut of middle-age individuals with bacteria from
                 young donors resulted in life span extension and delayed behavioral decline. This intervention
                 prevented the decrease in microbial diversity associated with host aging and maintained a younglike
-                gut bacterial community, characterized by overrepresentation of the key genera _Exiguobacterium_, _Planococcus_, 
-                _Propionigenium_ and _Psychrobacter_. Our findings demonstrate that the natural microbial gut community of young individuals can 
+                gut bacterial community, characterized by overrepresentation of the key genera _Exiguobacterium_, _Planococcus_,
+                _Propionigenium_ and _Psychrobacter_. Our findings demonstrate that the natural microbial gut community of young individuals can
                 causally induce long-lasting beneficial systemic effects that lead to life span extension in a vertebrate model.
             '''),
         html.A("DOI: 10.7554/eLife.27014.001", 
@@ -59,6 +59,8 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                     id="volcano-plot-04",
                     config={
                         'displaylogo': False,
+                        'scrollZoom': True,
+                        'displayModeBar': True,
                         'toImageButtonOptions': {'format': 'svg'}  
                     },
                     style={
@@ -114,6 +116,7 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                 "Select adjusted p-value",
                 dbc.RadioItems(
                     options=[
+                        {"label": "p < 0.1", "value": 0.1},
                         {"label": "p < 0.05", "value": 0.05},
                         {"label": "p < 0.01", "value": 0.01},
                         {"label": "p < 0.001", "value": 0.001}],
@@ -148,6 +151,8 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                         dcc.Graph(id="heatmap-normalized-gene-expression-04",
                             config={
                                 'displaylogo': False,
+                                'scrollZoom': True,
+                                'displayModeBar': True,
                                 'toImageButtonOptions': {'format': 'svg'}  
                             },
                             style={ 
@@ -261,6 +266,8 @@ box_plot = dbc.Tab(label='Box plot', children=[
                 dcc.Graph(id="bargraph-normalized-gene-expression-04",
                     config={
                         'displaylogo': False,
+                        'scrollZoom': True,
+                        'displayModeBar': True,
                         'toImageButtonOptions': {'format': 'svg'}  
                     },
                     style={

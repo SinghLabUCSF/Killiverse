@@ -28,19 +28,18 @@ gene_list_03 = shared.gene_list
 summary = dbc.Tab(label='Summary', children=[
     html.Div([
         html.Br(),
-        html.H6("""
+        dcc.Markdown('''
                 Classical evolutionary theories propose tradeoffs among reproduction, damage repair and lifespan. However, the specific role of the
-                germline in shaping vertebrate aging remains largely unknown. In this study, we used the turquoise killifish (Nothobranchius furzeri) 
+                germline in shaping vertebrate aging remains largely unknown. In this study, we used the turquoise killifish (_Nothobranchius furzeri_) 
                  to genetically arrest germline development at discrete stages and examine how different modes of infertility impact life history. We 
                  first constructed a comprehensive single-cell gonadal atlas, providing cell-type-specific markers for downstream phenotypic analysis. 
                  We show here that germline depletion—but not arresting germline differentiation—enhances damage repair in female killifish. Conversely, 
                  germline-depleted males instead showed an extension in lifespan and rejuvenated metabolic functions. Through further transcriptomic 
                  nalysis, we highlight enrichment of pro-longevity pathways and genes in germline-depleted male killifish and demonstrate functional 
-                 conservation of how these factors may regulate longevity in germline-depleted Caenorhabditis elegans. Our results, therefore, 
+                 conservation of how these factors may regulate longevity in germline-depleted _Caenorhabditis elegans_. Our results, therefore, 
                  demonstrate that different germline manipulation paradigms can yield pronounced sexually dimorphic phenotypes, implying alternative 
                  responses to classical evolutionary tradeoffs.
-            """),
-        html.Br(),
+            '''),
         html.A("DOI: 10.1038/s43587-024-00632-0", 
                href="https://doi.org/10.1038/s43587-024-00632-0", 
                target="_blank"),
@@ -59,6 +58,8 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                     id="volcano-plot-03",
                     config={
                         'displaylogo': False,
+                        'scrollZoom': True,
+                        'displayModeBar': True,
                         'toImageButtonOptions': {'format': 'svg'}  
                     },
                     style={
@@ -113,6 +114,7 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                 "Select adjusted p-value",
                 dbc.RadioItems(
                     options=[
+                        {"label": "p < 0.1", "value": 0.1},
                         {"label": "p < 0.05", "value": 0.05},
                         {"label": "p < 0.01", "value": 0.01},
                         {"label": "p < 0.001", "value": 0.001}],
@@ -147,6 +149,8 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                         dcc.Graph(id="heatmap-normalized-gene-expression-03",
                             config={
                                 'displaylogo': False,
+                                'scrollZoom': True,
+                                'displayModeBar': True,
                                 'toImageButtonOptions': {'format': 'svg'}  
                             },
                             style={ 
@@ -259,6 +263,8 @@ box_plot = dbc.Tab(label='Box plot', children=[
                 dcc.Graph(id="bargraph-normalized-gene-expression-03",
                     config={
                         'displaylogo': False,
+                        'scrollZoom': True,
+                        'displayModeBar': True,
                         'toImageButtonOptions': {'format': 'svg'}  
                     },
                     style={

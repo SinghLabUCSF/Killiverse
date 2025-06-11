@@ -29,18 +29,18 @@ gene_list_02 = shared.gene_list
 summary = dbc.Tab(label='Summary', children=[
     html.Div([
         html.Br(),
-        html.H6("""
-             The African turquoise killifish is an emerging vertebrate model organism with great potential for aging research due to its 
-                naturally short lifespan. Thus far, turquoise killifish aging ‘omic’ studies have examined a single organ, single sex and/or 
-                evaluated samples from non-reference strains. Here, we describe a resource dataset of ribosomal RNA-depleted RNA-seq libraries 
-                generated from the brain, heart, muscle, and spleen from both sexes, as well as young and old animals, in the reference GRZ 
-                turquoise killifish strain. We provide basic quality control steps and demonstrate the utility of our dataset by performing 
-                differential gene expression and gene ontology analyses by age and sex. Importantly, we show that age has a greater impact than 
-                sex on transcriptional landscapes across probed tissues. Finally, we confirm transcription of transposable elements (TEs), which 
-                are highly abundant and increase in expression with age in brain tissue. This dataset will be a useful resource for exploring 
+        dcc.Markdown('''
+                The African turquoise killifish is an emerging vertebrate model organism with great potential for aging research due to its
+                naturally short lifespan. Thus far, turquoise killifish aging 'omic' studies have examined a single organ, single sex and/or
+                evaluated samples from non-reference strains. Here, we describe a resource dataset of ribosomal RNA-depleted RNA-seq libraries
+                generated from the brain, heart, muscle, and spleen from both sexes, as well as young and old animals, in the reference GRZ
+                turquoise killifish strain. We provide basic quality control steps and demonstrate the utility of our dataset by performing
+                differential gene expression and gene ontology analyses by age and sex. Importantly, we show that age has a greater impact than
+                sex on transcriptional landscapes across probed tissues. Finally, we confirm transcription of transposable elements (TEs), which
+                are highly abundant and increase in expression with age in brain tissue. This dataset will be a useful resource for exploring
                 gene and TE expression as a function of both age and sex in a powerful naturally short-lived vertebrate model.
-            """),
-        html.Br(),
+            '''),
+
         html.A("DOI: 10.1038/s41597-023-02609-x", 
                href="https://doi.org/10.1038/s41597-023-02609-x", 
                target="_blank"),
@@ -63,6 +63,8 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                     id="volcano-plot-02",
                     config={
                         'displaylogo': False,
+                        'scrollZoom': True,
+                        'displayModeBar': True,
                         'toImageButtonOptions': {'format': 'svg'}  
                     },
                     style={
@@ -118,6 +120,7 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                 "Select adjusted p-value",
                 dbc.RadioItems(
                     options=[
+                        {"label": "p < 0.1", "value": 0.1},
                         {"label": "p < 0.05", "value": 0.05},
                         {"label": "p < 0.01", "value": 0.01},
                         {"label": "p < 0.001", "value": 0.001}],
@@ -151,6 +154,8 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                         dcc.Graph(id="heatmap-normalized-gene-expression-02",
                             config={
                                 'displaylogo': False,
+                                'scrollZoom': True,
+                                'displayModeBar': True,
                                 'toImageButtonOptions': {'format': 'svg'}  
                             },
                             style={ 
@@ -264,6 +269,8 @@ box_plot = dbc.Tab(label='Box plot', children=[
                 dcc.Graph(id="bargraph-normalized-gene-expression-02",
                     config={
                         'displaylogo': False,
+                        'scrollZoom': True,
+                        'displayModeBar': True,
                         'toImageButtonOptions': {'format': 'svg'}  
                     },
                     style={

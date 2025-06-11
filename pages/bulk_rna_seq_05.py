@@ -32,20 +32,20 @@ summary = dbc.Tab(label='Summary', children=[
     html.Div([
         html.Br(),
         dcc.Markdown('''
-                The African turquoise killifish is an exciting new vertebrate model for aging studies. 
-                A significant challenge for any model organism is the control over its diet in space and 
-                time. To address this challenge, we created an automated and networked fish feeding system. 
-                Our automated feeder is designed to be open-source, easily transferable, and built from widely 
-                available components. Compared to manual feeding, our automated system is highly precise and 
-                flexible. As a proof of concept for the feeding flexibility of these automated feeders, we 
-                define a favorable regimen for growth and fertility for the African killifish and a dietary 
-                restriction regimen where both feeding time and quantity are reduced. We show that this dietary 
-                restriction regimen extends lifespan in males (but not in females) and impacts the transcriptomes 
-                of killifish livers in a sex-specific manner. Moreover, combining our automated feeding system 
-                with a video camera, we establish a quantitative associative learning assay to provide an integrative 
-                measure of cognitive performance for the killifish. The ability to precisely control food delivery 
-                in the killifish opens new areas to assess lifespan and cognitive behavior dynamics and to screen for 
-                dietary interventions and drugs in a scalable manner previously impossible with traditional vertebrate 
+                The African turquoise killifish is an exciting new vertebrate model for aging studies.
+                A significant challenge for any model organism is the control over its diet in space and
+                time. To address this challenge, we created an automated and networked fish feeding system.
+                Our automated feeder is designed to be open-source, easily transferable, and built from widely
+                available components. Compared to manual feeding, our automated system is highly precise and
+                flexible. As a proof of concept for the feeding flexibility of these automated feeders, we
+                define a favorable regimen for growth and fertility for the African killifish and a dietary
+                restriction regimen where both feeding time and quantity are reduced. We show that this dietary
+                restriction regimen extends lifespan in males (but not in females) and impacts the transcriptomes
+                of killifish livers in a sex-specific manner. Moreover, combining our automated feeding system
+                with a video camera, we establish a quantitative associative learning assay to provide an integrative
+                measure of cognitive performance for the killifish. The ability to precisely control food delivery
+                in the killifish opens new areas to assess lifespan and cognitive behavior dynamics and to screen for
+                dietary interventions and drugs in a scalable manner previously impossible with traditional vertebrate
                 model organisms.
             '''),
         html.A("DOI: https://doi.org/10.7554/eLife.69008", 
@@ -66,6 +66,8 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                     id="volcano-plot-05",
                     config={
                         'displaylogo': False,
+                        'scrollZoom': True,
+                        'displayModeBar': True,
                         'toImageButtonOptions': {'format': 'svg'}  
                     },
                     style={
@@ -120,6 +122,7 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                 "Select adjusted p-value",
                 dbc.RadioItems(
                     options=[
+                        {"label": "p < 0.1", "value": 0.1},
                         {"label": "p < 0.05", "value": 0.05},
                         {"label": "p < 0.01", "value": 0.01},
                         {"label": "p < 0.001", "value": 0.001}],
@@ -154,6 +157,8 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                         dcc.Graph(id="heatmap-normalized-gene-expression-05",
                             config={
                                 'displaylogo': False,
+                                'scrollZoom': True,
+                                'displayModeBar': True,
                                 'toImageButtonOptions': {'format': 'svg'}  
                             },
                             style={ 
@@ -268,6 +273,8 @@ box_plot = dbc.Tab(label='Box plot', children=[
                 dcc.Graph(id="bargraph-normalized-gene-expression-05",
                     config={
                         'displaylogo': False,
+                        'scrollZoom': True,
+                        'displayModeBar': True,
                         'toImageButtonOptions': {'format': 'svg'}  
                     },
                     style={
