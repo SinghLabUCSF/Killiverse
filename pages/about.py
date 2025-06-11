@@ -38,8 +38,8 @@ carousel_visualizations = dbc.Carousel(
                 ],
         controls=True,
         indicators=True,
-        interval=2000,
-        ride="carousel",
+        interval=4000,
+        #ride="carousel",
         style={"height": "35vh" },
         variant="dark"
 )
@@ -48,20 +48,20 @@ carousel_furzeri = dbc.Carousel(
     items=[     
                     {
                         "key": "1", 
-                        "src": "./assets/about/furzeri_1.webp", 
+                        "src": "./assets/about/young_male.png", 
                         "img_style": {"height": "40vh", "width": "100%", "objectFit": "contain"},
                         # "caption": "Male and female of turquoise killifish [Sci Rep 8, 4774 (2018)]",
                         # https://www.nature.com/articles/s41598-018-22878-6
                     },
                     {   "key": "2", 
-                        "src": "./assets/about/young-and-old-killifish-Itamar-Harel.jpg", 
+                        "src": "./assets/about/young_female.png", 
                         "img_style": {"height": "40vh", "width": "100%", "objectFit": "contain"},
                         # "caption": "Young and old male turquoise killifish",
                         # https://davidson.weizmann.ac.il/en/online/sciencenews/genetic-shortcut-longevity 
                     },
 
                     {   "key": "3", 
-                        "src": "./assets/about/ponds.png", 
+                        "src": "./assets/about/old_male.png", 
                         "img_style": {"height": "40vh", "width": "100%", "objectFit": "contain"},
                         #"caption": "ephemeral pond",
                         # https://elifesciences.org/articles/41548 
@@ -69,17 +69,23 @@ carousel_furzeri = dbc.Carousel(
                     },
 
                     {   "key": "3", 
-                        "src": "./assets/about/pps_diapause.png", 
+                        "src": "./assets/about/old_female.png", 
+                        "img_style": {"height": "40vh", "width": "100%", "objectFit": "contain"},
+                        
+                    },
+                    
+                    {   "key": "4", 
+                        "src": "./assets/about/diapause.png", 
                         "img_style": {"height": "40vh", "width": "100%", "objectFit": "contain"},
                         
                     }
                 ],
         controls=True,
         indicators=True,
-        interval=2000,
-        ride="carousel",
+        interval=4000,
+        #ride="carousel",
         style={"height": "40vh" },
-        variant="light"
+        variant="dark"
 )
 
 carousel_killifsh = dbc.Carousel(
@@ -100,9 +106,10 @@ carousel_killifsh = dbc.Carousel(
                 ],
         controls=True,
         indicators=True,
-        interval=2000,
-        ride="carousel",
-        style={"height": "30vh" },
+        interval=4000,
+        #ride="carousel",
+        style={"height": "35vh" },
+        variant="dark"
 )
 
 about = html.Div([
