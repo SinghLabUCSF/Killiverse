@@ -134,7 +134,7 @@
         "Sex": ["not determined"],
         "Library": ["bulk RNA-seq"],
         "Condition": ["pre-diapause", "diapause", "without diapause"],
-        "Theme": ["aging"],
+        "Theme": ["development"],
         "title": ["Evolution of diapause in the African turquoise killifish by remodeling the ancient gene regulatory landscape"],
         "href": ["bulk-rna-seq-09"],
         "description": [
