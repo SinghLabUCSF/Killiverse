@@ -762,7 +762,7 @@ def update_box_plot(clicks, conditions, genes, radio_value):
     # Sort using the mapping
     df_tmp = df_tmp.sort_values(by='condition', key=lambda x: x.map(order_map))
 
-    figure = px.box(df_tmp,color='condition')
+    figure = px.box(df_tmp,color='condition', labels=dict(variable="genes", value="counts"))
     figure.update_traces(boxpoints='all', 
                          jitter=0.3, 
                          pointpos=0.0,

@@ -100,7 +100,7 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                 "Select genes",
                 dcc.Dropdown(
                     gene_list_03,
-                    ["rmi2","pck1","igf1"],
+                    ["mcm3","mcm6","mcm5"],
                     multi=True, 
                     placeholder="Select genes",
                     id="drop-down-genes-volcano-03",
@@ -164,7 +164,7 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                         "Select conditions",
                         dcc.Dropdown(
                             [col for col in column_names_03 if col.endswith(("_1","_2","_3","_4"))],
-                            ["25w_dnd_mutant_female_1","25w_dnd_mutant_female_2","25w_dnd_mutant_female_3"],
+                            ["5w_WT_male_1", "5w_WT_male_2", "5w_WT_male_3", "25w_WT_male_1", "25w_WT_male_2", "25w_WT_male_3", "25w_WT_male_4"],
                             id="drop-down-conditions-03",
                             multi=True,  
                             placeholder="Select conditions"),
@@ -172,7 +172,7 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                         "Select genes",
                         dcc.Dropdown(
                             gene_list_03,
-                            ["fxr2", "fyb", "fyn", "fyttd1", "fzd10"],
+                            ["mcm3","mcm6","mcm5"],
                             id="drop-down-genes-03",
                             multi=True,
                             placeholder="Select genes"),
@@ -285,7 +285,7 @@ box_plot = dbc.Tab(label='Box plot', children=[
                 "Select genes",
                 dcc.Dropdown(
                     gene_list_03,
-                    ["steap4"],
+                    ["mcm3","mcm6","mcm5"],
                     multi=True,
                     id="drop-down-genes-for-bargraph-03",
                 ),
@@ -745,7 +745,7 @@ def update_box_plot(clicks, conditions, genes, radio_value):
     # Sort using the mapping
     df_tmp = df_tmp.sort_values(by='condition', key=lambda x: x.map(order_map))
 
-    figure = px.box(df_tmp,color='condition')
+    figure = px.box(df_tmp,color='condition', labels=dict(variable="genes", value="counts"))
     figure.update_traces(boxpoints='all', 
                          jitter=0.3, 
                          pointpos=0.0,

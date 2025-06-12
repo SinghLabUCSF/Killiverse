@@ -96,7 +96,7 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                 dcc.Dropdown(
                     [col.replace('_log2FC', '') for col in column_names_06 if col.endswith('_log2FC')],
                     # modify
-                    'old_fed_WT_vs_old_fasted_WT',
+                    'young_fed_WT_vs_old_fed_WT',
                     placeholder="Select an option...",
                     clearable=False, 
                     id="drop-down-condition-06"
@@ -105,7 +105,7 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                 "Select genes",
                 dcc.Dropdown(
                     gene_list_06,
-                    ["rmi2","pck1","igf1"],
+                    ["pglyrp2","slc25a29"],
                     multi=True, 
                     placeholder="Select genes",
                     id="drop-down-genes-volcano-06",
@@ -170,7 +170,7 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                         dcc.Dropdown(
                             # modify
                             [col for col in column_names_06 if col.endswith(("_1","_2","_3","_4","_5"))],
-                            [],
+                            ["young_fed_WT_1", "young_fed_WT_2", "young_fed_WT_3", "young_fed_WT_4", "old_fed_WT_1", "old_fed_WT_2", "old_fed_WT_3", "old_fed_WT_4"],
                             id="drop-down-conditions-06",
                             multi=True,  
                             placeholder="Select conditions"),
@@ -178,7 +178,7 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                         "Select genes",
                         dcc.Dropdown(
                             gene_list_06,
-                            ["fxr2", "fyb", "fyn", "fyttd1", "fzd10"],
+                            ["pglyrp2","slc25a29"],
                             id="drop-down-genes-06",
                             multi=True,
                             placeholder="Select genes"),
@@ -284,7 +284,7 @@ box_plot = dbc.Tab(label='Box plot', children=[
                 dcc.Dropdown(
                     # modify 
                     [f'{x}_{y}_{z}' for x in ['young', 'old'] for y in ['fasted', 'fed'] for z in ['WT', 'mut'] ],
-                    ["young_fasted_WT_2", "young_fasted_WT_3"],
+                    ["young_fasted_WT", "old_fasted_WT"],
                     clearable=False, 
                     multi=True,
                     id="drop-down-conditions-for-bargraph-06",
@@ -293,7 +293,7 @@ box_plot = dbc.Tab(label='Box plot', children=[
                 "Select genes",
                 dcc.Dropdown(
                     gene_list_06,
-                    ["lyz"],
+                    ["pglyrp2","slc25a29"],
                     multi=True,
                     id="drop-down-genes-for-bargraph-06",
                 ),
@@ -726,7 +726,7 @@ def update_box_plot(clicks, conditions, genes, radio_value):
     # Sort using the mapping
     df_tmp = df_tmp.sort_values(by='condition', key=lambda x: x.map(order_map))
 
-    figure = px.box(df_tmp,color='condition')
+    figure = px.box(df_tmp,color='condition', labels=dict(variable="genes", value="counts"))
     figure.update_traces(boxpoints='all', 
                          jitter=0.3, 
                          pointpos=0.0,

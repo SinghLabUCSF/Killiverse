@@ -93,7 +93,7 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                 dcc.Dropdown(
                     [col.replace('_log2FC', '') for col in column_names_04 if col.endswith('_log2FC')],
                     # modify
-                    'young_microbiota_transfer_16wk_vs_old_microbiota_transfer_16wk',
+                    'old_WT_16wk_vs_young_WT_6wk',
                     placeholder="Select an option...",
                     clearable=False, 
                     id="drop-down-condition-04"
@@ -102,7 +102,7 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                 "Select genes",
                 dcc.Dropdown(
                     gene_list_04,
-                    ["rmi2","pck1","igf1"],
+                    ["mme","cfap65"],
                     multi=True, 
                     placeholder="Select genes",
                     id="drop-down-genes-volcano-04",
@@ -166,7 +166,7 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                         "Select conditions",
                         dcc.Dropdown(
                             [col for col in column_names_04 if col.endswith(("_1","_2","_3","_4"))],
-                            ["young_microbiota_transfer_16wk_1", "young_microbiota_transfer_16wk_2", "young_microbiota_transfer_16wk_3"],
+                            ["old_WT_16wk_1", "old_WT_16wk_2", "old_WT_16wk_3", "old_WT_16wk_4","young_WT_6wk_1", "young_WT_6wk_2", "young_WT_6wk_3", "young_WT_6wk_4"],
                             id="drop-down-conditions-04",
                             multi=True,  
                             placeholder="Select conditions"),
@@ -174,7 +174,7 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                         "Select genes",
                         dcc.Dropdown(
                             gene_list_04,
-                            ["fxr2", "fyb", "fyn", "fyttd1", "fzd10"],
+                            ["mme","cfap65"],
                             id="drop-down-genes-04",
                             multi=True,
                             placeholder="Select genes"),
@@ -722,7 +722,7 @@ def update_box_plot(clicks, conditions, genes, radio_value):
     # Sort using the mapping
     df_tmp = df_tmp.sort_values(by='condition', key=lambda x: x.map(order_map))
 
-    figure = px.box(df_tmp,color='condition')
+    figure = px.box(df_tmp,color='condition', labels=dict(variable="genes", value="counts"))
     figure.update_traces(boxpoints='all', 
                          jitter=0.3, 
                          pointpos=0.0,

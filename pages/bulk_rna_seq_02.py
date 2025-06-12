@@ -106,7 +106,7 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                 "Select genes",
                 dcc.Dropdown(
                     gene_list_02,
-                    ["anapc1", "anapc10"],
+                    ["isyna1","purg"],
                     multi=True, 
                     placeholder="Select genes",
                     id="drop-down-genes-volcano-02",
@@ -169,7 +169,7 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                         "Select conditions",
                         dcc.Dropdown(
                             [col for col in column_names_02 if col.startswith('GRZ-AD_')],
-                            ["GRZ-AD_8218_6w_Male_Brain", "GRZ-AD_8218_6w_Male_Heart", "GRZ-AD_8218_6w_Male_Muscle", "GRZ-AD_8218_6w_Male_Spleen"],
+                            ["GRZ-AD_8218_6w_Male_Brain", "GRZ-AD_8221_6w_Male_Brain", "GRZ-AD_8227_6w_Male_Brain", "GRZ-AD_8248_6w_Male_Brain", "GRZ-AD_8250_6w_Male_Brain", "GRZ-AD_8222_16w_Male_Brain", "GRZ-AD_8226_16w_Male_Brain", "GRZ-AD_8229_16w_Male_Brain", "GRZ-AD_8244_16w_Male_Brain", "GRZ-AD_8245_16w_Male_Brain"],
                             id="drop-down-conditions-02",
                             multi=True,  
                             placeholder="Select conditions"),
@@ -177,7 +177,7 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                         "Select genes",
                         dcc.Dropdown(
                             gene_list_02,
-                            ["fxr2", "fyb", "fyn", "fyttd1", "fzd10"],
+                            ["isyna1","purg"],
                             id="drop-down-genes-02",
                             multi=True,
                             placeholder="Select genes"),
@@ -196,7 +196,7 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                         "Paste genes as CSV",
                         dcc.Textarea(
                             id="textarea-genes-02",
-                            value='',
+                            value="isyna1,purg",
                             style={'width': '100%', 'height': 200}),
                         dbc.Row([
                             dbc.Col(dcc.Clipboard(
@@ -291,7 +291,7 @@ box_plot = dbc.Tab(label='Box plot', children=[
                 "Select genes",
                 dcc.Dropdown(
                     gene_list_02,
-                    ['isyna1'],
+                    ["isyna1", "purg"],
                     multi=True,
                     id="drop-down-genes-for-bargraph-02",
                 ),
@@ -756,7 +756,7 @@ def update_box_plot(clicks, conditions, genes, radio_value):
     # Sort using the mapping
     df_tmp = df_tmp.sort_values(by='condition', key=lambda x: x.map(order_map))
 
-    figure = px.box(df_tmp,color='condition')
+    figure = px.box(df_tmp,color='condition', labels=dict(variable="genes", value="counts"))
     figure.update_traces(boxpoints='all', 
                          jitter=0.3, 
                          pointpos=0.0,

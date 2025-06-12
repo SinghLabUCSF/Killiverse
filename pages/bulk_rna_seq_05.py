@@ -99,7 +99,7 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                 dcc.Dropdown(
                     [col.replace('_log2FC', '') for col in column_names_05 if col.endswith('_log2FC')],
                     # modify
-                    'Ad_libitum_female_brain_vs_Dietary_restriction_female_brain',
+                    'Ad_libitum_female_liver_vs_Dietary_restriction_female_liver',
                     placeholder="Select an option...",
                     clearable=False, 
                     id="drop-down-condition-05"
@@ -108,7 +108,7 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                 "Select genes",
                 dcc.Dropdown(
                     gene_list_05,
-                    ["rmi2","pck1","igf1"],
+                    ["nell2","znf516"],
                     multi=True, 
                     placeholder="Select genes",
                     id="drop-down-genes-volcano-05",
@@ -173,7 +173,7 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                         dcc.Dropdown(
                             # modify
                             [col for col in column_names_05 if col.endswith(("_1","_2","_3","_4"))],
-                            [],
+                            ["Ad_libitum_female_liver_1", "Ad_libitum_female_liver_2", "Ad_libitum_female_liver_3", "Ad_libitum_female_liver_4", "Dietary_restriction_female_liver_1", "Dietary_restriction_female_liver_2", "Dietary_restriction_female_liver_3", "Dietary_restriction_female_liver_4"],
                             id="drop-down-conditions-05",
                             multi=True,  
                             placeholder="Select conditions"),
@@ -181,7 +181,7 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                         "Select genes",
                         dcc.Dropdown(
                             gene_list_05,
-                            ["fxr2", "fyb", "fyn", "fyttd1", "fzd10"],
+                            ["nell2","znf516"],
                             id="drop-down-genes-05",
                             multi=True,
                             placeholder="Select genes"),
@@ -287,7 +287,7 @@ box_plot = dbc.Tab(label='Box plot', children=[
                 dcc.Dropdown(
                     # modify 
                     [f'{x}_{y}_{z}' for x in ['Dietary_restriction', 'Ad_libitum'] for y in ['male', 'female'] for z in ['brain', 'liver'] ],
-                    ["dietary_restriction_male_liver_2", "ad_libitum_male_liver_2"],
+                    ["Dietary_restriction_male_liver", "Ad_libitum_male_liver"],
                     clearable=False, 
                     multi=True,
                     id="drop-down-conditions-for-bargraph-05",
@@ -296,7 +296,7 @@ box_plot = dbc.Tab(label='Box plot', children=[
                 "Select genes",
                 dcc.Dropdown(
                     gene_list_05,
-                    ["lyz"],
+                    ["nell2", "znf516"],
                     multi=True,
                     id="drop-down-genes-for-bargraph-05",
                 ),
@@ -729,7 +729,7 @@ def update_box_plot(clicks, conditions, genes, radio_value):
     # Sort using the mapping
     df_tmp = df_tmp.sort_values(by='condition', key=lambda x: x.map(order_map))
 
-    figure = px.box(df_tmp,color='condition')
+    figure = px.box(df_tmp,color='condition', labels=dict(variable="genes", value="counts"))
     figure.update_traces(boxpoints='all', 
                          jitter=0.3, 
                          pointpos=0.0,
