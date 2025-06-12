@@ -40,7 +40,7 @@ navigation = dbc.Nav(
 
 a_1 = dcc.Markdown('''
     ## Bulk RNA-seq
-    Raw reads were processed using nf-core/rnaseq 3.18.0 (_Nat Biotechnol_ **38**, 276-278 (2020)). Read alignment and quantification were performed with STAR (_Bioinformatics_. 2013 Jan 1;29(1):15-21) and RSEM (_BMC Bioinformatics_ 12, 323 (2011)) respectively by providing the --aligner star\_rsem parameter. Differential gene expression analysis was performed using PyDESeq2 package (_Bioinformatics_. 2023 Sep 2;39(9):btad547). Genes were excluded if more than 80% of the samples had counts less than 10.
+    Raw reads were processed using [nf-core/rnaseq 3.18.0](https://nf-co.re/rnaseq/3.18.0/) (_Nat Biotechnol_ **38**, 276-278 (2020)) pipeline. The raw reads were processed against [GCF_001465895.1_Nfu_20140520](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_001465895.1/) _N.furzeri_ genome assembly. Read alignment and quantification were performed with STAR (_Bioinformatics_. 2013 Jan 1;29(1):15-21) and RSEM (_BMC Bioinformatics_ 12, 323 (2011)) respectively. Differential gene expression analysis was performed using PyDESeq2 package (_Bioinformatics_. 2023 Sep 2;39(9):btad547). Genes with counts below 10 in more than 80% of the samples were excluded.  
     ''', id="help-bulk-rnaseq-intro")                
 
 a_2 = dcc.Markdown('''
@@ -152,7 +152,7 @@ d_1 = dcc.Markdown('''
     ---
     ''', id="help-table")
 
-vspace = html.Div(style={"height":"100vh"})
+vspace = html.Div(style={"height":"70vh"})
 
 text_new = [html.Br(),a_1, a_2, a_3, a_4, a_5, a_6, b_1, b_2, b_3, b_4, b_5, b_6, c_1, d_1, vspace]
 
