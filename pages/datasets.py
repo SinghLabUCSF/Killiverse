@@ -80,7 +80,7 @@ row_00 = dbc.Row(
 # Drop downs for tissue, strain, condition, sex, ibrary preparation protocol, theme
 
 dropdown_filters = html.Div([
-    html.Span([html.I("N. furzeri "), "strain"]),
+    html.Span([html.I("N.furzeri "), "strain"]),
     dcc.Dropdown([], [], placeholder='Select strains', multi=True, id='strain-dropdown'),
     html.Br(),
     "Tissue",
