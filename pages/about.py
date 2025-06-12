@@ -117,7 +117,7 @@ about = html.Div([
                     ''' 
                      ## About 
            
-                    ##### Killiverse is a transcriptomic browser designed for exploring gene expression data in killifish. It includes both single-cell and bulk RNA-seq datasets and provides interactive visualizations such as volcano plots, UMAPs, box plots, bar graphs, and heatmaps to aid in data interpretation. 
+                    ##### Killiverse is a transcriptomic browser designed for exploring gene expression data in killifish. It includes both single-cell and bulk RNA-seq datasets and provides interactive visualizations such as volcano plots, UMAPs, box plots, bar graphs, and heatmaps to aid in data interpretation. Presently, it hosts 1 scRNA-seq dataset and 6 bulk RNA-seq datasets. We plan to add another 20 datasets in near future.
 
                     '''),
                     dbc.Button("Explore", color="primary", size="md", className="me-2", href="datasets"),
