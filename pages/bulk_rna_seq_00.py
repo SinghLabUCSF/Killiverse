@@ -35,6 +35,7 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                         'displaylogo': False,
                         'scrollZoom': True,
                         'displayModeBar': True,
+                        'modeBarButtonsToRemove':['lasso2d','autoScale2d'],
                         'toImageButtonOptions': {'format': 'svg'}  
                     },
                     style={
@@ -124,8 +125,8 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                         dcc.Graph(id="heatmap-normalized-gene-expression-00",
                             config={
                                 'displaylogo': False,
-                                'scrollZoom': True,
                                 'displayModeBar': True,
+                                'modeBarButtonsToRemove':['autoScale2d'],
                                 'toImageButtonOptions': {'format': 'svg'}  
                             },
                             style={ 
@@ -148,7 +149,7 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                         "Select genes",
                         dcc.Dropdown(
                             gene_list_00,
-                            ['hmox1','sephs1','rpa1','stard10'],
+                            ['sephs1','rpa1','stard10','atad5'],
                             id="drop-down-genes-00",
                             multi=True,
                             placeholder="Select genes"),
@@ -189,8 +190,8 @@ box_plot = dbc.Tab(label='Box plot', children=[
                 dcc.Graph(id="bargraph-normalized-gene-expression-00",
                     config={
                         'displaylogo': False,
-                        'scrollZoom': True,
                         'displayModeBar': True,
+                        'modeBarButtonsToRemove':['lasso2d','select2d','autoscale2d'],
                         'toImageButtonOptions': {'format': 'svg'}  
                     },
                     style={
@@ -203,7 +204,7 @@ box_plot = dbc.Tab(label='Box plot', children=[
                 "Select conditions",
                 dcc.Dropdown(
                     ['D1m','D3d','D6d','PreD','NonD'],
-                    ['D1m','D3d','D6d'],
+                    ['D6d','PreD'],
                 #    style={'width': '60%'},
                     clearable=False, 
                     multi=True,
@@ -214,7 +215,7 @@ box_plot = dbc.Tab(label='Box plot', children=[
                 dcc.Dropdown(
          #           bulk_df_00['gene'],
                     gene_list_00,
-                    ['adm','aadat','aagab'],
+                    ['sephs1','rpa1','stard10'],
                     multi=True,
                   #  style={'width': '60%'},
                     id="drop-down-genes-for-bargraph-00",
@@ -229,6 +230,13 @@ box_plot = dbc.Tab(label='Box plot', children=[
                     ['Linear', 'Log'], 
                     'Linear', 
                     id="radio-item-yaxis-scale-00",
+                ),
+                html.Br(),
+                "Gene expression metric",
+                dcc.RadioItems(
+                    ['Raw counts', 'TPM (transcripts per million)'], 
+                    'Raw counts', 
+                    id="radio-item-yaxis-metric-00",
                 ),
                 html.Br(),
                 html.Button("Plot", 
@@ -721,9 +729,11 @@ def update_grid(clicks, conditions, rowdata):
     Input("plot-button-boxplot-00", "n_clicks"),
     [State("drop-down-conditions-for-bargraph-00","value"),
      State("drop-down-genes-for-bargraph-00", "value"),
-     State("radio-item-yaxis-scale-00", "value")]
+     State("radio-item-yaxis-scale-00", "value"),
+     State("radio-item-yaxis-metric-00", "value")
+    ]
 )
-def update_box_plot(clicks, conditions, genes, radio_value):
+def update_box_plot(clicks, conditions, genes, radio_value, metric):
     global bulk_df_00
     if bulk_df_00 is None:
         return px.box()
@@ -738,8 +748,10 @@ def update_box_plot(clicks, conditions, genes, radio_value):
     df_transposed.to_json('df_transposed_00.json', orient='columns')
     """
 
-    
-    df_transposed = pd.read_json('./assets/study_00/df_transposed_00.json', orient='columns')
+    if metric=="Raw counts":
+        df_transposed = pd.read_json('./assets/study_00/df_transposed_00.json', orient='columns')
+    elif metric=="TPM (transcripts per million)":
+        df_transposed = pd.read_json('./assets/study_00/df_transposed_tpm_00.json', orient='columns')
     if conditions==None or len(genes)==0:
         return {} 
 
@@ -762,7 +774,7 @@ def update_box_plot(clicks, conditions, genes, radio_value):
     # Sort using the mapping
     df_tmp = df_tmp.sort_values(by='condition', key=lambda x: x.map(order_map))
 
-    figure = px.box(df_tmp,color='condition', labels=dict(variable="genes", value="counts"))
+    figure = px.box(df_tmp,color='condition', labels=dict(variable="genes", value="expression"))
     figure.update_traces(boxpoints='all', 
                          jitter=0.3, 
                          pointpos=0.0,
