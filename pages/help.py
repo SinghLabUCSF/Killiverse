@@ -5,7 +5,7 @@ import dash_bootstrap_components as dbc
 
 dash.register_page(__name__)
 
-navigation = dbc.Nav(
+navigation = html.Div(dbc.Nav(
     [   
         
         dbc.NavItem(dbc.NavLink(html.B("Bulk RNA-seq"), active=True, href="#help-bulk-rnaseq-intro", external_link=True)),
@@ -35,12 +35,12 @@ navigation = dbc.Nav(
         dbc.NavItem(dbc.NavLink(html.B("Interacting with tables"), active=True, href="#help-table", external_link=True)),
     ],
     vertical="md",
-    className="sticky-top",
-)
+    
+), style={"overflow-y": "auto", "height": "80vh"}, className="sticky-top")
 
 a_1 = dcc.Markdown('''
     ## Bulk RNA-seq
-    Raw reads were processed using [nf-core/rnaseq 3.18.0](https://nf-co.re/rnaseq/3.18.0/) (_Nat Biotechnol_ **38**, 276-278 (2020)) pipeline. The raw reads were processed against [GCF_001465895.1_Nfu_20140520](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_001465895.1/) _N.furzeri_ genome assembly. Read alignment and quantification were performed with STAR (_Bioinformatics_. 2013 Jan 1;29(1):15-21) and RSEM (_BMC Bioinformatics_ 12, 323 (2011)) respectively. Differential gene expression analysis was performed using PyDESeq2 package (_Bioinformatics_. 2023 Sep 2;39(9):btad547). Genes with counts below 10 in more than 80% of the samples were excluded.  
+    Raw reads were processed using [nf-core/rnaseq 3.18.0](https://nf-co.re/rnaseq/3.18.0/) (_Nat Biotechnol_ **38**, 276-278 (2020)) pipeline. They were processed against [GCF_001465895.1_Nfu_20140520](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_001465895.1/) _N.furzeri_ genome assembly. Read alignment and quantification were performed with STAR (_Bioinformatics_. 2013 Jan 1;29(1):15-21) and RSEM (_BMC Bioinformatics_ 12, 323 (2011)) respectively. Differential gene expression analysis was performed using PyDESeq2 package (_Bioinformatics_. 2023 Sep 2;39(9):btad547). Genes with counts less than 10 in more than 80% of the samples were excluded from the analysis.  
     ''', id="help-bulk-rnaseq-intro")                
 
 a_2 = dcc.Markdown('''
@@ -50,9 +50,11 @@ a_2 = dcc.Markdown('''
 
 a_3 = dcc.Markdown('''
     ### Volcano plot
-    1. Select the condition of interest and genes from the respective dropdown menus. They can choose the desired adjusted p-value using radio buttons and set the required log2(fold change) via the slider.
-    2. Hover over points in the plot to see gene names. Double≈enes within the selected area will be displayed in the table below the volcano plot. Double-clicking on the plot will clear the current selection.          
+    1. Select the condition of interest and genes from the respective dropdown menus. One can choose the desired adjusted p-value using radio buttons and set the required log2(fold change) via the slider.
+    2. Hover over points in the plot to see gene names. Clicking a point labels it on the plot and adds the gene to the selected genes list. Removing a gene from the list removes its label from the plot, while adding a gene via the dropdown also adds its label to the plot.
+    3. Perform 'Box select' on the plot by clicking ![](../assets/other/box_select.png " ") icon in the modebar on upper right corner. Expression data for genes within the selected area will be displayed in the table below the volcano plot. Double-clicking on the plot will clear the current selection.       
     4. Users can copy list of genes to the clipboard by clicking the icon below the drop down menu.
+    5. Zoom in and out using the scroll wheel on the mouse and/or a two-finger scroll.
     ''', id="help-bulk-rnaseq-volcano")
 
 a_4 = dcc.Markdown('''
@@ -89,8 +91,9 @@ b_3 = html.Div(dcc.Markdown('''
     ### UMAP
     1. Set marker size using slider. 
     2. Use the dropdown to pick an annotation for the UMAP visualization.
-    3. Select color theme from drop down for gene expression in UMAP. Learn more about the themes listed here https://plotly.com/python/builtin-colorscales/#builtin-sequential-color-scales 
+    3. Select color theme from drop down for gene expression in UMAP. Learn more about the themes listed [here](https://plotly.com/python/builtin-colorscales/#builtin-sequential-color-scales). 
     4. Select genes from the dropdown or paste them as comma separated list in the textbox.
+    5. Zoom in and out using the scroll wheel on the mouse and/or a two-finger scroll.
     '''), id="help-sc-rnaseq-umap")    
 
 b_4 = dcc.Markdown('''                                
@@ -130,21 +133,21 @@ b_6 = dcc.Markdown('''
 c_1 = dcc.Markdown('''
     ## Interacting with graphs
 
-    Killiverse is developed using the Dash framework (https://dash.plotly.com/), which leverages the open-source Plotly.py library to create interactive graphs. 
+    Killiverse is developed using the [Dash framework](https://dash.plotly.com/), which leverages the open-source Plotly.py library to create interactive graphs. 
     Every graph features a modebar in the top right corner. 
                         
     1. Click on the ![](../assets/other/camera.png " ") icon to download the plot in SVG format.
     2. Click on the ![](../assets/other/zoom_mode.png " ") icon to select the Zoom mode. To zoom in on a region, click and hold your mouse and move across the region. Release your mouse. To return to the original view, double-click anywhere on the plot.
     3. Click on the ![](../assets/other/pan.png " ") icon to select the Pan mode. Click and hold your mouse to move the graph around. Double-click anywhere to return to the original view.
     4. Click on the ![](../assets/other/zoom_in_zoom_out.png " ") icons to zoom in and zoom out. 
-    5. Click on the ![](../assets/other/reset_home.png " ") icon zooms the plot back to a setting that is optimized to include all the viewable data.
+    5. Click on the ![](../assets/other/reset_home_2.png " ") icon to zoom the plot back to original setting that is optimized to include all the viewable data.
     6. Click on the ![](../assets/other/box_select.png " ") icon to select data points on the plot. Click and drag on the plot to draw a rectangular selection box around the data points you want to select. One can draw multiple boxes by holding the Shift key. Double-click anywhere to return to the original view.  
     --- 
     ''', id="help-graphs")
 
 d_1 = dcc.Markdown('''
     ## Interacting with tables
-    Dash wraps AG Grid (https://www.ag-grid.com/) for tables.
+    Dash wraps [AG Grid](https://www.ag-grid.com/) for tables.
                     
     1. Columns can be rearranged by dragging them to a new position in the table.
     2. The table can be sorted by double-clicking on a column header.
@@ -152,9 +155,9 @@ d_1 = dcc.Markdown('''
     ---
     ''', id="help-table")
 
-vspace = html.Div(style={"height":"70vh"})
+#vspace = html.Div(style={"height":"5vh"})
 
-text_new = [html.Br(),a_1, a_2, a_3, a_4, a_5, a_6, b_1, b_2, b_3, b_4, b_5, b_6, c_1, d_1, vspace]
+text_new = [html.Br(),a_1, a_2, a_3, a_4, a_5, a_6, b_1, b_2, b_3, b_4, b_5, b_6, c_1, d_1]
 
 layout = html.Div([
     html.Div([ 
