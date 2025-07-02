@@ -1,6 +1,8 @@
 # Killiverse
 
-source python env first
+**source python env first**
+
+source ~/Desktop/Killiverse/env/bin/activate
 
 gcloud builds submit --tag gcr.io/killiverse/killiverse_1  --project=killiverse
 
