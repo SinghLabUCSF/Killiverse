@@ -80,6 +80,8 @@ umap = dbc.Tab(label='UMAP', children=[
                                 id="umap-plot-01",
                                 style={'height': '90vh'},
                                 config={
+                                    'scrollZoom': True,
+                                    'modeBarButtonsToRemove':['lasso2d','select2d', 'autoscale2d'],
                                     'displaylogo': False,
                                     'displayModeBar': True,
                                     'toImageButtonOptions': {'format': 'svg'}  
@@ -167,6 +169,7 @@ bubbleplot = dbc.Tab(label='Bubble plot', children=[
                                 style={'height': '90vh'},
                                 config={
                                     'displaylogo': False,
+                                    'modeBarButtonsToRemove':['lasso2d','select2d', 'autoscale2d'],
                                     'displayModeBar': True,
                                     'toImageButtonOptions': {'format': 'svg'}
                                 },
@@ -233,6 +236,7 @@ barplot = dbc.Tab(label='Proportion plot', children=[
                                 style={'height': '90vh'},
                                 config={
                                     'displaylogo': False,
+                                    'modeBarButtonsToRemove':['lasso2d','select2d', 'autoscale2d'],
                                     'displayModeBar': True,
                                     'toImageButtonOptions': {'format': 'svg'}  
                                 },
