@@ -10,6 +10,7 @@ import plotly.graph_objects as go
 import json
 import time
 import shared
+import re
 
 pd.set_option('future.no_silent_downcasting', True) 
 
@@ -65,6 +66,7 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                         'displaylogo': False,
                         'scrollZoom': True,
                         'displayModeBar': True,
+                        'modeBarButtonsToRemove':['lasso2d','autoscale2d'],
                         'toImageButtonOptions': {'format': 'svg'}  
                     },
                     style={
@@ -154,8 +156,8 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                         dcc.Graph(id="heatmap-normalized-gene-expression-02",
                             config={
                                 'displaylogo': False,
-                                'scrollZoom': True,
                                 'displayModeBar': True,
+                                 'modeBarButtonsToRemove':['autoscale2d'],
                                 'toImageButtonOptions': {'format': 'svg'}  
                             },
                             style={ 
@@ -168,8 +170,9 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                         html.Br(),
                         "Select conditions",
                         dcc.Dropdown(
-                            [col for col in column_names_02 if col.startswith('GRZ-AD_')],
-                            ["GRZ-AD_8218_6w_Male_Brain", "GRZ-AD_8221_6w_Male_Brain", "GRZ-AD_8227_6w_Male_Brain", "GRZ-AD_8248_6w_Male_Brain", "GRZ-AD_8250_6w_Male_Brain", "GRZ-AD_8222_16w_Male_Brain", "GRZ-AD_8226_16w_Male_Brain", "GRZ-AD_8229_16w_Male_Brain", "GRZ-AD_8244_16w_Male_Brain", "GRZ-AD_8245_16w_Male_Brain"],
+                            #[col for col in column_names_02 if col.startswith(('6w','16w'))],
+                            sorted([col for col in column_names_02 if col.startswith(('6w', '16w')) and re.search(r'\d{4}$', col)]),
+                            ["6w_Male_Brain_8218", "6w_Male_Brain_8221", "6w_Male_Brain_8227", "6w_Male_Brain_8248", "6w_Male_Brain_8250", "16w_Male_Brain_8222", "16w_Male_Brain_8226", "16w_Male_Brain_8229", "16w_Male_Brain_8244", "16w_Male_Brain_8245"],
                             id="drop-down-conditions-02",
                             multi=True,  
                             placeholder="Select conditions"),
@@ -269,8 +272,8 @@ box_plot = dbc.Tab(label='Box plot', children=[
                 dcc.Graph(id="bargraph-normalized-gene-expression-02",
                     config={
                         'displaylogo': False,
-                        'scrollZoom': True,
                         'displayModeBar': True,
+                        'modeBarButtonsToRemove':['lasso2d','select2d','autoscale2d'],
                         'toImageButtonOptions': {'format': 'svg'}  
                     },
                     style={
@@ -281,8 +284,8 @@ box_plot = dbc.Tab(label='Box plot', children=[
                 html.Br(),
                 "Select conditions",
                 dcc.Dropdown(
-                    [f'GRZ-AD_{x}_{y}_{z}' for x in ['6w', '16w'] for y in ['Male', 'Female'] for z in ['Heart', 'Brain', 'Spleen', 'Muscle'] ],
-                    ["GRZ-AD_6w_Male_Brain", "GRZ-AD_16w_Male_Brain"],
+                    [f'{x}_{y}_{z}' for x in ['6w', '16w'] for y in ['Male', 'Female'] for z in ['Heart', 'Brain', 'Spleen', 'Muscle'] ],
+                    ["6w_Male_Brain", "16w_Male_Brain"],
                     clearable=False, 
                     multi=True,
                     id="drop-down-conditions-for-bargraph-02",
@@ -305,6 +308,13 @@ box_plot = dbc.Tab(label='Box plot', children=[
                     ['Linear', 'Log'], 
                     'Linear', 
                     id="radio-item-yaxis-scale-02",
+                ),
+                html.Br(),
+                "Gene expression metric",
+                dcc.RadioItems(
+                    ['Raw counts', 'TPM (transcripts per million)'], 
+                    'Raw counts', 
+                    id="radio-item-yaxis-metric-02",
                 ),
                 html.Br(),
                 html.Button("Plot", 
@@ -344,7 +354,8 @@ def load_file(layout_id, flag_data):
 #    if not flag["running"] and bulk_df_02 is None:
     if bulk_df_02 is None:
             
-            df = pd.read_csv('./assets/study_02/results_PRJNA952180.csv')
+           # df = pd.read_csv('./assets/study_02/results_PRJNA952180.csv')
+            df = pd.read_csv('./assets/study_02/results_2.csv')
 
             # Copy the DataFrame
             df_rounded_up = df.copy()
@@ -366,7 +377,8 @@ def load_file(layout_id, flag_data):
             gene_list = df['gene_id'].tolist()
             with open('gene_list.json', 'w') as f:
                  json.dump(gene_list, f)
-                      
+            """
+            """         
             column_names = bulk_df_02.columns.tolist()
             with open('column_names.json', 'w') as f:
                 json.dump(column_names, f)
@@ -525,12 +537,10 @@ def update_volcano_plot_grid(selected_data, clicks, condition):
         return [],[]
     else:
         first = condition.split("_vs_")[0]
-        first_columns = [col for col in bulk_df_02.columns if col.startswith('GRZ-AD_') and col.endswith("_"+first)]
-        first_columns = sorted(first_columns, key=lambda x: "_".join(x.split("_")[2:]))
+        first_columns = [col for col in column_names_02 if col.startswith(first) and re.search(r'\d{4}$', col)]
 
         second = condition.split("_vs_")[1]
-        second_columns = [col for col in bulk_df_02.columns if col.startswith('GRZ-AD_') and col.endswith("_"+second)]
-        second_columns = sorted(second_columns, key=lambda x: "_".join(x.split("_")[2:]))
+        second_columns = [col for col in column_names_02 if col.startswith(second) and re.search(r'\d{4}$', col)]
 
         padj = [condition + "_padj"]
         all_columns = ['gene_id'] + first_columns + second_columns + [condition + "_log2FC"] + padj
@@ -686,9 +696,9 @@ def update_page_size(page_size, grid_options):
 )
 def update_item_dropdown(condition):
     first = condition.split("_vs_")[0]
-    first_columns = [col for col in column_names_02 if col.endswith("_"+first) and col.startswith('GRZ-AD_')]
+    first_columns = [col for col in column_names_02 if col.startswith(first) and re.search(r'\d{4}$', col)]
     second = condition.split("_vs_")[1]
-    second_columns = [col for col in column_names_02 if col.endswith("_"+second) and col.startswith('GRZ-AD_')]
+    second_columns = [col for col in column_names_02 if col.startswith(second) and re.search(r'\d{4}$', col)]
     padj = [condition+"_padj"]
     all_columns = ['gene_id'] + first_columns + second_columns + [condition+"_log2FC"] + padj
     return all_columns, all_columns
@@ -713,13 +723,14 @@ def update_grid(clicks, conditions, rowdata):
 @callback(
     Output("bargraph-normalized-gene-expression-02", "figure"),
     Input("plot-button-boxplot-02", "n_clicks"),
-    [State("drop-down-conditions-for-bargraph-02","value"),
-    State("drop-down-genes-for-bargraph-02", "value"),
-    State("radio-item-yaxis-scale-02", "value"),
-   # State("store-flag-02", "data")
+    [
+        State("drop-down-conditions-for-bargraph-02","value"),
+        State("drop-down-genes-for-bargraph-02", "value"),
+        State("radio-item-yaxis-scale-02", "value"),
+        State("radio-item-yaxis-metric-02", "value"),
     ]
 )
-def update_box_plot(clicks, conditions, genes, radio_value):
+def update_box_plot(clicks, conditions, genes, radio_value, metric):
     global bulk_df_02
     if bulk_df_02 is None:
         return {}
@@ -729,11 +740,15 @@ def update_box_plot(clicks, conditions, genes, radio_value):
     df_transposed = df_transposed.set_index('gene_id').T
     df_transposed = df_transposed.reset_index()
     df_transposed.rename(columns={'index': 'condition'}, inplace=True)
-    df_transposed['condition'] = df_transposed['condition'].str.replace(r'_\d{4}_', '_', regex=True)
+    df_transposed['condition'] = df_transposed['condition'].str.replace(r'_\d{4}', '', regex=True)
     df_transposed.to_json('df_transposed_02.json', orient='columns')
     """
 
-    df_transposed = pd.read_json('./assets/study_02/df_transposed_02.json', orient='columns')
+    if metric=="Raw counts":
+        df_transposed = pd.read_json('./assets/study_02/df_transposed_02.json', orient='columns')
+    elif metric=="TPM (transcripts per million)":
+        df_transposed = pd.read_json('./assets/study_02/df_transposed_tpm_02.json', orient='columns')
+
     if conditions==None or len(genes)==0:
         return {} 
 
@@ -741,6 +756,9 @@ def update_box_plot(clicks, conditions, genes, radio_value):
         cols = [genes] + ['condition']
     else:
         cols = genes + ['condition']
+        
+    #print(df_transposed)
+    #print(cols)
     df_tmp = df_transposed[cols].copy()
     
     # This is done to resolve the issue of log(0) = infinity
@@ -756,7 +774,7 @@ def update_box_plot(clicks, conditions, genes, radio_value):
     # Sort using the mapping
     df_tmp = df_tmp.sort_values(by='condition', key=lambda x: x.map(order_map))
 
-    figure = px.box(df_tmp,color='condition', labels=dict(variable="genes", value="counts"))
+    figure = px.box(df_tmp,color='condition', labels=dict(variable="genes", value="expression"))
     figure.update_traces(boxpoints='all', 
                          jitter=0.3, 
                          pointpos=0.0,
@@ -784,8 +802,7 @@ def update_box_plot(clicks, conditions, genes, radio_value):
         yaxis=dict(
             linecolor='black',  # Black y-axis
             gridcolor='lightgray',  # Light gray grid lines
-        )
-        
+        )  
     )
     if(radio_value=='Log'):
         figure.update_yaxes(type='log')
