@@ -3,6 +3,20 @@
 [
     {
         "Strain": ["GRZ"],
+        "Tissue": ["Bone","Brain","Eye","Fat", "Gut","Heart","Kidney","Liver","Muscle","Ovary","Skin","SpinalCord","Spleen","Testis"],
+        "Sex": ["male","female"],
+        "Library": ["bulk RNA-seq"],
+        "Condition": ["7 weeks", "11 weeks", "15 weeks", "19 weeks", "21.5 weeks", "23 weeks"],
+        "Theme": ["aging"],
+        "title": ["Multi-tissue transcriptomic aging atlas reveals predictive aging biomarkers in the killifish"],
+        "href": ["bulk-rna-seq-10"],
+        "description": [
+            "RNA-seq datasets were generated from 13 different tissues across 6 age points in both male and female killifish."
+        ]
+    },
+
+    {
+        "Strain": ["GRZ"],
         "Tissue": ["embryo"],
         "Sex": ["not determined"],
         "Library": ["bulk RNA-seq"],
@@ -142,6 +156,7 @@
         ]
     }
      
+
 
 ]
 
