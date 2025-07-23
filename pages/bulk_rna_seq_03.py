@@ -50,6 +50,8 @@ summary = dbc.Tab(label='Summary', children=[
     ])
 ])
 
+#--------------------------------------------------------------------------------
+
 volcano_plot = dbc.Tab(label='Volcano plot', children=[   
     html.Div([
         dbc.Row([ 
@@ -143,6 +145,8 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
     ])    
 ])
 
+#--------------------------------------------------------------------------------
+
 heatmap = dbc.Tab(label='Heatmap', children=[
             html.Div([
                 dbc.Row([
@@ -206,6 +210,7 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                 ])
             ])
         ])
+#--------------------------------------------------------------------------------
 
 table = dbc.Tab(label='Table', children=[
     html.Div([
@@ -256,6 +261,7 @@ table = dbc.Tab(label='Table', children=[
         ])
     ])       
 ])
+#--------------------------------------------------------------------------------
 
 box_plot = dbc.Tab(label='Box plot', children=[
     html.Div([

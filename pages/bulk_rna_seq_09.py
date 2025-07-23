@@ -16,16 +16,16 @@ pd.set_option('future.no_silent_downcasting', True)
 # modify
 dash.register_page(__name__, title="RNA-seq of the aging brain in the short-lived fish N. furzeri - conserved pathways and novel genes associated with neurogenesis")
 
-bulk_df_08 = None
+bulk_df_09 = None
 
-column_names_08 = []
+column_names_09 = []
 
 """
 with open('./assets/study_07/column_names.json', 'r') as f:
     column_names_07 = json.load(f)
 """
 
-gene_list_07 = shared.gene_list
+gene_list_09 = shared.gene_list
 
 #--------------------------------------------------------------------------------
 
@@ -62,8 +62,8 @@ summary = dbc.Tab(label='Summary', children=[
 
 #--------------------------------------------------------------------------------
 
-layout = html.Div(id="layout-08", children=[
-            dcc.Store(id="store-flag-08", data=[{"completed": False}]),    
+layout = html.Div(id="layout-09", children=[
+            dcc.Store(id="store-flag-09", data=[{"completed": False}]),    
             html.Br(style={"margin": "0", "padding": "0"}),
             dbc.Tabs([
                 summary,

@@ -117,7 +117,7 @@ about = html.Div([
                     ''' 
                      ## About 
            
-                    ##### Killiverse is a transcriptomic browser designed for exploring gene expression data in killifish. It includes both single-cell and bulk RNA-seq datasets and provides interactive visualizations such as volcano plots, UMAPs, box plots, bar graphs, and heatmaps to aid in data interpretation. Currently, it hosts one single-cell RNA-seq dataset and six bulk RNA-seq datasets with plans to add another 20 datasets in the near future.
+                    ###### Killiverse is a transcriptomic browser designed for exploring gene expression data in killifish. It includes both single-cell and bulk RNA-seq datasets and provides interactive visualizations such as volcano plots, UMAPs, box plots, bar graphs, and heatmaps to aid in data interpretation. Currently, it hosts one single-cell RNA-seq dataset and six bulk RNA-seq datasets with plans to add another 20 datasets in the near future.
 
                     '''),
                     dbc.Button("Explore", color="primary", size="md", className="me-2", href="datasets"),
@@ -128,7 +128,7 @@ killifish_desc = html.Div([
                     '''
                     ## Why study killifish?
 
-                    ##### Killifish, comprising over 1,200 species, are small teleost fish (bony fish) in the Order Cyprinodontiformes. They are remarkably resilient and thrive in a variety of environments. Some of the species that inhabit ephemeral ponds have evolved short lifespans, with embryos capable of surviving dry seasons by entering a state of suspended animation known as diapause. Killifish also exhibit impressive regenerative capabilities, such as fin repair. These traits make them a valuable model for diverse areas of biological research.
+                    ###### Killifish, comprising over 1,200 species, are small teleost fish (bony fish) in the Order Cyprinodontiformes. They are remarkably resilient and thrive in a variety of environments. Some of the species that inhabit ephemeral ponds have evolved short lifespans, with embryos capable of surviving dry seasons by entering a state of suspended animation known as diapause. Killifish also exhibit impressive regenerative capabilities, such as fin repair. These traits make them a valuable model for diverse areas of biological research.
 
                     ''')
             ], style = {'textAlign':'left'})
@@ -138,7 +138,7 @@ furzeri_desc =  html.Div([
                     '''
                     ## What makes _Nothobranchius furzeri_ special? 
 
-                    ##### The African turquoise killifish (_Nothobranchius furzeri_) stands out for having the shortest known lifespan of any vertebrate in captivity—around six months. Despite its rapid aging, it mirrors many hallmarks of human aging, including neurodegeneration and cognitive decline. Remarkably, its embryos can remain in diapause for extended periods, even years, without compromising their future development—offering a unique window into aging, regeneration, and developmental biology.
+                    ###### The African turquoise killifish (_Nothobranchius furzeri_) stands out for having the shortest known lifespan of any vertebrate in captivity—around six months. Despite its rapid aging, it mirrors many hallmarks of human aging, including neurodegeneration and cognitive decline. Remarkably, its embryos can remain in diapause for extended periods, even years, without compromising their future development—offering a unique window into aging, regeneration, and developmental biology.
 
                     ''')
             ], style = {'textAlign':'left'})  

@@ -25,7 +25,7 @@ with open('./assets/study_07/column_names.json', 'r') as f:
     column_names_07 = json.load(f)
 """
 
-gene_list_07 = shared.gene_list
+gene_list_08 = shared.gene_list
 
 #--------------------------------------------------------------------------------
 

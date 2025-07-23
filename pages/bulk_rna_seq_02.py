@@ -354,8 +354,8 @@ def load_file(layout_id, flag_data):
 #    if not flag["running"] and bulk_df_02 is None:
     if bulk_df_02 is None:
             
-           # df = pd.read_csv('./assets/study_02/results_PRJNA952180.csv')
-            df = pd.read_csv('./assets/study_02/results_2.csv')
+            df = pd.read_csv('./assets/study_02/results_PRJNA952180.csv')
+           # df = pd.read_csv('./assets/study_02/results_2.csv')
 
             # Copy the DataFrame
             df_rounded_up = df.copy()
