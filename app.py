@@ -13,16 +13,6 @@ Compress(server)  # Enable Gzip compression
 
 navbar = dbc.Nav(
     [
-      #  html.A(
-      #  dbc.Row(
-      #      [
-      #          dbc.Col(html.Img(src="assets/other/verse5.svg", height="40px")),
-      #      ],
-      #      align="center",
-      #      className="g-0",
-      #  ),
-      #  href="/"),
-        # First argument provides tab title. Eg. "Datasets" for "/datasets"
         dbc.NavItem(dbc.NavLink("About", href="/")),
         dbc.NavItem(dbc.NavLink("Datasets", href="/datasets")),
         dbc.NavItem(dbc.NavLink("Contact", href="/contact")),
