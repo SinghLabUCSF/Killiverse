@@ -97,11 +97,47 @@ umap = dbc.Tab(label='UMAP', children=[
                                 tooltip={"placement": "bottom", "always_visible": True},
                                 id="slider-marker-size-umap-01"),
                             html.Hr(),
+                            html.Div([
+                                html.B("Sex"),
+                                dbc.Checklist(
+                                    ['M', 'F'],
+                                    ['M', 'F'],
+                                    inline=True,
+                                    id="checklist-sex-01"
+                                ),
+                                html.B("Tissue"),
+                                dbc.Checklist(
+                                    ['Blood','Kidney','Liver','Spleen'],
+                                    ['Blood','Kidney','Liver','Spleen'],
+                                    inline=True,
+                                    id="checklist-tissue-01"
+                                ),
+                                html.B("cell_type"),
+                                dbc.Checklist(
+                                    ['Erythrocytes', 'Neutrophils', 'B_cells', 'Thrombocytes',
+                                    'Erythrocyte_Progenitors', 'Macrophages', 'NK_T_cells',
+                                    'Neutrophil_Progenitors', 'Lymphoid_progenitors', 'B_Cell_Progenitors',
+                                    'Multipotent_progenitors', 'HSPCs', 'Kidney_distal_tubule',
+                                    'Myeloid_progenitors', 'Kidney_prox_tubule', 'Endothelial', 'Fibroblasts',
+                                    'Mast_cells', 'NK_T_progenitor_cells', 'Hepatocytes',
+                                    'Hepatocytes_Efferocytosing', 'Cholangiocytes'],
+                                    ['Erythrocytes', 'Neutrophils', 'B_cells', 'Thrombocytes',
+                                    'Erythrocyte_Progenitors', 'Macrophages', 'NK_T_cells',
+                                    'Neutrophil_Progenitors', 'Lymphoid_progenitors', 'B_Cell_Progenitors',
+                                    'Multipotent_progenitors', 'HSPCs', 'Kidney_distal_tubule',
+                                    'Myeloid_progenitors', 'Kidney_prox_tubule', 'Endothelial', 'Fibroblasts',
+                                    'Mast_cells', 'NK_T_progenitor_cells', 'Hepatocytes',
+                                    'Hepatocytes_Efferocytosing', 'Cholangiocytes'],
+                                    inline=True,
+                                    id="checklist-cell-type-01"
+                                ),
+                            ]),
+                            html.Hr(),
                             "Select annotation",
                             dcc.Dropdown(
                                 ["Sex", "Tissue", "cell_type"],
                                 "cell_type",
-                                multi=False, 
+                                multi=True, 
                                 clearable=False, 
                                 placeholder="Select condition",
                                 id="condition-selector-01"),
@@ -182,7 +218,7 @@ bubbleplot = dbc.Tab(label='Bubble plot', children=[
                             dcc.Dropdown(
                                 options=['Sex', 'Tissue', 'cell_type'],
                                 value='cell_type',
-                                multi=False, 
+                                multi=True, 
                                 clearable=False, 
                                 placeholder="Select condition",
                                 id="condition-selector-bubble-plot-01",
@@ -245,23 +281,24 @@ barplot = dbc.Tab(label='Proportion plot', children=[
                         dbc.Col([
                             html.Br(),
                             html.Br(),
-                            "Information to plot on X-axis",
+                            "Select one variable whose proportions will be shown",
                             dcc.Dropdown(
                                 options=['Sex', 'Tissue', 'cell_type'],
-                                value='cell_type',
-                                multi=False, 
-                                clearable=False, 
-                                placeholder="Select condition",
-                                id="condition-selector-bar-plot-x-01",
-                            ),
-                            html.Br(),
-                            "Group by ",
-                            dcc.Dropdown(
                                 value='Tissue',
                                 multi=False,
                                 clearable=False, 
-                                placeholder="Select condition",
+                                #placeholder="Select condition",
                                 id="condition-selector-bar-plot-y-01",
+                            ),
+                            html.Br(),
+                            "Select one or more variables to group the data by.",
+                            dcc.Dropdown(
+                                #options=['Sex', 'Tissue', 'cell_type'],
+                                value=['cell_type'],
+                                multi=True, 
+                                clearable=False, 
+                                placeholder="Select condition",
+                                id="condition-selector-bar-plot-x-01",
                             ),
                             html.Br(),
                             dcc.RadioItems(['Counts', 'Percent'], 
@@ -338,6 +375,7 @@ table = dbc.Tab(label='Table', children=[
 
 layout = html.Div(id="layout-01", children=[
             dcc.Store(id="store-flag-01", data=[{"completed": False}]),
+            dcc.Store(id="store-checklist-01", data=[{}]),
             html.Div([
                 html.Br(style={"margin": "0", "padding": "0"}),
                     dbc.Tabs([
@@ -528,14 +566,16 @@ def custom_copy_ta(n_clicks, value):
     return value
 
 @callback(
-        [Output("condition-selector-bar-plot-y-01", "options"),
-        Output("condition-selector-bar-plot-y-01", "value")],
-        Input("condition-selector-bar-plot-x-01", "value")
+        [Output("condition-selector-bar-plot-x-01", "options"),
+        Output("condition-selector-bar-plot-x-01", "value")],
+        Input("condition-selector-bar-plot-y-01", "value")
 )
-def update_dd(x_value):
+def update_dd(y_value):
     list_of_conditions=['Sex', 'Tissue', 'cell_type']
-    if x_value in list_of_conditions:
-        list_of_conditions = [c for c in list_of_conditions if c != x_value]  # Create a new list excluding x_value
+   # list_of_conditions = [c for c in list_of_conditions if c not in y_value]
+
+    if y_value in list_of_conditions:
+        list_of_conditions = [c for c in list_of_conditions if c != y_value]  # Create a new list excluding x_value
     
     return list_of_conditions, list_of_conditions[0]
     #return list_of_conditions.remove(x_value) 
@@ -543,7 +583,6 @@ def update_dd(x_value):
 @callback(
         Output("bar-plot-01","figure"),
         [Input("plot-bar-plot-01","n_clicks")],
-  #       Input("stored-data", "data")],
         [State("condition-selector-bar-plot-x-01", "value"),
         State("condition-selector-bar-plot-y-01", "value"),
         State("radio-bar-plot-01", "value")],
@@ -552,26 +591,35 @@ def update_bar_plot(clicks, x_value, y_value, radio_value):
     global umap_df_01
     if umap_df_01 is None:
         return px.scatter() 
-    #umap_df = pd.DataFrame(df_data)
+   
+    
+    if type(x_value)== str:
+        tmp = x_value
+        x_value = [tmp]
+
     df_for_bar_plot = (
         umap_df_01
-        .groupby([x_value, y_value])
+        .groupby(x_value + [y_value])
         .size()
         .reset_index(name="Counts")  # Rename the count column
     )
-  
+   
     # Compute the total count per conditionA
     total_counts_per_conditionx = df_for_bar_plot.groupby(x_value)["Counts"].transform("sum")
 
+    df_for_bar_plot['combined'] = df_for_bar_plot[x_value].agg('-'.join, axis=1)
+    #print(df_for_bar_plot)
     # Compute the percentage within each conditionA group
     df_for_bar_plot["Percent"] = (df_for_bar_plot["Counts"] / total_counts_per_conditionx) * 100
     df_for_bar_plot["Percent"] = df_for_bar_plot["Percent"].round(2)
 
+    #print(df_for_bar_plot)
+ 
     # print(df_for_bar_plot)
     
-    fig_1 = px.bar(df_for_bar_plot, x=x_value, y="Percent", color=y_value, 
+    fig_1 = px.bar(df_for_bar_plot, x="combined", y="Percent", color=y_value, 
                  color_discrete_sequence=custom_colors)
-    fig_2 = px.bar(df_for_bar_plot, x=x_value, y="Counts", color=y_value, 
+    fig_2 = px.bar(df_for_bar_plot, x="combined", y="Counts", color=y_value, 
                  color_discrete_sequence=custom_colors)
     if (radio_value=="Percent"):
         return fig_1
@@ -594,13 +642,22 @@ def update_bubbleplot(nclciks_dd, nclciks_ta, condition, dd_genes, ta_value):
         
     trigger_id = ctx.triggered_id
     
+    if type(condition) == str:
+        tmp = condition
+        condition = [tmp]
 
-    conditions = umap_df_01[condition].unique()
+    if len(condition) > 1:
+        umap_df_01["combined"] = umap_df_01[condition].agg('-'.join, axis=1)
+    elif len(condition)==1:
+        umap_df_01["combined"] = umap_df_01[condition]
+
+
+    conditions = umap_df_01["combined"].unique()
 
     dd_df = pd.DataFrame()
     dd_df = pd.DataFrame([
-        (g, c, (umap_df_01.loc[umap_df_01[condition] == c, g] > 0).sum() / (umap_df_01[condition] == c).sum(),
-        umap_df_01.loc[(umap_df_01[condition] == c) & (umap_df_01[g] > 0), g].mean()) 
+        (g, c, (umap_df_01.loc[umap_df_01["combined"] == c, g] > 0).sum() / (umap_df_01["combined"] == c).sum(),
+        umap_df_01.loc[(umap_df_01["combined"] == c) & (umap_df_01[g] > 0), g].mean()) 
         for g in dd_genes for c in conditions], 
         columns=["Gene", "Condition", "Size", "Expression"]
     )
@@ -641,8 +698,8 @@ def update_bubbleplot(nclciks_dd, nclciks_ta, condition, dd_genes, ta_value):
     
     ta_df = pd.DataFrame()
     ta_df = pd.DataFrame([
-        (g, c, (umap_df_01.loc[umap_df_01[condition] == c, g] > 0).sum() / (umap_df_01[condition] == c).sum(),
-        umap_df_01.loc[(umap_df_01[condition] == c) & (umap_df_01[g] > 0), g].mean()) 
+        (g, c, (umap_df_01.loc[umap_df_01["combined"] == c, g] > 0).sum() / (umap_df_01["combined"] == c).sum(),
+        umap_df_01.loc[(umap_df_01["combined"] == c) & (umap_df_01[g] > 0), g].mean()) 
         for g in ta_genes for c in conditions], 
         columns=["Gene", "Condition", "Size", "Expression"]
     )
@@ -673,25 +730,77 @@ def update_bubbleplot(nclciks_dd, nclciks_ta, condition, dd_genes, ta_value):
     return fig
 
 @callback(
-    Output("umap-plot-01","figure"),
-    [Input("plot-conditions-drop-down-umap-01","n_clicks"), 
+    [
+     Output("umap-plot-01","figure"),
+     Output("store-checklist-01","data")
+    ],
+    [
+     Input("plot-conditions-drop-down-umap-01","n_clicks"), 
      Input("plot-genes-drop-down-umap-01", "n_clicks"),
-     Input("plot-genes-text-area-button-umap-01", "n_clicks")],
-     [State("umap-plot-01", "figure"),
- #    Input("store-data-01", "data")],
+     Input("plot-genes-text-area-button-umap-01", "n_clicks")
+    ],
+    [
      State("slider-marker-size-umap-01","value"), 
      State("colorscale-selector-01", "value"), 
      State("condition-selector-01", "value"),
      State("gene-selector-01","value"),
-     State("textarea-genes-umap-01", "value")],
+     State("textarea-genes-umap-01", "value"),
+     State("checklist-sex-01","value"),
+     State("checklist-tissue-01","value"),
+     State("checklist-cell-type-01","value"),
+     State("store-checklist-01","data")
+    ],
 )
-def update_umap(n_clicks_condition, n_clicks_gene, n_clicks_ta, relay_data,
+def update_umap(n_clicks_condition, n_clicks_gene, n_clicks_ta,
                 marker_size_slider, colorscale_value, condition_value, 
-                genes_dd, ta_value):
+                genes_dd, ta_value, checklist_sex, checklist_tissue, 
+                checklist_cell_type, checklist_store_data):
     global umap_df_01
+  
     if umap_df_01 is None:
-        return px.scatter()
+        return px.scatter(), checklist_store_data
 
+
+    current = {'sex_list': checklist_sex, 'tissue_list': checklist_tissue, 'cell_type_list': checklist_cell_type}
+    if(checklist_store_data != current):
+    # Add column x based on condition
+        umap_df_01['x'] = (umap_df_01['Sex'].isin(checklist_sex)) & (umap_df_01['Tissue'].isin(checklist_tissue)) & (umap_df_01['cell_type'].isin(checklist_cell_type))
+
+    
+    if type(condition_value)==str:
+        tmp = condition_value
+        condition_value = [tmp]
+
+    if len(condition_value) > 1:    
+        umap_df_01["combined"] = umap_df_01[condition_value].astype(str).agg("-".join, axis=1)
+    elif len(condition_value)==1:
+        umap_df_01["combined"] = umap_df_01[condition_value]
+    # print(umap_df_01["combined"].unique())
+
+    fig_condition = px.scatter(
+        umap_df_01[umap_df_01['x']], x="UMAP1", y="UMAP2",
+        color="combined",  
+        opacity=0.7,
+        color_discrete_sequence=custom_colors,
+        hover_data={"UMAP1": False, "UMAP2": False, "cell_type":True, "Sex":True, "Tissue":True}
+    )
+    fig_condition.update_layout(coloraxis_colorbar=dict(title="Expression"), uirevision=True)
+    fig_condition.update_traces(marker_size=marker_size_slider, visible=True)
+    
+
+    # plot for drop down menu genes
+    umap_df_01['avg_expr'] = umap_df_01[genes_dd].mean(axis=1)
+    fig_gene_1 = px.scatter(
+        umap_df_01[umap_df_01['x']], x="UMAP1", y="UMAP2",
+        color='avg_expr',  # Color by gene expression
+        color_continuous_scale=colorscale_value,  # Adjust color scheme
+        opacity=0.7,
+        hover_data={"UMAP1": False, "UMAP2": False, "cell_type":True, "Sex":True, "Tissue":True}
+    )
+    fig_gene_1.update_layout(coloraxis_colorbar=dict(title="avg. expression"), uirevision=True)
+    fig_gene_1.update_traces(marker_size=marker_size_slider, visible=True)
+
+    # text area genes
     ta_genes = ta_value
     ta_genes = ta_genes.replace(" ","")
     ta_genes = ta_genes.replace("\n","")
@@ -706,40 +815,15 @@ def update_umap(n_clicks_condition, n_clicks_gene, n_clicks_ta, relay_data,
     for i in elements_to_remove:
         ta_genes.remove(i)
 
-    fig_condition = px.scatter(
-        umap_df_01, x="UMAP1", y="UMAP2",
-        color=condition_value,  
-        opacity=0.7,
-        color_discrete_sequence=custom_colors,
-        hover_data={"UMAP1": False, "UMAP2": False, "cell_type":True, "Sex":True, "Tissue":True}
-    )
-    fig_condition.update_layout(coloraxis_colorbar=dict(title="Expression"), uirevision=True)
-    fig_condition.update_traces(marker_size=marker_size_slider, visible=True)
-    
-    
-    # Columns to average
-    umap_df_01['avg_expr'] = umap_df_01[genes_dd].mean(axis=1)
-
-    fig_gene_1 = px.scatter(
-        umap_df_01, x="UMAP1", y="UMAP2",
-        color='avg_expr',  # Color by gene expression
-        color_continuous_scale=colorscale_value,  # Adjust color scheme
-        opacity=0.7,
-        hover_data={"UMAP1": False, "UMAP2": False, "cell_type":True, "Sex":True, "Tissue":True}
-    )
-    fig_gene_1.update_layout(coloraxis_colorbar=dict(title="avg. expression"), uirevision=True)
-    fig_gene_1.update_traces(marker_size=marker_size_slider, visible=True)
-
     # plot for text area genes
     umap_df_01['avg_expr'] = umap_df_01[ta_genes].mean(axis=1)
     fig_gene_2 = px.scatter(
-        umap_df_01, x="UMAP1", y="UMAP2",
+        umap_df_01[umap_df_01['x']], x="UMAP1", y="UMAP2",
         color='avg_expr',  # Color by gene expression
         color_continuous_scale=colorscale_value,  # Adjust color scheme
         opacity=0.7,
         hover_data={"UMAP1": False, "UMAP2": False, "cell_type":True, "Sex":True, "Tissue":True}
     )
-
     fig_gene_2.update_layout(coloraxis_colorbar=dict(title="avg. expression"), uirevision=True)
     fig_gene_2.update_traces(marker_size=marker_size_slider, visible=True)
 
@@ -761,4 +845,4 @@ def update_umap(n_clicks_condition, n_clicks_gene, n_clicks_ta, relay_data,
    # with open('data.json', 'w') as f:
    #     json.dump(fig["data"], f)
 
-    return fig
+    return fig, current
