@@ -10,12 +10,23 @@ import plotly.graph_objects as go
 import json
 import shared
 import re
+from scipy.stats import linregress
 
 pd.set_option('future.no_silent_downcasting', True) 
 
 dash.register_page(__name__, title="Multi-tissue transcriptomic aging atlas reveals predictive aging biomarkers in the killifish")
 
-bulk_df_10 = None
+bulk_df_counts_10 = None
+bulk_df_tpm_10 = None
+bulk_df_10_rho_pval = None
+
+custom_colors = (
+    px.colors.qualitative.Plotly + 
+    px.colors.qualitative.Vivid +
+    px.colors.qualitative.Set3 + 
+    px.colors.qualitative.Pastel + 
+    px.colors.qualitative.Dark24   
+)  
 
 column_names_10 = []
 with open('./assets/study_10/column_names.json', 'r') as f:
@@ -145,8 +156,8 @@ linegraph = dbc.Tab(label='Line graph', children=[
                         html.Br(),
                         "Select conditions",
                         dcc.Dropdown(
-                            sorted(set(['_'.join(item.split('_')[:2]) for item in column_names_10])),
-                            ["Gut_F"],
+                            ['all', 'M', 'F', 'Fat', 'Bone', 'Testis', 'SpinalCord', 'Brain', 'Eye', 'Liver', 'Muscle', 'Ovary', 'Heart', 'Kidney', 'Skin', 'Spleen', 'Gut', 'Fat_M', 'Fat_F', 'Bone_M', 'Bone_F', 'SpinalCord_M', 'SpinalCord_F', 'Brain_M', 'Brain_F', 'Eye_M', 'Eye_F', 'Liver_M', 'Liver_F', 'Muscle_M', 'Muscle_F', 'Heart_M', 'Heart_F', 'Kidney_M', 'Kidney_F', 'Skin_M', 'Skin_F', 'Spleen_M', 'Spleen_F', 'Gut_M', 'Gut_F'],
+                            ["Liver","Heart","Skin"],
                             id="lg-drop-down-conditions-10",
                             multi=True,  
                             placeholder="Select conditions"),
@@ -167,6 +178,33 @@ linegraph = dbc.Tab(label='Line graph', children=[
                                 id="lg-plot-genes-drop-down-button-10", 
                                 n_clicks=0)),
                         ]),
+                        html.Br(),
+                        "Gene expression metric",
+                        dcc.RadioItems(
+                            ['Raw counts', 'TPM (transcripts per million)'], 
+                            'Raw counts', 
+                            id="lg-radio-item-yaxis-metric-10",
+                        ),
+                        html.Br(),
+                        dag.AgGrid(
+                            id="grid-slope-pval-10",
+                            rowData=[],
+                            columnDefs=[],
+                            defaultColDef={"resizable": True, "sortable": True, "filter": True},
+                            columnSize="responsiveSizeToFit",
+                            csvExportParams={"fileName": "killiverse_data.csv", },
+                            dashGridOptions={
+                                "pagination": True, 
+                                "paginationPageSizeSelector": False, 
+                                "animateRows": False,
+                                "rowSelection":"multiple",
+                                "skipHeaderOnAutoSize": True,
+                                "enableClipboard": True,
+                                "enableRangeSelection": True,
+                            },
+                            style={'height': '35vh'}
+                        ),
+                        html.Button("Download CSV", id="button-download-slope-10", n_clicks=0),
                     ])
                 ])
             ])
@@ -193,7 +231,8 @@ box_plot = dbc.Tab(label='Box plot', children=[
                 html.Br(),
                 "Select conditions",
                 dcc.Dropdown(
-                    sorted(set(['_'.join(item.split('_')[:3]) for item in column_names_10])),
+                    # column_names_10[1:]] to exclude 'gene_id' from the list of conditions
+                    sorted(set(['_'.join(item.split('_')[:3]) for item in column_names_10[1:]])),
                     ["Gut_F_1","Gut_F_2"],
                     clearable=False, 
                     multi=True,
@@ -236,13 +275,61 @@ box_plot = dbc.Tab(label='Box plot', children=[
 
 #--------------------------------------------------------------------------------
 
+table = dbc.Tab(label='Table', children=[
+    html.Div([
+        dbc.Row([
+            dbc.Col([
+                html.Br(),
+                "Enter no. of records per page ",
+                dcc.Input(id="input-page-size-10", type="number", min=1, max=200, value=20, debounce=True),
+                dag.AgGrid(
+                    id="grid-gene-expression-10",
+                    rowData=[],
+                    columnDefs=[],
+                    defaultColDef={"resizable": True, "sortable": True, "filter": True},
+                    #columnSize="sizeToFit",
+                    columnSize="autoSize",
+                    csvExportParams={"fileName": "Killiverse_gene_expression.csv", },
+                    dashGridOptions={"pagination": True, 
+                        "paginationPageSizeSelector": False, 
+                        "animateRows": False,
+                        "rowSelection":"multiple"},
+                    style={'height': '75vh'}
+                ),
+                html.Button("Download CSV", id="button-download-csv-10", n_clicks=0),
+            ], width=9),
+            dbc.Col([
+                html.Br(),
+                html.Br(),
+                "Select a condition",
+                dcc.Dropdown(
+                    #[col for col in column_names_10 if col.endswith('_log2FC')],
+                    ['all', 'M', 'F', 'Fat', 'Bone', 'Testis', 'SpinalCord', 'Brain', 'Eye', 'Liver', 'Muscle', 'Ovary', 'Heart', 'Kidney', 'Skin', 'Spleen', 'Gut', 'Fat_M', 'Fat_F', 'Bone_M', 'Bone_F', 'SpinalCord_M', 'SpinalCord_F', 'Brain_M', 'Brain_F', 'Eye_M', 'Eye_F', 'Liver_M', 'Liver_F', 'Muscle_M', 'Muscle_F', 'Heart_M', 'Heart_F', 'Kidney_M', 'Kidney_F', 'Skin_M', 'Skin_F', 'Spleen_M', 'Spleen_F', 'Gut_M', 'Gut_F'],
+                    ['all', 'M', 'F', 'Fat', 'Bone', 'Fat_F','Fat_M', 'Kidney_M'],
+                    clearable=False,
+                    multi=True,
+                    id="drop-down-condition-for-table-10"
+                ),
+                html.Br(),
+                html.Button("View", 
+                    id="plot-button-table-10", 
+                    n_clicks=0),
+                
+            ]),
+        ])
+    ])       
+])
+
+#--------------------------------------------------------------------------------
+
 layout = html.Div(id="layout-10", children=[
             dcc.Store(id="store-flag-10", data=[{"completed": False}]),    
             html.Br(style={"margin": "0", "padding": "0"}),
             dbc.Tabs([
                 summary,
-                heatmap,
                 linegraph,
+                heatmap,
+                table,
                 box_plot
             ]),
             html.Br(),
@@ -257,62 +344,24 @@ layout = html.Div(id="layout-10", children=[
     [State("store-flag-10", "data")]
 )
 def load_file(layout_id, flag_data):
-    global bulk_df_10
-#    if not flag["running"] and bulk_df_10 is None:
-    if bulk_df_10 is None:
+    global bulk_df_counts_10, bulk_df_tpm_10, bulk_df_10_rho_pval
+
+    if (bulk_df_counts_10 is None or bulk_df_10_rho_pval is None):
             
-            df = pd.read_csv('./assets/study_10/stanford_data_results.csv')
+            # column headers are different conditions like Bone_F_1_1 etc, rows are gene 
+            # expression normalized counts used in heatmap
+            bulk_df_counts_10 = pd.read_csv('./assets/study_10/library_ID_dph_sex_tissue_bin_sample_norm_counts.csv')
 
-            # Copy the DataFrame
-            df_rounded_up = df.copy()
-
-            # Identify numeric columns that do NOT end with _padj
-            columns_to_round = [
-                col for col in df.select_dtypes(include=['number']).columns 
-                if not col.endswith('_padj')
-            ]
-
-            # Apply rounding to selected numeric columns
-            df_rounded_up[columns_to_round] = df_rounded_up[columns_to_round].map(
-                lambda x: np.ceil(x * 10) / 10
-            )
-
-            bulk_df_10 = df_rounded_up.copy()
-
+            bulk_df_tpm_10 = pd.read_csv('./assets/study_10/library_ID_dph_sex_tissue_bin_sample_tpm.csv')
             
+            bulk_df_10_rho_pval = pd.read_csv('./assets/study_10/gene_id_rho_pval_pval_adj_norm_counts.csv')
 
-            # Remove rows with NaN values
-            # df.dropna(subset=['5w_WT_female_vs_25w_WT_female_padj'], inplace=True)
-
-            # Find the smallest non-zero value
-            # min_nonzero = df['5w_WT_female_vs_25w_WT_female_padj'][df['5w_WT_female_vs_25w_WT_female_padj'] != 0].min()
-
-            # Replace zeros with the smallest non-zero value
-            # df['5w_WT_female_vs_25w_WT_female_padj'] = df['5w_WT_female_vs_25w_WT_female_padj'].replace(0, min_nonzero)
-
-            # df['p_padj'] = -np.log10(df['5w_WT_female_vs_25w_WT_female_padj'])
-
-            # df['color'] = 'magenta'
-            # df.loc[(df['5w_WT_female_vs_25w_WT_female_log2FC'] > 0) & (df['5w_WT_female_vs_25w_WT_female_padj'] < 0.05), 'color'] = 'upregulated'
-            # df.loc[(df['5w_WT_female_vs_25w_WT_female_log2FC'] < 0) & (df['5w_WT_female_vs_25w_WT_female_padj'] < 0.05), 'color'] = 'downregulated'
-            # df.loc[(df['5w_WT_female_vs_25w_WT_female_padj'] > 0.05), 'color'] = 'not significant'
-
-            
-            #df = df.sort_values(by='gene', ascending=True)
-            df = df.sort_values('gene_id', key=lambda x: x.str.lower())
-
-            """
-            gene_list = df['gene_id'].tolist()
-            with open('gene_list.json', 'w') as f:
-                 json.dump(gene_list, f)
-                     
-            column_names = bulk_df_10.columns.tolist()
-            with open('column_names.json', 'w') as f:
-                json.dump(column_names, f)
-            """
 
             flag_data=[{"completed":True}]
+
+            
             return flag_data
+    
     return flag_data
 
 #--------------------------------------------------------------------------------
@@ -324,17 +373,27 @@ def load_file(layout_id, flag_data):
 )
 def update_heatmap(clicks_dd, clicks_ta, list_of_conditions, list_of_genes_dd, list_of_genes_ta):
    
-    global bulk_df_10
-    if bulk_df_10 is None:
+    global bulk_df_counts_10
+    if bulk_df_counts_10 is None:
         return px.imshow(np.array([[]]))
     else:
         trigger_id = ctx.triggered_id
-        
+        df = bulk_df_counts_10.copy()
+        df = df.drop(columns=['dph','sex','tissue','condition','library_ID'])
+        df = df.T.reset_index()
+        df = df.rename(columns={'index': 'gene_id'})
+        df = df.set_index('gene_id')
+        df.columns = df.loc['sample']
+        df = df.drop('sample')
+
+        # sort by gene_id
+        df = df.sort_values('gene_id', key=lambda x: x.str.lower())
+      
         # gene from drop down
-        list_of_genes = [gene for gene in list_of_genes_dd if gene in set(bulk_df_10['gene_id'])]
+        list_of_genes = [gene for gene in list_of_genes_dd if gene in set(df.index)]
 
         gene_df = pd.DataFrame({'gene_id': list_of_genes})
-        df_data = gene_df.merge(bulk_df_10, on='gene_id', how='left')
+        df_data = gene_df.merge(df, on='gene_id', how='left')
         df_data = df_data[list_of_conditions]
         
         zscores_df = df_data.sub(df_data.mean(axis=1), axis=0).div(df_data.std(axis=1), axis=0)
@@ -366,10 +425,10 @@ def update_heatmap(clicks_dd, clicks_ta, list_of_conditions, list_of_genes_dd, l
         for i in elements_to_remove:
             list_of_genes_ta.remove(i)
 
-        list_of_genes = [gene for gene in list_of_genes_ta if gene in set(bulk_df_10['gene_id'])]
+        list_of_genes = [gene for gene in list_of_genes_ta if gene in set(df.index)]
       
         gene_df = pd.DataFrame({'gene_id': list_of_genes})
-        df_data = gene_df.merge(bulk_df_10, on='gene_id', how='left')
+        df_data = gene_df.merge(df, on='gene_id', how='left')
         df_data = df_data[list_of_conditions]
 
         zscores_df = df_data.sub(df_data.mean(axis=1), axis=0).div(df_data.std(axis=1), axis=0)
@@ -381,7 +440,7 @@ def update_heatmap(clicks_dd, clicks_ta, list_of_conditions, list_of_genes_dd, l
         fig_2.update_layout(
             yaxis=dict(
                 tickfont=dict(
-                    style="italic",  # Italicizes text
+                    style="italic", 
                 )
             )
         )
@@ -394,9 +453,9 @@ def update_heatmap(clicks_dd, clicks_ta, list_of_conditions, list_of_genes_dd, l
         return fig
     
 @callback(
-    Output("gene-list-dd-copy-10", "content"),
-    Input("gene-list-dd-copy-10", "n_clicks"),
-    State("drop-down-genes-10", "value"),
+    Output("lg-gene-list-dd-copy-10", "content"),
+    Input("lg-gene-list-dd-copy-10", "n_clicks"),
+    State("lg-drop-down-genes-10", "value"),
 )
 def custom_copy(n_clicks, value):
     str_to_return = ""    
@@ -416,56 +475,97 @@ def custom_copy(n_clicks, value):
 #--------------------------------------------------------------------------------
  
 @callback(
-        Output("lg-normalized-gene-expression-10", "figure"), 
+        Output("lg-normalized-gene-expression-10", "figure"),
+        Output("grid-slope-pval-10", "columnDefs"),
+        Output("grid-slope-pval-10", "rowData"),
         [Input("lg-plot-genes-drop-down-button-10", "n_clicks")],
-        [State("lg-drop-down-conditions-10", "value"), State("lg-drop-down-genes-10", "value")]
+        [State("lg-drop-down-conditions-10", "value"), 
+        State("lg-drop-down-genes-10", "value"), 
+        State("lg-radio-item-yaxis-metric-10","value")]
 )
-def update_lg(clicks_dd, list_of_conditions, list_of_genes_dd):
-   
-    #global bulk_df_10
-    df_transposed = pd.read_json('./assets/study_10/counts_transposed.json', orient='columns')
-    age = pd.read_csv('./assets/study_10/age.tsv', sep='\t')
-    df_transposed['dph']=age['dph']
+def update_lg(clicks_dd, list_of_conditions, list_of_genes_dd, gene_count_metric):
+    global bulk_df_counts_10, bulk_df_tpm_10
+    if (gene_count_metric=='Raw counts'):
+        df = bulk_df_counts_10    
+    elif(gene_count_metric=='TPM (transcripts per million)'):
+        df = bulk_df_tpm_10
     
-
-    if df_transposed is None:
-        return px.imshow(np.array([[]]))
-    
+    if df is None:
+        return px.imshow(np.array([[]])),[],[]
     else:
-
-        columns_to_keep = list_of_genes_dd + ['condition','dph']
-        
-        df_transposed = df_transposed[columns_to_keep]
-
-        pattern = '^' + '|^'.join(list_of_conditions)
-
-        df_transposed = df_transposed[df_transposed['condition'].str.contains(pattern, regex=True)]
-
-        #print(df_transposed)    
-
-        fig = go.Figure()
-
-        if len(list_of_genes_dd) > 0 and len(list_of_conditions) > 0:
-            for i in list_of_genes_dd:
-                fig.add_trace(go.Scatter(x=df_transposed["dph"], y=df_transposed[i], mode='markers'))
-
-        if len(list_of_genes_dd) > 0 and len(list_of_conditions) > 0:
-            for i in list_of_genes_dd:
-                x = df_transposed['dph']
-                y = df_transposed[i]
-                coeffs = np.polyfit(x, y, 1)  # Linear fit (degree=1)
-                y_fit = coeffs[0] * x + coeffs[1]
-
-                fig.add_trace(go.Scatter(
-                    x=x,
-                    y=y_fit,
-                    mode='lines',
-                    name='Regression A~B',
-                    line=dict(color='blue', dash='dash')
-                ))
-      
-        return fig
+        condition = ['all', 'M', 'F', 'Fat', 'Bone', 'Testis', 'SpinalCord', 'Brain', 'Eye', 'Liver', 'Muscle', 'Ovary', 'Heart', 'Kidney', 'Skin', 'Spleen', 'Gut', 'Fat_M', 'Fat_F', 'Bone_M', 'Bone_F', 'SpinalCord_M', 'SpinalCord_F', 'Brain_M', 'Brain_F', 'Eye_M', 'Eye_F', 'Liver_M', 'Liver_F', 'Muscle_M', 'Muscle_F', 'Heart_M', 'Heart_F', 'Kidney_M', 'Kidney_F', 'Skin_M', 'Skin_F', 'Spleen_M', 'Spleen_F', 'Gut_M', 'Gut_F']
+   
+        df_lg = pd.DataFrame(columns=['condition','gene','slope','p-value'])
     
+        if len(list_of_conditions) > 0 and len(list_of_genes_dd) > 0:
+            fig = go.Figure(
+                    layout=go.Layout(
+                        xaxis_title="days post hatching",
+                        yaxis_title="expression"
+                    )
+                )
+            color_pos = 0
+            for i in list_of_conditions:
+                for j in list_of_genes_dd:
+    
+                    if(i == condition[0]):
+                        df_filter = df[[j, 'dph']]
+                    elif(i in condition[1:3]):
+                        df_filter = df[df['sex'] == i][[j, 'dph']]
+                    elif(i in condition[3:17]):
+                        df_filter = df[df['tissue'] == i][[j, 'dph']]
+                    elif(i in condition[17:]):
+                        df_filter = df[(df['sex'] == i.split('_')[1]) & (df['tissue'] == i.split('_')[0])][[j, 'dph']]
+                    
+                    color_m = custom_colors[color_pos]
+                    color_pos = color_pos + 1
+
+                    fig.add_trace(go.Scatter(
+                        x=df_filter["dph"], 
+                        y=df_filter[j], 
+                        mode='markers', 
+                        name=f'{i+'_'+j}',
+                        opacity=0.7,
+                        marker=dict(size=10,color=color_m)
+                    ))
+                    coeffs = np.polyfit(df_filter["dph"], df_filter[j], 1)  
+                    slope, intercept, r_value, p_value, std_err = linregress(df_filter["dph"], df_filter[j])
+
+                    y_fit = slope * df_filter["dph"] + intercept
+                    
+                    df_lg.loc[len(df_lg)] = [i, j, round(slope, 2), "{:.2g}".format(p_value)]
+
+                    fig.add_trace(go.Scatter(
+                        x=df_filter["dph"],
+                        y=y_fit,
+                        mode='lines',
+                        name=f'{i+'_'+j}',
+                        line=dict(color=color_m)
+                    ))
+
+        return fig, [{'field': f} for f in df_lg.columns], df_lg.to_dict("records")
+
+@callback(
+    Output("gene-list-dd-copy-10", "content"),
+    Input("gene-list-dd-copy-10", "n_clicks"),
+    State("drop-down-genes-10", "value"),
+)
+def custom_copy(n_clicks, value):
+    str_to_return = ""    
+    for i in value:
+        str_to_return = str_to_return + i + ","
+    str_to_return = str_to_return[:-1]
+    return str_to_return
+
+@callback(
+    Output("grid-gene-expression-10", "exportDataAsCsv"),
+    Input("button-download-slope-10", "n_clicks"),
+)
+def export_data_as_csv(n_clicks):
+    if n_clicks:
+        return True
+    return False
+
 #--------------------------------------------------------------------------------
 
 @callback(
@@ -479,16 +579,13 @@ def update_lg(clicks_dd, list_of_conditions, list_of_genes_dd):
     ]
 )
 def update_box_plot(clicks, conditions, genes, radio_value, metric):
-    global bulk_df_10
-    if bulk_df_10 is None:
-        return {}
-
+    global bulk_df_counts_10, bulk_df_tpm_10
     if metric=="Raw counts":
-        df_transposed = pd.read_json('./assets/study_10/counts_transposed.json', orient='columns')
+        df_transposed = bulk_df_counts_10
     elif metric=="TPM (transcripts per million)":
-        df_transposed = pd.read_json('./assets/study_10/tpm_transposed.json', orient='columns')
+        df_transposed = bulk_df_tpm_10
 
-    if conditions==None or len(genes)==0:
+    if conditions==None or len(genes)==0 or df_transposed is None:
         return {} 
 
     if type(genes)==str:
@@ -509,9 +606,8 @@ def update_box_plot(clicks, conditions, genes, radio_value, metric):
     # Sort using the mapping
     df_tmp = df_tmp.sort_values(by='condition', key=lambda x: x.map(order_map))
 
-   # print(df_tmp)
 
-    figure = px.box(df_tmp,color='condition', labels=dict(variable="genes", value="expression"))
+    figure = px.box(df_tmp, color='condition', color_discrete_sequence=custom_colors, labels=dict(variable="genes", value="expression"))
     figure.update_traces(boxpoints='all', 
                          jitter=0.3, 
                          pointpos=0.0,
@@ -556,5 +652,45 @@ def custom_copy_list(n_clicks, value):
         str_to_return = str_to_return + i + ","
     str_to_return = str_to_return[:-1]
     return str_to_return
+
+#--------------------------------------------------------------------------------
+
+@callback(
+    Output("grid-gene-expression-10", "columnDefs"),
+    Output("grid-gene-expression-10", "rowData"),
+    Input("plot-button-table-10", "n_clicks"),
+    State("drop-down-condition-for-table-10","value")
+)
+def update_grid(clicks, conditions):
+    # column headers are gene_id, rho_, pval_*, pval_adj_*. This was generated by performing 
+    # spearmans correlation followed by FDR coorection on normalized counts.
+    # This is used in table
+    global bulk_df_10_rho_pval
+    if bulk_df_10_rho_pval is None:
+        return [],[]
+    else:
+        new_list = [prefix + x for x in conditions for prefix in ['rho_', 'pval_adj_']]
+        new_list.insert(0, 'gene_id') 
+        return [{'field': f} for f in new_list], bulk_df_10_rho_pval.to_dict("records")
+   
+
+@callback(
+    Output("grid-slope-pval-10", "exportDataAsCsv"),
+    Input("button-download-csv-10", "n_clicks"),
+)
+def export_data_as_csv(n_clicks):
+    if n_clicks:
+        return True
+    return False
+
+@callback(
+    Output("grid-gene-expression-10", "dashGridOptions"),
+    Input("input-page-size-10", "value"),
+    State("grid-gene-expression-10", "dashGridOptions"),
+)
+def update_page_size(page_size, grid_options):
+    page_size = 1 if page_size is None else page_size
+    grid_options["paginationPageSize"] = page_size
+    return grid_options
 
 #--------------------------------------------------------------------------------
