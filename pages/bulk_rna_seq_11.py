@@ -40,7 +40,7 @@ import ast
 # SET code for the study
 code = "11"
 
-with open("/Users/abhinav_mittal/Desktop/Killiverse/pages.txt") as f:
+with open("./assets/pages.txt") as f:
     data = ast.literal_eval(f.read())
 
 x = data[code]
@@ -289,16 +289,26 @@ table = dbc.Tab(label='Table', children=[
                     rowData=[],
                     columnDefs=[],
                     defaultColDef={"resizable": True, "sortable": True, "filter": True},
-                    #columnSize="sizeToFit",
                     columnSize="autoSize",
-                    csvExportParams={"fileName": "Killiverse_gene_expression.csv", },
+                    csvExportParams={"fileName": "Killiverse_gene_expression.csv"},
                     dashGridOptions={"pagination": True, 
                         "paginationPageSizeSelector": False, 
                         "animateRows": False,
                         "rowSelection":"multiple"},
                     style={'height': '75vh'}
                 ),
-                html.Button("Download CSV", id="button-download-csv-11", n_clicks=0),
+                #html.Button("Download CSV", id="button-download-csv-11", n_clicks=0),
+                dbc.Row([
+                    dbc.Col(html.Button("Download as CSV", 
+                        id="button-download-csv-11", 
+                        n_clicks=0), width=1),
+                    "Copy genes",
+                    dbc.Col( 
+                        dcc.Clipboard(
+                        id="button-copy-genes-11", 
+                        style={"fontSize":20}), 
+                        ),
+                ]),
             ], width=9),
             dbc.Col([
                 html.Br(),
@@ -317,7 +327,6 @@ table = dbc.Tab(label='Table', children=[
                 html.Button("View", 
                     id="plot-button-table-11", 
                     n_clicks=0),
-                
             ]),
         ])
     ])       
@@ -499,7 +508,7 @@ def update_lg(clicks_dd, list_of_conditions, list_of_genes_dd, gene_count_metric
     else:
         condition = ['all', 'm', 'f', 'Heart', 'Kidney', 'WBC', 'Skin', 'BAT', 'Bone', 'Lung', 'GAT', 'Pancreas', 'SCAT', 'Small', 'Liver', 'MAT', 'Marrow', 'Brain', 'Limb', 'Spleen', 'Heart_m', 'Heart_f', 'Kidney_m', 'Kidney_f', 'WBC_m', 'WBC_f', 'Skin_m', 'Skin_f', 'BAT_m', 'BAT_f', 'Bone_m', 'Bone_f', 'Lung_m', 'Lung_f', 'GAT_m', 'GAT_f', 'Pancreas_m', 'Pancreas_f', 'SCAT_m', 'SCAT_f', 'Small_m', 'Small_f', 'Liver_m', 'Liver_f', 'MAT_m', 'MAT_f', 'Marrow_m', 'Marrow_f', 'Brain_m', 'Brain_f', 'Limb_m', 'Limb_f', 'Spleen_m', 'Spleen_f']
    
-        df_lg = pd.DataFrame(columns=['tissue_sex_age','gene','slope','p-value'])
+        df_lg = pd.DataFrame(columns=['condition','gene','slope','R²','p-value'])
 
         #print(df)
     
@@ -531,7 +540,7 @@ def update_lg(clicks_dd, list_of_conditions, list_of_genes_dd, gene_count_metric
                         x=df_filter["age"], 
                         y=df_filter[j], 
                         mode='markers', 
-                        name=f'{i+'_'+j}',
+                        name=f"{i}_{j}",
                         opacity=0.7,
                         marker=dict(size=10,color=color_m)
                     ))
@@ -540,13 +549,13 @@ def update_lg(clicks_dd, list_of_conditions, list_of_genes_dd, gene_count_metric
 
                     y_fit = slope * df_filter["age"] + intercept
                     
-                    df_lg.loc[len(df_lg)] = [i, j, round(slope, 2), "{:.2g}".format(p_value)]
+                    df_lg.loc[len(df_lg)] = [i, j, round(slope, 2), "{:.2g}".format(r_value**2), "{:.2g}".format(p_value)]
 
                     fig.add_trace(go.Scatter(
                         x=df_filter["age"],
                         y=y_fit,
                         mode='lines',
-                        name=f'{i+'_'+j}',
+                        name=f"{i}_{j}",
                         line=dict(color=color_m)
                     ))
 
@@ -565,7 +574,7 @@ def custom_copy(n_clicks, value):
     return str_to_return
 
 @callback(
-    Output("grid-gene-expression-11", "exportDataAsCsv"),
+    Output("grid-slope-pval-11", "exportDataAsCsv"),
     Input("button-download-slope-11", "n_clicks"),
 )
 def export_data_as_csv(n_clicks):
@@ -680,9 +689,8 @@ def update_grid(clicks, conditions):
         new_list.insert(0, 'gene_id') 
         return [{'field': f} for f in new_list], bulk_df_11_rho_pval.to_dict("records")
    
-
 @callback(
-    Output("grid-slope-pval-11", "exportDataAsCsv"),
+    Output("grid-gene-expression-11", "exportDataAsCsv"),
     Input("button-download-csv-11", "n_clicks"),
 )
 def export_data_as_csv(n_clicks):
@@ -700,4 +708,14 @@ def update_page_size(page_size, grid_options):
     grid_options["paginationPageSize"] = page_size
     return grid_options
 
+@callback(
+    Output("button-copy-genes-11", "content"),
+    Input("button-copy-genes-11", "n_clicks"),
+    State("grid-gene-expression-11", "virtualRowData"),
+)
+def get_virtual_data(nclicks, virtual):
+    if virtual is None:
+        return ""
+    result = [d['gene_id'] for d in virtual]
+    return str(result).replace("[","").replace("]","").replace("'","")
 #--------------------------------------------------------------------------------
