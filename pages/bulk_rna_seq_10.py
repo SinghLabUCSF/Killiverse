@@ -34,34 +34,28 @@ with open('./assets/study_10/column_names.json', 'r') as f:
 
 gene_list_10 = shared.gene_list
 
+import ast
+
+# SET code for the study
+code = "10"
+
+with open("./assets/pages.txt") as f:
+    data = ast.literal_eval(f.read())
+
+x = data[code]
+
 #--------------------------------------------------------------------------------
 
 summary = dbc.Tab(label='Summary', children=[
     html.Div([
         html.Br(),
-        dcc.Markdown(
-            '''
-            Aging is associated with progressive tissue dysfunction, leading to frailty and mortality. 
-            Characterizing aging features, such as changes in gene expression and dynamics, shared 
-            across tissues or specific to each tissue, is crucial for understanding systemic and local factors 
-            contributing to the aging process. We performed RNA-sequencing on 13 tissues at 6 different 
-            ages in the African turquoise killifish, the shortest-lived vertebrate that can be raised in captivity. 
-            This comprehensive, sex-balanced 'atlas' dataset reveals the varying strength of sex-age 
-            interactions across killifish tissues and identifies age-altered biological pathways that are 
-            evolutionarily conserved. Demonstrating the utility of this resource, we discovered that the 
-            killifish head kidney exhibits a myeloid bias during aging, a phenomenon more pronounced in 
-            females than in males. In addition, we developed tissue-specific 'transcriptomic clocks' and 
-            identified biomarkers predictive of chronological age. We show the importance of sex-specific 
-            clocks for selected tissues and use the tissue clocks to evaluate a dietary intervention in the 
-            killifish. Our work provides a comprehensive resource for studying aging dynamics across 
-            tissues in the killifish, a powerful vertebrate aging model.
-            '''),
-        html.A("DOI: https://doi.org/10.1101/2025.01.28.635350", 
-               href="https://doi.org/10.1101/2025.01.28.635350", 
+        dcc.Markdown(x['summary']['abstract']),
+        html.A("DOI: " + x['summary']['doi'], 
+               href=x['summary']['link_to_publication'], 
                target="_blank"),
         html.Br(),
-        html.A("GEO: ", 
-               href="", 
+        html.A("GEO: " + x['summary']['dataset_id'], 
+               href=x['summary']['link_to_dataset'], 
                target="_blank"),
     ])
 ])
@@ -89,9 +83,11 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                         html.Br(),
                         "Select conditions",
                         dcc.Dropdown(
-                           # [col for col in column_names_10 if col.endswith('_pps')],
-                            [item for item in column_names_10 if re.search(r'[^0-9]\d$', item)],
-                            ["Gut_F_1_1", "Gut_F_1_2", "Gut_F_1_3", "Gut_F_1_4", "Gut_F_1_5", "Gut_F_1_6", "Gut_F_2_1", "Gut_F_2_2", "Gut_F_2_3", "Gut_F_2_4", "Gut_F_2_5", "Gut_F_2_6", "Gut_F_3_1", "Gut_F_3_2", "Gut_F_3_3", "Gut_F_4_1", "Gut_F_4_2", "Gut_F_4_3", "Gut_F_4_4","Gut_F_5_1", "Gut_F_5_2", "Gut_F_5_3", "Gut_F_5_4", ],
+                            # [col for col in column_names_10 if col.endswith('_pps')],
+                            # [item for item in column_names_10 if re.search(r'[^0-9]\d$', item)],
+                            # ["Gut_F_1_1", "Gut_F_1_2", "Gut_F_1_3", "Gut_F_1_4", "Gut_F_1_5", "Gut_F_1_6", "Gut_F_2_1", "Gut_F_2_2", "Gut_F_2_3", "Gut_F_2_4", "Gut_F_2_5", "Gut_F_2_6", "Gut_F_3_1", "Gut_F_3_2", "Gut_F_3_3", "Gut_F_4_1", "Gut_F_4_2", "Gut_F_4_3", "Gut_F_4_4","Gut_F_5_1", "Gut_F_5_2", "Gut_F_5_3", "Gut_F_5_4", ],
+                            x['heatmap']['list_of_conditions'],
+                            x['heatmap']['list_of_conditions_default_value'],
                             id="drop-down-conditions-10",
                             multi=True,  
                             placeholder="Select conditions"),
@@ -99,7 +95,8 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                         "Select genes",
                         dcc.Dropdown(
                             gene_list_10,
-                            ['LOC107373777','LOC107383282'],
+                            #['LOC107373777','LOC107383282'],
+                            x['heatmap']['list_of_genes_default_value'],
                             id="drop-down-genes-10",
                             multi=True,
                             placeholder="Select genes"),
@@ -156,8 +153,10 @@ linegraph = dbc.Tab(label='Line graph', children=[
                         html.Br(),
                         "Select conditions",
                         dcc.Dropdown(
-                            ['all', 'M', 'F', 'Fat', 'Bone', 'Testis', 'SpinalCord', 'Brain', 'Eye', 'Liver', 'Muscle', 'Ovary', 'Heart', 'Kidney', 'Skin', 'Spleen', 'Gut', 'Fat_M', 'Fat_F', 'Bone_M', 'Bone_F', 'SpinalCord_M', 'SpinalCord_F', 'Brain_M', 'Brain_F', 'Eye_M', 'Eye_F', 'Liver_M', 'Liver_F', 'Muscle_M', 'Muscle_F', 'Heart_M', 'Heart_F', 'Kidney_M', 'Kidney_F', 'Skin_M', 'Skin_F', 'Spleen_M', 'Spleen_F', 'Gut_M', 'Gut_F'],
-                            ["Liver","Heart","Skin"],
+                            #['all', 'M', 'F', 'Fat', 'Bone', 'Testis', 'SpinalCord', 'Brain', 'Eye', 'Liver', 'Muscle', 'Ovary', 'Heart', 'Kidney', 'Skin', 'Spleen', 'Gut', 'Fat_M', 'Fat_F', 'Bone_M', 'Bone_F', 'SpinalCord_M', 'SpinalCord_F', 'Brain_M', 'Brain_F', 'Eye_M', 'Eye_F', 'Liver_M', 'Liver_F', 'Muscle_M', 'Muscle_F', 'Heart_M', 'Heart_F', 'Kidney_M', 'Kidney_F', 'Skin_M', 'Skin_F', 'Spleen_M', 'Spleen_F', 'Gut_M', 'Gut_F'],
+                            #["Liver","Heart","Skin"],
+                            x['linegraph']['list_of_conditions'],
+                            x['linegraph']['list_of_conditions_default_value'],
                             id="lg-drop-down-conditions-10",
                             multi=True,  
                             placeholder="Select conditions"),
@@ -165,7 +164,8 @@ linegraph = dbc.Tab(label='Line graph', children=[
                         "Select genes",
                         dcc.Dropdown(
                             gene_list_10,
-                            ['LOC107383282'],
+                            #['LOC107383282'],
+                            x['linegraph']['list_of_genes_default_value'],
                             id="lg-drop-down-genes-10",
                             multi=True,
                             placeholder="Select genes"),
@@ -232,8 +232,10 @@ box_plot = dbc.Tab(label='Box plot', children=[
                 "Select conditions",
                 dcc.Dropdown(
                     # column_names_10[1:]] to exclude 'gene_id' from the list of conditions
-                    sorted(set(['_'.join(item.split('_')[:3]) for item in column_names_10[1:]])),
-                    ["Gut_F_1","Gut_F_2"],
+                    #sorted(set(['_'.join(item.split('_')[:3]) for item in column_names_10[1:]])),
+                    #["Gut_F_1","Gut_F_2"],
+                    x['boxplot']['list_of_conditions'],
+                    x['boxplot']['list_of_conditions_default_value'],
                     clearable=False, 
                     multi=True,
                     id="drop-down-conditions-for-bargraph-10",
@@ -242,7 +244,8 @@ box_plot = dbc.Tab(label='Box plot', children=[
                 "Select genes",
                 dcc.Dropdown(
                     gene_list_10,
-                    ["isyna1", "purg"],
+                    #["isyna1", "purg"],
+                    x['boxplot']['list_of_genes_default_value'],
                     multi=True,
                     id="drop-down-genes-for-bargraph-10",
                 ),
@@ -287,16 +290,25 @@ table = dbc.Tab(label='Table', children=[
                     rowData=[],
                     columnDefs=[],
                     defaultColDef={"resizable": True, "sortable": True, "filter": True},
-                    #columnSize="sizeToFit",
                     columnSize="autoSize",
-                    csvExportParams={"fileName": "Killiverse_gene_expression.csv", },
+                    csvExportParams={"fileName": "Killiverse_gene_expression.csv"},
                     dashGridOptions={"pagination": True, 
                         "paginationPageSizeSelector": False, 
                         "animateRows": False,
                         "rowSelection":"multiple"},
                     style={'height': '75vh'}
                 ),
-                html.Button("Download CSV", id="button-download-csv-10", n_clicks=0),
+                dbc.Row([
+                    dbc.Col(html.Button("Download as CSV", 
+                        id="button-download-csv-10", 
+                        n_clicks=0), width=1),
+                    "Copy genes",
+                    dbc.Col( 
+                        dcc.Clipboard(
+                        id="button-copy-genes-10", 
+                        style={"fontSize":20}), 
+                        ),
+                    ]),                
             ], width=9),
             dbc.Col([
                 html.Br(),
@@ -304,8 +316,10 @@ table = dbc.Tab(label='Table', children=[
                 "Select a condition",
                 dcc.Dropdown(
                     #[col for col in column_names_10 if col.endswith('_log2FC')],
-                    ['all', 'M', 'F', 'Fat', 'Bone', 'Testis', 'SpinalCord', 'Brain', 'Eye', 'Liver', 'Muscle', 'Ovary', 'Heart', 'Kidney', 'Skin', 'Spleen', 'Gut', 'Fat_M', 'Fat_F', 'Bone_M', 'Bone_F', 'SpinalCord_M', 'SpinalCord_F', 'Brain_M', 'Brain_F', 'Eye_M', 'Eye_F', 'Liver_M', 'Liver_F', 'Muscle_M', 'Muscle_F', 'Heart_M', 'Heart_F', 'Kidney_M', 'Kidney_F', 'Skin_M', 'Skin_F', 'Spleen_M', 'Spleen_F', 'Gut_M', 'Gut_F'],
-                    ['all', 'M', 'F', 'Fat', 'Bone', 'Fat_F','Fat_M', 'Kidney_M'],
+                    #['all', 'M', 'F', 'Fat', 'Bone', 'Testis', 'SpinalCord', 'Brain', 'Eye', 'Liver', 'Muscle', 'Ovary', 'Heart', 'Kidney', 'Skin', 'Spleen', 'Gut', 'Fat_M', 'Fat_F', 'Bone_M', 'Bone_F', 'SpinalCord_M', 'SpinalCord_F', 'Brain_M', 'Brain_F', 'Eye_M', 'Eye_F', 'Liver_M', 'Liver_F', 'Muscle_M', 'Muscle_F', 'Heart_M', 'Heart_F', 'Kidney_M', 'Kidney_F', 'Skin_M', 'Skin_F', 'Spleen_M', 'Spleen_F', 'Gut_M', 'Gut_F'],
+                    #['all', 'M', 'F', 'Fat', 'Bone', 'Fat_F','Fat_M', 'Kidney_M'],
+                    x['table']['list_of_conditions'],
+                    x['table']['list_of_conditions_default_value'],
                     clearable=False,
                     multi=True,
                     id="drop-down-condition-for-table-10"
@@ -314,7 +328,8 @@ table = dbc.Tab(label='Table', children=[
                 html.Button("View", 
                     id="plot-button-table-10", 
                     n_clicks=0),
-                
+                html.Br(),
+                html.Div(id="div-virtual-row-data-example")
             ]),
         ])
     ])       
@@ -495,7 +510,7 @@ def update_lg(clicks_dd, list_of_conditions, list_of_genes_dd, gene_count_metric
     else:
         condition = ['all', 'M', 'F', 'Fat', 'Bone', 'Testis', 'SpinalCord', 'Brain', 'Eye', 'Liver', 'Muscle', 'Ovary', 'Heart', 'Kidney', 'Skin', 'Spleen', 'Gut', 'Fat_M', 'Fat_F', 'Bone_M', 'Bone_F', 'SpinalCord_M', 'SpinalCord_F', 'Brain_M', 'Brain_F', 'Eye_M', 'Eye_F', 'Liver_M', 'Liver_F', 'Muscle_M', 'Muscle_F', 'Heart_M', 'Heart_F', 'Kidney_M', 'Kidney_F', 'Skin_M', 'Skin_F', 'Spleen_M', 'Spleen_F', 'Gut_M', 'Gut_F']
    
-        df_lg = pd.DataFrame(columns=['condition','gene','slope','p-value'])
+        df_lg = pd.DataFrame(columns=['condition','gene','slope', 'R²', 'p-value'])
     
         if len(list_of_conditions) > 0 and len(list_of_genes_dd) > 0:
             fig = go.Figure(
@@ -524,7 +539,7 @@ def update_lg(clicks_dd, list_of_conditions, list_of_genes_dd, gene_count_metric
                         x=df_filter["dph"], 
                         y=df_filter[j], 
                         mode='markers', 
-                        name=f'{i+'_'+j}',
+                        name=f"{i}_{j}",
                         opacity=0.7,
                         marker=dict(size=10,color=color_m)
                     ))
@@ -533,13 +548,13 @@ def update_lg(clicks_dd, list_of_conditions, list_of_genes_dd, gene_count_metric
 
                     y_fit = slope * df_filter["dph"] + intercept
                     
-                    df_lg.loc[len(df_lg)] = [i, j, round(slope, 2), "{:.2g}".format(p_value)]
+                    df_lg.loc[len(df_lg)] = [i, j, round(slope, 2), "{:.2g}".format(r_value**2), "{:.2g}".format(p_value)]
 
                     fig.add_trace(go.Scatter(
                         x=df_filter["dph"],
                         y=y_fit,
                         mode='lines',
-                        name=f'{i+'_'+j}',
+                        name=f"{i}_{j}",
                         line=dict(color=color_m)
                     ))
 
@@ -558,7 +573,7 @@ def custom_copy(n_clicks, value):
     return str_to_return
 
 @callback(
-    Output("grid-gene-expression-10", "exportDataAsCsv"),
+    Output("grid-slope-pval-10", "exportDataAsCsv"),
     Input("button-download-slope-10", "n_clicks"),
 )
 def export_data_as_csv(n_clicks):
@@ -605,7 +620,6 @@ def update_box_plot(clicks, conditions, genes, radio_value, metric):
 
     # Sort using the mapping
     df_tmp = df_tmp.sort_values(by='condition', key=lambda x: x.map(order_map))
-
 
     figure = px.box(df_tmp, color='condition', color_discrete_sequence=custom_colors, labels=dict(variable="genes", value="expression"))
     figure.update_traces(boxpoints='all', 
@@ -673,9 +687,8 @@ def update_grid(clicks, conditions):
         new_list.insert(0, 'gene_id') 
         return [{'field': f} for f in new_list], bulk_df_10_rho_pval.to_dict("records")
    
-
 @callback(
-    Output("grid-slope-pval-10", "exportDataAsCsv"),
+    Output("grid-gene-expression-10", "exportDataAsCsv"),
     Input("button-download-csv-10", "n_clicks"),
 )
 def export_data_as_csv(n_clicks):
@@ -693,4 +706,14 @@ def update_page_size(page_size, grid_options):
     grid_options["paginationPageSize"] = page_size
     return grid_options
 
+@callback(
+    Output("button-copy-genes-10", "content"),
+    Input("button-copy-genes-10", "n_clicks"),
+    State("grid-gene-expression-10", "virtualRowData"),
+)
+def get_virtual_data(nclicks, virtual):
+    if virtual is None:
+        return ""
+    result = [d['gene_id'] for d in virtual]
+    return str(result).replace("[","").replace("]","").replace("'","")
 #--------------------------------------------------------------------------------
