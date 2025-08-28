@@ -22,3 +22,33 @@ DO FOLLOWING STEPS, all file paths should be relative in the app.
   --cpu 8 \
   --memory 32Gi \
   --allow-unauthenticated
+
+
+## how to give a service access to google cloud storage bucket
+
+1. Deploy your service (Ex. my-service)
+2. Find service account
+   gcloud run services describe my-service \
+      --region=us-west1 \
+      --format="value(spec.template.spec.serviceAccountName)"
+3. Grant read access to your bucket - PROJECT_ID here will be 'killiverse', service accounts from previous command
+    gcloud projects add-iam-policy-binding PROJECT_ID \
+      --member=serviceAccount:my-python-app@my-project.iam.gserviceaccount.com \
+      --role=roles/storage.objectViewer
+4. OR grant access to only specific bucket
+    gcloud storage buckets add-iam-policy-binding my-bucket-name \
+    --member=serviceAccount:my-python-app@my-project.iam.gserviceaccount.com \
+    --role=roles/storage.objectViewer
+5. Get access to bucket from code
+```
+from google.cloud import storage
+
+def read_file(bucket_name, file_name):
+    client = storage.Client()
+    bucket = client.bucket(bucket_name)
+    blob = bucket.blob(file_name)
+    return blob.download_as_text()
+
+data = read_file("my-bucket-name", "data/myfile.csv")
+print(data[:500])  # Show first 500 chars
+```
