@@ -1,17 +1,19 @@
 # Killiverse
 
 **source python env first**
-
+```
 source ~/Desktop/Killiverse/env/bin/activate
-
+```
+```
 gcloud builds submit --tag gcr.io/killiverse/killiverse_1  --project=killiverse
 
 gcloud run deploy --image gcr.io/killiverse/killiverse_1 --platform managed  --project=killiverse --allow-unauthenticated
+```
 
 https://cloud.google.com/run/docs/quickstarts/build-and-deploy/deploy-python-service 
 
 DO FOLLOWING STEPS, all file paths should be relative in the app.
-
+```
 ~/google-cloud-sdk/bin/gcloud init
 
 ~/google-cloud-sdk/bin/gcloud services enable run.googleapis.com cloudbuild.googleapis.com
@@ -22,7 +24,7 @@ DO FOLLOWING STEPS, all file paths should be relative in the app.
   --cpu 8 \
   --memory 32Gi \
   --allow-unauthenticated
-
+```
 
 ## how to give a service access to google cloud storage bucket
 
