@@ -65,7 +65,7 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                 html.Br(),
                 "Select a condition",
                 dcc.Dropdown(
-                    [{'label': 'Pre-diapause vs diapause day-3', 'value': 'PreD_vs_D3d'}, {'label': 'pre-diapause(PreD) vs diapause 6-day(D6d)', 'value': 'PreD_vs_D6d'}, {'label': 'pre-diapause(PreD) vs diapause 1-month(D1m)', 'value': 'PreD_vs_D1m'}, {'label': 'non-diapause(NonD) vs diapause 3-day(D3d)', 'value': 'NonD_vs_D3d'}, {'label': 'non-diapause(NonD) vs diapause 6-day(D6d)', 'value': 'NonD_vs_D6d'}, {'label': 'non-diapause(NonD) vs diapause 1-month(D1m)', 'value': 'NonD_vs_D1m'}, {'label': 'pre-diapause(PreD) vs non-diapause(NonD)', 'value': 'PreD_vs_NonD'}],
+                    [{'label': 'pre-diapause vs diapause day-3', 'value': 'PreD_vs_D3d'}, {'label': 'pre-diapause(PreD) vs diapause 6-day(D6d)', 'value': 'PreD_vs_D6d'}, {'label': 'pre-diapause(PreD) vs diapause 1-month(D1m)', 'value': 'PreD_vs_D1m'}, {'label': 'non-diapause(NonD) vs diapause 3-day(D3d)', 'value': 'NonD_vs_D3d'}, {'label': 'non-diapause(NonD) vs diapause 6-day(D6d)', 'value': 'NonD_vs_D6d'}, {'label': 'non-diapause(NonD) vs diapause 1-month(D1m)', 'value': 'NonD_vs_D1m'}, {'label': 'pre-diapause(PreD) vs non-diapause(NonD)', 'value': 'PreD_vs_NonD'}],
                     'PreD_vs_D6d',
                     placeholder="Select an option...",
                     clearable=False, 
