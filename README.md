@@ -64,3 +64,8 @@ print(data[:500])  # Show first 500 chars
 ```
 gcloud auth application-default login 
 ```
+
+## Credentials saved to 
+```
+/Users/abhinav_mittal/.config/gcloud/application_default_credentials.json
+```
