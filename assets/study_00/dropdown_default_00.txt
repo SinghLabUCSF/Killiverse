@@ -1,0 +1,127 @@
+{
+    "00": {
+        "tab_title": "Vertebrate diapause preserves organisms long term through Polycomb complex members",
+        "list_of_genes": "shared.gene_list",
+        "volcanoplot": {
+            "list_of_conditions": [
+                {'label':'pre-diapause vs diapause day-3', 'value':'PreD_vs_D3d'
+                },
+                {'label':'pre-diapause(PreD) vs diapause 6-day(D6d)', 'value':'PreD_vs_D6d'
+                },
+                {'label':'pre-diapause(PreD) vs diapause 1-month(D1m)', 'value':'PreD_vs_D1m'
+                },
+                {'label':'non-diapause(NonD) vs diapause 3-day(D3d)', 'value':'NonD_vs_D3d'
+                },
+                {'label':'non-diapause(NonD) vs diapause 6-day(D6d)', 'value':'NonD_vs_D6d'
+                },
+                {'label':'non-diapause(NonD) vs diapause 1-month(D1m)', 'value':'NonD_vs_D1m'
+                },
+                {'label':'pre-diapause(PreD) vs non-diapause(NonD)', 'value':'PreD_vs_NonD'
+                }
+            ],
+            "list_of_conditions_default_value": """'PreD_vs_D6d'""",
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        },
+        "heatmap": {
+            "list_of_conditions": [
+                {'label':'pre-diapause 1', 'value':'PreD1'
+                },
+                {'label':'pre-diapause 2', 'value':'PreD2'
+                },
+                {'label':'pre-diapause 3', 'value':'PreD3'
+                },
+                {'label':'non-diapause 1', 'value':'NonD1'
+                },
+                {'label':'non-diapause 2', 'value':'NonD2'
+                },
+                {'label':'non-diapause 3', 'value':'NonD3'
+                },
+                {'label':'diapause 3-day 1', 'value':'D3d1'
+                },
+                {'label':'diapause 3-day 2', 'value':'D3d2'
+                },
+                {'label':'diapause 3-day 3', 'value':'D3d3'
+                },
+                {'label':'diapause 6-day 1', 'value':'D6d1'
+                },
+                {'label':'diapause 6-day 2', 'value':'D6d2'
+                },
+                {'label':'diapause 6-day 3', 'value':'D6d3'
+                },
+                {'label':'diapause 1-month 1', 'value':'D1m1'
+                },
+                {'label':'diapause 1-month 2', 'value':'D1m2'
+                },
+                {'label':'diapause 1-month 3', 'value':'D1m3'
+                }
+            ],
+            "list_of_conditions_default_value": ['D1m1','D1m2','PreD2','PreD3'
+            ],
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        },
+        "boxplot": {
+            "list_of_conditions": [
+                {'label':'Pre-diapause', 'value':'PreD'
+                },
+                {'label':'diapause 6-day', 'value':'D6d'
+                },
+                {'label':'diapause 1-month', 'value':'D1m'
+                },
+                {'label':'diapause 3-day', 'value':'D3d'
+                },
+                {'label':'non-diapause', 'value':'NonD'
+                }
+            ],
+            "list_of_conditions_default_value": ['D6d','PreD'
+            ],
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        },
+        "table": {
+            "list_of_conditions": [
+                {'label':'pre-diapause(PreD) vs diapause 3-day(D3d)', 'value':'PreD_vs_D3d'
+                },
+                {'label':'pre-diapause(PreD) vs diapause 6-day(D6d)', 'value':'PreD_vs_D6d'
+                },
+                {'label':'pre-diapause(PreD) vs diapause 1-month(D1m)', 'value':'PreD_vs_D1m'
+                },
+                {'label':'non-diapause(NonD) vs diapause 3-day(D3d)', 'value':'NonD_vs_D3d'
+                },
+                {'label':'non-diapause(NonD) vs diapause 6-day(D6d)', 'value':'NonD_vs_D6d'
+                },
+                {'label':'non-diapause(NonD) vs diapause 1-month(D1m)', 'value':'NonD_vs_D1m'
+                },
+                {'label':'pre-diapause(PreD) vs non-diapause(NonD)', 'value':'PreD_vs_NonD'
+                }
+            ],
+            "list_of_conditions_default_value": """'PreD_vs_D1m'"""
+        },
+        "summary": {
+            "abstract": """
+                '''
+                Diapause is a state of suspended development that helps organisms survive extreme environments.
+                How diapause protects living organisms is largely unknown. Using the African turquoise killifish
+                (_Nothobranchius furzeri_), we show that diapause preserves complex organisms for extremely long
+                periods of time without trade-offs for subsequent adult growth, fertility, and life span. Transcriptome
+                analyses indicate that diapause is an active state, with dynamic regulation of metabolism and
+                organ development genes. The most up-regulated genes in diapause include Polycomb complex members.
+                The chromatin mark regulated by Polycomb, H3K27me3, is maintained at key developmental genes in
+                diapause, and the Polycomb member CBX7 mediates repression of metabolism and muscle genes in diapause.
+                CBX7 is functionally required for muscle preservation and diapause maintenance.
+                Thus, vertebrate diapause is a state of suspended life that is actively maintained by specific chromatin
+                regulators, and this has implications for long-term organism preservation.
+                '''
+                ""","doi": "10.1126/science.aaw2601","link_to_publication": "https: //www.science.org/doi/10.1126/science.aaw2601",
+            "dataset_id": "PRJNA503701",
+            "link_to_dataset": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA503701"
+        },
+        "callbacks_volcanoplot": {
+            "criteria": "col.endswith(('1','2','3','4'))"
+        },
+        "callbacks_table": {
+            "criteria": "col.endswith(('1','2','3','4'))"
+        },
+    }
+}
