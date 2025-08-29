@@ -60,3 +60,7 @@ def read_file(bucket_name, file_name):
 data = read_file("my-bucket-name", "data/myfile.csv")
 print(data[:500])  # Show first 500 chars
 ```
+## Running app.py on local machine while it can access data on google cloud storage bucket
+```
+gcloud auth application-default login 
+```
