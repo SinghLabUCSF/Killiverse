@@ -1,0 +1,2964 @@
+{
+    "12": {
+        "summary": {
+            "abstract":'''
+            Many human diseases are the result of early developmental defects. As most paediatric diseases and disorders 
+            are rare, children are critically underrepresented in research. Functional genomics studies primarily rely 
+            on adult tissues and lack critical cell states in specific developmental windows. In parallel, little is 
+            known about the conservation of developmental programmes across non-human primate (NHP) species, with 
+            implications for human evolution. Here we introduce the developmental Genotype-Tissue Expression (dGTEx) 
+            projects, which span humans and NHPs and aim to integrate gene expression, regulation and genetics data 
+            across development and species. The dGTEx cohort will consist of 74 tissue sites across 120 human donors 
+            from birth to adulthood, and developmentally matched NHP age groups, with additional prenatal and adult 
+            animals, with 126 rhesus macaques (Macaca mulatta) and 72 common marmosets (Callithrix jacchus). The data 
+            will comprise whole-genome sequencing, extensive bulk, single-cell and spatial gene expression profiles, 
+            and chromatin accessibility data across tissues and development. Through community engagement and donor 
+            diversity, the human dGTEx study seeks to address disparities in genomic research. Thus, dGTEx will
+            provide a reference human and NHP dataset and tissue bank, enabling research into developmental changes 
+            in expression and gene regulation, childhood disorders and the effect of genetic variation on development.
+            ''',
+            "doi": "https://www.nature.com/articles/s41586-024-08244-9",
+            "link_to_publication": "https://www.nature.com/articles/s41586-024-08244-9",
+            "dataset_id": "GTEx Analysis Release V10 (dbGaP Accession phs000424.v10.p2)",
+            "link_to_dataset": "https://gtexportal.org/home/tissueSummaryPage"
+        },
+        "heatmap": {
+            "list_of_conditions": [
+                {'label': 'Adipose Subcutaneous Female 25 years', 'value': 'adipose_subcutaneous_female_25'
+                },
+                {'label': 'Adipose Subcutaneous Female 35 years', 'value': 'adipose_subcutaneous_female_35'
+                },
+                {'label': 'Adipose Subcutaneous Female 45 years', 'value': 'adipose_subcutaneous_female_45'
+                },
+                {'label': 'Adipose Subcutaneous Female 55 years', 'value': 'adipose_subcutaneous_female_55'
+                },
+                {'label': 'Adipose Subcutaneous Female 65 years', 'value': 'adipose_subcutaneous_female_65'
+                },
+                {'label': 'Adipose Subcutaneous Female 75 years', 'value': 'adipose_subcutaneous_female_75'
+                },
+                {'label': 'Adipose Subcutaneous Male 25 years', 'value': 'adipose_subcutaneous_male_25'
+                },
+                {'label': 'Adipose Subcutaneous Male 35 years', 'value': 'adipose_subcutaneous_male_35'
+                },
+                {'label': 'Adipose Subcutaneous Male 45 years', 'value': 'adipose_subcutaneous_male_45'
+                },
+                {'label': 'Adipose Subcutaneous Male 55 years', 'value': 'adipose_subcutaneous_male_55'
+                },
+                {'label': 'Adipose Subcutaneous Male 65 years', 'value': 'adipose_subcutaneous_male_65'
+                },
+                {'label': 'Adipose Subcutaneous Male 75 years', 'value': 'adipose_subcutaneous_male_75'
+                },
+                {'label': 'Adipose Visceral Omentum Female 25 years', 'value': 'adipose_visceral_omentum_female_25'
+                },
+                {'label': 'Adipose Visceral Omentum Female 35 years', 'value': 'adipose_visceral_omentum_female_35'
+                },
+                {'label': 'Adipose Visceral Omentum Female 45 years', 'value': 'adipose_visceral_omentum_female_45'
+                },
+                {'label': 'Adipose Visceral Omentum Female 55 years', 'value': 'adipose_visceral_omentum_female_55'
+                },
+                {'label': 'Adipose Visceral Omentum Female 65 years', 'value': 'adipose_visceral_omentum_female_65'
+                },
+                {'label': 'Adipose Visceral Omentum Female 75 years', 'value': 'adipose_visceral_omentum_female_75'
+                },
+                {'label': 'Adipose Visceral Omentum Male 25 years', 'value': 'adipose_visceral_omentum_male_25'
+                },
+                {'label': 'Adipose Visceral Omentum Male 35 years', 'value': 'adipose_visceral_omentum_male_35'
+                },
+                {'label': 'Adipose Visceral Omentum Male 45 years', 'value': 'adipose_visceral_omentum_male_45'
+                },
+                {'label': 'Adipose Visceral Omentum Male 55 years', 'value': 'adipose_visceral_omentum_male_55'
+                },
+                {'label': 'Adipose Visceral Omentum Male 65 years', 'value': 'adipose_visceral_omentum_male_65'
+                },
+                {'label': 'Adipose Visceral Omentum Male 75 years', 'value': 'adipose_visceral_omentum_male_75'
+                },
+                {'label': 'Adrenal Gland Female 25 years', 'value': 'adrenal_gland_female_25'
+                },
+                {'label': 'Adrenal Gland Female 35 years', 'value': 'adrenal_gland_female_35'
+                },
+                {'label': 'Adrenal Gland Female 45 years', 'value': 'adrenal_gland_female_45'
+                },
+                {'label': 'Adrenal Gland Female 55 years', 'value': 'adrenal_gland_female_55'
+                },
+                {'label': 'Adrenal Gland Female 65 years', 'value': 'adrenal_gland_female_65'
+                },
+                {'label': 'Adrenal Gland Female 75 years', 'value': 'adrenal_gland_female_75'
+                },
+                {'label': 'Adrenal Gland Male 25 years', 'value': 'adrenal_gland_male_25'
+                },
+                {'label': 'Adrenal Gland Male 35 years', 'value': 'adrenal_gland_male_35'
+                },
+                {'label': 'Adrenal Gland Male 45 years', 'value': 'adrenal_gland_male_45'
+                },
+                {'label': 'Adrenal Gland Male 55 years', 'value': 'adrenal_gland_male_55'
+                },
+                {'label': 'Adrenal Gland Male 65 years', 'value': 'adrenal_gland_male_65'
+                },
+                {'label': 'Adrenal Gland Male 75 years', 'value': 'adrenal_gland_male_75'
+                },
+                {'label': 'Artery Aorta Female 25 years', 'value': 'artery_aorta_female_25'
+                },
+                {'label': 'Artery Aorta Female 35 years', 'value': 'artery_aorta_female_35'
+                },
+                {'label': 'Artery Aorta Female 45 years', 'value': 'artery_aorta_female_45'
+                },
+                {'label': 'Artery Aorta Female 55 years', 'value': 'artery_aorta_female_55'
+                },
+                {'label': 'Artery Aorta Female 65 years', 'value': 'artery_aorta_female_65'
+                },
+                {'label': 'Artery Aorta Female 75 years', 'value': 'artery_aorta_female_75'
+                },
+                {'label': 'Artery Aorta Male 25 years', 'value': 'artery_aorta_male_25'
+                },
+                {'label': 'Artery Aorta Male 35 years', 'value': 'artery_aorta_male_35'
+                },
+                {'label': 'Artery Aorta Male 45 years', 'value': 'artery_aorta_male_45'
+                },
+                {'label': 'Artery Aorta Male 55 years', 'value': 'artery_aorta_male_55'
+                },
+                {'label': 'Artery Aorta Male 65 years', 'value': 'artery_aorta_male_65'
+                },
+                {'label': 'Artery Aorta Male 75 years', 'value': 'artery_aorta_male_75'
+                },
+                {'label': 'Artery Coronary Female 25 years', 'value': 'artery_coronary_female_25'
+                },
+                {'label': 'Artery Coronary Female 35 years', 'value': 'artery_coronary_female_35'
+                },
+                {'label': 'Artery Coronary Female 45 years', 'value': 'artery_coronary_female_45'
+                },
+                {'label': 'Artery Coronary Female 55 years', 'value': 'artery_coronary_female_55'
+                },
+                {'label': 'Artery Coronary Female 65 years', 'value': 'artery_coronary_female_65'
+                },
+                {'label': 'Artery Coronary Female 75 years', 'value': 'artery_coronary_female_75'
+                },
+                {'label': 'Artery Coronary Male 25 years', 'value': 'artery_coronary_male_25'
+                },
+                {'label': 'Artery Coronary Male 35 years', 'value': 'artery_coronary_male_35'
+                },
+                {'label': 'Artery Coronary Male 45 years', 'value': 'artery_coronary_male_45'
+                },
+                {'label': 'Artery Coronary Male 55 years', 'value': 'artery_coronary_male_55'
+                },
+                {'label': 'Artery Coronary Male 65 years', 'value': 'artery_coronary_male_65'
+                },
+                {'label': 'Artery Coronary Male 75 years', 'value': 'artery_coronary_male_75'
+                },
+                {'label': 'Artery Tibial Female 25 years', 'value': 'artery_tibial_female_25'
+                },
+                {'label': 'Artery Tibial Female 35 years', 'value': 'artery_tibial_female_35'
+                },
+                {'label': 'Artery Tibial Female 45 years', 'value': 'artery_tibial_female_45'
+                },
+                {'label': 'Artery Tibial Female 55 years', 'value': 'artery_tibial_female_55'
+                },
+                {'label': 'Artery Tibial Female 65 years', 'value': 'artery_tibial_female_65'
+                },
+                {'label': 'Artery Tibial Female 75 years', 'value': 'artery_tibial_female_75'
+                },
+                {'label': 'Artery Tibial Male 25 years', 'value': 'artery_tibial_male_25'
+                },
+                {'label': 'Artery Tibial Male 35 years', 'value': 'artery_tibial_male_35'
+                },
+                {'label': 'Artery Tibial Male 45 years', 'value': 'artery_tibial_male_45'
+                },
+                {'label': 'Artery Tibial Male 55 years', 'value': 'artery_tibial_male_55'
+                },
+                {'label': 'Artery Tibial Male 65 years', 'value': 'artery_tibial_male_65'
+                },
+                {'label': 'Artery Tibial Male 75 years', 'value': 'artery_tibial_male_75'
+                },
+                {'label': 'Bladder Female 25 years', 'value': 'bladder_female_25'
+                },
+                {'label': 'Bladder Female 35 years', 'value': 'bladder_female_35'
+                },
+                {'label': 'Bladder Female 45 years', 'value': 'bladder_female_45'
+                },
+                {'label': 'Bladder Female 55 years', 'value': 'bladder_female_55'
+                },
+                {'label': 'Bladder Female 65 years', 'value': 'bladder_female_65'
+                },
+                {'label': 'Bladder Male 25 years', 'value': 'bladder_male_25'
+                },
+                {'label': 'Bladder Male 35 years', 'value': 'bladder_male_35'
+                },
+                {'label': 'Bladder Male 45 years', 'value': 'bladder_male_45'
+                },
+                {'label': 'Bladder Male 55 years', 'value': 'bladder_male_55'
+                },
+                {'label': 'Bladder Male 65 years', 'value': 'bladder_male_65'
+                },
+                {'label': 'Bladder Male 75 years', 'value': 'bladder_male_75'
+                },
+                {'label': 'Brain Amygdala Female 25 years', 'value': 'brain_amygdala_female_25'
+                },
+                {'label': 'Brain Amygdala Female 35 years', 'value': 'brain_amygdala_female_35'
+                },
+                {'label': 'Brain Amygdala Female 45 years', 'value': 'brain_amygdala_female_45'
+                },
+                {'label': 'Brain Amygdala Female 55 years', 'value': 'brain_amygdala_female_55'
+                },
+                {'label': 'Brain Amygdala Female 65 years', 'value': 'brain_amygdala_female_65'
+                },
+                {'label': 'Brain Amygdala Female 75 years', 'value': 'brain_amygdala_female_75'
+                },
+                {'label': 'Brain Amygdala Male 25 years', 'value': 'brain_amygdala_male_25'
+                },
+                {'label': 'Brain Amygdala Male 35 years', 'value': 'brain_amygdala_male_35'
+                },
+                {'label': 'Brain Amygdala Male 45 years', 'value': 'brain_amygdala_male_45'
+                },
+                {'label': 'Brain Amygdala Male 55 years', 'value': 'brain_amygdala_male_55'
+                },
+                {'label': 'Brain Amygdala Male 65 years', 'value': 'brain_amygdala_male_65'
+                },
+                {'label': 'Brain Amygdala Male 75 years', 'value': 'brain_amygdala_male_75'
+                },
+                {'label': 'Brain Anterior Cingulate Cortex Ba24 Female 25 years', 'value': 'brain_anterior_cingulate_cortex_ba24_female_25'
+                },
+                {'label': 'Brain Anterior Cingulate Cortex Ba24 Female 35 years', 'value': 'brain_anterior_cingulate_cortex_ba24_female_35'
+                },
+                {'label': 'Brain Anterior Cingulate Cortex Ba24 Female 45 years', 'value': 'brain_anterior_cingulate_cortex_ba24_female_45'
+                },
+                {'label': 'Brain Anterior Cingulate Cortex Ba24 Female 55 years', 'value': 'brain_anterior_cingulate_cortex_ba24_female_55'
+                },
+                {'label': 'Brain Anterior Cingulate Cortex Ba24 Female 65 years', 'value': 'brain_anterior_cingulate_cortex_ba24_female_65'
+                },
+                {'label': 'Brain Anterior Cingulate Cortex Ba24 Female 75 years', 'value': 'brain_anterior_cingulate_cortex_ba24_female_75'
+                },
+                {'label': 'Brain Anterior Cingulate Cortex Ba24 Male 25 years', 'value': 'brain_anterior_cingulate_cortex_ba24_male_25'
+                },
+                {'label': 'Brain Anterior Cingulate Cortex Ba24 Male 35 years', 'value': 'brain_anterior_cingulate_cortex_ba24_male_35'
+                },
+                {'label': 'Brain Anterior Cingulate Cortex Ba24 Male 45 years', 'value': 'brain_anterior_cingulate_cortex_ba24_male_45'
+                },
+                {'label': 'Brain Anterior Cingulate Cortex Ba24 Male 55 years', 'value': 'brain_anterior_cingulate_cortex_ba24_male_55'
+                },
+                {'label': 'Brain Anterior Cingulate Cortex Ba24 Male 65 years', 'value': 'brain_anterior_cingulate_cortex_ba24_male_65'
+                },
+                {'label': 'Brain Anterior Cingulate Cortex Ba24 Male 75 years', 'value': 'brain_anterior_cingulate_cortex_ba24_male_75'
+                },
+                {'label': 'Brain Caudate Basal Ganglia Female 25 years', 'value': 'brain_caudate_basal_ganglia_female_25'
+                },
+                {'label': 'Brain Caudate Basal Ganglia Female 35 years', 'value': 'brain_caudate_basal_ganglia_female_35'
+                },
+                {'label': 'Brain Caudate Basal Ganglia Female 45 years', 'value': 'brain_caudate_basal_ganglia_female_45'
+                },
+                {'label': 'Brain Caudate Basal Ganglia Female 55 years', 'value': 'brain_caudate_basal_ganglia_female_55'
+                },
+                {'label': 'Brain Caudate Basal Ganglia Female 65 years', 'value': 'brain_caudate_basal_ganglia_female_65'
+                },
+                {'label': 'Brain Caudate Basal Ganglia Female 75 years', 'value': 'brain_caudate_basal_ganglia_female_75'
+                },
+                {'label': 'Brain Caudate Basal Ganglia Male 25 years', 'value': 'brain_caudate_basal_ganglia_male_25'
+                },
+                {'label': 'Brain Caudate Basal Ganglia Male 35 years', 'value': 'brain_caudate_basal_ganglia_male_35'
+                },
+                {'label': 'Brain Caudate Basal Ganglia Male 45 years', 'value': 'brain_caudate_basal_ganglia_male_45'
+                },
+                {'label': 'Brain Caudate Basal Ganglia Male 55 years', 'value': 'brain_caudate_basal_ganglia_male_55'
+                },
+                {'label': 'Brain Caudate Basal Ganglia Male 65 years', 'value': 'brain_caudate_basal_ganglia_male_65'
+                },
+                {'label': 'Brain Caudate Basal Ganglia Male 75 years', 'value': 'brain_caudate_basal_ganglia_male_75'
+                },
+                {'label': 'Brain Cerebellar Hemisphere Female 25 years', 'value': 'brain_cerebellar_hemisphere_female_25'
+                },
+                {'label': 'Brain Cerebellar Hemisphere Female 35 years', 'value': 'brain_cerebellar_hemisphere_female_35'
+                },
+                {'label': 'Brain Cerebellar Hemisphere Female 45 years', 'value': 'brain_cerebellar_hemisphere_female_45'
+                },
+                {'label': 'Brain Cerebellar Hemisphere Female 55 years', 'value': 'brain_cerebellar_hemisphere_female_55'
+                },
+                {'label': 'Brain Cerebellar Hemisphere Female 65 years', 'value': 'brain_cerebellar_hemisphere_female_65'
+                },
+                {'label': 'Brain Cerebellar Hemisphere Female 75 years', 'value': 'brain_cerebellar_hemisphere_female_75'
+                },
+                {'label': 'Brain Cerebellar Hemisphere Male 25 years', 'value': 'brain_cerebellar_hemisphere_male_25'
+                },
+                {'label': 'Brain Cerebellar Hemisphere Male 35 years', 'value': 'brain_cerebellar_hemisphere_male_35'
+                },
+                {'label': 'Brain Cerebellar Hemisphere Male 45 years', 'value': 'brain_cerebellar_hemisphere_male_45'
+                },
+                {'label': 'Brain Cerebellar Hemisphere Male 55 years', 'value': 'brain_cerebellar_hemisphere_male_55'
+                },
+                {'label': 'Brain Cerebellar Hemisphere Male 65 years', 'value': 'brain_cerebellar_hemisphere_male_65'
+                },
+                {'label': 'Brain Cerebellar Hemisphere Male 75 years', 'value': 'brain_cerebellar_hemisphere_male_75'
+                },
+                {'label': 'Brain Cerebellum Female 25 years', 'value': 'brain_cerebellum_female_25'
+                },
+                {'label': 'Brain Cerebellum Female 35 years', 'value': 'brain_cerebellum_female_35'
+                },
+                {'label': 'Brain Cerebellum Female 45 years', 'value': 'brain_cerebellum_female_45'
+                },
+                {'label': 'Brain Cerebellum Female 55 years', 'value': 'brain_cerebellum_female_55'
+                },
+                {'label': 'Brain Cerebellum Female 65 years', 'value': 'brain_cerebellum_female_65'
+                },
+                {'label': 'Brain Cerebellum Female 75 years', 'value': 'brain_cerebellum_female_75'
+                },
+                {'label': 'Brain Cerebellum Male 25 years', 'value': 'brain_cerebellum_male_25'
+                },
+                {'label': 'Brain Cerebellum Male 35 years', 'value': 'brain_cerebellum_male_35'
+                },
+                {'label': 'Brain Cerebellum Male 45 years', 'value': 'brain_cerebellum_male_45'
+                },
+                {'label': 'Brain Cerebellum Male 55 years', 'value': 'brain_cerebellum_male_55'
+                },
+                {'label': 'Brain Cerebellum Male 65 years', 'value': 'brain_cerebellum_male_65'
+                },
+                {'label': 'Brain Cerebellum Male 75 years', 'value': 'brain_cerebellum_male_75'
+                },
+                {'label': 'Brain Cortex Female 25 years', 'value': 'brain_cortex_female_25'
+                },
+                {'label': 'Brain Cortex Female 35 years', 'value': 'brain_cortex_female_35'
+                },
+                {'label': 'Brain Cortex Female 45 years', 'value': 'brain_cortex_female_45'
+                },
+                {'label': 'Brain Cortex Female 55 years', 'value': 'brain_cortex_female_55'
+                },
+                {'label': 'Brain Cortex Female 65 years', 'value': 'brain_cortex_female_65'
+                },
+                {'label': 'Brain Cortex Female 75 years', 'value': 'brain_cortex_female_75'
+                },
+                {'label': 'Brain Cortex Male 25 years', 'value': 'brain_cortex_male_25'
+                },
+                {'label': 'Brain Cortex Male 35 years', 'value': 'brain_cortex_male_35'
+                },
+                {'label': 'Brain Cortex Male 45 years', 'value': 'brain_cortex_male_45'
+                },
+                {'label': 'Brain Cortex Male 55 years', 'value': 'brain_cortex_male_55'
+                },
+                {'label': 'Brain Cortex Male 65 years', 'value': 'brain_cortex_male_65'
+                },
+                {'label': 'Brain Cortex Male 75 years', 'value': 'brain_cortex_male_75'
+                },
+                {'label': 'Brain Frontal Cortex Ba9 Female 25 years', 'value': 'brain_frontal_cortex_ba9_female_25'
+                },
+                {'label': 'Brain Frontal Cortex Ba9 Female 35 years', 'value': 'brain_frontal_cortex_ba9_female_35'
+                },
+                {'label': 'Brain Frontal Cortex Ba9 Female 45 years', 'value': 'brain_frontal_cortex_ba9_female_45'
+                },
+                {'label': 'Brain Frontal Cortex Ba9 Female 55 years', 'value': 'brain_frontal_cortex_ba9_female_55'
+                },
+                {'label': 'Brain Frontal Cortex Ba9 Female 65 years', 'value': 'brain_frontal_cortex_ba9_female_65'
+                },
+                {'label': 'Brain Frontal Cortex Ba9 Female 75 years', 'value': 'brain_frontal_cortex_ba9_female_75'
+                },
+                {'label': 'Brain Frontal Cortex Ba9 Male 25 years', 'value': 'brain_frontal_cortex_ba9_male_25'
+                },
+                {'label': 'Brain Frontal Cortex Ba9 Male 35 years', 'value': 'brain_frontal_cortex_ba9_male_35'
+                },
+                {'label': 'Brain Frontal Cortex Ba9 Male 45 years', 'value': 'brain_frontal_cortex_ba9_male_45'
+                },
+                {'label': 'Brain Frontal Cortex Ba9 Male 55 years', 'value': 'brain_frontal_cortex_ba9_male_55'
+                },
+                {'label': 'Brain Frontal Cortex Ba9 Male 65 years', 'value': 'brain_frontal_cortex_ba9_male_65'
+                },
+                {'label': 'Brain Frontal Cortex Ba9 Male 75 years', 'value': 'brain_frontal_cortex_ba9_male_75'
+                },
+                {'label': 'Brain Hippocampus Female 25 years', 'value': 'brain_hippocampus_female_25'
+                },
+                {'label': 'Brain Hippocampus Female 35 years', 'value': 'brain_hippocampus_female_35'
+                },
+                {'label': 'Brain Hippocampus Female 45 years', 'value': 'brain_hippocampus_female_45'
+                },
+                {'label': 'Brain Hippocampus Female 55 years', 'value': 'brain_hippocampus_female_55'
+                },
+                {'label': 'Brain Hippocampus Female 65 years', 'value': 'brain_hippocampus_female_65'
+                },
+                {'label': 'Brain Hippocampus Female 75 years', 'value': 'brain_hippocampus_female_75'
+                },
+                {'label': 'Brain Hippocampus Male 25 years', 'value': 'brain_hippocampus_male_25'
+                },
+                {'label': 'Brain Hippocampus Male 35 years', 'value': 'brain_hippocampus_male_35'
+                },
+                {'label': 'Brain Hippocampus Male 45 years', 'value': 'brain_hippocampus_male_45'
+                },
+                {'label': 'Brain Hippocampus Male 55 years', 'value': 'brain_hippocampus_male_55'
+                },
+                {'label': 'Brain Hippocampus Male 65 years', 'value': 'brain_hippocampus_male_65'
+                },
+                {'label': 'Brain Hippocampus Male 75 years', 'value': 'brain_hippocampus_male_75'
+                },
+                {'label': 'Brain Hypothalamus Female 25 years', 'value': 'brain_hypothalamus_female_25'
+                },
+                {'label': 'Brain Hypothalamus Female 35 years', 'value': 'brain_hypothalamus_female_35'
+                },
+                {'label': 'Brain Hypothalamus Female 45 years', 'value': 'brain_hypothalamus_female_45'
+                },
+                {'label': 'Brain Hypothalamus Female 55 years', 'value': 'brain_hypothalamus_female_55'
+                },
+                {'label': 'Brain Hypothalamus Female 65 years', 'value': 'brain_hypothalamus_female_65'
+                },
+                {'label': 'Brain Hypothalamus Female 75 years', 'value': 'brain_hypothalamus_female_75'
+                },
+                {'label': 'Brain Hypothalamus Male 25 years', 'value': 'brain_hypothalamus_male_25'
+                },
+                {'label': 'Brain Hypothalamus Male 35 years', 'value': 'brain_hypothalamus_male_35'
+                },
+                {'label': 'Brain Hypothalamus Male 45 years', 'value': 'brain_hypothalamus_male_45'
+                },
+                {'label': 'Brain Hypothalamus Male 55 years', 'value': 'brain_hypothalamus_male_55'
+                },
+                {'label': 'Brain Hypothalamus Male 65 years', 'value': 'brain_hypothalamus_male_65'
+                },
+                {'label': 'Brain Hypothalamus Male 75 years', 'value': 'brain_hypothalamus_male_75'
+                },
+                {'label': 'Brain Nucleus Accumbens Basal Ganglia Female 25 years', 'value': 'brain_nucleus_accumbens_basal_ganglia_female_25'
+                },
+                {'label': 'Brain Nucleus Accumbens Basal Ganglia Female 35 years', 'value': 'brain_nucleus_accumbens_basal_ganglia_female_35'
+                },
+                {'label': 'Brain Nucleus Accumbens Basal Ganglia Female 45 years', 'value': 'brain_nucleus_accumbens_basal_ganglia_female_45'
+                },
+                {'label': 'Brain Nucleus Accumbens Basal Ganglia Female 55 years', 'value': 'brain_nucleus_accumbens_basal_ganglia_female_55'
+                },
+                {'label': 'Brain Nucleus Accumbens Basal Ganglia Female 65 years', 'value': 'brain_nucleus_accumbens_basal_ganglia_female_65'
+                },
+                {'label': 'Brain Nucleus Accumbens Basal Ganglia Female 75 years', 'value': 'brain_nucleus_accumbens_basal_ganglia_female_75'
+                },
+                {'label': 'Brain Nucleus Accumbens Basal Ganglia Male 25 years', 'value': 'brain_nucleus_accumbens_basal_ganglia_male_25'
+                },
+                {'label': 'Brain Nucleus Accumbens Basal Ganglia Male 35 years', 'value': 'brain_nucleus_accumbens_basal_ganglia_male_35'
+                },
+                {'label': 'Brain Nucleus Accumbens Basal Ganglia Male 45 years', 'value': 'brain_nucleus_accumbens_basal_ganglia_male_45'
+                },
+                {'label': 'Brain Nucleus Accumbens Basal Ganglia Male 55 years', 'value': 'brain_nucleus_accumbens_basal_ganglia_male_55'
+                },
+                {'label': 'Brain Nucleus Accumbens Basal Ganglia Male 65 years', 'value': 'brain_nucleus_accumbens_basal_ganglia_male_65'
+                },
+                {'label': 'Brain Nucleus Accumbens Basal Ganglia Male 75 years', 'value': 'brain_nucleus_accumbens_basal_ganglia_male_75'
+                },
+                {'label': 'Brain Putamen Basal Ganglia Female 25 years', 'value': 'brain_putamen_basal_ganglia_female_25'
+                },
+                {'label': 'Brain Putamen Basal Ganglia Female 35 years', 'value': 'brain_putamen_basal_ganglia_female_35'
+                },
+                {'label': 'Brain Putamen Basal Ganglia Female 45 years', 'value': 'brain_putamen_basal_ganglia_female_45'
+                },
+                {'label': 'Brain Putamen Basal Ganglia Female 55 years', 'value': 'brain_putamen_basal_ganglia_female_55'
+                },
+                {'label': 'Brain Putamen Basal Ganglia Female 65 years', 'value': 'brain_putamen_basal_ganglia_female_65'
+                },
+                {'label': 'Brain Putamen Basal Ganglia Female 75 years', 'value': 'brain_putamen_basal_ganglia_female_75'
+                },
+                {'label': 'Brain Putamen Basal Ganglia Male 25 years', 'value': 'brain_putamen_basal_ganglia_male_25'
+                },
+                {'label': 'Brain Putamen Basal Ganglia Male 35 years', 'value': 'brain_putamen_basal_ganglia_male_35'
+                },
+                {'label': 'Brain Putamen Basal Ganglia Male 45 years', 'value': 'brain_putamen_basal_ganglia_male_45'
+                },
+                {'label': 'Brain Putamen Basal Ganglia Male 55 years', 'value': 'brain_putamen_basal_ganglia_male_55'
+                },
+                {'label': 'Brain Putamen Basal Ganglia Male 65 years', 'value': 'brain_putamen_basal_ganglia_male_65'
+                },
+                {'label': 'Brain Putamen Basal Ganglia Male 75 years', 'value': 'brain_putamen_basal_ganglia_male_75'
+                },
+                {'label': 'Brain Spinal Cord Cervical C1 Female 25 years', 'value': 'brain_spinal_cord_cervical_c1_female_25'
+                },
+                {'label': 'Brain Spinal Cord Cervical C1 Female 35 years', 'value': 'brain_spinal_cord_cervical_c1_female_35'
+                },
+                {'label': 'Brain Spinal Cord Cervical C1 Female 45 years', 'value': 'brain_spinal_cord_cervical_c1_female_45'
+                },
+                {'label': 'Brain Spinal Cord Cervical C1 Female 55 years', 'value': 'brain_spinal_cord_cervical_c1_female_55'
+                },
+                {'label': 'Brain Spinal Cord Cervical C1 Female 65 years', 'value': 'brain_spinal_cord_cervical_c1_female_65'
+                },
+                {'label': 'Brain Spinal Cord Cervical C1 Female 75 years', 'value': 'brain_spinal_cord_cervical_c1_female_75'
+                },
+                {'label': 'Brain Spinal Cord Cervical C1 Male 25 years', 'value': 'brain_spinal_cord_cervical_c1_male_25'
+                },
+                {'label': 'Brain Spinal Cord Cervical C1 Male 35 years', 'value': 'brain_spinal_cord_cervical_c1_male_35'
+                },
+                {'label': 'Brain Spinal Cord Cervical C1 Male 45 years', 'value': 'brain_spinal_cord_cervical_c1_male_45'
+                },
+                {'label': 'Brain Spinal Cord Cervical C1 Male 55 years', 'value': 'brain_spinal_cord_cervical_c1_male_55'
+                },
+                {'label': 'Brain Spinal Cord Cervical C1 Male 65 years', 'value': 'brain_spinal_cord_cervical_c1_male_65'
+                },
+                {'label': 'Brain Spinal Cord Cervical C1 Male 75 years', 'value': 'brain_spinal_cord_cervical_c1_male_75'
+                },
+                {'label': 'Brain Substantia Nigra Female 25 years', 'value': 'brain_substantia_nigra_female_25'
+                },
+                {'label': 'Brain Substantia Nigra Female 35 years', 'value': 'brain_substantia_nigra_female_35'
+                },
+                {'label': 'Brain Substantia Nigra Female 45 years', 'value': 'brain_substantia_nigra_female_45'
+                },
+                {'label': 'Brain Substantia Nigra Female 55 years', 'value': 'brain_substantia_nigra_female_55'
+                },
+                {'label': 'Brain Substantia Nigra Female 65 years', 'value': 'brain_substantia_nigra_female_65'
+                },
+                {'label': 'Brain Substantia Nigra Female 75 years', 'value': 'brain_substantia_nigra_female_75'
+                },
+                {'label': 'Brain Substantia Nigra Male 25 years', 'value': 'brain_substantia_nigra_male_25'
+                },
+                {'label': 'Brain Substantia Nigra Male 35 years', 'value': 'brain_substantia_nigra_male_35'
+                },
+                {'label': 'Brain Substantia Nigra Male 45 years', 'value': 'brain_substantia_nigra_male_45'
+                },
+                {'label': 'Brain Substantia Nigra Male 55 years', 'value': 'brain_substantia_nigra_male_55'
+                },
+                {'label': 'Brain Substantia Nigra Male 65 years', 'value': 'brain_substantia_nigra_male_65'
+                },
+                {'label': 'Brain Substantia Nigra Male 75 years', 'value': 'brain_substantia_nigra_male_75'
+                },
+                {'label': 'Breast Mammary Tissue Female 25 years', 'value': 'breast_mammary_tissue_female_25'
+                },
+                {'label': 'Breast Mammary Tissue Female 35 years', 'value': 'breast_mammary_tissue_female_35'
+                },
+                {'label': 'Breast Mammary Tissue Female 45 years', 'value': 'breast_mammary_tissue_female_45'
+                },
+                {'label': 'Breast Mammary Tissue Female 55 years', 'value': 'breast_mammary_tissue_female_55'
+                },
+                {'label': 'Breast Mammary Tissue Female 65 years', 'value': 'breast_mammary_tissue_female_65'
+                },
+                {'label': 'Breast Mammary Tissue Female 75 years', 'value': 'breast_mammary_tissue_female_75'
+                },
+                {'label': 'Breast Mammary Tissue Male 25 years', 'value': 'breast_mammary_tissue_male_25'
+                },
+                {'label': 'Breast Mammary Tissue Male 35 years', 'value': 'breast_mammary_tissue_male_35'
+                },
+                {'label': 'Breast Mammary Tissue Male 45 years', 'value': 'breast_mammary_tissue_male_45'
+                },
+                {'label': 'Breast Mammary Tissue Male 55 years', 'value': 'breast_mammary_tissue_male_55'
+                },
+                {'label': 'Breast Mammary Tissue Male 65 years', 'value': 'breast_mammary_tissue_male_65'
+                },
+                {'label': 'Breast Mammary Tissue Male 75 years', 'value': 'breast_mammary_tissue_male_75'
+                },
+                {'label': 'Cells Cultured Fibroblasts Female 25 years', 'value': 'cells_cultured_fibroblasts_female_25'
+                },
+                {'label': 'Cells Cultured Fibroblasts Female 35 years', 'value': 'cells_cultured_fibroblasts_female_35'
+                },
+                {'label': 'Cells Cultured Fibroblasts Female 45 years', 'value': 'cells_cultured_fibroblasts_female_45'
+                },
+                {'label': 'Cells Cultured Fibroblasts Female 55 years', 'value': 'cells_cultured_fibroblasts_female_55'
+                },
+                {'label': 'Cells Cultured Fibroblasts Female 65 years', 'value': 'cells_cultured_fibroblasts_female_65'
+                },
+                {'label': 'Cells Cultured Fibroblasts Female 75 years', 'value': 'cells_cultured_fibroblasts_female_75'
+                },
+                {'label': 'Cells Cultured Fibroblasts Male 25 years', 'value': 'cells_cultured_fibroblasts_male_25'
+                },
+                {'label': 'Cells Cultured Fibroblasts Male 35 years', 'value': 'cells_cultured_fibroblasts_male_35'
+                },
+                {'label': 'Cells Cultured Fibroblasts Male 45 years', 'value': 'cells_cultured_fibroblasts_male_45'
+                },
+                {'label': 'Cells Cultured Fibroblasts Male 55 years', 'value': 'cells_cultured_fibroblasts_male_55'
+                },
+                {'label': 'Cells Cultured Fibroblasts Male 65 years', 'value': 'cells_cultured_fibroblasts_male_65'
+                },
+                {'label': 'Cells Cultured Fibroblasts Male 75 years', 'value': 'cells_cultured_fibroblasts_male_75'
+                },
+                {'label': 'Cells Ebvtransformed Lymphocytes Female 25 years', 'value': 'cells_ebvtransformed_lymphocytes_female_25'
+                },
+                {'label': 'Cells Ebvtransformed Lymphocytes Female 35 years', 'value': 'cells_ebvtransformed_lymphocytes_female_35'
+                },
+                {'label': 'Cells Ebvtransformed Lymphocytes Female 45 years', 'value': 'cells_ebvtransformed_lymphocytes_female_45'
+                },
+                {'label': 'Cells Ebvtransformed Lymphocytes Female 55 years', 'value': 'cells_ebvtransformed_lymphocytes_female_55'
+                },
+                {'label': 'Cells Ebvtransformed Lymphocytes Female 65 years', 'value': 'cells_ebvtransformed_lymphocytes_female_65'
+                },
+                {'label': 'Cells Ebvtransformed Lymphocytes Female 75 years', 'value': 'cells_ebvtransformed_lymphocytes_female_75'
+                },
+                {'label': 'Cells Ebvtransformed Lymphocytes Male 25 years', 'value': 'cells_ebvtransformed_lymphocytes_male_25'
+                },
+                {'label': 'Cells Ebvtransformed Lymphocytes Male 35 years', 'value': 'cells_ebvtransformed_lymphocytes_male_35'
+                },
+                {'label': 'Cells Ebvtransformed Lymphocytes Male 45 years', 'value': 'cells_ebvtransformed_lymphocytes_male_45'
+                },
+                {'label': 'Cells Ebvtransformed Lymphocytes Male 55 years', 'value': 'cells_ebvtransformed_lymphocytes_male_55'
+                },
+                {'label': 'Cells Ebvtransformed Lymphocytes Male 65 years', 'value': 'cells_ebvtransformed_lymphocytes_male_65'
+                },
+                {'label': 'Cells Ebvtransformed Lymphocytes Male 75 years', 'value': 'cells_ebvtransformed_lymphocytes_male_75'
+                },
+                {'label': 'Cervix Ectocervix 25 years', 'value': 'cervix_ectocervix_female_25'
+                },
+                {'label': 'Cervix Ectocervix 35 years', 'value': 'cervix_ectocervix_female_35'
+                },
+                {'label': 'Cervix Ectocervix 45 years', 'value': 'cervix_ectocervix_female_45'
+                },
+                {'label': 'Cervix Ectocervix 55 years', 'value': 'cervix_ectocervix_female_55'
+                },
+                {'label': 'Cervix Ectocervix 65 years', 'value': 'cervix_ectocervix_female_65'
+                },
+                {'label': 'Cervix Endocervix 25 years', 'value': 'cervix_endocervix_female_25'
+                },
+                {'label': 'Cervix Endocervix 35 years', 'value': 'cervix_endocervix_female_35'
+                },
+                {'label': 'Cervix Endocervix 45 years', 'value': 'cervix_endocervix_female_45'
+                },
+                {'label': 'Cervix Endocervix 55 years', 'value': 'cervix_endocervix_female_55'
+                },
+                {'label': 'Cervix Endocervix 65 years', 'value': 'cervix_endocervix_female_65'
+                },
+                {'label': 'Colon Sigmoid Female 25 years', 'value': 'colon_sigmoid_female_25'
+                },
+                {'label': 'Colon Sigmoid Female 35 years', 'value': 'colon_sigmoid_female_35'
+                },
+                {'label': 'Colon Sigmoid Female 45 years', 'value': 'colon_sigmoid_female_45'
+                },
+                {'label': 'Colon Sigmoid Female 55 years', 'value': 'colon_sigmoid_female_55'
+                },
+                {'label': 'Colon Sigmoid Female 65 years', 'value': 'colon_sigmoid_female_65'
+                },
+                {'label': 'Colon Sigmoid Female 75 years', 'value': 'colon_sigmoid_female_75'
+                },
+                {'label': 'Colon Sigmoid Male 25 years', 'value': 'colon_sigmoid_male_25'
+                },
+                {'label': 'Colon Sigmoid Male 35 years', 'value': 'colon_sigmoid_male_35'
+                },
+                {'label': 'Colon Sigmoid Male 45 years', 'value': 'colon_sigmoid_male_45'
+                },
+                {'label': 'Colon Sigmoid Male 55 years', 'value': 'colon_sigmoid_male_55'
+                },
+                {'label': 'Colon Sigmoid Male 65 years', 'value': 'colon_sigmoid_male_65'
+                },
+                {'label': 'Colon Sigmoid Male 75 years', 'value': 'colon_sigmoid_male_75'
+                },
+                {'label': 'Colon Transverse Female 25 years', 'value': 'colon_transverse_female_25'
+                },
+                {'label': 'Colon Transverse Female 35 years', 'value': 'colon_transverse_female_35'
+                },
+                {'label': 'Colon Transverse Female 45 years', 'value': 'colon_transverse_female_45'
+                },
+                {'label': 'Colon Transverse Female 55 years', 'value': 'colon_transverse_female_55'
+                },
+                {'label': 'Colon Transverse Female 65 years', 'value': 'colon_transverse_female_65'
+                },
+                {'label': 'Colon Transverse Female 75 years', 'value': 'colon_transverse_female_75'
+                },
+                {'label': 'Colon Transverse Male 25 years', 'value': 'colon_transverse_male_25'
+                },
+                {'label': 'Colon Transverse Male 35 years', 'value': 'colon_transverse_male_35'
+                },
+                {'label': 'Colon Transverse Male 45 years', 'value': 'colon_transverse_male_45'
+                },
+                {'label': 'Colon Transverse Male 55 years', 'value': 'colon_transverse_male_55'
+                },
+                {'label': 'Colon Transverse Male 65 years', 'value': 'colon_transverse_male_65'
+                },
+                {'label': 'Colon Transverse Male 75 years', 'value': 'colon_transverse_male_75'
+                },
+                {'label': 'Esophagus Gastroesophageal Junction Female 25 years', 'value': 'esophagus_gastroesophageal_junction_female_25'
+                },
+                {'label': 'Esophagus Gastroesophageal Junction Female 35 years', 'value': 'esophagus_gastroesophageal_junction_female_35'
+                },
+                {'label': 'Esophagus Gastroesophageal Junction Female 45 years', 'value': 'esophagus_gastroesophageal_junction_female_45'
+                },
+                {'label': 'Esophagus Gastroesophageal Junction Female 55 years', 'value': 'esophagus_gastroesophageal_junction_female_55'
+                },
+                {'label': 'Esophagus Gastroesophageal Junction Female 65 years', 'value': 'esophagus_gastroesophageal_junction_female_65'
+                },
+                {'label': 'Esophagus Gastroesophageal Junction Female 75 years', 'value': 'esophagus_gastroesophageal_junction_female_75'
+                },
+                {'label': 'Esophagus Gastroesophageal Junction Male 25 years', 'value': 'esophagus_gastroesophageal_junction_male_25'
+                },
+                {'label': 'Esophagus Gastroesophageal Junction Male 35 years', 'value': 'esophagus_gastroesophageal_junction_male_35'
+                },
+                {'label': 'Esophagus Gastroesophageal Junction Male 45 years', 'value': 'esophagus_gastroesophageal_junction_male_45'
+                },
+                {'label': 'Esophagus Gastroesophageal Junction Male 55 years', 'value': 'esophagus_gastroesophageal_junction_male_55'
+                },
+                {'label': 'Esophagus Gastroesophageal Junction Male 65 years', 'value': 'esophagus_gastroesophageal_junction_male_65'
+                },
+                {'label': 'Esophagus Gastroesophageal Junction Male 75 years', 'value': 'esophagus_gastroesophageal_junction_male_75'
+                },
+                {'label': 'Esophagus Mucosa Female 25 years', 'value': 'esophagus_mucosa_female_25'
+                },
+                {'label': 'Esophagus Mucosa Female 35 years', 'value': 'esophagus_mucosa_female_35'
+                },
+                {'label': 'Esophagus Mucosa Female 45 years', 'value': 'esophagus_mucosa_female_45'
+                },
+                {'label': 'Esophagus Mucosa Female 55 years', 'value': 'esophagus_mucosa_female_55'
+                },
+                {'label': 'Esophagus Mucosa Female 65 years', 'value': 'esophagus_mucosa_female_65'
+                },
+                {'label': 'Esophagus Mucosa Female 75 years', 'value': 'esophagus_mucosa_female_75'
+                },
+                {'label': 'Esophagus Mucosa Male 25 years', 'value': 'esophagus_mucosa_male_25'
+                },
+                {'label': 'Esophagus Mucosa Male 35 years', 'value': 'esophagus_mucosa_male_35'
+                },
+                {'label': 'Esophagus Mucosa Male 45 years', 'value': 'esophagus_mucosa_male_45'
+                },
+                {'label': 'Esophagus Mucosa Male 55 years', 'value': 'esophagus_mucosa_male_55'
+                },
+                {'label': 'Esophagus Mucosa Male 65 years', 'value': 'esophagus_mucosa_male_65'
+                },
+                {'label': 'Esophagus Mucosa Male 75 years', 'value': 'esophagus_mucosa_male_75'
+                },
+                {'label': 'Esophagus Muscularis Female 25 years', 'value': 'esophagus_muscularis_female_25'
+                },
+                {'label': 'Esophagus Muscularis Female 35 years', 'value': 'esophagus_muscularis_female_35'
+                },
+                {'label': 'Esophagus Muscularis Female 45 years', 'value': 'esophagus_muscularis_female_45'
+                },
+                {'label': 'Esophagus Muscularis Female 55 years', 'value': 'esophagus_muscularis_female_55'
+                },
+                {'label': 'Esophagus Muscularis Female 65 years', 'value': 'esophagus_muscularis_female_65'
+                },
+                {'label': 'Esophagus Muscularis Female 75 years', 'value': 'esophagus_muscularis_female_75'
+                },
+                {'label': 'Esophagus Muscularis Male 25 years', 'value': 'esophagus_muscularis_male_25'
+                },
+                {'label': 'Esophagus Muscularis Male 35 years', 'value': 'esophagus_muscularis_male_35'
+                },
+                {'label': 'Esophagus Muscularis Male 45 years', 'value': 'esophagus_muscularis_male_45'
+                },
+                {'label': 'Esophagus Muscularis Male 55 years', 'value': 'esophagus_muscularis_male_55'
+                },
+                {'label': 'Esophagus Muscularis Male 65 years', 'value': 'esophagus_muscularis_male_65'
+                },
+                {'label': 'Esophagus Muscularis Male 75 years', 'value': 'esophagus_muscularis_male_75'
+                },
+                {'label': 'Fallopian Tube 25 years', 'value': 'fallopian_tube_female_25'
+                },
+                {'label': 'Fallopian Tube 35 years', 'value': 'fallopian_tube_female_35'
+                },
+                {'label': 'Fallopian Tube 45 years', 'value': 'fallopian_tube_female_45'
+                },
+                {'label': 'Fallopian Tube 55 years', 'value': 'fallopian_tube_female_55'
+                },
+                {'label': 'Fallopian Tube 65 years', 'value': 'fallopian_tube_female_65'
+                },
+                {'label': 'Heart Atrial Appendage Female 25 years', 'value': 'heart_atrial_appendage_female_25'
+                },
+                {'label': 'Heart Atrial Appendage Female 35 years', 'value': 'heart_atrial_appendage_female_35'
+                },
+                {'label': 'Heart Atrial Appendage Female 45 years', 'value': 'heart_atrial_appendage_female_45'
+                },
+                {'label': 'Heart Atrial Appendage Female 55 years', 'value': 'heart_atrial_appendage_female_55'
+                },
+                {'label': 'Heart Atrial Appendage Female 65 years', 'value': 'heart_atrial_appendage_female_65'
+                },
+                {'label': 'Heart Atrial Appendage Female 75 years', 'value': 'heart_atrial_appendage_female_75'
+                },
+                {'label': 'Heart Atrial Appendage Male 25 years', 'value': 'heart_atrial_appendage_male_25'
+                },
+                {'label': 'Heart Atrial Appendage Male 35 years', 'value': 'heart_atrial_appendage_male_35'
+                },
+                {'label': 'Heart Atrial Appendage Male 45 years', 'value': 'heart_atrial_appendage_male_45'
+                },
+                {'label': 'Heart Atrial Appendage Male 55 years', 'value': 'heart_atrial_appendage_male_55'
+                },
+                {'label': 'Heart Atrial Appendage Male 65 years', 'value': 'heart_atrial_appendage_male_65'
+                },
+                {'label': 'Heart Atrial Appendage Male 75 years', 'value': 'heart_atrial_appendage_male_75'
+                },
+                {'label': 'Heart Left Ventricle Female 25 years', 'value': 'heart_left_ventricle_female_25'
+                },
+                {'label': 'Heart Left Ventricle Female 35 years', 'value': 'heart_left_ventricle_female_35'
+                },
+                {'label': 'Heart Left Ventricle Female 45 years', 'value': 'heart_left_ventricle_female_45'
+                },
+                {'label': 'Heart Left Ventricle Female 55 years', 'value': 'heart_left_ventricle_female_55'
+                },
+                {'label': 'Heart Left Ventricle Female 65 years', 'value': 'heart_left_ventricle_female_65'
+                },
+                {'label': 'Heart Left Ventricle Female 75 years', 'value': 'heart_left_ventricle_female_75'
+                },
+                {'label': 'Heart Left Ventricle Male 25 years', 'value': 'heart_left_ventricle_male_25'
+                },
+                {'label': 'Heart Left Ventricle Male 35 years', 'value': 'heart_left_ventricle_male_35'
+                },
+                {'label': 'Heart Left Ventricle Male 45 years', 'value': 'heart_left_ventricle_male_45'
+                },
+                {'label': 'Heart Left Ventricle Male 55 years', 'value': 'heart_left_ventricle_male_55'
+                },
+                {'label': 'Heart Left Ventricle Male 65 years', 'value': 'heart_left_ventricle_male_65'
+                },
+                {'label': 'Heart Left Ventricle Male 75 years', 'value': 'heart_left_ventricle_male_75'
+                },
+                {'label': 'Kidney Cortex Female 35 years', 'value': 'kidney_cortex_female_35'
+                },
+                {'label': 'Kidney Cortex Female 45 years', 'value': 'kidney_cortex_female_45'
+                },
+                {'label': 'Kidney Cortex Female 55 years', 'value': 'kidney_cortex_female_55'
+                },
+                {'label': 'Kidney Cortex Female 65 years', 'value': 'kidney_cortex_female_65'
+                },
+                {'label': 'Kidney Cortex Female 75 years', 'value': 'kidney_cortex_female_75'
+                },
+                {'label': 'Kidney Cortex Male 25 years', 'value': 'kidney_cortex_male_25'
+                },
+                {'label': 'Kidney Cortex Male 35 years', 'value': 'kidney_cortex_male_35'
+                },
+                {'label': 'Kidney Cortex Male 45 years', 'value': 'kidney_cortex_male_45'
+                },
+                {'label': 'Kidney Cortex Male 55 years', 'value': 'kidney_cortex_male_55'
+                },
+                {'label': 'Kidney Cortex Male 65 years', 'value': 'kidney_cortex_male_65'
+                },
+                {'label': 'Kidney Cortex Male 75 years', 'value': 'kidney_cortex_male_75'
+                },
+                {'label': 'Liver Female 25 years', 'value': 'liver_female_25'
+                },
+                {'label': 'Liver Female 35 years', 'value': 'liver_female_35'
+                },
+                {'label': 'Liver Female 45 years', 'value': 'liver_female_45'
+                },
+                {'label': 'Liver Female 55 years', 'value': 'liver_female_55'
+                },
+                {'label': 'Liver Female 65 years', 'value': 'liver_female_65'
+                },
+                {'label': 'Liver Female 75 years', 'value': 'liver_female_75'
+                },
+                {'label': 'Liver Male 25 years', 'value': 'liver_male_25'
+                },
+                {'label': 'Liver Male 35 years', 'value': 'liver_male_35'
+                },
+                {'label': 'Liver Male 45 years', 'value': 'liver_male_45'
+                },
+                {'label': 'Liver Male 55 years', 'value': 'liver_male_55'
+                },
+                {'label': 'Liver Male 65 years', 'value': 'liver_male_65'
+                },
+                {'label': 'Liver Male 75 years', 'value': 'liver_male_75'
+                },
+                {'label': 'Lung Female 25 years', 'value': 'lung_female_25'
+                },
+                {'label': 'Lung Female 35 years', 'value': 'lung_female_35'
+                },
+                {'label': 'Lung Female 45 years', 'value': 'lung_female_45'
+                },
+                {'label': 'Lung Female 55 years', 'value': 'lung_female_55'
+                },
+                {'label': 'Lung Female 65 years', 'value': 'lung_female_65'
+                },
+                {'label': 'Lung Female 75 years', 'value': 'lung_female_75'
+                },
+                {'label': 'Lung Male 25 years', 'value': 'lung_male_25'
+                },
+                {'label': 'Lung Male 35 years', 'value': 'lung_male_35'
+                },
+                {'label': 'Lung Male 45 years', 'value': 'lung_male_45'
+                },
+                {'label': 'Lung Male 55 years', 'value': 'lung_male_55'
+                },
+                {'label': 'Lung Male 65 years', 'value': 'lung_male_65'
+                },
+                {'label': 'Lung Male 75 years', 'value': 'lung_male_75'
+                },
+                {'label': 'Minor Salivary Gland Female 25 years', 'value': 'minor_salivary_gland_female_25'
+                },
+                {'label': 'Minor Salivary Gland Female 35 years', 'value': 'minor_salivary_gland_female_35'
+                },
+                {'label': 'Minor Salivary Gland Female 45 years', 'value': 'minor_salivary_gland_female_45'
+                },
+                {'label': 'Minor Salivary Gland Female 55 years', 'value': 'minor_salivary_gland_female_55'
+                },
+                {'label': 'Minor Salivary Gland Female 65 years', 'value': 'minor_salivary_gland_female_65'
+                },
+                {'label': 'Minor Salivary Gland Male 25 years', 'value': 'minor_salivary_gland_male_25'
+                },
+                {'label': 'Minor Salivary Gland Male 35 years', 'value': 'minor_salivary_gland_male_35'
+                },
+                {'label': 'Minor Salivary Gland Male 45 years', 'value': 'minor_salivary_gland_male_45'
+                },
+                {'label': 'Minor Salivary Gland Male 55 years', 'value': 'minor_salivary_gland_male_55'
+                },
+                {'label': 'Minor Salivary Gland Male 65 years', 'value': 'minor_salivary_gland_male_65'
+                },
+                {'label': 'Minor Salivary Gland Male 75 years', 'value': 'minor_salivary_gland_male_75'
+                },
+                {'label': 'Muscle Skeletal Female 25 years', 'value': 'muscle_skeletal_female_25'
+                },
+                {'label': 'Muscle Skeletal Female 35 years', 'value': 'muscle_skeletal_female_35'
+                },
+                {'label': 'Muscle Skeletal Female 45 years', 'value': 'muscle_skeletal_female_45'
+                },
+                {'label': 'Muscle Skeletal Female 55 years', 'value': 'muscle_skeletal_female_55'
+                },
+                {'label': 'Muscle Skeletal Female 65 years', 'value': 'muscle_skeletal_female_65'
+                },
+                {'label': 'Muscle Skeletal Female 75 years', 'value': 'muscle_skeletal_female_75'
+                },
+                {'label': 'Muscle Skeletal Male 25 years', 'value': 'muscle_skeletal_male_25'
+                },
+                {'label': 'Muscle Skeletal Male 35 years', 'value': 'muscle_skeletal_male_35'
+                },
+                {'label': 'Muscle Skeletal Male 45 years', 'value': 'muscle_skeletal_male_45'
+                },
+                {'label': 'Muscle Skeletal Male 55 years', 'value': 'muscle_skeletal_male_55'
+                },
+                {'label': 'Muscle Skeletal Male 65 years', 'value': 'muscle_skeletal_male_65'
+                },
+                {'label': 'Muscle Skeletal Male 75 years', 'value': 'muscle_skeletal_male_75'
+                },
+                {'label': 'Nerve Tibial Female 25 years', 'value': 'nerve_tibial_female_25'
+                },
+                {'label': 'Nerve Tibial Female 35 years', 'value': 'nerve_tibial_female_35'
+                },
+                {'label': 'Nerve Tibial Female 45 years', 'value': 'nerve_tibial_female_45'
+                },
+                {'label': 'Nerve Tibial Female 55 years', 'value': 'nerve_tibial_female_55'
+                },
+                {'label': 'Nerve Tibial Female 65 years', 'value': 'nerve_tibial_female_65'
+                },
+                {'label': 'Nerve Tibial Female 75 years', 'value': 'nerve_tibial_female_75'
+                },
+                {'label': 'Nerve Tibial Male 25 years', 'value': 'nerve_tibial_male_25'
+                },
+                {'label': 'Nerve Tibial Male 35 years', 'value': 'nerve_tibial_male_35'
+                },
+                {'label': 'Nerve Tibial Male 45 years', 'value': 'nerve_tibial_male_45'
+                },
+                {'label': 'Nerve Tibial Male 55 years', 'value': 'nerve_tibial_male_55'
+                },
+                {'label': 'Nerve Tibial Male 65 years', 'value': 'nerve_tibial_male_65'
+                },
+                {'label': 'Nerve Tibial Male 75 years', 'value': 'nerve_tibial_male_75'
+                },
+                {'label': 'Ovary 25 years', 'value': 'ovary_female_25'
+                },
+                {'label': 'Ovary 35 years', 'value': 'ovary_female_35'
+                },
+                {'label': 'Ovary 45 years', 'value': 'ovary_female_45'
+                },
+                {'label': 'Ovary 55 years', 'value': 'ovary_female_55'
+                },
+                {'label': 'Ovary 65 years', 'value': 'ovary_female_65'
+                },
+                {'label': 'Ovary 75 years', 'value': 'ovary_female_75'
+                },
+                {'label': 'Pancreas Female 25 years', 'value': 'pancreas_female_25'
+                },
+                {'label': 'Pancreas Female 35 years', 'value': 'pancreas_female_35'
+                },
+                {'label': 'Pancreas Female 45 years', 'value': 'pancreas_female_45'
+                },
+                {'label': 'Pancreas Female 55 years', 'value': 'pancreas_female_55'
+                },
+                {'label': 'Pancreas Female 65 years', 'value': 'pancreas_female_65'
+                },
+                {'label': 'Pancreas Female 75 years', 'value': 'pancreas_female_75'
+                },
+                {'label': 'Pancreas Male 25 years', 'value': 'pancreas_male_25'
+                },
+                {'label': 'Pancreas Male 35 years', 'value': 'pancreas_male_35'
+                },
+                {'label': 'Pancreas Male 45 years', 'value': 'pancreas_male_45'
+                },
+                {'label': 'Pancreas Male 55 years', 'value': 'pancreas_male_55'
+                },
+                {'label': 'Pancreas Male 65 years', 'value': 'pancreas_male_65'
+                },
+                {'label': 'Pancreas Male 75 years', 'value': 'pancreas_male_75'
+                },
+                {'label': 'Pituitary Female 25 years', 'value': 'pituitary_female_25'
+                },
+                {'label': 'Pituitary Female 35 years', 'value': 'pituitary_female_35'
+                },
+                {'label': 'Pituitary Female 45 years', 'value': 'pituitary_female_45'
+                },
+                {'label': 'Pituitary Female 55 years', 'value': 'pituitary_female_55'
+                },
+                {'label': 'Pituitary Female 65 years', 'value': 'pituitary_female_65'
+                },
+                {'label': 'Pituitary Female 75 years', 'value': 'pituitary_female_75'
+                },
+                {'label': 'Pituitary Male 25 years', 'value': 'pituitary_male_25'
+                },
+                {'label': 'Pituitary Male 35 years', 'value': 'pituitary_male_35'
+                },
+                {'label': 'Pituitary Male 45 years', 'value': 'pituitary_male_45'
+                },
+                {'label': 'Pituitary Male 55 years', 'value': 'pituitary_male_55'
+                },
+                {'label': 'Pituitary Male 65 years', 'value': 'pituitary_male_65'
+                },
+                {'label': 'Pituitary Male 75 years', 'value': 'pituitary_male_75'
+                },
+                {'label': 'Prostate 25 years', 'value': 'prostate_male_25'
+                },
+                {'label': 'Prostate 35 years', 'value': 'prostate_male_35'
+                },
+                {'label': 'Prostate 45 years', 'value': 'prostate_male_45'
+                },
+                {'label': 'Prostate 55 years', 'value': 'prostate_male_55'
+                },
+                {'label': 'Prostate 65 years', 'value': 'prostate_male_65'
+                },
+                {'label': 'Prostate 75 years', 'value': 'prostate_male_75'
+                },
+                {'label': 'Skin Not Sun Exposed Suprapubic Female 25 years', 'value': 'skin_not_sun_exposed_suprapubic_female_25'
+                },
+                {'label': 'Skin Not Sun Exposed Suprapubic Female 35 years', 'value': 'skin_not_sun_exposed_suprapubic_female_35'
+                },
+                {'label': 'Skin Not Sun Exposed Suprapubic Female 45 years', 'value': 'skin_not_sun_exposed_suprapubic_female_45'
+                },
+                {'label': 'Skin Not Sun Exposed Suprapubic Female 55 years', 'value': 'skin_not_sun_exposed_suprapubic_female_55'
+                },
+                {'label': 'Skin Not Sun Exposed Suprapubic Female 65 years', 'value': 'skin_not_sun_exposed_suprapubic_female_65'
+                },
+                {'label': 'Skin Not Sun Exposed Suprapubic Female 75 years', 'value': 'skin_not_sun_exposed_suprapubic_female_75'
+                },
+                {'label': 'Skin Not Sun Exposed Suprapubic Male 25 years', 'value': 'skin_not_sun_exposed_suprapubic_male_25'
+                },
+                {'label': 'Skin Not Sun Exposed Suprapubic Male 35 years', 'value': 'skin_not_sun_exposed_suprapubic_male_35'
+                },
+                {'label': 'Skin Not Sun Exposed Suprapubic Male 45 years', 'value': 'skin_not_sun_exposed_suprapubic_male_45'
+                },
+                {'label': 'Skin Not Sun Exposed Suprapubic Male 55 years', 'value': 'skin_not_sun_exposed_suprapubic_male_55'
+                },
+                {'label': 'Skin Not Sun Exposed Suprapubic Male 65 years', 'value': 'skin_not_sun_exposed_suprapubic_male_65'
+                },
+                {'label': 'Skin Not Sun Exposed Suprapubic Male 75 years', 'value': 'skin_not_sun_exposed_suprapubic_male_75'
+                },
+                {'label': 'Skin Sun Exposed Lower Leg Female 25 years', 'value': 'skin_sun_exposed_lower_leg_female_25'
+                },
+                {'label': 'Skin Sun Exposed Lower Leg Female 35 years', 'value': 'skin_sun_exposed_lower_leg_female_35'
+                },
+                {'label': 'Skin Sun Exposed Lower Leg Female 45 years', 'value': 'skin_sun_exposed_lower_leg_female_45'
+                },
+                {'label': 'Skin Sun Exposed Lower Leg Female 55 years', 'value': 'skin_sun_exposed_lower_leg_female_55'
+                },
+                {'label': 'Skin Sun Exposed Lower Leg Female 65 years', 'value': 'skin_sun_exposed_lower_leg_female_65'
+                },
+                {'label': 'Skin Sun Exposed Lower Leg Female 75 years', 'value': 'skin_sun_exposed_lower_leg_female_75'
+                },
+                {'label': 'Skin Sun Exposed Lower Leg Male 25 years', 'value': 'skin_sun_exposed_lower_leg_male_25'
+                },
+                {'label': 'Skin Sun Exposed Lower Leg Male 35 years', 'value': 'skin_sun_exposed_lower_leg_male_35'
+                },
+                {'label': 'Skin Sun Exposed Lower Leg Male 45 years', 'value': 'skin_sun_exposed_lower_leg_male_45'
+                },
+                {'label': 'Skin Sun Exposed Lower Leg Male 55 years', 'value': 'skin_sun_exposed_lower_leg_male_55'
+                },
+                {'label': 'Skin Sun Exposed Lower Leg Male 65 years', 'value': 'skin_sun_exposed_lower_leg_male_65'
+                },
+                {'label': 'Skin Sun Exposed Lower Leg Male 75 years', 'value': 'skin_sun_exposed_lower_leg_male_75'
+                },
+                {'label': 'Small Intestine Terminal Ileum Female 25 years', 'value': 'small_intestine_terminal_ileum_female_25'
+                },
+                {'label': 'Small Intestine Terminal Ileum Female 35 years', 'value': 'small_intestine_terminal_ileum_female_35'
+                },
+                {'label': 'Small Intestine Terminal Ileum Female 45 years', 'value': 'small_intestine_terminal_ileum_female_45'
+                },
+                {'label': 'Small Intestine Terminal Ileum Female 55 years', 'value': 'small_intestine_terminal_ileum_female_55'
+                },
+                {'label': 'Small Intestine Terminal Ileum Female 65 years', 'value': 'small_intestine_terminal_ileum_female_65'
+                },
+                {'label': 'Small Intestine Terminal Ileum Female 75 years', 'value': 'small_intestine_terminal_ileum_female_75'
+                },
+                {'label': 'Small Intestine Terminal Ileum Male 25 years', 'value': 'small_intestine_terminal_ileum_male_25'
+                },
+                {'label': 'Small Intestine Terminal Ileum Male 35 years', 'value': 'small_intestine_terminal_ileum_male_35'
+                },
+                {'label': 'Small Intestine Terminal Ileum Male 45 years', 'value': 'small_intestine_terminal_ileum_male_45'
+                },
+                {'label': 'Small Intestine Terminal Ileum Male 55 years', 'value': 'small_intestine_terminal_ileum_male_55'
+                },
+                {'label': 'Small Intestine Terminal Ileum Male 65 years', 'value': 'small_intestine_terminal_ileum_male_65'
+                },
+                {'label': 'Small Intestine Terminal Ileum Male 75 years', 'value': 'small_intestine_terminal_ileum_male_75'
+                },
+                {'label': 'Spleen Female 25 years', 'value': 'spleen_female_25'
+                },
+                {'label': 'Spleen Female 35 years', 'value': 'spleen_female_35'
+                },
+                {'label': 'Spleen Female 45 years', 'value': 'spleen_female_45'
+                },
+                {'label': 'Spleen Female 55 years', 'value': 'spleen_female_55'
+                },
+                {'label': 'Spleen Female 65 years', 'value': 'spleen_female_65'
+                },
+                {'label': 'Spleen Female 75 years', 'value': 'spleen_female_75'
+                },
+                {'label': 'Spleen Male 25 years', 'value': 'spleen_male_25'
+                },
+                {'label': 'Spleen Male 35 years', 'value': 'spleen_male_35'
+                },
+                {'label': 'Spleen Male 45 years', 'value': 'spleen_male_45'
+                },
+                {'label': 'Spleen Male 55 years', 'value': 'spleen_male_55'
+                },
+                {'label': 'Spleen Male 65 years', 'value': 'spleen_male_65'
+                },
+                {'label': 'Spleen Male 75 years', 'value': 'spleen_male_75'
+                },
+                {'label': 'Stomach Female 25 years', 'value': 'stomach_female_25'
+                },
+                {'label': 'Stomach Female 35 years', 'value': 'stomach_female_35'
+                },
+                {'label': 'Stomach Female 45 years', 'value': 'stomach_female_45'
+                },
+                {'label': 'Stomach Female 55 years', 'value': 'stomach_female_55'
+                },
+                {'label': 'Stomach Female 65 years', 'value': 'stomach_female_65'
+                },
+                {'label': 'Stomach Female 75 years', 'value': 'stomach_female_75'
+                },
+                {'label': 'Stomach Male 25 years', 'value': 'stomach_male_25'
+                },
+                {'label': 'Stomach Male 35 years', 'value': 'stomach_male_35'
+                },
+                {'label': 'Stomach Male 45 years', 'value': 'stomach_male_45'
+                },
+                {'label': 'Stomach Male 55 years', 'value': 'stomach_male_55'
+                },
+                {'label': 'Stomach Male 65 years', 'value': 'stomach_male_65'
+                },
+                {'label': 'Stomach Male 75 years', 'value': 'stomach_male_75'
+                },
+                {'label': 'Testis 25 years', 'value': 'testis_male_25'
+                },
+                {'label': 'Testis 35 years', 'value': 'testis_male_35'
+                },
+                {'label': 'Testis 45 years', 'value': 'testis_male_45'
+                },
+                {'label': 'Testis 55 years', 'value': 'testis_male_55'
+                },
+                {'label': 'Testis 65 years', 'value': 'testis_male_65'
+                },
+                {'label': 'Testis 75 years', 'value': 'testis_male_75'
+                },
+                {'label': 'Thyroid Female 25 years', 'value': 'thyroid_female_25'
+                },
+                {'label': 'Thyroid Female 35 years', 'value': 'thyroid_female_35'
+                },
+                {'label': 'Thyroid Female 45 years', 'value': 'thyroid_female_45'
+                },
+                {'label': 'Thyroid Female 55 years', 'value': 'thyroid_female_55'
+                },
+                {'label': 'Thyroid Female 65 years', 'value': 'thyroid_female_65'
+                },
+                {'label': 'Thyroid Female 75 years', 'value': 'thyroid_female_75'
+                },
+                {'label': 'Thyroid Male 25 years', 'value': 'thyroid_male_25'
+                },
+                {'label': 'Thyroid Male 35 years', 'value': 'thyroid_male_35'
+                },
+                {'label': 'Thyroid Male 45 years', 'value': 'thyroid_male_45'
+                },
+                {'label': 'Thyroid Male 55 years', 'value': 'thyroid_male_55'
+                },
+                {'label': 'Thyroid Male 65 years', 'value': 'thyroid_male_65'
+                },
+                {'label': 'Thyroid Male 75 years', 'value': 'thyroid_male_75'
+                },
+                {'label': 'Uterus 25 years', 'value': 'uterus_female_25'
+                },
+                {'label': 'Uterus 35 years', 'value': 'uterus_female_35'
+                },
+                {'label': 'Uterus 45 years', 'value': 'uterus_female_45'
+                },
+                {'label': 'Uterus 55 years', 'value': 'uterus_female_55'
+                },
+                {'label': 'Uterus 65 years', 'value': 'uterus_female_65'
+                },
+                {'label': 'Uterus 75 years', 'value': 'uterus_female_75'
+                },
+                {'label': 'Vagina 25 years', 'value': 'vagina_female_25'
+                },
+                {'label': 'Vagina 35 years', 'value': 'vagina_female_35'
+                },
+                {'label': 'Vagina 45 years', 'value': 'vagina_female_45'
+                },
+                {'label': 'Vagina 55 years', 'value': 'vagina_female_55'
+                },
+                {'label': 'Vagina 65 years', 'value': 'vagina_female_65'
+                },
+                {'label': 'Vagina 75 years', 'value': 'vagina_female_75'
+                },
+                {'label': 'Whole Blood Female 25 years', 'value': 'whole_blood_female_25'
+                },
+                {'label': 'Whole Blood Female 35 years', 'value': 'whole_blood_female_35'
+                },
+                {'label': 'Whole Blood Female 45 years', 'value': 'whole_blood_female_45'
+                },
+                {'label': 'Whole Blood Female 55 years', 'value': 'whole_blood_female_55'
+                },
+                {'label': 'Whole Blood Female 65 years', 'value': 'whole_blood_female_65'
+                },
+                {'label': 'Whole Blood Female 75 years', 'value': 'whole_blood_female_75'
+                },
+                {'label': 'Whole Blood Male 25 years', 'value': 'whole_blood_male_25'
+                },
+                {'label': 'Whole Blood Male 35 years', 'value': 'whole_blood_male_35'
+                },
+                {'label': 'Whole Blood Male 45 years', 'value': 'whole_blood_male_45'
+                },
+                {'label': 'Whole Blood Male 55 years', 'value': 'whole_blood_male_55'
+                },
+                {'label': 'Whole Blood Male 65 years', 'value': 'whole_blood_male_65'
+                },
+                {'label': 'Whole Blood Male 75 years', 'value': 'whole_blood_male_75'
+                }
+            ], 
+            "list_of_conditions_default_value": [
+                'liver_male_25',
+                'liver_male_35',
+                'liver_male_45',
+                'liver_male_55',
+                'liver_male_65',
+                'liver_male_75',
+            ],
+            "list_of_genes_default_value": [
+            ]
+        },
+        "linegraph": {
+            "list_of_conditions": [
+                {'label': 'Adipose Subcutaneous', 'value': 'adipose_subcutaneous'
+                },
+                {'label': 'Adipose Subcutaneous Female', 'value': 'adipose_subcutaneous_female'
+                },
+                {'label': 'Adipose Subcutaneous Male', 'value': 'adipose_subcutaneous_male'
+                },
+                {'label': 'Adipose Visceral Omentum', 'value': 'adipose_visceral_omentum'
+                },
+                {'label': 'Adipose Visceral Omentum Female', 'value': 'adipose_visceral_omentum_female'
+                },
+                {'label': 'Adipose Visceral Omentum Male', 'value': 'adipose_visceral_omentum_male'
+                },
+                {'label': 'Adrenal Gland', 'value': 'adrenal_gland'
+                },
+                {'label': 'Adrenal Gland Female', 'value': 'adrenal_gland_female'
+                },
+                {'label': 'Adrenal Gland Male', 'value': 'adrenal_gland_male'
+                },
+                {'label': 'Artery Aorta', 'value': 'artery_aorta'
+                },
+                {'label': 'Artery Aorta Female', 'value': 'artery_aorta_female'
+                },
+                {'label': 'Artery Aorta Male', 'value': 'artery_aorta_male'
+                },
+                {'label': 'Artery Coronary', 'value': 'artery_coronary'
+                },
+                {'label': 'Artery Coronary Female', 'value': 'artery_coronary_female'
+                },
+                {'label': 'Artery Coronary Male', 'value': 'artery_coronary_male'
+                },
+                {'label': 'Artery Tibial', 'value': 'artery_tibial'
+                },
+                {'label': 'Artery Tibial Female', 'value': 'artery_tibial_female'
+                },
+                {'label': 'Artery Tibial Male', 'value': 'artery_tibial_male'
+                },
+                {'label': 'Bladder', 'value': 'bladder'
+                },
+                {'label': 'Bladder Female', 'value': 'bladder_female'
+                },
+                {'label': 'Bladder Male', 'value': 'bladder_male'
+                },
+                {'label': 'Brain Amygdala', 'value': 'brain_amygdala'
+                },
+                {'label': 'Brain Amygdala Female', 'value': 'brain_amygdala_female'
+                },
+                {'label': 'Brain Amygdala Male', 'value': 'brain_amygdala_male'
+                },
+                {'label': 'Brain Anterior Cingulate Cortex Ba24', 'value': 'brain_anterior_cingulate_cortex_ba24'
+                },
+                {'label': 'Brain Anterior Cingulate Cortex Ba24 Female', 'value': 'brain_anterior_cingulate_cortex_ba24_female'
+                },
+                {'label': 'Brain Anterior Cingulate Cortex Ba24 Male', 'value': 'brain_anterior_cingulate_cortex_ba24_male'
+                },
+                {'label': 'Brain Caudate Basal Ganglia', 'value': 'brain_caudate_basal_ganglia'
+                },
+                {'label': 'Brain Caudate Basal Ganglia Female', 'value': 'brain_caudate_basal_ganglia_female'
+                },
+                {'label': 'Brain Caudate Basal Ganglia Male', 'value': 'brain_caudate_basal_ganglia_male'
+                },
+                {'label': 'Brain Cerebellar Hemisphere', 'value': 'brain_cerebellar_hemisphere'
+                },
+                {'label': 'Brain Cerebellar Hemisphere Female', 'value': 'brain_cerebellar_hemisphere_female'
+                },
+                {'label': 'Brain Cerebellar Hemisphere Male', 'value': 'brain_cerebellar_hemisphere_male'
+                },
+                {'label': 'Brain Cerebellum', 'value': 'brain_cerebellum'
+                },
+                {'label': 'Brain Cerebellum Female', 'value': 'brain_cerebellum_female'
+                },
+                {'label': 'Brain Cerebellum Male', 'value': 'brain_cerebellum_male'
+                },
+                {'label': 'Brain Cortex', 'value': 'brain_cortex'
+                },
+                {'label': 'Brain Cortex Female', 'value': 'brain_cortex_female'
+                },
+                {'label': 'Brain Cortex Male', 'value': 'brain_cortex_male'
+                },
+                {'label': 'Brain Frontal Cortex Ba9', 'value': 'brain_frontal_cortex_ba9'
+                },
+                {'label': 'Brain Frontal Cortex Ba9 Female', 'value': 'brain_frontal_cortex_ba9_female'
+                },
+                {'label': 'Brain Frontal Cortex Ba9 Male', 'value': 'brain_frontal_cortex_ba9_male'
+                },
+                {'label': 'Brain Hippocampus', 'value': 'brain_hippocampus'
+                },
+                {'label': 'Brain Hippocampus Female', 'value': 'brain_hippocampus_female'
+                },
+                {'label': 'Brain Hippocampus Male', 'value': 'brain_hippocampus_male'
+                },
+                {'label': 'Brain Hypothalamus', 'value': 'brain_hypothalamus'
+                },
+                {'label': 'Brain Hypothalamus Female', 'value': 'brain_hypothalamus_female'
+                },
+                {'label': 'Brain Hypothalamus Male', 'value': 'brain_hypothalamus_male'
+                },
+                {'label': 'Brain Nucleus Accumbens Basal Ganglia', 'value': 'brain_nucleus_accumbens_basal_ganglia'
+                },
+                {'label': 'Brain Nucleus Accumbens Basal Ganglia Female', 'value': 'brain_nucleus_accumbens_basal_ganglia_female'
+                },
+                {'label': 'Brain Nucleus Accumbens Basal Ganglia Male', 'value': 'brain_nucleus_accumbens_basal_ganglia_male'
+                },
+                {'label': 'Brain Putamen Basal Ganglia', 'value': 'brain_putamen_basal_ganglia'
+                },
+                {'label': 'Brain Putamen Basal Ganglia Female', 'value': 'brain_putamen_basal_ganglia_female'
+                },
+                {'label': 'Brain Putamen Basal Ganglia Male', 'value': 'brain_putamen_basal_ganglia_male'
+                },
+                {'label': 'Brain Spinal Cord Cervical C1', 'value': 'brain_spinal_cord_cervical_c1'
+                },
+                {'label': 'Brain Spinal Cord Cervical C1 Female', 'value': 'brain_spinal_cord_cervical_c1_female'
+                },
+                {'label': 'Brain Spinal Cord Cervical C1 Male', 'value': 'brain_spinal_cord_cervical_c1_male'
+                },
+                {'label': 'Brain Substantia Nigra', 'value': 'brain_substantia_nigra'
+                },
+                {'label': 'Brain Substantia Nigra Female', 'value': 'brain_substantia_nigra_female'
+                },
+                {'label': 'Brain Substantia Nigra Male', 'value': 'brain_substantia_nigra_male'
+                },
+                {'label': 'Breast Mammary Tissue', 'value': 'breast_mammary_tissue'
+                },
+                {'label': 'Breast Mammary Tissue Female', 'value': 'breast_mammary_tissue_female'
+                },
+                {'label': 'Breast Mammary Tissue Male', 'value': 'breast_mammary_tissue_male'
+                },
+                {'label': 'Cells Cultured Fibroblasts', 'value': 'cells_cultured_fibroblasts'
+                },
+                {'label': 'Cells Cultured Fibroblasts Female', 'value': 'cells_cultured_fibroblasts_female'
+                },
+                {'label': 'Cells Cultured Fibroblasts Male', 'value': 'cells_cultured_fibroblasts_male'
+                },
+                {'label': 'Cells Ebvtransformed Lymphocytes', 'value': 'cells_ebvtransformed_lymphocytes'
+                },
+                {'label': 'Cells Ebvtransformed Lymphocytes Female', 'value': 'cells_ebvtransformed_lymphocytes_female'
+                },
+                {'label': 'Cells Ebvtransformed Lymphocytes Male', 'value': 'cells_ebvtransformed_lymphocytes_male'
+                },
+                {'label': 'Cervix', 'value': 'cervix'
+                },
+                {'label': 'Cervix Ectocervix', 'value': 'cervix_ectocervix'
+                },
+                {'label': 'Cervix Endocervix', 'value': 'cervix_endocervix'
+                },
+                {'label': 'Colon Sigmoid', 'value': 'colon_sigmoid'
+                },
+                {'label': 'Colon Sigmoid Female', 'value': 'colon_sigmoid_female'
+                },
+                {'label': 'Colon Sigmoid Male', 'value': 'colon_sigmoid_male'
+                },
+                {'label': 'Colon Transverse', 'value': 'colon_transverse'
+                },
+                {'label': 'Colon Transverse Female', 'value': 'colon_transverse_female'
+                },
+                {'label': 'Colon Transverse Male', 'value': 'colon_transverse_male'
+                },
+                {'label': 'Esophagus Gastroesophageal Junction', 'value': 'esophagus_gastroesophageal_junction'
+                },
+                {'label': 'Esophagus Gastroesophageal Junction Female', 'value': 'esophagus_gastroesophageal_junction_female'
+                },
+                {'label': 'Esophagus Gastroesophageal Junction Male', 'value': 'esophagus_gastroesophageal_junction_male'
+                },
+                {'label': 'Esophagus Mucosa', 'value': 'esophagus_mucosa'
+                },
+                {'label': 'Esophagus Mucosa Female', 'value': 'esophagus_mucosa_female'
+                },
+                {'label': 'Esophagus Mucosa Male', 'value': 'esophagus_mucosa_male'
+                },
+                {'label': 'Esophagus Muscularis', 'value': 'esophagus_muscularis'
+                },
+                {'label': 'Esophagus Muscularis Female', 'value': 'esophagus_muscularis_female'
+                },
+                {'label': 'Esophagus Muscularis Male', 'value': 'esophagus_muscularis_male'
+                },
+                {'label': 'Fallopian', 'value': 'fallopian'
+                },
+                {'label': 'Fallopian Tube', 'value': 'fallopian_tube'
+                },
+                {'label': 'Heart Atrial Appendage', 'value': 'heart_atrial_appendage'
+                },
+                {'label': 'Heart Atrial Appendage Female', 'value': 'heart_atrial_appendage_female'
+                },
+                {'label': 'Heart Atrial Appendage Male', 'value': 'heart_atrial_appendage_male'
+                },
+                {'label': 'Heart Left Ventricle', 'value': 'heart_left_ventricle'
+                },
+                {'label': 'Heart Left Ventricle Female', 'value': 'heart_left_ventricle_female'
+                },
+                {'label': 'Heart Left Ventricle Male', 'value': 'heart_left_ventricle_male'
+                },
+                {'label': 'Kidney Cortex', 'value': 'kidney_cortex'
+                },
+                {'label': 'Kidney Cortex Female', 'value': 'kidney_cortex_female'
+                },
+                {'label': 'Kidney Cortex Male', 'value': 'kidney_cortex_male'
+                },
+                {'label': 'Liver', 'value': 'liver'
+                },
+                {'label': 'Liver Female', 'value': 'liver_female'
+                },
+                {'label': 'Liver Male', 'value': 'liver_male'
+                },
+                {'label': 'Lung', 'value': 'lung'
+                },
+                {'label': 'Lung Female', 'value': 'lung_female'
+                },
+                {'label': 'Lung Male', 'value': 'lung_male'
+                },
+                {'label': 'Minor Salivary Gland', 'value': 'minor_salivary_gland'
+                },
+                {'label': 'Minor Salivary Gland Female', 'value': 'minor_salivary_gland_female'
+                },
+                {'label': 'Minor Salivary Gland Male', 'value': 'minor_salivary_gland_male'
+                },
+                {'label': 'Muscle Skeletal', 'value': 'muscle_skeletal'
+                },
+                {'label': 'Muscle Skeletal Female', 'value': 'muscle_skeletal_female'
+                },
+                {'label': 'Muscle Skeletal Male', 'value': 'muscle_skeletal_male'
+                },
+                {'label': 'Nerve Tibial', 'value': 'nerve_tibial'
+                },
+                {'label': 'Nerve Tibial Female', 'value': 'nerve_tibial_female'
+                },
+                {'label': 'Nerve Tibial Male', 'value': 'nerve_tibial_male'
+                },
+                {'label': 'Ovary', 'value': 'ovary'
+                },
+                {'label': 'Pancreas', 'value': 'pancreas'
+                },
+                {'label': 'Pancreas Female', 'value': 'pancreas_female'
+                },
+                {'label': 'Pancreas Male', 'value': 'pancreas_male'
+                },
+                {'label': 'Pituitary', 'value': 'pituitary'
+                },
+                {'label': 'Pituitary Female', 'value': 'pituitary_female'
+                },
+                {'label': 'Pituitary Male', 'value': 'pituitary_male'
+                },
+                {'label': 'Prostate', 'value': 'prostate'
+                },
+                {'label': 'Skin Not Sun Exposed Suprapubic', 'value': 'skin_not_sun_exposed_suprapubic'
+                },
+                {'label': 'Skin Not Sun Exposed Suprapubic Female', 'value': 'skin_not_sun_exposed_suprapubic_female'
+                },
+                {'label': 'Skin Not Sun Exposed Suprapubic Male', 'value': 'skin_not_sun_exposed_suprapubic_male'
+                },
+                {'label': 'Skin Sun Exposed Lower Leg', 'value': 'skin_sun_exposed_lower_leg'
+                },
+                {'label': 'Skin Sun Exposed Lower Leg Female', 'value': 'skin_sun_exposed_lower_leg_female'
+                },
+                {'label': 'Skin Sun Exposed Lower Leg Male', 'value': 'skin_sun_exposed_lower_leg_male'
+                },
+                {'label': 'Small Intestine Terminal Ileum', 'value': 'small_intestine_terminal_ileum'
+                },
+                {'label': 'Small Intestine Terminal Ileum Female', 'value': 'small_intestine_terminal_ileum_female'
+                },
+                {'label': 'Small Intestine Terminal Ileum Male', 'value': 'small_intestine_terminal_ileum_male'
+                },
+                {'label': 'Spleen', 'value': 'spleen'
+                },
+                {'label': 'Spleen Female', 'value': 'spleen_female'
+                },
+                {'label': 'Spleen Male', 'value': 'spleen_male'
+                },
+                {'label': 'Stomach', 'value': 'stomach'
+                },
+                {'label': 'Stomach Female', 'value': 'stomach_female'
+                },
+                {'label': 'Stomach Male', 'value': 'stomach_male'
+                },
+                {'label': 'Testis', 'value': 'testis'
+                },
+                {'label': 'Thyroid', 'value': 'thyroid'
+                },
+                {'label': 'Thyroid Female', 'value': 'thyroid_female'
+                },
+                {'label': 'Thyroid Male', 'value': 'thyroid_male'
+                },
+                {'label': 'Uterus', 'value': 'uterus'
+                },
+                {'label': 'Vagina', 'value': 'vagina'
+                },
+                {'label': 'Whole Blood', 'value': 'whole_blood'
+                },
+                {'label': 'Whole Blood Female', 'value': 'whole_blood_female'
+                },
+                {'label': 'Whole Blood Male', 'value': 'whole_blood_male'
+                }
+            ],
+            "list_of_conditions_default_value": ['whole_blood_female', 'vagina_female'
+            ],
+            "list_of_genes_default_value": []
+        },
+        "boxplot": {
+            "list_of_conditions": [
+                {'label': 'Adipose Subcutaneous Female 25 years', 'value': 'adipose_subcutaneous_female_25'
+                },
+                {'label': 'Adipose Subcutaneous Female 35 years', 'value': 'adipose_subcutaneous_female_35'
+                },
+                {'label': 'Adipose Subcutaneous Female 45 years', 'value': 'adipose_subcutaneous_female_45'
+                },
+                {'label': 'Adipose Subcutaneous Female 55 years', 'value': 'adipose_subcutaneous_female_55'
+                },
+                {'label': 'Adipose Subcutaneous Female 65 years', 'value': 'adipose_subcutaneous_female_65'
+                },
+                {'label': 'Adipose Subcutaneous Female 75 years', 'value': 'adipose_subcutaneous_female_75'
+                },
+                {'label': 'Adipose Subcutaneous Male 25 years', 'value': 'adipose_subcutaneous_male_25'
+                },
+                {'label': 'Adipose Subcutaneous Male 35 years', 'value': 'adipose_subcutaneous_male_35'
+                },
+                {'label': 'Adipose Subcutaneous Male 45 years', 'value': 'adipose_subcutaneous_male_45'
+                },
+                {'label': 'Adipose Subcutaneous Male 55 years', 'value': 'adipose_subcutaneous_male_55'
+                },
+                {'label': 'Adipose Subcutaneous Male 65 years', 'value': 'adipose_subcutaneous_male_65'
+                },
+                {'label': 'Adipose Subcutaneous Male 75 years', 'value': 'adipose_subcutaneous_male_75'
+                },
+                {'label': 'Adipose Visceral Omentum Female 25 years', 'value': 'adipose_visceral_omentum_female_25'
+                },
+                {'label': 'Adipose Visceral Omentum Female 35 years', 'value': 'adipose_visceral_omentum_female_35'
+                },
+                {'label': 'Adipose Visceral Omentum Female 45 years', 'value': 'adipose_visceral_omentum_female_45'
+                },
+                {'label': 'Adipose Visceral Omentum Female 55 years', 'value': 'adipose_visceral_omentum_female_55'
+                },
+                {'label': 'Adipose Visceral Omentum Female 65 years', 'value': 'adipose_visceral_omentum_female_65'
+                },
+                {'label': 'Adipose Visceral Omentum Female 75 years', 'value': 'adipose_visceral_omentum_female_75'
+                },
+                {'label': 'Adipose Visceral Omentum Male 25 years', 'value': 'adipose_visceral_omentum_male_25'
+                },
+                {'label': 'Adipose Visceral Omentum Male 35 years', 'value': 'adipose_visceral_omentum_male_35'
+                },
+                {'label': 'Adipose Visceral Omentum Male 45 years', 'value': 'adipose_visceral_omentum_male_45'
+                },
+                {'label': 'Adipose Visceral Omentum Male 55 years', 'value': 'adipose_visceral_omentum_male_55'
+                },
+                {'label': 'Adipose Visceral Omentum Male 65 years', 'value': 'adipose_visceral_omentum_male_65'
+                },
+                {'label': 'Adipose Visceral Omentum Male 75 years', 'value': 'adipose_visceral_omentum_male_75'
+                },
+                {'label': 'Adrenal Gland Female 25 years', 'value': 'adrenal_gland_female_25'
+                },
+                {'label': 'Adrenal Gland Female 35 years', 'value': 'adrenal_gland_female_35'
+                },
+                {'label': 'Adrenal Gland Female 45 years', 'value': 'adrenal_gland_female_45'
+                },
+                {'label': 'Adrenal Gland Female 55 years', 'value': 'adrenal_gland_female_55'
+                },
+                {'label': 'Adrenal Gland Female 65 years', 'value': 'adrenal_gland_female_65'
+                },
+                {'label': 'Adrenal Gland Female 75 years', 'value': 'adrenal_gland_female_75'
+                },
+                {'label': 'Adrenal Gland Male 25 years', 'value': 'adrenal_gland_male_25'
+                },
+                {'label': 'Adrenal Gland Male 35 years', 'value': 'adrenal_gland_male_35'
+                },
+                {'label': 'Adrenal Gland Male 45 years', 'value': 'adrenal_gland_male_45'
+                },
+                {'label': 'Adrenal Gland Male 55 years', 'value': 'adrenal_gland_male_55'
+                },
+                {'label': 'Adrenal Gland Male 65 years', 'value': 'adrenal_gland_male_65'
+                },
+                {'label': 'Adrenal Gland Male 75 years', 'value': 'adrenal_gland_male_75'
+                },
+                {'label': 'Artery Aorta Female 25 years', 'value': 'artery_aorta_female_25'
+                },
+                {'label': 'Artery Aorta Female 35 years', 'value': 'artery_aorta_female_35'
+                },
+                {'label': 'Artery Aorta Female 45 years', 'value': 'artery_aorta_female_45'
+                },
+                {'label': 'Artery Aorta Female 55 years', 'value': 'artery_aorta_female_55'
+                },
+                {'label': 'Artery Aorta Female 65 years', 'value': 'artery_aorta_female_65'
+                },
+                {'label': 'Artery Aorta Female 75 years', 'value': 'artery_aorta_female_75'
+                },
+                {'label': 'Artery Aorta Male 25 years', 'value': 'artery_aorta_male_25'
+                },
+                {'label': 'Artery Aorta Male 35 years', 'value': 'artery_aorta_male_35'
+                },
+                {'label': 'Artery Aorta Male 45 years', 'value': 'artery_aorta_male_45'
+                },
+                {'label': 'Artery Aorta Male 55 years', 'value': 'artery_aorta_male_55'
+                },
+                {'label': 'Artery Aorta Male 65 years', 'value': 'artery_aorta_male_65'
+                },
+                {'label': 'Artery Aorta Male 75 years', 'value': 'artery_aorta_male_75'
+                },
+                {'label': 'Artery Coronary Female 25 years', 'value': 'artery_coronary_female_25'
+                },
+                {'label': 'Artery Coronary Female 35 years', 'value': 'artery_coronary_female_35'
+                },
+                {'label': 'Artery Coronary Female 45 years', 'value': 'artery_coronary_female_45'
+                },
+                {'label': 'Artery Coronary Female 55 years', 'value': 'artery_coronary_female_55'
+                },
+                {'label': 'Artery Coronary Female 65 years', 'value': 'artery_coronary_female_65'
+                },
+                {'label': 'Artery Coronary Female 75 years', 'value': 'artery_coronary_female_75'
+                },
+                {'label': 'Artery Coronary Male 25 years', 'value': 'artery_coronary_male_25'
+                },
+                {'label': 'Artery Coronary Male 35 years', 'value': 'artery_coronary_male_35'
+                },
+                {'label': 'Artery Coronary Male 45 years', 'value': 'artery_coronary_male_45'
+                },
+                {'label': 'Artery Coronary Male 55 years', 'value': 'artery_coronary_male_55'
+                },
+                {'label': 'Artery Coronary Male 65 years', 'value': 'artery_coronary_male_65'
+                },
+                {'label': 'Artery Coronary Male 75 years', 'value': 'artery_coronary_male_75'
+                },
+                {'label': 'Artery Tibial Female 25 years', 'value': 'artery_tibial_female_25'
+                },
+                {'label': 'Artery Tibial Female 35 years', 'value': 'artery_tibial_female_35'
+                },
+                {'label': 'Artery Tibial Female 45 years', 'value': 'artery_tibial_female_45'
+                },
+                {'label': 'Artery Tibial Female 55 years', 'value': 'artery_tibial_female_55'
+                },
+                {'label': 'Artery Tibial Female 65 years', 'value': 'artery_tibial_female_65'
+                },
+                {'label': 'Artery Tibial Female 75 years', 'value': 'artery_tibial_female_75'
+                },
+                {'label': 'Artery Tibial Male 25 years', 'value': 'artery_tibial_male_25'
+                },
+                {'label': 'Artery Tibial Male 35 years', 'value': 'artery_tibial_male_35'
+                },
+                {'label': 'Artery Tibial Male 45 years', 'value': 'artery_tibial_male_45'
+                },
+                {'label': 'Artery Tibial Male 55 years', 'value': 'artery_tibial_male_55'
+                },
+                {'label': 'Artery Tibial Male 65 years', 'value': 'artery_tibial_male_65'
+                },
+                {'label': 'Artery Tibial Male 75 years', 'value': 'artery_tibial_male_75'
+                },
+                {'label': 'Bladder Female 25 years', 'value': 'bladder_female_25'
+                },
+                {'label': 'Bladder Female 35 years', 'value': 'bladder_female_35'
+                },
+                {'label': 'Bladder Female 45 years', 'value': 'bladder_female_45'
+                },
+                {'label': 'Bladder Female 55 years', 'value': 'bladder_female_55'
+                },
+                {'label': 'Bladder Female 65 years', 'value': 'bladder_female_65'
+                },
+                {'label': 'Bladder Male 25 years', 'value': 'bladder_male_25'
+                },
+                {'label': 'Bladder Male 35 years', 'value': 'bladder_male_35'
+                },
+                {'label': 'Bladder Male 45 years', 'value': 'bladder_male_45'
+                },
+                {'label': 'Bladder Male 55 years', 'value': 'bladder_male_55'
+                },
+                {'label': 'Bladder Male 65 years', 'value': 'bladder_male_65'
+                },
+                {'label': 'Bladder Male 75 years', 'value': 'bladder_male_75'
+                },
+                {'label': 'Brain Amygdala Female 25 years', 'value': 'brain_amygdala_female_25'
+                },
+                {'label': 'Brain Amygdala Female 35 years', 'value': 'brain_amygdala_female_35'
+                },
+                {'label': 'Brain Amygdala Female 45 years', 'value': 'brain_amygdala_female_45'
+                },
+                {'label': 'Brain Amygdala Female 55 years', 'value': 'brain_amygdala_female_55'
+                },
+                {'label': 'Brain Amygdala Female 65 years', 'value': 'brain_amygdala_female_65'
+                },
+                {'label': 'Brain Amygdala Female 75 years', 'value': 'brain_amygdala_female_75'
+                },
+                {'label': 'Brain Amygdala Male 25 years', 'value': 'brain_amygdala_male_25'
+                },
+                {'label': 'Brain Amygdala Male 35 years', 'value': 'brain_amygdala_male_35'
+                },
+                {'label': 'Brain Amygdala Male 45 years', 'value': 'brain_amygdala_male_45'
+                },
+                {'label': 'Brain Amygdala Male 55 years', 'value': 'brain_amygdala_male_55'
+                },
+                {'label': 'Brain Amygdala Male 65 years', 'value': 'brain_amygdala_male_65'
+                },
+                {'label': 'Brain Amygdala Male 75 years', 'value': 'brain_amygdala_male_75'
+                },
+                {'label': 'Brain Anterior Cingulate Cortex Ba24 Female 25 years', 'value': 'brain_anterior_cingulate_cortex_ba24_female_25'
+                },
+                {'label': 'Brain Anterior Cingulate Cortex Ba24 Female 35 years', 'value': 'brain_anterior_cingulate_cortex_ba24_female_35'
+                },
+                {'label': 'Brain Anterior Cingulate Cortex Ba24 Female 45 years', 'value': 'brain_anterior_cingulate_cortex_ba24_female_45'
+                },
+                {'label': 'Brain Anterior Cingulate Cortex Ba24 Female 55 years', 'value': 'brain_anterior_cingulate_cortex_ba24_female_55'
+                },
+                {'label': 'Brain Anterior Cingulate Cortex Ba24 Female 65 years', 'value': 'brain_anterior_cingulate_cortex_ba24_female_65'
+                },
+                {'label': 'Brain Anterior Cingulate Cortex Ba24 Female 75 years', 'value': 'brain_anterior_cingulate_cortex_ba24_female_75'
+                },
+                {'label': 'Brain Anterior Cingulate Cortex Ba24 Male 25 years', 'value': 'brain_anterior_cingulate_cortex_ba24_male_25'
+                },
+                {'label': 'Brain Anterior Cingulate Cortex Ba24 Male 35 years', 'value': 'brain_anterior_cingulate_cortex_ba24_male_35'
+                },
+                {'label': 'Brain Anterior Cingulate Cortex Ba24 Male 45 years', 'value': 'brain_anterior_cingulate_cortex_ba24_male_45'
+                },
+                {'label': 'Brain Anterior Cingulate Cortex Ba24 Male 55 years', 'value': 'brain_anterior_cingulate_cortex_ba24_male_55'
+                },
+                {'label': 'Brain Anterior Cingulate Cortex Ba24 Male 65 years', 'value': 'brain_anterior_cingulate_cortex_ba24_male_65'
+                },
+                {'label': 'Brain Anterior Cingulate Cortex Ba24 Male 75 years', 'value': 'brain_anterior_cingulate_cortex_ba24_male_75'
+                },
+                {'label': 'Brain Caudate Basal Ganglia Female 25 years', 'value': 'brain_caudate_basal_ganglia_female_25'
+                },
+                {'label': 'Brain Caudate Basal Ganglia Female 35 years', 'value': 'brain_caudate_basal_ganglia_female_35'
+                },
+                {'label': 'Brain Caudate Basal Ganglia Female 45 years', 'value': 'brain_caudate_basal_ganglia_female_45'
+                },
+                {'label': 'Brain Caudate Basal Ganglia Female 55 years', 'value': 'brain_caudate_basal_ganglia_female_55'
+                },
+                {'label': 'Brain Caudate Basal Ganglia Female 65 years', 'value': 'brain_caudate_basal_ganglia_female_65'
+                },
+                {'label': 'Brain Caudate Basal Ganglia Female 75 years', 'value': 'brain_caudate_basal_ganglia_female_75'
+                },
+                {'label': 'Brain Caudate Basal Ganglia Male 25 years', 'value': 'brain_caudate_basal_ganglia_male_25'
+                },
+                {'label': 'Brain Caudate Basal Ganglia Male 35 years', 'value': 'brain_caudate_basal_ganglia_male_35'
+                },
+                {'label': 'Brain Caudate Basal Ganglia Male 45 years', 'value': 'brain_caudate_basal_ganglia_male_45'
+                },
+                {'label': 'Brain Caudate Basal Ganglia Male 55 years', 'value': 'brain_caudate_basal_ganglia_male_55'
+                },
+                {'label': 'Brain Caudate Basal Ganglia Male 65 years', 'value': 'brain_caudate_basal_ganglia_male_65'
+                },
+                {'label': 'Brain Caudate Basal Ganglia Male 75 years', 'value': 'brain_caudate_basal_ganglia_male_75'
+                },
+                {'label': 'Brain Cerebellar Hemisphere Female 25 years', 'value': 'brain_cerebellar_hemisphere_female_25'
+                },
+                {'label': 'Brain Cerebellar Hemisphere Female 35 years', 'value': 'brain_cerebellar_hemisphere_female_35'
+                },
+                {'label': 'Brain Cerebellar Hemisphere Female 45 years', 'value': 'brain_cerebellar_hemisphere_female_45'
+                },
+                {'label': 'Brain Cerebellar Hemisphere Female 55 years', 'value': 'brain_cerebellar_hemisphere_female_55'
+                },
+                {'label': 'Brain Cerebellar Hemisphere Female 65 years', 'value': 'brain_cerebellar_hemisphere_female_65'
+                },
+                {'label': 'Brain Cerebellar Hemisphere Female 75 years', 'value': 'brain_cerebellar_hemisphere_female_75'
+                },
+                {'label': 'Brain Cerebellar Hemisphere Male 25 years', 'value': 'brain_cerebellar_hemisphere_male_25'
+                },
+                {'label': 'Brain Cerebellar Hemisphere Male 35 years', 'value': 'brain_cerebellar_hemisphere_male_35'
+                },
+                {'label': 'Brain Cerebellar Hemisphere Male 45 years', 'value': 'brain_cerebellar_hemisphere_male_45'
+                },
+                {'label': 'Brain Cerebellar Hemisphere Male 55 years', 'value': 'brain_cerebellar_hemisphere_male_55'
+                },
+                {'label': 'Brain Cerebellar Hemisphere Male 65 years', 'value': 'brain_cerebellar_hemisphere_male_65'
+                },
+                {'label': 'Brain Cerebellar Hemisphere Male 75 years', 'value': 'brain_cerebellar_hemisphere_male_75'
+                },
+                {'label': 'Brain Cerebellum Female 25 years', 'value': 'brain_cerebellum_female_25'
+                },
+                {'label': 'Brain Cerebellum Female 35 years', 'value': 'brain_cerebellum_female_35'
+                },
+                {'label': 'Brain Cerebellum Female 45 years', 'value': 'brain_cerebellum_female_45'
+                },
+                {'label': 'Brain Cerebellum Female 55 years', 'value': 'brain_cerebellum_female_55'
+                },
+                {'label': 'Brain Cerebellum Female 65 years', 'value': 'brain_cerebellum_female_65'
+                },
+                {'label': 'Brain Cerebellum Female 75 years', 'value': 'brain_cerebellum_female_75'
+                },
+                {'label': 'Brain Cerebellum Male 25 years', 'value': 'brain_cerebellum_male_25'
+                },
+                {'label': 'Brain Cerebellum Male 35 years', 'value': 'brain_cerebellum_male_35'
+                },
+                {'label': 'Brain Cerebellum Male 45 years', 'value': 'brain_cerebellum_male_45'
+                },
+                {'label': 'Brain Cerebellum Male 55 years', 'value': 'brain_cerebellum_male_55'
+                },
+                {'label': 'Brain Cerebellum Male 65 years', 'value': 'brain_cerebellum_male_65'
+                },
+                {'label': 'Brain Cerebellum Male 75 years', 'value': 'brain_cerebellum_male_75'
+                },
+                {'label': 'Brain Cortex Female 25 years', 'value': 'brain_cortex_female_25'
+                },
+                {'label': 'Brain Cortex Female 35 years', 'value': 'brain_cortex_female_35'
+                },
+                {'label': 'Brain Cortex Female 45 years', 'value': 'brain_cortex_female_45'
+                },
+                {'label': 'Brain Cortex Female 55 years', 'value': 'brain_cortex_female_55'
+                },
+                {'label': 'Brain Cortex Female 65 years', 'value': 'brain_cortex_female_65'
+                },
+                {'label': 'Brain Cortex Female 75 years', 'value': 'brain_cortex_female_75'
+                },
+                {'label': 'Brain Cortex Male 25 years', 'value': 'brain_cortex_male_25'
+                },
+                {'label': 'Brain Cortex Male 35 years', 'value': 'brain_cortex_male_35'
+                },
+                {'label': 'Brain Cortex Male 45 years', 'value': 'brain_cortex_male_45'
+                },
+                {'label': 'Brain Cortex Male 55 years', 'value': 'brain_cortex_male_55'
+                },
+                {'label': 'Brain Cortex Male 65 years', 'value': 'brain_cortex_male_65'
+                },
+                {'label': 'Brain Cortex Male 75 years', 'value': 'brain_cortex_male_75'
+                },
+                {'label': 'Brain Frontal Cortex Ba9 Female 25 years', 'value': 'brain_frontal_cortex_ba9_female_25'
+                },
+                {'label': 'Brain Frontal Cortex Ba9 Female 35 years', 'value': 'brain_frontal_cortex_ba9_female_35'
+                },
+                {'label': 'Brain Frontal Cortex Ba9 Female 45 years', 'value': 'brain_frontal_cortex_ba9_female_45'
+                },
+                {'label': 'Brain Frontal Cortex Ba9 Female 55 years', 'value': 'brain_frontal_cortex_ba9_female_55'
+                },
+                {'label': 'Brain Frontal Cortex Ba9 Female 65 years', 'value': 'brain_frontal_cortex_ba9_female_65'
+                },
+                {'label': 'Brain Frontal Cortex Ba9 Female 75 years', 'value': 'brain_frontal_cortex_ba9_female_75'
+                },
+                {'label': 'Brain Frontal Cortex Ba9 Male 25 years', 'value': 'brain_frontal_cortex_ba9_male_25'
+                },
+                {'label': 'Brain Frontal Cortex Ba9 Male 35 years', 'value': 'brain_frontal_cortex_ba9_male_35'
+                },
+                {'label': 'Brain Frontal Cortex Ba9 Male 45 years', 'value': 'brain_frontal_cortex_ba9_male_45'
+                },
+                {'label': 'Brain Frontal Cortex Ba9 Male 55 years', 'value': 'brain_frontal_cortex_ba9_male_55'
+                },
+                {'label': 'Brain Frontal Cortex Ba9 Male 65 years', 'value': 'brain_frontal_cortex_ba9_male_65'
+                },
+                {'label': 'Brain Frontal Cortex Ba9 Male 75 years', 'value': 'brain_frontal_cortex_ba9_male_75'
+                },
+                {'label': 'Brain Hippocampus Female 25 years', 'value': 'brain_hippocampus_female_25'
+                },
+                {'label': 'Brain Hippocampus Female 35 years', 'value': 'brain_hippocampus_female_35'
+                },
+                {'label': 'Brain Hippocampus Female 45 years', 'value': 'brain_hippocampus_female_45'
+                },
+                {'label': 'Brain Hippocampus Female 55 years', 'value': 'brain_hippocampus_female_55'
+                },
+                {'label': 'Brain Hippocampus Female 65 years', 'value': 'brain_hippocampus_female_65'
+                },
+                {'label': 'Brain Hippocampus Female 75 years', 'value': 'brain_hippocampus_female_75'
+                },
+                {'label': 'Brain Hippocampus Male 25 years', 'value': 'brain_hippocampus_male_25'
+                },
+                {'label': 'Brain Hippocampus Male 35 years', 'value': 'brain_hippocampus_male_35'
+                },
+                {'label': 'Brain Hippocampus Male 45 years', 'value': 'brain_hippocampus_male_45'
+                },
+                {'label': 'Brain Hippocampus Male 55 years', 'value': 'brain_hippocampus_male_55'
+                },
+                {'label': 'Brain Hippocampus Male 65 years', 'value': 'brain_hippocampus_male_65'
+                },
+                {'label': 'Brain Hippocampus Male 75 years', 'value': 'brain_hippocampus_male_75'
+                },
+                {'label': 'Brain Hypothalamus Female 25 years', 'value': 'brain_hypothalamus_female_25'
+                },
+                {'label': 'Brain Hypothalamus Female 35 years', 'value': 'brain_hypothalamus_female_35'
+                },
+                {'label': 'Brain Hypothalamus Female 45 years', 'value': 'brain_hypothalamus_female_45'
+                },
+                {'label': 'Brain Hypothalamus Female 55 years', 'value': 'brain_hypothalamus_female_55'
+                },
+                {'label': 'Brain Hypothalamus Female 65 years', 'value': 'brain_hypothalamus_female_65'
+                },
+                {'label': 'Brain Hypothalamus Female 75 years', 'value': 'brain_hypothalamus_female_75'
+                },
+                {'label': 'Brain Hypothalamus Male 25 years', 'value': 'brain_hypothalamus_male_25'
+                },
+                {'label': 'Brain Hypothalamus Male 35 years', 'value': 'brain_hypothalamus_male_35'
+                },
+                {'label': 'Brain Hypothalamus Male 45 years', 'value': 'brain_hypothalamus_male_45'
+                },
+                {'label': 'Brain Hypothalamus Male 55 years', 'value': 'brain_hypothalamus_male_55'
+                },
+                {'label': 'Brain Hypothalamus Male 65 years', 'value': 'brain_hypothalamus_male_65'
+                },
+                {'label': 'Brain Hypothalamus Male 75 years', 'value': 'brain_hypothalamus_male_75'
+                },
+                {'label': 'Brain Nucleus Accumbens Basal Ganglia Female 25 years', 'value': 'brain_nucleus_accumbens_basal_ganglia_female_25'
+                },
+                {'label': 'Brain Nucleus Accumbens Basal Ganglia Female 35 years', 'value': 'brain_nucleus_accumbens_basal_ganglia_female_35'
+                },
+                {'label': 'Brain Nucleus Accumbens Basal Ganglia Female 45 years', 'value': 'brain_nucleus_accumbens_basal_ganglia_female_45'
+                },
+                {'label': 'Brain Nucleus Accumbens Basal Ganglia Female 55 years', 'value': 'brain_nucleus_accumbens_basal_ganglia_female_55'
+                },
+                {'label': 'Brain Nucleus Accumbens Basal Ganglia Female 65 years', 'value': 'brain_nucleus_accumbens_basal_ganglia_female_65'
+                },
+                {'label': 'Brain Nucleus Accumbens Basal Ganglia Female 75 years', 'value': 'brain_nucleus_accumbens_basal_ganglia_female_75'
+                },
+                {'label': 'Brain Nucleus Accumbens Basal Ganglia Male 25 years', 'value': 'brain_nucleus_accumbens_basal_ganglia_male_25'
+                },
+                {'label': 'Brain Nucleus Accumbens Basal Ganglia Male 35 years', 'value': 'brain_nucleus_accumbens_basal_ganglia_male_35'
+                },
+                {'label': 'Brain Nucleus Accumbens Basal Ganglia Male 45 years', 'value': 'brain_nucleus_accumbens_basal_ganglia_male_45'
+                },
+                {'label': 'Brain Nucleus Accumbens Basal Ganglia Male 55 years', 'value': 'brain_nucleus_accumbens_basal_ganglia_male_55'
+                },
+                {'label': 'Brain Nucleus Accumbens Basal Ganglia Male 65 years', 'value': 'brain_nucleus_accumbens_basal_ganglia_male_65'
+                },
+                {'label': 'Brain Nucleus Accumbens Basal Ganglia Male 75 years', 'value': 'brain_nucleus_accumbens_basal_ganglia_male_75'
+                },
+                {'label': 'Brain Putamen Basal Ganglia Female 25 years', 'value': 'brain_putamen_basal_ganglia_female_25'
+                },
+                {'label': 'Brain Putamen Basal Ganglia Female 35 years', 'value': 'brain_putamen_basal_ganglia_female_35'
+                },
+                {'label': 'Brain Putamen Basal Ganglia Female 45 years', 'value': 'brain_putamen_basal_ganglia_female_45'
+                },
+                {'label': 'Brain Putamen Basal Ganglia Female 55 years', 'value': 'brain_putamen_basal_ganglia_female_55'
+                },
+                {'label': 'Brain Putamen Basal Ganglia Female 65 years', 'value': 'brain_putamen_basal_ganglia_female_65'
+                },
+                {'label': 'Brain Putamen Basal Ganglia Female 75 years', 'value': 'brain_putamen_basal_ganglia_female_75'
+                },
+                {'label': 'Brain Putamen Basal Ganglia Male 25 years', 'value': 'brain_putamen_basal_ganglia_male_25'
+                },
+                {'label': 'Brain Putamen Basal Ganglia Male 35 years', 'value': 'brain_putamen_basal_ganglia_male_35'
+                },
+                {'label': 'Brain Putamen Basal Ganglia Male 45 years', 'value': 'brain_putamen_basal_ganglia_male_45'
+                },
+                {'label': 'Brain Putamen Basal Ganglia Male 55 years', 'value': 'brain_putamen_basal_ganglia_male_55'
+                },
+                {'label': 'Brain Putamen Basal Ganglia Male 65 years', 'value': 'brain_putamen_basal_ganglia_male_65'
+                },
+                {'label': 'Brain Putamen Basal Ganglia Male 75 years', 'value': 'brain_putamen_basal_ganglia_male_75'
+                },
+                {'label': 'Brain Spinal Cord Cervical C1 Female 25 years', 'value': 'brain_spinal_cord_cervical_c1_female_25'
+                },
+                {'label': 'Brain Spinal Cord Cervical C1 Female 35 years', 'value': 'brain_spinal_cord_cervical_c1_female_35'
+                },
+                {'label': 'Brain Spinal Cord Cervical C1 Female 45 years', 'value': 'brain_spinal_cord_cervical_c1_female_45'
+                },
+                {'label': 'Brain Spinal Cord Cervical C1 Female 55 years', 'value': 'brain_spinal_cord_cervical_c1_female_55'
+                },
+                {'label': 'Brain Spinal Cord Cervical C1 Female 65 years', 'value': 'brain_spinal_cord_cervical_c1_female_65'
+                },
+                {'label': 'Brain Spinal Cord Cervical C1 Female 75 years', 'value': 'brain_spinal_cord_cervical_c1_female_75'
+                },
+                {'label': 'Brain Spinal Cord Cervical C1 Male 25 years', 'value': 'brain_spinal_cord_cervical_c1_male_25'
+                },
+                {'label': 'Brain Spinal Cord Cervical C1 Male 35 years', 'value': 'brain_spinal_cord_cervical_c1_male_35'
+                },
+                {'label': 'Brain Spinal Cord Cervical C1 Male 45 years', 'value': 'brain_spinal_cord_cervical_c1_male_45'
+                },
+                {'label': 'Brain Spinal Cord Cervical C1 Male 55 years', 'value': 'brain_spinal_cord_cervical_c1_male_55'
+                },
+                {'label': 'Brain Spinal Cord Cervical C1 Male 65 years', 'value': 'brain_spinal_cord_cervical_c1_male_65'
+                },
+                {'label': 'Brain Spinal Cord Cervical C1 Male 75 years', 'value': 'brain_spinal_cord_cervical_c1_male_75'
+                },
+                {'label': 'Brain Substantia Nigra Female 25 years', 'value': 'brain_substantia_nigra_female_25'
+                },
+                {'label': 'Brain Substantia Nigra Female 35 years', 'value': 'brain_substantia_nigra_female_35'
+                },
+                {'label': 'Brain Substantia Nigra Female 45 years', 'value': 'brain_substantia_nigra_female_45'
+                },
+                {'label': 'Brain Substantia Nigra Female 55 years', 'value': 'brain_substantia_nigra_female_55'
+                },
+                {'label': 'Brain Substantia Nigra Female 65 years', 'value': 'brain_substantia_nigra_female_65'
+                },
+                {'label': 'Brain Substantia Nigra Female 75 years', 'value': 'brain_substantia_nigra_female_75'
+                },
+                {'label': 'Brain Substantia Nigra Male 25 years', 'value': 'brain_substantia_nigra_male_25'
+                },
+                {'label': 'Brain Substantia Nigra Male 35 years', 'value': 'brain_substantia_nigra_male_35'
+                },
+                {'label': 'Brain Substantia Nigra Male 45 years', 'value': 'brain_substantia_nigra_male_45'
+                },
+                {'label': 'Brain Substantia Nigra Male 55 years', 'value': 'brain_substantia_nigra_male_55'
+                },
+                {'label': 'Brain Substantia Nigra Male 65 years', 'value': 'brain_substantia_nigra_male_65'
+                },
+                {'label': 'Brain Substantia Nigra Male 75 years', 'value': 'brain_substantia_nigra_male_75'
+                },
+                {'label': 'Breast Mammary Tissue Female 25 years', 'value': 'breast_mammary_tissue_female_25'
+                },
+                {'label': 'Breast Mammary Tissue Female 35 years', 'value': 'breast_mammary_tissue_female_35'
+                },
+                {'label': 'Breast Mammary Tissue Female 45 years', 'value': 'breast_mammary_tissue_female_45'
+                },
+                {'label': 'Breast Mammary Tissue Female 55 years', 'value': 'breast_mammary_tissue_female_55'
+                },
+                {'label': 'Breast Mammary Tissue Female 65 years', 'value': 'breast_mammary_tissue_female_65'
+                },
+                {'label': 'Breast Mammary Tissue Female 75 years', 'value': 'breast_mammary_tissue_female_75'
+                },
+                {'label': 'Breast Mammary Tissue Male 25 years', 'value': 'breast_mammary_tissue_male_25'
+                },
+                {'label': 'Breast Mammary Tissue Male 35 years', 'value': 'breast_mammary_tissue_male_35'
+                },
+                {'label': 'Breast Mammary Tissue Male 45 years', 'value': 'breast_mammary_tissue_male_45'
+                },
+                {'label': 'Breast Mammary Tissue Male 55 years', 'value': 'breast_mammary_tissue_male_55'
+                },
+                {'label': 'Breast Mammary Tissue Male 65 years', 'value': 'breast_mammary_tissue_male_65'
+                },
+                {'label': 'Breast Mammary Tissue Male 75 years', 'value': 'breast_mammary_tissue_male_75'
+                },
+                {'label': 'Cells Cultured Fibroblasts Female 25 years', 'value': 'cells_cultured_fibroblasts_female_25'
+                },
+                {'label': 'Cells Cultured Fibroblasts Female 35 years', 'value': 'cells_cultured_fibroblasts_female_35'
+                },
+                {'label': 'Cells Cultured Fibroblasts Female 45 years', 'value': 'cells_cultured_fibroblasts_female_45'
+                },
+                {'label': 'Cells Cultured Fibroblasts Female 55 years', 'value': 'cells_cultured_fibroblasts_female_55'
+                },
+                {'label': 'Cells Cultured Fibroblasts Female 65 years', 'value': 'cells_cultured_fibroblasts_female_65'
+                },
+                {'label': 'Cells Cultured Fibroblasts Female 75 years', 'value': 'cells_cultured_fibroblasts_female_75'
+                },
+                {'label': 'Cells Cultured Fibroblasts Male 25 years', 'value': 'cells_cultured_fibroblasts_male_25'
+                },
+                {'label': 'Cells Cultured Fibroblasts Male 35 years', 'value': 'cells_cultured_fibroblasts_male_35'
+                },
+                {'label': 'Cells Cultured Fibroblasts Male 45 years', 'value': 'cells_cultured_fibroblasts_male_45'
+                },
+                {'label': 'Cells Cultured Fibroblasts Male 55 years', 'value': 'cells_cultured_fibroblasts_male_55'
+                },
+                {'label': 'Cells Cultured Fibroblasts Male 65 years', 'value': 'cells_cultured_fibroblasts_male_65'
+                },
+                {'label': 'Cells Cultured Fibroblasts Male 75 years', 'value': 'cells_cultured_fibroblasts_male_75'
+                },
+                {'label': 'Cells Ebvtransformed Lymphocytes Female 25 years', 'value': 'cells_ebvtransformed_lymphocytes_female_25'
+                },
+                {'label': 'Cells Ebvtransformed Lymphocytes Female 35 years', 'value': 'cells_ebvtransformed_lymphocytes_female_35'
+                },
+                {'label': 'Cells Ebvtransformed Lymphocytes Female 45 years', 'value': 'cells_ebvtransformed_lymphocytes_female_45'
+                },
+                {'label': 'Cells Ebvtransformed Lymphocytes Female 55 years', 'value': 'cells_ebvtransformed_lymphocytes_female_55'
+                },
+                {'label': 'Cells Ebvtransformed Lymphocytes Female 65 years', 'value': 'cells_ebvtransformed_lymphocytes_female_65'
+                },
+                {'label': 'Cells Ebvtransformed Lymphocytes Female 75 years', 'value': 'cells_ebvtransformed_lymphocytes_female_75'
+                },
+                {'label': 'Cells Ebvtransformed Lymphocytes Male 25 years', 'value': 'cells_ebvtransformed_lymphocytes_male_25'
+                },
+                {'label': 'Cells Ebvtransformed Lymphocytes Male 35 years', 'value': 'cells_ebvtransformed_lymphocytes_male_35'
+                },
+                {'label': 'Cells Ebvtransformed Lymphocytes Male 45 years', 'value': 'cells_ebvtransformed_lymphocytes_male_45'
+                },
+                {'label': 'Cells Ebvtransformed Lymphocytes Male 55 years', 'value': 'cells_ebvtransformed_lymphocytes_male_55'
+                },
+                {'label': 'Cells Ebvtransformed Lymphocytes Male 65 years', 'value': 'cells_ebvtransformed_lymphocytes_male_65'
+                },
+                {'label': 'Cells Ebvtransformed Lymphocytes Male 75 years', 'value': 'cells_ebvtransformed_lymphocytes_male_75'
+                },
+                {'label': 'Cervix Ectocervix 25 years', 'value': 'cervix_ectocervix_female_25'
+                },
+                {'label': 'Cervix Ectocervix 35 years', 'value': 'cervix_ectocervix_female_35'
+                },
+                {'label': 'Cervix Ectocervix 45 years', 'value': 'cervix_ectocervix_female_45'
+                },
+                {'label': 'Cervix Ectocervix 55 years', 'value': 'cervix_ectocervix_female_55'
+                },
+                {'label': 'Cervix Ectocervix 65 years', 'value': 'cervix_ectocervix_female_65'
+                },
+                {'label': 'Cervix Endocervix 25 years', 'value': 'cervix_endocervix_female_25'
+                },
+                {'label': 'Cervix Endocervix 35 years', 'value': 'cervix_endocervix_female_35'
+                },
+                {'label': 'Cervix Endocervix 45 years', 'value': 'cervix_endocervix_female_45'
+                },
+                {'label': 'Cervix Endocervix 55 years', 'value': 'cervix_endocervix_female_55'
+                },
+                {'label': 'Cervix Endocervix 65 years', 'value': 'cervix_endocervix_female_65'
+                },
+                {'label': 'Colon Sigmoid Female 25 years', 'value': 'colon_sigmoid_female_25'
+                },
+                {'label': 'Colon Sigmoid Female 35 years', 'value': 'colon_sigmoid_female_35'
+                },
+                {'label': 'Colon Sigmoid Female 45 years', 'value': 'colon_sigmoid_female_45'
+                },
+                {'label': 'Colon Sigmoid Female 55 years', 'value': 'colon_sigmoid_female_55'
+                },
+                {'label': 'Colon Sigmoid Female 65 years', 'value': 'colon_sigmoid_female_65'
+                },
+                {'label': 'Colon Sigmoid Female 75 years', 'value': 'colon_sigmoid_female_75'
+                },
+                {'label': 'Colon Sigmoid Male 25 years', 'value': 'colon_sigmoid_male_25'
+                },
+                {'label': 'Colon Sigmoid Male 35 years', 'value': 'colon_sigmoid_male_35'
+                },
+                {'label': 'Colon Sigmoid Male 45 years', 'value': 'colon_sigmoid_male_45'
+                },
+                {'label': 'Colon Sigmoid Male 55 years', 'value': 'colon_sigmoid_male_55'
+                },
+                {'label': 'Colon Sigmoid Male 65 years', 'value': 'colon_sigmoid_male_65'
+                },
+                {'label': 'Colon Sigmoid Male 75 years', 'value': 'colon_sigmoid_male_75'
+                },
+                {'label': 'Colon Transverse Female 25 years', 'value': 'colon_transverse_female_25'
+                },
+                {'label': 'Colon Transverse Female 35 years', 'value': 'colon_transverse_female_35'
+                },
+                {'label': 'Colon Transverse Female 45 years', 'value': 'colon_transverse_female_45'
+                },
+                {'label': 'Colon Transverse Female 55 years', 'value': 'colon_transverse_female_55'
+                },
+                {'label': 'Colon Transverse Female 65 years', 'value': 'colon_transverse_female_65'
+                },
+                {'label': 'Colon Transverse Female 75 years', 'value': 'colon_transverse_female_75'
+                },
+                {'label': 'Colon Transverse Male 25 years', 'value': 'colon_transverse_male_25'
+                },
+                {'label': 'Colon Transverse Male 35 years', 'value': 'colon_transverse_male_35'
+                },
+                {'label': 'Colon Transverse Male 45 years', 'value': 'colon_transverse_male_45'
+                },
+                {'label': 'Colon Transverse Male 55 years', 'value': 'colon_transverse_male_55'
+                },
+                {'label': 'Colon Transverse Male 65 years', 'value': 'colon_transverse_male_65'
+                },
+                {'label': 'Colon Transverse Male 75 years', 'value': 'colon_transverse_male_75'
+                },
+                {'label': 'Esophagus Gastroesophageal Junction Female 25 years', 'value': 'esophagus_gastroesophageal_junction_female_25'
+                },
+                {'label': 'Esophagus Gastroesophageal Junction Female 35 years', 'value': 'esophagus_gastroesophageal_junction_female_35'
+                },
+                {'label': 'Esophagus Gastroesophageal Junction Female 45 years', 'value': 'esophagus_gastroesophageal_junction_female_45'
+                },
+                {'label': 'Esophagus Gastroesophageal Junction Female 55 years', 'value': 'esophagus_gastroesophageal_junction_female_55'
+                },
+                {'label': 'Esophagus Gastroesophageal Junction Female 65 years', 'value': 'esophagus_gastroesophageal_junction_female_65'
+                },
+                {'label': 'Esophagus Gastroesophageal Junction Female 75 years', 'value': 'esophagus_gastroesophageal_junction_female_75'
+                },
+                {'label': 'Esophagus Gastroesophageal Junction Male 25 years', 'value': 'esophagus_gastroesophageal_junction_male_25'
+                },
+                {'label': 'Esophagus Gastroesophageal Junction Male 35 years', 'value': 'esophagus_gastroesophageal_junction_male_35'
+                },
+                {'label': 'Esophagus Gastroesophageal Junction Male 45 years', 'value': 'esophagus_gastroesophageal_junction_male_45'
+                },
+                {'label': 'Esophagus Gastroesophageal Junction Male 55 years', 'value': 'esophagus_gastroesophageal_junction_male_55'
+                },
+                {'label': 'Esophagus Gastroesophageal Junction Male 65 years', 'value': 'esophagus_gastroesophageal_junction_male_65'
+                },
+                {'label': 'Esophagus Gastroesophageal Junction Male 75 years', 'value': 'esophagus_gastroesophageal_junction_male_75'
+                },
+                {'label': 'Esophagus Mucosa Female 25 years', 'value': 'esophagus_mucosa_female_25'
+                },
+                {'label': 'Esophagus Mucosa Female 35 years', 'value': 'esophagus_mucosa_female_35'
+                },
+                {'label': 'Esophagus Mucosa Female 45 years', 'value': 'esophagus_mucosa_female_45'
+                },
+                {'label': 'Esophagus Mucosa Female 55 years', 'value': 'esophagus_mucosa_female_55'
+                },
+                {'label': 'Esophagus Mucosa Female 65 years', 'value': 'esophagus_mucosa_female_65'
+                },
+                {'label': 'Esophagus Mucosa Female 75 years', 'value': 'esophagus_mucosa_female_75'
+                },
+                {'label': 'Esophagus Mucosa Male 25 years', 'value': 'esophagus_mucosa_male_25'
+                },
+                {'label': 'Esophagus Mucosa Male 35 years', 'value': 'esophagus_mucosa_male_35'
+                },
+                {'label': 'Esophagus Mucosa Male 45 years', 'value': 'esophagus_mucosa_male_45'
+                },
+                {'label': 'Esophagus Mucosa Male 55 years', 'value': 'esophagus_mucosa_male_55'
+                },
+                {'label': 'Esophagus Mucosa Male 65 years', 'value': 'esophagus_mucosa_male_65'
+                },
+                {'label': 'Esophagus Mucosa Male 75 years', 'value': 'esophagus_mucosa_male_75'
+                },
+                {'label': 'Esophagus Muscularis Female 25 years', 'value': 'esophagus_muscularis_female_25'
+                },
+                {'label': 'Esophagus Muscularis Female 35 years', 'value': 'esophagus_muscularis_female_35'
+                },
+                {'label': 'Esophagus Muscularis Female 45 years', 'value': 'esophagus_muscularis_female_45'
+                },
+                {'label': 'Esophagus Muscularis Female 55 years', 'value': 'esophagus_muscularis_female_55'
+                },
+                {'label': 'Esophagus Muscularis Female 65 years', 'value': 'esophagus_muscularis_female_65'
+                },
+                {'label': 'Esophagus Muscularis Female 75 years', 'value': 'esophagus_muscularis_female_75'
+                },
+                {'label': 'Esophagus Muscularis Male 25 years', 'value': 'esophagus_muscularis_male_25'
+                },
+                {'label': 'Esophagus Muscularis Male 35 years', 'value': 'esophagus_muscularis_male_35'
+                },
+                {'label': 'Esophagus Muscularis Male 45 years', 'value': 'esophagus_muscularis_male_45'
+                },
+                {'label': 'Esophagus Muscularis Male 55 years', 'value': 'esophagus_muscularis_male_55'
+                },
+                {'label': 'Esophagus Muscularis Male 65 years', 'value': 'esophagus_muscularis_male_65'
+                },
+                {'label': 'Esophagus Muscularis Male 75 years', 'value': 'esophagus_muscularis_male_75'
+                },
+                {'label': 'Fallopian Tube 25 years', 'value': 'fallopian_tube_female_25'
+                },
+                {'label': 'Fallopian Tube 35 years', 'value': 'fallopian_tube_female_35'
+                },
+                {'label': 'Fallopian Tube 45 years', 'value': 'fallopian_tube_female_45'
+                },
+                {'label': 'Fallopian Tube 55 years', 'value': 'fallopian_tube_female_55'
+                },
+                {'label': 'Fallopian Tube 65 years', 'value': 'fallopian_tube_female_65'
+                },
+                {'label': 'Heart Atrial Appendage Female 25 years', 'value': 'heart_atrial_appendage_female_25'
+                },
+                {'label': 'Heart Atrial Appendage Female 35 years', 'value': 'heart_atrial_appendage_female_35'
+                },
+                {'label': 'Heart Atrial Appendage Female 45 years', 'value': 'heart_atrial_appendage_female_45'
+                },
+                {'label': 'Heart Atrial Appendage Female 55 years', 'value': 'heart_atrial_appendage_female_55'
+                },
+                {'label': 'Heart Atrial Appendage Female 65 years', 'value': 'heart_atrial_appendage_female_65'
+                },
+                {'label': 'Heart Atrial Appendage Female 75 years', 'value': 'heart_atrial_appendage_female_75'
+                },
+                {'label': 'Heart Atrial Appendage Male 25 years', 'value': 'heart_atrial_appendage_male_25'
+                },
+                {'label': 'Heart Atrial Appendage Male 35 years', 'value': 'heart_atrial_appendage_male_35'
+                },
+                {'label': 'Heart Atrial Appendage Male 45 years', 'value': 'heart_atrial_appendage_male_45'
+                },
+                {'label': 'Heart Atrial Appendage Male 55 years', 'value': 'heart_atrial_appendage_male_55'
+                },
+                {'label': 'Heart Atrial Appendage Male 65 years', 'value': 'heart_atrial_appendage_male_65'
+                },
+                {'label': 'Heart Atrial Appendage Male 75 years', 'value': 'heart_atrial_appendage_male_75'
+                },
+                {'label': 'Heart Left Ventricle Female 25 years', 'value': 'heart_left_ventricle_female_25'
+                },
+                {'label': 'Heart Left Ventricle Female 35 years', 'value': 'heart_left_ventricle_female_35'
+                },
+                {'label': 'Heart Left Ventricle Female 45 years', 'value': 'heart_left_ventricle_female_45'
+                },
+                {'label': 'Heart Left Ventricle Female 55 years', 'value': 'heart_left_ventricle_female_55'
+                },
+                {'label': 'Heart Left Ventricle Female 65 years', 'value': 'heart_left_ventricle_female_65'
+                },
+                {'label': 'Heart Left Ventricle Female 75 years', 'value': 'heart_left_ventricle_female_75'
+                },
+                {'label': 'Heart Left Ventricle Male 25 years', 'value': 'heart_left_ventricle_male_25'
+                },
+                {'label': 'Heart Left Ventricle Male 35 years', 'value': 'heart_left_ventricle_male_35'
+                },
+                {'label': 'Heart Left Ventricle Male 45 years', 'value': 'heart_left_ventricle_male_45'
+                },
+                {'label': 'Heart Left Ventricle Male 55 years', 'value': 'heart_left_ventricle_male_55'
+                },
+                {'label': 'Heart Left Ventricle Male 65 years', 'value': 'heart_left_ventricle_male_65'
+                },
+                {'label': 'Heart Left Ventricle Male 75 years', 'value': 'heart_left_ventricle_male_75'
+                },
+                {'label': 'Kidney Cortex Female 35 years', 'value': 'kidney_cortex_female_35'
+                },
+                {'label': 'Kidney Cortex Female 45 years', 'value': 'kidney_cortex_female_45'
+                },
+                {'label': 'Kidney Cortex Female 55 years', 'value': 'kidney_cortex_female_55'
+                },
+                {'label': 'Kidney Cortex Female 65 years', 'value': 'kidney_cortex_female_65'
+                },
+                {'label': 'Kidney Cortex Female 75 years', 'value': 'kidney_cortex_female_75'
+                },
+                {'label': 'Kidney Cortex Male 25 years', 'value': 'kidney_cortex_male_25'
+                },
+                {'label': 'Kidney Cortex Male 35 years', 'value': 'kidney_cortex_male_35'
+                },
+                {'label': 'Kidney Cortex Male 45 years', 'value': 'kidney_cortex_male_45'
+                },
+                {'label': 'Kidney Cortex Male 55 years', 'value': 'kidney_cortex_male_55'
+                },
+                {'label': 'Kidney Cortex Male 65 years', 'value': 'kidney_cortex_male_65'
+                },
+                {'label': 'Kidney Cortex Male 75 years', 'value': 'kidney_cortex_male_75'
+                },
+                {'label': 'Liver Female 25 years', 'value': 'liver_female_25'
+                },
+                {'label': 'Liver Female 35 years', 'value': 'liver_female_35'
+                },
+                {'label': 'Liver Female 45 years', 'value': 'liver_female_45'
+                },
+                {'label': 'Liver Female 55 years', 'value': 'liver_female_55'
+                },
+                {'label': 'Liver Female 65 years', 'value': 'liver_female_65'
+                },
+                {'label': 'Liver Female 75 years', 'value': 'liver_female_75'
+                },
+                {'label': 'Liver Male 25 years', 'value': 'liver_male_25'
+                },
+                {'label': 'Liver Male 35 years', 'value': 'liver_male_35'
+                },
+                {'label': 'Liver Male 45 years', 'value': 'liver_male_45'
+                },
+                {'label': 'Liver Male 55 years', 'value': 'liver_male_55'
+                },
+                {'label': 'Liver Male 65 years', 'value': 'liver_male_65'
+                },
+                {'label': 'Liver Male 75 years', 'value': 'liver_male_75'
+                },
+                {'label': 'Lung Female 25 years', 'value': 'lung_female_25'
+                },
+                {'label': 'Lung Female 35 years', 'value': 'lung_female_35'
+                },
+                {'label': 'Lung Female 45 years', 'value': 'lung_female_45'
+                },
+                {'label': 'Lung Female 55 years', 'value': 'lung_female_55'
+                },
+                {'label': 'Lung Female 65 years', 'value': 'lung_female_65'
+                },
+                {'label': 'Lung Female 75 years', 'value': 'lung_female_75'
+                },
+                {'label': 'Lung Male 25 years', 'value': 'lung_male_25'
+                },
+                {'label': 'Lung Male 35 years', 'value': 'lung_male_35'
+                },
+                {'label': 'Lung Male 45 years', 'value': 'lung_male_45'
+                },
+                {'label': 'Lung Male 55 years', 'value': 'lung_male_55'
+                },
+                {'label': 'Lung Male 65 years', 'value': 'lung_male_65'
+                },
+                {'label': 'Lung Male 75 years', 'value': 'lung_male_75'
+                },
+                {'label': 'Minor Salivary Gland Female 25 years', 'value': 'minor_salivary_gland_female_25'
+                },
+                {'label': 'Minor Salivary Gland Female 35 years', 'value': 'minor_salivary_gland_female_35'
+                },
+                {'label': 'Minor Salivary Gland Female 45 years', 'value': 'minor_salivary_gland_female_45'
+                },
+                {'label': 'Minor Salivary Gland Female 55 years', 'value': 'minor_salivary_gland_female_55'
+                },
+                {'label': 'Minor Salivary Gland Female 65 years', 'value': 'minor_salivary_gland_female_65'
+                },
+                {'label': 'Minor Salivary Gland Male 25 years', 'value': 'minor_salivary_gland_male_25'
+                },
+                {'label': 'Minor Salivary Gland Male 35 years', 'value': 'minor_salivary_gland_male_35'
+                },
+                {'label': 'Minor Salivary Gland Male 45 years', 'value': 'minor_salivary_gland_male_45'
+                },
+                {'label': 'Minor Salivary Gland Male 55 years', 'value': 'minor_salivary_gland_male_55'
+                },
+                {'label': 'Minor Salivary Gland Male 65 years', 'value': 'minor_salivary_gland_male_65'
+                },
+                {'label': 'Minor Salivary Gland Male 75 years', 'value': 'minor_salivary_gland_male_75'
+                },
+                {'label': 'Muscle Skeletal Female 25 years', 'value': 'muscle_skeletal_female_25'
+                },
+                {'label': 'Muscle Skeletal Female 35 years', 'value': 'muscle_skeletal_female_35'
+                },
+                {'label': 'Muscle Skeletal Female 45 years', 'value': 'muscle_skeletal_female_45'
+                },
+                {'label': 'Muscle Skeletal Female 55 years', 'value': 'muscle_skeletal_female_55'
+                },
+                {'label': 'Muscle Skeletal Female 65 years', 'value': 'muscle_skeletal_female_65'
+                },
+                {'label': 'Muscle Skeletal Female 75 years', 'value': 'muscle_skeletal_female_75'
+                },
+                {'label': 'Muscle Skeletal Male 25 years', 'value': 'muscle_skeletal_male_25'
+                },
+                {'label': 'Muscle Skeletal Male 35 years', 'value': 'muscle_skeletal_male_35'
+                },
+                {'label': 'Muscle Skeletal Male 45 years', 'value': 'muscle_skeletal_male_45'
+                },
+                {'label': 'Muscle Skeletal Male 55 years', 'value': 'muscle_skeletal_male_55'
+                },
+                {'label': 'Muscle Skeletal Male 65 years', 'value': 'muscle_skeletal_male_65'
+                },
+                {'label': 'Muscle Skeletal Male 75 years', 'value': 'muscle_skeletal_male_75'
+                },
+                {'label': 'Nerve Tibial Female 25 years', 'value': 'nerve_tibial_female_25'
+                },
+                {'label': 'Nerve Tibial Female 35 years', 'value': 'nerve_tibial_female_35'
+                },
+                {'label': 'Nerve Tibial Female 45 years', 'value': 'nerve_tibial_female_45'
+                },
+                {'label': 'Nerve Tibial Female 55 years', 'value': 'nerve_tibial_female_55'
+                },
+                {'label': 'Nerve Tibial Female 65 years', 'value': 'nerve_tibial_female_65'
+                },
+                {'label': 'Nerve Tibial Female 75 years', 'value': 'nerve_tibial_female_75'
+                },
+                {'label': 'Nerve Tibial Male 25 years', 'value': 'nerve_tibial_male_25'
+                },
+                {'label': 'Nerve Tibial Male 35 years', 'value': 'nerve_tibial_male_35'
+                },
+                {'label': 'Nerve Tibial Male 45 years', 'value': 'nerve_tibial_male_45'
+                },
+                {'label': 'Nerve Tibial Male 55 years', 'value': 'nerve_tibial_male_55'
+                },
+                {'label': 'Nerve Tibial Male 65 years', 'value': 'nerve_tibial_male_65'
+                },
+                {'label': 'Nerve Tibial Male 75 years', 'value': 'nerve_tibial_male_75'
+                },
+                {'label': 'Ovary 25 years', 'value': 'ovary_female_25'
+                },
+                {'label': 'Ovary 35 years', 'value': 'ovary_female_35'
+                },
+                {'label': 'Ovary 45 years', 'value': 'ovary_female_45'
+                },
+                {'label': 'Ovary 55 years', 'value': 'ovary_female_55'
+                },
+                {'label': 'Ovary 65 years', 'value': 'ovary_female_65'
+                },
+                {'label': 'Ovary 75 years', 'value': 'ovary_female_75'
+                },
+                {'label': 'Pancreas Female 25 years', 'value': 'pancreas_female_25'
+                },
+                {'label': 'Pancreas Female 35 years', 'value': 'pancreas_female_35'
+                },
+                {'label': 'Pancreas Female 45 years', 'value': 'pancreas_female_45'
+                },
+                {'label': 'Pancreas Female 55 years', 'value': 'pancreas_female_55'
+                },
+                {'label': 'Pancreas Female 65 years', 'value': 'pancreas_female_65'
+                },
+                {'label': 'Pancreas Female 75 years', 'value': 'pancreas_female_75'
+                },
+                {'label': 'Pancreas Male 25 years', 'value': 'pancreas_male_25'
+                },
+                {'label': 'Pancreas Male 35 years', 'value': 'pancreas_male_35'
+                },
+                {'label': 'Pancreas Male 45 years', 'value': 'pancreas_male_45'
+                },
+                {'label': 'Pancreas Male 55 years', 'value': 'pancreas_male_55'
+                },
+                {'label': 'Pancreas Male 65 years', 'value': 'pancreas_male_65'
+                },
+                {'label': 'Pancreas Male 75 years', 'value': 'pancreas_male_75'
+                },
+                {'label': 'Pituitary Female 25 years', 'value': 'pituitary_female_25'
+                },
+                {'label': 'Pituitary Female 35 years', 'value': 'pituitary_female_35'
+                },
+                {'label': 'Pituitary Female 45 years', 'value': 'pituitary_female_45'
+                },
+                {'label': 'Pituitary Female 55 years', 'value': 'pituitary_female_55'
+                },
+                {'label': 'Pituitary Female 65 years', 'value': 'pituitary_female_65'
+                },
+                {'label': 'Pituitary Female 75 years', 'value': 'pituitary_female_75'
+                },
+                {'label': 'Pituitary Male 25 years', 'value': 'pituitary_male_25'
+                },
+                {'label': 'Pituitary Male 35 years', 'value': 'pituitary_male_35'
+                },
+                {'label': 'Pituitary Male 45 years', 'value': 'pituitary_male_45'
+                },
+                {'label': 'Pituitary Male 55 years', 'value': 'pituitary_male_55'
+                },
+                {'label': 'Pituitary Male 65 years', 'value': 'pituitary_male_65'
+                },
+                {'label': 'Pituitary Male 75 years', 'value': 'pituitary_male_75'
+                },
+                {'label': 'Prostate 25 years', 'value': 'prostate_male_25'
+                },
+                {'label': 'Prostate 35 years', 'value': 'prostate_male_35'
+                },
+                {'label': 'Prostate 45 years', 'value': 'prostate_male_45'
+                },
+                {'label': 'Prostate 55 years', 'value': 'prostate_male_55'
+                },
+                {'label': 'Prostate 65 years', 'value': 'prostate_male_65'
+                },
+                {'label': 'Prostate 75 years', 'value': 'prostate_male_75'
+                },
+                {'label': 'Skin Not Sun Exposed Suprapubic Female 25 years', 'value': 'skin_not_sun_exposed_suprapubic_female_25'
+                },
+                {'label': 'Skin Not Sun Exposed Suprapubic Female 35 years', 'value': 'skin_not_sun_exposed_suprapubic_female_35'
+                },
+                {'label': 'Skin Not Sun Exposed Suprapubic Female 45 years', 'value': 'skin_not_sun_exposed_suprapubic_female_45'
+                },
+                {'label': 'Skin Not Sun Exposed Suprapubic Female 55 years', 'value': 'skin_not_sun_exposed_suprapubic_female_55'
+                },
+                {'label': 'Skin Not Sun Exposed Suprapubic Female 65 years', 'value': 'skin_not_sun_exposed_suprapubic_female_65'
+                },
+                {'label': 'Skin Not Sun Exposed Suprapubic Female 75 years', 'value': 'skin_not_sun_exposed_suprapubic_female_75'
+                },
+                {'label': 'Skin Not Sun Exposed Suprapubic Male 25 years', 'value': 'skin_not_sun_exposed_suprapubic_male_25'
+                },
+                {'label': 'Skin Not Sun Exposed Suprapubic Male 35 years', 'value': 'skin_not_sun_exposed_suprapubic_male_35'
+                },
+                {'label': 'Skin Not Sun Exposed Suprapubic Male 45 years', 'value': 'skin_not_sun_exposed_suprapubic_male_45'
+                },
+                {'label': 'Skin Not Sun Exposed Suprapubic Male 55 years', 'value': 'skin_not_sun_exposed_suprapubic_male_55'
+                },
+                {'label': 'Skin Not Sun Exposed Suprapubic Male 65 years', 'value': 'skin_not_sun_exposed_suprapubic_male_65'
+                },
+                {'label': 'Skin Not Sun Exposed Suprapubic Male 75 years', 'value': 'skin_not_sun_exposed_suprapubic_male_75'
+                },
+                {'label': 'Skin Sun Exposed Lower Leg Female 25 years', 'value': 'skin_sun_exposed_lower_leg_female_25'
+                },
+                {'label': 'Skin Sun Exposed Lower Leg Female 35 years', 'value': 'skin_sun_exposed_lower_leg_female_35'
+                },
+                {'label': 'Skin Sun Exposed Lower Leg Female 45 years', 'value': 'skin_sun_exposed_lower_leg_female_45'
+                },
+                {'label': 'Skin Sun Exposed Lower Leg Female 55 years', 'value': 'skin_sun_exposed_lower_leg_female_55'
+                },
+                {'label': 'Skin Sun Exposed Lower Leg Female 65 years', 'value': 'skin_sun_exposed_lower_leg_female_65'
+                },
+                {'label': 'Skin Sun Exposed Lower Leg Female 75 years', 'value': 'skin_sun_exposed_lower_leg_female_75'
+                },
+                {'label': 'Skin Sun Exposed Lower Leg Male 25 years', 'value': 'skin_sun_exposed_lower_leg_male_25'
+                },
+                {'label': 'Skin Sun Exposed Lower Leg Male 35 years', 'value': 'skin_sun_exposed_lower_leg_male_35'
+                },
+                {'label': 'Skin Sun Exposed Lower Leg Male 45 years', 'value': 'skin_sun_exposed_lower_leg_male_45'
+                },
+                {'label': 'Skin Sun Exposed Lower Leg Male 55 years', 'value': 'skin_sun_exposed_lower_leg_male_55'
+                },
+                {'label': 'Skin Sun Exposed Lower Leg Male 65 years', 'value': 'skin_sun_exposed_lower_leg_male_65'
+                },
+                {'label': 'Skin Sun Exposed Lower Leg Male 75 years', 'value': 'skin_sun_exposed_lower_leg_male_75'
+                },
+                {'label': 'Small Intestine Terminal Ileum Female 25 years', 'value': 'small_intestine_terminal_ileum_female_25'
+                },
+                {'label': 'Small Intestine Terminal Ileum Female 35 years', 'value': 'small_intestine_terminal_ileum_female_35'
+                },
+                {'label': 'Small Intestine Terminal Ileum Female 45 years', 'value': 'small_intestine_terminal_ileum_female_45'
+                },
+                {'label': 'Small Intestine Terminal Ileum Female 55 years', 'value': 'small_intestine_terminal_ileum_female_55'
+                },
+                {'label': 'Small Intestine Terminal Ileum Female 65 years', 'value': 'small_intestine_terminal_ileum_female_65'
+                },
+                {'label': 'Small Intestine Terminal Ileum Female 75 years', 'value': 'small_intestine_terminal_ileum_female_75'
+                },
+                {'label': 'Small Intestine Terminal Ileum Male 25 years', 'value': 'small_intestine_terminal_ileum_male_25'
+                },
+                {'label': 'Small Intestine Terminal Ileum Male 35 years', 'value': 'small_intestine_terminal_ileum_male_35'
+                },
+                {'label': 'Small Intestine Terminal Ileum Male 45 years', 'value': 'small_intestine_terminal_ileum_male_45'
+                },
+                {'label': 'Small Intestine Terminal Ileum Male 55 years', 'value': 'small_intestine_terminal_ileum_male_55'
+                },
+                {'label': 'Small Intestine Terminal Ileum Male 65 years', 'value': 'small_intestine_terminal_ileum_male_65'
+                },
+                {'label': 'Small Intestine Terminal Ileum Male 75 years', 'value': 'small_intestine_terminal_ileum_male_75'
+                },
+                {'label': 'Spleen Female 25 years', 'value': 'spleen_female_25'
+                },
+                {'label': 'Spleen Female 35 years', 'value': 'spleen_female_35'
+                },
+                {'label': 'Spleen Female 45 years', 'value': 'spleen_female_45'
+                },
+                {'label': 'Spleen Female 55 years', 'value': 'spleen_female_55'
+                },
+                {'label': 'Spleen Female 65 years', 'value': 'spleen_female_65'
+                },
+                {'label': 'Spleen Female 75 years', 'value': 'spleen_female_75'
+                },
+                {'label': 'Spleen Male 25 years', 'value': 'spleen_male_25'
+                },
+                {'label': 'Spleen Male 35 years', 'value': 'spleen_male_35'
+                },
+                {'label': 'Spleen Male 45 years', 'value': 'spleen_male_45'
+                },
+                {'label': 'Spleen Male 55 years', 'value': 'spleen_male_55'
+                },
+                {'label': 'Spleen Male 65 years', 'value': 'spleen_male_65'
+                },
+                {'label': 'Spleen Male 75 years', 'value': 'spleen_male_75'
+                },
+                {'label': 'Stomach Female 25 years', 'value': 'stomach_female_25'
+                },
+                {'label': 'Stomach Female 35 years', 'value': 'stomach_female_35'
+                },
+                {'label': 'Stomach Female 45 years', 'value': 'stomach_female_45'
+                },
+                {'label': 'Stomach Female 55 years', 'value': 'stomach_female_55'
+                },
+                {'label': 'Stomach Female 65 years', 'value': 'stomach_female_65'
+                },
+                {'label': 'Stomach Female 75 years', 'value': 'stomach_female_75'
+                },
+                {'label': 'Stomach Male 25 years', 'value': 'stomach_male_25'
+                },
+                {'label': 'Stomach Male 35 years', 'value': 'stomach_male_35'
+                },
+                {'label': 'Stomach Male 45 years', 'value': 'stomach_male_45'
+                },
+                {'label': 'Stomach Male 55 years', 'value': 'stomach_male_55'
+                },
+                {'label': 'Stomach Male 65 years', 'value': 'stomach_male_65'
+                },
+                {'label': 'Stomach Male 75 years', 'value': 'stomach_male_75'
+                },
+                {'label': 'Testis 25 years', 'value': 'testis_male_25'
+                },
+                {'label': 'Testis 35 years', 'value': 'testis_male_35'
+                },
+                {'label': 'Testis 45 years', 'value': 'testis_male_45'
+                },
+                {'label': 'Testis 55 years', 'value': 'testis_male_55'
+                },
+                {'label': 'Testis 65 years', 'value': 'testis_male_65'
+                },
+                {'label': 'Testis 75 years', 'value': 'testis_male_75'
+                },
+                {'label': 'Thyroid Female 25 years', 'value': 'thyroid_female_25'
+                },
+                {'label': 'Thyroid Female 35 years', 'value': 'thyroid_female_35'
+                },
+                {'label': 'Thyroid Female 45 years', 'value': 'thyroid_female_45'
+                },
+                {'label': 'Thyroid Female 55 years', 'value': 'thyroid_female_55'
+                },
+                {'label': 'Thyroid Female 65 years', 'value': 'thyroid_female_65'
+                },
+                {'label': 'Thyroid Female 75 years', 'value': 'thyroid_female_75'
+                },
+                {'label': 'Thyroid Male 25 years', 'value': 'thyroid_male_25'
+                },
+                {'label': 'Thyroid Male 35 years', 'value': 'thyroid_male_35'
+                },
+                {'label': 'Thyroid Male 45 years', 'value': 'thyroid_male_45'
+                },
+                {'label': 'Thyroid Male 55 years', 'value': 'thyroid_male_55'
+                },
+                {'label': 'Thyroid Male 65 years', 'value': 'thyroid_male_65'
+                },
+                {'label': 'Thyroid Male 75 years', 'value': 'thyroid_male_75'
+                },
+                {'label': 'Uterus 25 years', 'value': 'uterus_female_25'
+                },
+                {'label': 'Uterus 35 years', 'value': 'uterus_female_35'
+                },
+                {'label': 'Uterus 45 years', 'value': 'uterus_female_45'
+                },
+                {'label': 'Uterus 55 years', 'value': 'uterus_female_55'
+                },
+                {'label': 'Uterus 65 years', 'value': 'uterus_female_65'
+                },
+                {'label': 'Uterus 75 years', 'value': 'uterus_female_75'
+                },
+                {'label': 'Vagina 25 years', 'value': 'vagina_female_25'
+                },
+                {'label': 'Vagina 35 years', 'value': 'vagina_female_35'
+                },
+                {'label': 'Vagina 45 years', 'value': 'vagina_female_45'
+                },
+                {'label': 'Vagina 55 years', 'value': 'vagina_female_55'
+                },
+                {'label': 'Vagina 65 years', 'value': 'vagina_female_65'
+                },
+                {'label': 'Vagina 75 years', 'value': 'vagina_female_75'
+                },
+                {'label': 'Whole Blood Female 25 years', 'value': 'whole_blood_female_25'
+                },
+                {'label': 'Whole Blood Female 35 years', 'value': 'whole_blood_female_35'
+                },
+                {'label': 'Whole Blood Female 45 years', 'value': 'whole_blood_female_45'
+                },
+                {'label': 'Whole Blood Female 55 years', 'value': 'whole_blood_female_55'
+                },
+                {'label': 'Whole Blood Female 65 years', 'value': 'whole_blood_female_65'
+                },
+                {'label': 'Whole Blood Female 75 years', 'value': 'whole_blood_female_75'
+                },
+                {'label': 'Whole Blood Male 25 years', 'value': 'whole_blood_male_25'
+                },
+                {'label': 'Whole Blood Male 35 years', 'value': 'whole_blood_male_35'
+                },
+                {'label': 'Whole Blood Male 45 years', 'value': 'whole_blood_male_45'
+                },
+                {'label': 'Whole Blood Male 55 years', 'value': 'whole_blood_male_55'
+                },
+                {'label': 'Whole Blood Male 65 years', 'value': 'whole_blood_male_65'
+                },
+                {'label': 'Whole Blood Male 75 years', 'value': 'whole_blood_male_75'
+                }
+            ],
+            "list_of_conditions_default_value": ['stomach_male_25', 'stomach_male_35', 'stomach_male_45', 'stomach_male_55', 'stomach_male_65', 'stomach_male_75'
+            ],
+            "list_of_genes_default_value": []
+        },
+        "table": {
+            "list_of_conditions": [
+                {'label': 'Adipose Subcutaneous', 'value': 'adipose_subcutaneous'
+                },
+                {'label': 'Adipose Subcutaneous Female', 'value': 'adipose_subcutaneous_Female'
+                },
+                {'label': 'Adipose Subcutaneous Male', 'value': 'adipose_subcutaneous_Male'
+                },
+                {'label': 'Adipose Visceral Omentum', 'value': 'adipose_visceral_omentum'
+                },
+                {'label': 'Adipose Visceral Omentum Female', 'value': 'adipose_visceral_omentum_Female'
+                },
+                {'label': 'Adipose Visceral Omentum Male', 'value': 'adipose_visceral_omentum_Male'
+                },
+                {'label': 'Adrenal Gland', 'value': 'adrenal_gland'
+                },
+                {'label': 'Adrenal Gland Female', 'value': 'adrenal_gland_Female'
+                },
+                {'label': 'Adrenal Gland Male', 'value': 'adrenal_gland_Male'
+                },
+                {'label': 'Artery Aorta', 'value': 'artery_aorta'
+                },
+                {'label': 'Artery Aorta Female', 'value': 'artery_aorta_Female'
+                },
+                {'label': 'Artery Aorta Male', 'value': 'artery_aorta_Male'
+                },
+                {'label': 'Artery Coronary', 'value': 'artery_coronary'
+                },
+                {'label': 'Artery Coronary Female', 'value': 'artery_coronary_Female'
+                },
+                {'label': 'Artery Coronary Male', 'value': 'artery_coronary_Male'
+                },
+                {'label': 'Artery Tibial', 'value': 'artery_tibial'
+                },
+                {'label': 'Artery Tibial Female', 'value': 'artery_tibial_Female'
+                },
+                {'label': 'Artery Tibial Male', 'value': 'artery_tibial_Male'
+                },
+                {'label': 'Bladder', 'value': 'bladder'
+                },
+                {'label': 'Bladder Female', 'value': 'bladder_Female'
+                },
+                {'label': 'Bladder Male', 'value': 'bladder_Male'
+                },
+                {'label': 'Brain Amygdala', 'value': 'brain_amygdala'
+                },
+                {'label': 'Brain Amygdala Female', 'value': 'brain_amygdala_Female'
+                },
+                {'label': 'Brain Amygdala Male', 'value': 'brain_amygdala_Male'
+                },
+                {'label': 'Brain Anterior Cingulate Cortex Ba24', 'value': 'brain_anterior_cingulate_cortex_ba24'
+                },
+                {'label': 'Brain Anterior Cingulate Cortex Ba24 Female', 'value': 'brain_anterior_cingulate_cortex_ba24_Female'
+                },
+                {'label': 'Brain Anterior Cingulate Cortex Ba24 Male', 'value': 'brain_anterior_cingulate_cortex_ba24_Male'
+                },
+                {'label': 'Brain Caudate Basal Ganglia', 'value': 'brain_caudate_basal_ganglia'
+                },
+                {'label': 'Brain Caudate Basal Ganglia Female', 'value': 'brain_caudate_basal_ganglia_Female'
+                },
+                {'label': 'Brain Caudate Basal Ganglia Male', 'value': 'brain_caudate_basal_ganglia_Male'
+                },
+                {'label': 'Brain Cerebellar Hemisphere', 'value': 'brain_cerebellar_hemisphere'
+                },
+                {'label': 'Brain Cerebellar Hemisphere Female', 'value': 'brain_cerebellar_hemisphere_Female'
+                },
+                {'label': 'Brain Cerebellar Hemisphere Male', 'value': 'brain_cerebellar_hemisphere_Male'
+                },
+                {'label': 'Brain Cerebellum', 'value': 'brain_cerebellum'
+                },
+                {'label': 'Brain Cerebellum Female', 'value': 'brain_cerebellum_Female'
+                },
+                {'label': 'Brain Cerebellum Male', 'value': 'brain_cerebellum_Male'
+                },
+                {'label': 'Brain Cortex', 'value': 'brain_cortex'
+                },
+                {'label': 'Brain Cortex Female', 'value': 'brain_cortex_Female'
+                },
+                {'label': 'Brain Cortex Male', 'value': 'brain_cortex_Male'
+                },
+                {'label': 'Brain Frontal Cortex Ba9', 'value': 'brain_frontal_cortex_ba9'
+                },
+                {'label': 'Brain Frontal Cortex Ba9 Female', 'value': 'brain_frontal_cortex_ba9_Female'
+                },
+                {'label': 'Brain Frontal Cortex Ba9 Male', 'value': 'brain_frontal_cortex_ba9_Male'
+                },
+                {'label': 'Brain Hippocampus', 'value': 'brain_hippocampus'
+                },
+                {'label': 'Brain Hippocampus Female', 'value': 'brain_hippocampus_Female'
+                },
+                {'label': 'Brain Hippocampus Male', 'value': 'brain_hippocampus_Male'
+                },
+                {'label': 'Brain Hypothalamus', 'value': 'brain_hypothalamus'
+                },
+                {'label': 'Brain Hypothalamus Female', 'value': 'brain_hypothalamus_Female'
+                },
+                {'label': 'Brain Hypothalamus Male', 'value': 'brain_hypothalamus_Male'
+                },
+                {'label': 'Brain Nucleus Accumbens Basal Ganglia', 'value': 'brain_nucleus_accumbens_basal_ganglia'
+                },
+                {'label': 'Brain Nucleus Accumbens Basal Ganglia Female', 'value': 'brain_nucleus_accumbens_basal_ganglia_Female'
+                },
+                {'label': 'Brain Nucleus Accumbens Basal Ganglia Male', 'value': 'brain_nucleus_accumbens_basal_ganglia_Male'
+                },
+                {'label': 'Brain Putamen Basal Ganglia', 'value': 'brain_putamen_basal_ganglia'
+                },
+                {'label': 'Brain Putamen Basal Ganglia Female', 'value': 'brain_putamen_basal_ganglia_Female'
+                },
+                {'label': 'Brain Putamen Basal Ganglia Male', 'value': 'brain_putamen_basal_ganglia_Male'
+                },
+                {'label': 'Brain Spinal Cord Cervical C1', 'value': 'brain_spinal_cord_cervical_c1'
+                },
+                {'label': 'Brain Spinal Cord Cervical C1 Female', 'value': 'brain_spinal_cord_cervical_c1_Female'
+                },
+                {'label': 'Brain Spinal Cord Cervical C1 Male', 'value': 'brain_spinal_cord_cervical_c1_Male'
+                },
+                {'label': 'Brain Substantia Nigra', 'value': 'brain_substantia_nigra'
+                },
+                {'label': 'Brain Substantia Nigra Female', 'value': 'brain_substantia_nigra_Female'
+                },
+                {'label': 'Brain Substantia Nigra Male', 'value': 'brain_substantia_nigra_Male'
+                },
+                {'label': 'Breast Mammary Tissue', 'value': 'breast_mammary_tissue'
+                },
+                {'label': 'Breast Mammary Tissue Female', 'value': 'breast_mammary_tissue_Female'
+                },
+                {'label': 'Breast Mammary Tissue Male', 'value': 'breast_mammary_tissue_Male'
+                },
+                {'label': 'Cells Cultured Fibroblasts', 'value': 'cells_cultured_fibroblasts'
+                },
+                {'label': 'Cells Cultured Fibroblasts Female', 'value': 'cells_cultured_fibroblasts_Female'
+                },
+                {'label': 'Cells Cultured Fibroblasts Male', 'value': 'cells_cultured_fibroblasts_Male'
+                },
+                {'label': 'Cells Ebvtransformed Lymphocytes', 'value': 'cells_ebvtransformed_lymphocytes'
+                },
+                {'label': 'Cells Ebvtransformed Lymphocytes Female', 'value': 'cells_ebvtransformed_lymphocytes_Female'
+                },
+                {'label': 'Cells Ebvtransformed Lymphocytes Male', 'value': 'cells_ebvtransformed_lymphocytes_Male'
+                },
+                {'label': 'Cervix Ectocervix', 'value': 'cervix_ectocervix'
+                },
+                {'label': 'Cervix Endocervix', 'value': 'cervix_endocervix'
+                },
+                {'label': 'Colon Sigmoid', 'value': 'colon_sigmoid'
+                },
+                {'label': 'Colon Sigmoid Female', 'value': 'colon_sigmoid_Female'
+                },
+                {'label': 'Colon Sigmoid Male', 'value': 'colon_sigmoid_Male'
+                },
+                {'label': 'Colon Transverse', 'value': 'colon_transverse'
+                },
+                {'label': 'Colon Transverse Female', 'value': 'colon_transverse_Female'
+                },
+                {'label': 'Colon Transverse Male', 'value': 'colon_transverse_Male'
+                },
+                {'label': 'Esophagus Gastroesophageal Junction', 'value': 'esophagus_gastroesophageal_junction'
+                },
+                {'label': 'Esophagus Gastroesophageal Junction Female', 'value': 'esophagus_gastroesophageal_junction_Female'
+                },
+                {'label': 'Esophagus Gastroesophageal Junction Male', 'value': 'esophagus_gastroesophageal_junction_Male'
+                },
+                {'label': 'Esophagus Mucosa', 'value': 'esophagus_mucosa'
+                },
+                {'label': 'Esophagus Mucosa Female', 'value': 'esophagus_mucosa_Female'
+                },
+                {'label': 'Esophagus Mucosa Male', 'value': 'esophagus_mucosa_Male'
+                },
+                {'label': 'Esophagus Muscularis', 'value': 'esophagus_muscularis'
+                },
+                {'label': 'Esophagus Muscularis Female', 'value': 'esophagus_muscularis_Female'
+                },
+                {'label': 'Esophagus Muscularis Male', 'value': 'esophagus_muscularis_Male'
+                },
+                {'label': 'Fallopian Tube', 'value': 'fallopian_tube'
+                },
+                {'label': 'Heart Atrial Appendage', 'value': 'heart_atrial_appendage'
+                },
+                {'label': 'Heart Atrial Appendage Female', 'value': 'heart_atrial_appendage_Female'
+                },
+                {'label': 'Heart Atrial Appendage Male', 'value': 'heart_atrial_appendage_Male'
+                },
+                {'label': 'Heart Left Ventricle', 'value': 'heart_left_ventricle'
+                },
+                {'label': 'Heart Left Ventricle Female', 'value': 'heart_left_ventricle_Female'
+                },
+                {'label': 'Heart Left Ventricle Male', 'value': 'heart_left_ventricle_Male'
+                },
+                {'label': 'Kidney Cortex', 'value': 'kidney_cortex'
+                },
+                {'label': 'Kidney Cortex Female', 'value': 'kidney_cortex_Female'
+                },
+                {'label': 'Kidney Cortex Male', 'value': 'kidney_cortex_Male'
+                },
+                {'label': 'Liver', 'value': 'liver'
+                },
+                {'label': 'Liver Female', 'value': 'liver_Female'
+                },
+                {'label': 'Liver Male', 'value': 'liver_Male'
+                },
+                {'label': 'Lung', 'value': 'lung'
+                },
+                {'label': 'Lung Female', 'value': 'lung_Female'
+                },
+                {'label': 'Lung Male', 'value': 'lung_Male'
+                },
+                {'label': 'Minor Salivary Gland', 'value': 'minor_salivary_gland'
+                },
+                {'label': 'Minor Salivary Gland Female', 'value': 'minor_salivary_gland_Female'
+                },
+                {'label': 'Minor Salivary Gland Male', 'value': 'minor_salivary_gland_Male'
+                },
+                {'label': 'Muscle Skeletal', 'value': 'muscle_skeletal'
+                },
+                {'label': 'Muscle Skeletal Female', 'value': 'muscle_skeletal_Female'
+                },
+                {'label': 'Muscle Skeletal Male', 'value': 'muscle_skeletal_Male'
+                },
+                {'label': 'Nerve Tibial', 'value': 'nerve_tibial'
+                },
+                {'label': 'Nerve Tibial Female', 'value': 'nerve_tibial_Female'
+                },
+                {'label': 'Nerve Tibial Male', 'value': 'nerve_tibial_Male'
+                },
+                {'label': 'Ovary', 'value': 'ovary'
+                },
+                {'label': 'Pancreas', 'value': 'pancreas'
+                },
+                {'label': 'Pancreas Female', 'value': 'pancreas_Female'
+                },
+                {'label': 'Pancreas Male', 'value': 'pancreas_Male'
+                },
+                {'label': 'Pituitary', 'value': 'pituitary'
+                },
+                {'label': 'Pituitary Female', 'value': 'pituitary_Female'
+                },
+                {'label': 'Pituitary Male', 'value': 'pituitary_Male'
+                },
+                {'label': 'Prostate', 'value': 'prostate'
+                },
+                {'label': 'Skin Not Sun Exposed Suprapubic', 'value': 'skin_not_sun_exposed_suprapubic'
+                },
+                {'label': 'Skin Not Sun Exposed Suprapubic Female', 'value': 'skin_not_sun_exposed_suprapubic_Female'
+                },
+                {'label': 'Skin Not Sun Exposed Suprapubic Male', 'value': 'skin_not_sun_exposed_suprapubic_Male'
+                },
+                {'label': 'Skin Sun Exposed Lower Leg', 'value': 'skin_sun_exposed_lower_leg'
+                },
+                {'label': 'Skin Sun Exposed Lower Leg Female', 'value': 'skin_sun_exposed_lower_leg_Female'
+                },
+                {'label': 'Skin Sun Exposed Lower Leg Male', 'value': 'skin_sun_exposed_lower_leg_Male'
+                },
+                {'label': 'Small Intestine Terminal Ileum', 'value': 'small_intestine_terminal_ileum'
+                },
+                {'label': 'Small Intestine Terminal Ileum Female', 'value': 'small_intestine_terminal_ileum_Female'
+                },
+                {'label': 'Small Intestine Terminal Ileum Male', 'value': 'small_intestine_terminal_ileum_Male'
+                },
+                {'label': 'Spleen', 'value': 'spleen'
+                },
+                {'label': 'Spleen Female', 'value': 'spleen_Female'
+                },
+                {'label': 'Spleen Male', 'value': 'spleen_Male'
+                },
+                {'label': 'Stomach', 'value': 'stomach'
+                },
+                {'label': 'Stomach Female', 'value': 'stomach_Female'
+                },
+                {'label': 'Stomach Male', 'value': 'stomach_Male'
+                },
+                {'label': 'Testis', 'value': 'testis'
+                },
+                {'label': 'Thyroid', 'value': 'thyroid'
+                },
+                {'label': 'Thyroid Female', 'value': 'thyroid_Female'
+                },
+                {'label': 'Thyroid Male', 'value': 'thyroid_Male'
+                },
+                {'label': 'Uterus', 'value': 'uterus'
+                },
+                {'label': 'Vagina', 'value': 'vagina'
+                },
+                {'label': 'Whole Blood', 'value': 'whole_blood'
+                },
+                {'label': 'Whole Blood Female', 'value': 'whole_blood_Female'
+                },
+                {'label': 'Whole Blood Male', 'value': 'whole_blood_Male'
+                }
+            ],
+            "list_of_conditions_default_value": [
+            ]
+        }
+    }
+}
