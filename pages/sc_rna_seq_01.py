@@ -11,6 +11,7 @@ import plotly.graph_objects as go
 import sys
 import requests
 import os
+import gcsfs
 #import humanize
 #from pympler import asizeof
 
@@ -400,6 +401,8 @@ layout = html.Div(id="layout-01", children=[
 def load_file(layout_id, flag_data):
     global umap_df_01
     if umap_df_01 is None:
+            #path_parquet = "gs://killiverse_data/study_01/umap_df_01.parquet"
+            #umap_df_01 = pd.read_parquet(path_parquet, filesystem=gcsfs.GCSFileSystem())
             umap_df_01 = pd.read_parquet("./assets/study_01/umap_df_01.parquet", engine="pyarrow") 
             flag_data =[{"completed":True}]
             return flag_data
