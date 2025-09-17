@@ -11,6 +11,7 @@ import json
 import shared
 import re
 from scipy.stats import linregress
+import gcsfs
 
 pd.set_option('future.no_silent_downcasting', True) 
 
@@ -39,7 +40,7 @@ import ast
 # SET code for the study
 code = "10"
 
-with open("./assets/pages.txt") as f:
+with open("./assets/study_10/dropdown_default_10.txt") as f:
     data = ast.literal_eval(f.read())
 
 x = data[code]
@@ -83,9 +84,6 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                         html.Br(),
                         "Select conditions",
                         dcc.Dropdown(
-                            # [col for col in column_names_10 if col.endswith('_pps')],
-                            # [item for item in column_names_10 if re.search(r'[^0-9]\d$', item)],
-                            # ["Gut_F_1_1", "Gut_F_1_2", "Gut_F_1_3", "Gut_F_1_4", "Gut_F_1_5", "Gut_F_1_6", "Gut_F_2_1", "Gut_F_2_2", "Gut_F_2_3", "Gut_F_2_4", "Gut_F_2_5", "Gut_F_2_6", "Gut_F_3_1", "Gut_F_3_2", "Gut_F_3_3", "Gut_F_4_1", "Gut_F_4_2", "Gut_F_4_3", "Gut_F_4_4","Gut_F_5_1", "Gut_F_5_2", "Gut_F_5_3", "Gut_F_5_4", ],
                             x['heatmap']['list_of_conditions'],
                             x['heatmap']['list_of_conditions_default_value'],
                             id="drop-down-conditions-10",
@@ -95,7 +93,6 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                         "Select genes",
                         dcc.Dropdown(
                             gene_list_10,
-                            #['LOC107373777','LOC107383282'],
                             x['heatmap']['list_of_genes_default_value'],
                             id="drop-down-genes-10",
                             multi=True,
@@ -153,8 +150,6 @@ linegraph = dbc.Tab(label='Line graph', children=[
                         html.Br(),
                         "Select conditions",
                         dcc.Dropdown(
-                            #['all', 'M', 'F', 'Fat', 'Bone', 'Testis', 'SpinalCord', 'Brain', 'Eye', 'Liver', 'Muscle', 'Ovary', 'Heart', 'Kidney', 'Skin', 'Spleen', 'Gut', 'Fat_M', 'Fat_F', 'Bone_M', 'Bone_F', 'SpinalCord_M', 'SpinalCord_F', 'Brain_M', 'Brain_F', 'Eye_M', 'Eye_F', 'Liver_M', 'Liver_F', 'Muscle_M', 'Muscle_F', 'Heart_M', 'Heart_F', 'Kidney_M', 'Kidney_F', 'Skin_M', 'Skin_F', 'Spleen_M', 'Spleen_F', 'Gut_M', 'Gut_F'],
-                            #["Liver","Heart","Skin"],
                             x['linegraph']['list_of_conditions'],
                             x['linegraph']['list_of_conditions_default_value'],
                             id="lg-drop-down-conditions-10",
@@ -164,7 +159,6 @@ linegraph = dbc.Tab(label='Line graph', children=[
                         "Select genes",
                         dcc.Dropdown(
                             gene_list_10,
-                            #['LOC107383282'],
                             x['linegraph']['list_of_genes_default_value'],
                             id="lg-drop-down-genes-10",
                             multi=True,
@@ -231,9 +225,6 @@ box_plot = dbc.Tab(label='Box plot', children=[
                 html.Br(),
                 "Select conditions",
                 dcc.Dropdown(
-                    # column_names_10[1:]] to exclude 'gene_id' from the list of conditions
-                    #sorted(set(['_'.join(item.split('_')[:3]) for item in column_names_10[1:]])),
-                    #["Gut_F_1","Gut_F_2"],
                     x['boxplot']['list_of_conditions'],
                     x['boxplot']['list_of_conditions_default_value'],
                     clearable=False, 
@@ -244,7 +235,6 @@ box_plot = dbc.Tab(label='Box plot', children=[
                 "Select genes",
                 dcc.Dropdown(
                     gene_list_10,
-                    #["isyna1", "purg"],
                     x['boxplot']['list_of_genes_default_value'],
                     multi=True,
                     id="drop-down-genes-for-bargraph-10",
@@ -315,9 +305,6 @@ table = dbc.Tab(label='Table', children=[
                 html.Br(),
                 "Select a condition",
                 dcc.Dropdown(
-                    #[col for col in column_names_10 if col.endswith('_log2FC')],
-                    #['all', 'M', 'F', 'Fat', 'Bone', 'Testis', 'SpinalCord', 'Brain', 'Eye', 'Liver', 'Muscle', 'Ovary', 'Heart', 'Kidney', 'Skin', 'Spleen', 'Gut', 'Fat_M', 'Fat_F', 'Bone_M', 'Bone_F', 'SpinalCord_M', 'SpinalCord_F', 'Brain_M', 'Brain_F', 'Eye_M', 'Eye_F', 'Liver_M', 'Liver_F', 'Muscle_M', 'Muscle_F', 'Heart_M', 'Heart_F', 'Kidney_M', 'Kidney_F', 'Skin_M', 'Skin_F', 'Spleen_M', 'Spleen_F', 'Gut_M', 'Gut_F'],
-                    #['all', 'M', 'F', 'Fat', 'Bone', 'Fat_F','Fat_M', 'Kidney_M'],
                     x['table']['list_of_conditions'],
                     x['table']['list_of_conditions_default_value'],
                     clearable=False,
@@ -363,17 +350,16 @@ def load_file(layout_id, flag_data):
 
     if (bulk_df_counts_10 is None or bulk_df_10_rho_pval is None):
             
-            # column headers are different conditions like Bone_F_1_1 etc, rows are gene 
-            # expression normalized counts used in heatmap
-            bulk_df_counts_10 = pd.read_csv('./assets/study_10/library_ID_dph_sex_tissue_bin_sample_norm_counts.csv')
+            path_parquet = "gs://killiverse_data/study_10/library_ID_dph_sex_tissue_bin_sample_norm_counts.parquet"
+            bulk_df_counts_10 = pd.read_parquet(path_parquet, filesystem=gcsfs.GCSFileSystem())
 
-            bulk_df_tpm_10 = pd.read_csv('./assets/study_10/library_ID_dph_sex_tissue_bin_sample_tpm.csv')
+            path_parquet = "gs://killiverse_data/study_10/library_ID_dph_sex_tissue_bin_sample_tpm.parquet"
+            bulk_df_tpm_10 = pd.read_parquet(path_parquet, filesystem=gcsfs.GCSFileSystem())
             
-            bulk_df_10_rho_pval = pd.read_csv('./assets/study_10/gene_id_rho_pval_pval_adj_norm_counts.csv')
-
+            path_parquet = "gs://killiverse_data/study_10/gene_id_rho_pval_pval_adj_norm_counts.parquet"
+            bulk_df_10_rho_pval = pd.read_parquet(path_parquet, filesystem=gcsfs.GCSFileSystem())
 
             flag_data=[{"completed":True}]
-
             
             return flag_data
     
