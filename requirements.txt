@@ -11,3 +11,4 @@ requests==2.32.3
 scipy==1.15.0
 scanpy==1.11.0
 google-cloud-storage==3.3.0
+gcsfs==2025.9.0
