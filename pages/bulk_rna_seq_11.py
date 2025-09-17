@@ -11,6 +11,7 @@ import json
 import shared
 import re
 from scipy.stats import linregress
+import gcsfs
 
 pd.set_option('future.no_silent_downcasting', True) 
 
@@ -28,9 +29,6 @@ custom_colors = (
     px.colors.qualitative.Dark24   
 )  
 
-column_names_11 = []
-with open('./assets/study_11/column_names.json', 'r') as f:
-    column_names_11 = json.load(f)
 
 with open('./assets/study_11/genes_mouse.json', 'r') as f:
     gene_list_11 = json.load(f)
@@ -40,12 +38,10 @@ import ast
 # SET code for the study
 code = "11"
 
-with open("./assets/pages.txt") as f:
+with open("./assets/study_11/dropdown_default_11.txt") as f:
     data = ast.literal_eval(f.read())
 
 x = data[code]
-
-
 
 #--------------------------------------------------------------------------------
 
@@ -86,8 +82,6 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                         html.Br(),
                         "Select conditions",
                         dcc.Dropdown(
-                            #[item for item in column_names_11 if re.search(r'[^0-9]\d$', item)],
-                            #["BAT_f_12_1", "BAT_f_12_2", "BAT_f_15_1", "BAT_f_15_2" ],
                             x['heatmap']['list_of_conditions'],
                             x['heatmap']['list_of_conditions_default_value'],
                             id="drop-down-conditions-11",
@@ -232,8 +226,6 @@ box_plot = dbc.Tab(label='Box plot', children=[
                 html.Br(),
                 "Select conditions",
                 dcc.Dropdown(
-                    #sorted(set(['_'.join(item.split('_')[:3]) for item in column_names_11[1:]])),
-                    #["Kidney_f_12", "Kidney_f_15", "Kidney_f_15", "Kidney_f_18"],
                     x['boxplot']['list_of_conditions'],
                     x['boxplot']['list_of_conditions_default_value'],
                     clearable=False, 
@@ -361,14 +353,11 @@ def load_file(layout_id, flag_data):
 
     if (bulk_df_counts_11 is None or bulk_df_11_rho_pval is None):
             
-            # column headers are different conditions like Bone_F_1_1 etc, rows are gene 
-            # expression normalized counts used in heatmap
-            bulk_df_counts_11 = pd.read_csv('./assets/study_11/sample_tissue_age_sex_norm_counts.csv')
-
-            #bulk_df_tpm_11 = pd.read_csv('./assets/study_11/library_ID_age_sex_tissue_bin_sample_tpm.csv')
+            path_parquet = "gs://killiverse_data/study_11/sample_tissue_age_sex_norm_counts.parquet" 
+            bulk_df_counts_11 = pd.read_parquet(path_parquet, filesystem=gcsfs.GCSFileSystem())
             
-            bulk_df_11_rho_pval = pd.read_csv('./assets/study_11/gene_id_rho_pval_pval_adj_norm_counts.csv')
-
+            path_parquet = "gs://killiverse_data/study_11/gene_id_rho_pval_pval_adj_norm_counts.parquet" 
+            bulk_df_11_rho_pval = pd.read_parquet(path_parquet, filesystem=gcsfs.GCSFileSystem())
 
             flag_data=[{"completed":True}]
 
@@ -398,7 +387,6 @@ def update_heatmap(clicks_dd, clicks_ta, list_of_conditions, list_of_genes_dd, l
         df = df.set_index('gene_id')
         df.columns = df.loc['tissue_sex_age_sample']
         df = df.drop('tissue_sex_age_sample')
-
         # sort by gene_id
         df = df.sort_values('gene_id', key=lambda x: x.str.lower())
       
