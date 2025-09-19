@@ -8,64 +8,318 @@ import plotly.io as pio
 import dash_ag_grid as dag
 import plotly.graph_objects as go
 import json
-import time
 import shared
+import re
+from scipy.stats import linregress
+import gcsfs
 
 pd.set_option('future.no_silent_downcasting', True) 
 
-# modify
 dash.register_page(__name__, title="RNA-seq of the aging brain in the short-lived fish N. furzeri - conserved pathways and novel genes associated with neurogenesis")
 
-bulk_df_08 = None
+bulk_df_counts_08 = None
+bulk_df_tpm_08 = None
+bulk_df_08_rho_pval = None
+
+custom_colors = (
+    px.colors.qualitative.Plotly + 
+    px.colors.qualitative.Vivid +
+    px.colors.qualitative.Set3 + 
+    px.colors.qualitative.Pastel + 
+    px.colors.qualitative.Dark24   
+)  
 
 column_names_08 = []
-
-"""
-with open('./assets/study_07/column_names.json', 'r') as f:
-    column_names_07 = json.load(f)
-"""
+with open('./assets/study_08/column_names.json', 'r') as f:
+    column_names_08 = json.load(f)
 
 gene_list_08 = shared.gene_list
 
-#--------------------------------------------------------------------------------
+import ast
 
+# SET code for the study
+code = "08"
+
+with open("./assets/study_08/dropdown_default_08.txt") as f:
+    data = ast.literal_eval(f.read())
+
+x = data[code]
+
+#--------------------------------------------------------------------------------
 
 summary = dbc.Tab(label='Summary', children=[
     html.Div([
         html.Br(),
-        dcc.Markdown(
-            '''
-                The brains of teleost fish show extensive adult neurogenesis and neuronal regeneration. 
-                The patterns of gene regulation during fish brain aging are unknown. The short-lived 
-                teleost fish _Nothobranchius_ _furzeri_ shows markers of brain aging including reduced 
-                learning performances, gliosis, and reduced adult neurogenesis. We used RNA-seq to 
-                quantify genome-wide transcript regulation and sampled five different time points to 
-                characterize whole-genome transcript regulation during brain aging of N. furzeri. 
-                Comparison with human datasets revealed conserved up-regulation of ribosome, lysosome, 
-                and complement activation and conserved down-regulation of synapse, mitochondrion, 
-                proteasome, and spliceosome. Down-regulated genes differ in their temporal profiles: 
-                neurogenesis and extracellular matrix genes showed rapid decay, synaptic and axonal 
-                genes a progressive decay. A substantial proportion of differentially expressed genes 
-                (~40%) showed inversion of their temporal profiles in the last time point: spliceosome 
-                and proteasome showed initial down-regulation and stress-response genes initial 
-                up-regulation. Extensive regulation was detected for chromatin remodelers of the DNMT 
-                and CBX families as well as members of the polycomb complex and was mirrored by an 
-                up-regulation of the H3K27me3 epigenetic mark. Network analysis showed extensive 
-                coregulation of cell cycle/DNA synthesis genes with the uncharacterized zinc-finger 
-                protein _ZNF367_ as central hub. In situ hybridization showed that _ZNF367_ is expressed 
-                in neuronal stem cell niches of both embryonic zebrafish and adult N. furzeri. Other 
-                genes down-regulated with age, not previously associated with adult neurogenesis and 
-                with similar patterns of expression are _AGR2_, _DNMT3A_, _KRCP_, _MEX3A_, _SCML4_, and _CBX1_. _CBX7_, 
-                on the other hand, was up-regulated with age.
-            '''),
-        html.A("DOI: 10.1111/acel.12257", 
-               href="https://doi.org/10.1111/acel.12257", 
+        dcc.Markdown(x['summary']['abstract']),
+        html.A("DOI: " + x['summary']['doi'], 
+               href=x['summary']['link_to_publication'], 
                target="_blank"),
         html.Br(),
-        html.A("GEO: GSE52462", 
-               href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE52462", 
+        html.A("GEO: " + x['summary']['dataset_id'], 
+               href=x['summary']['link_to_dataset'], 
                target="_blank"),
     ])
+])
+
+#--------------------------------------------------------------------------------
+
+heatmap = dbc.Tab(label='Heatmap', children=[
+            html.Div([
+                dbc.Row([
+                    dbc.Col([
+                        dcc.Graph(id="heatmap-normalized-gene-expression-08",
+                            config={
+                                'displaylogo': False,
+                                'displayModeBar': True,
+                                'modeBarButtonsToRemove':['autoScale2d'],
+                                'toImageButtonOptions': {'format': 'svg'}  
+                            },
+                            style={ 
+                                'height': '90vh'
+                            }
+                        )
+                    ], width=9),
+                    dbc.Col([
+                        html.Br(),
+                        html.Br(),
+                        "Select conditions",
+                        dcc.Dropdown(
+                            x['heatmap']['list_of_conditions'],
+                            x['heatmap']['list_of_conditions_default_value'],
+                            id="drop-down-conditions-08",
+                            multi=True,  
+                            placeholder="Select conditions"),
+                        html.Br(),
+                        "Select genes",
+                        dcc.Dropdown(
+                            gene_list_08,
+                            x['heatmap']['list_of_genes_default_value'],
+                            id="drop-down-genes-08",
+                            multi=True,
+                            placeholder="Select genes"),
+                        html.Div(style={"height": "10px"}),
+                        dbc.Row([
+                            dbc.Col(dcc.Clipboard(
+                                id="gene-list-dd-copy-08", 
+                                style={"fontSize":20}), width=1),
+                            dbc.Col(html.Button("Plot", 
+                                id="plot-genes-drop-down-button-08", 
+                                n_clicks=0)),
+                        ]),
+                 
+                        html.H3(html.Center("or")),
+                
+                        "Paste genes as CSV",
+                        dcc.Textarea(
+                            id="textarea-genes-08",
+                            value='',
+                            style={'width': '100%', 'height': 200}),
+                        dbc.Row([
+                            dbc.Col(dcc.Clipboard(
+                                id="gene-list-text-copy-08", 
+                                style={"fontSize":20}), width=1),
+                            dbc.Col(html.Button("Plot", 
+                                   id="plot-genes-text-area-button-08", 
+                                   n_clicks=0)),
+                        ])
+                    ])
+                ])
+            ])
+        ])
+
+#--------------------------------------------------------------------------------
+
+linegraph = dbc.Tab(label='Line graph', children=[
+            html.Div([
+                dbc.Row([
+                    dbc.Col([
+                        dcc.Graph(id="lg-normalized-gene-expression-08",
+                            config={
+                                'displaylogo': False,
+                                'displayModeBar': True,
+                                'modeBarButtonsToRemove':['autoScale2d'],
+                                'toImageButtonOptions': {'format': 'svg'}  
+                            },
+                            style={ 
+                                'height': '90vh'
+                            }
+                        )
+                    ], width=9),
+                    dbc.Col([
+                        html.Br(),
+                        html.Br(),
+                        "Select conditions",
+                        dcc.Dropdown(
+                            x['linegraph']['list_of_conditions'],
+                            x['linegraph']['list_of_conditions_default_value'],
+                            id="lg-drop-down-conditions-08",
+                            multi=True,  
+                            placeholder="Select conditions"),
+                        html.Br(),
+                        "Select genes",
+                        dcc.Dropdown(
+                            gene_list_08,
+                            x['linegraph']['list_of_genes_default_value'],
+                            id="lg-drop-down-genes-08",
+                            multi=True,
+                            placeholder="Select genes"),
+                        html.Div(style={"height": "10px"}),
+                        dbc.Row([
+                            dbc.Col(dcc.Clipboard(
+                                id="lg-gene-list-dd-copy-08", 
+                                style={"fontSize":20}), width=1),
+                            dbc.Col(html.Button("Plot", 
+                                id="lg-plot-genes-drop-down-button-08", 
+                                n_clicks=0)),
+                        ]),
+                        html.Br(),
+                        "Gene expression metric",
+                        dcc.RadioItems(
+                            ['Raw counts', 'TPM (transcripts per million)'], 
+                            'Raw counts', 
+                            id="lg-radio-item-yaxis-metric-08",
+                        ),
+                        html.Br(),
+                        dag.AgGrid(
+                            id="grid-slope-pval-08",
+                            rowData=[],
+                            columnDefs=[],
+                            defaultColDef={"resizable": True, "sortable": True, "filter": True},
+                            columnSize="responsiveSizeToFit",
+                            csvExportParams={"fileName": "killiverse_data.csv", },
+                            dashGridOptions={
+                                "pagination": True, 
+                                "paginationPageSizeSelector": False, 
+                                "animateRows": False,
+                                "rowSelection":"multiple",
+                                "skipHeaderOnAutoSize": True,
+                                "enableClipboard": True,
+                                "enableRangeSelection": True,
+                            },
+                            style={'height': '35vh'}
+                        ),
+                        html.Button("Download CSV", id="button-download-slope-08", n_clicks=0),
+                    ])
+                ])
+            ])
+        ])
+
+#--------------------------------------------------------------------------------
+
+box_plot = dbc.Tab(label='Box plot', children=[
+    html.Div([
+        dbc.Row([
+            dbc.Col([
+                dcc.Graph(id="bargraph-normalized-gene-expression-08",
+                    config={
+                        'displaylogo': False,
+                        'displayModeBar': True,
+                        'modeBarButtonsToRemove':['lasso2d','select2d','autoscale2d'],
+                        'toImageButtonOptions': {'format': 'svg'}  
+                    },
+                    style={
+                        'height': '90vh'}),
+            ], width=9),
+            dbc.Col([
+                html.Br(),
+                html.Br(),
+                "Select conditions",
+                dcc.Dropdown(
+                    x['boxplot']['list_of_conditions'],
+                    x['boxplot']['list_of_conditions_default_value'],
+                    clearable=False, 
+                    multi=True,
+                    id="drop-down-conditions-for-bargraph-08",
+                ),
+                html.Br(),
+                "Select genes",
+                dcc.Dropdown(
+                    gene_list_08,
+                    x['boxplot']['list_of_genes_default_value'],
+                    multi=True,
+                    id="drop-down-genes-for-bargraph-08",
+                ),
+                dcc.Clipboard(
+                    id="gene-list-dd-copy-boxplot-08", 
+                    style={"fontSize":20}
+                ),
+                html.Br(),
+                "Scale",
+                dcc.RadioItems(
+                    ['Linear', 'Log'], 
+                    'Linear', 
+                    id="radio-item-yaxis-scale-08",
+                ),
+                html.Br(),
+                "Gene expression metric",
+                dcc.RadioItems(
+                    ['Raw counts', 'TPM (transcripts per million)'], 
+                    'Raw counts', 
+                    id="radio-item-yaxis-metric-08",
+                ),
+                html.Br(),
+                html.Button("Plot", 
+                        id="plot-button-boxplot-08", 
+                        n_clicks=0)
+            ])
+        ])
+    ])
+]) 
+
+#--------------------------------------------------------------------------------
+
+table = dbc.Tab(label='Table', children=[
+    html.Div([
+        dbc.Row([
+            dbc.Col([
+                html.Br(),
+                "Enter no. of records per page ",
+                dcc.Input(id="input-page-size-08", type="number", min=1, max=200, value=20, debounce=True),
+                dag.AgGrid(
+                    id="grid-gene-expression-08",
+                    rowData=[],
+                    columnDefs=[],
+                    defaultColDef={"resizable": True, "sortable": True, "filter": True},
+                    columnSize="autoSize",
+                    csvExportParams={"fileName": "Killiverse_gene_expression.csv"},
+                    dashGridOptions={"pagination": True, 
+                        "paginationPageSizeSelector": False, 
+                        "animateRows": False,
+                        "rowSelection":"multiple"},
+                    style={'height': '75vh'}
+                ),
+                dbc.Row([
+                    dbc.Col(html.Button("Download as CSV", 
+                        id="button-download-csv-08", 
+                        n_clicks=0), width=1),
+                    "Copy genes",
+                    dbc.Col( 
+                        dcc.Clipboard(
+                        id="button-copy-genes-08", 
+                        style={"fontSize":20}), 
+                        ),
+                    ]),                
+            ], width=9),
+            dbc.Col([
+                html.Br(),
+                html.Br(),
+                "Select a condition",
+                dcc.Dropdown(
+                    x['table']['list_of_conditions'],
+                    x['table']['list_of_conditions_default_value'],
+                    clearable=False,
+                    multi=True,
+                    id="drop-down-condition-for-table-08"
+                ),
+                html.Br(),
+                html.Button("View", 
+                    id="plot-button-table-08", 
+                    n_clicks=0),
+                html.Br(),
+                html.Div(id="div-virtual-row-data-example")
+            ]),
+        ])
+    ])       
 ])
 
 #--------------------------------------------------------------------------------
@@ -75,9 +329,378 @@ layout = html.Div(id="layout-08", children=[
             html.Br(style={"margin": "0", "padding": "0"}),
             dbc.Tabs([
                 summary,
+                linegraph,
+                heatmap,
+                table,
+                box_plot
             ]),
             html.Br(),
             html.Br()
         ])
+
+#--------------------------------------------------------------------------------
+
+@callback(
+    [Output("store-flag-08", "data")],
+    Input("layout-08", "id"), 
+    [State("store-flag-08", "data")]
+)
+def load_file(layout_id, flag_data):
+    global bulk_df_counts_08, bulk_df_tpm_08, bulk_df_08_rho_pval
+
+    if (bulk_df_counts_08 is None \
+        or bulk_df_tpm_08 is None \
+        or bulk_df_08_rho_pval is None):
+            
+            path_parquet = "gs://killiverse_data/study_08/norm_counts_df.parquet"
+            bulk_df_counts_08 = pd.read_parquet(path_parquet, filesystem=gcsfs.GCSFileSystem())
+
+            path_parquet = "gs://killiverse_data/study_08/tpm_df.parquet"
+            bulk_df_tpm_08 = pd.read_parquet(path_parquet, filesystem=gcsfs.GCSFileSystem())
+            
+            path_parquet = "gs://killiverse_data/study_08/rho_pval_norm_counts.parquet"
+            bulk_df_08_rho_pval = pd.read_parquet(path_parquet, filesystem=gcsfs.GCSFileSystem())
+            
+            flag_data=[{"completed":True}]
+            
+            return flag_data
+    
+    return flag_data
+
+#--------------------------------------------------------------------------------
+
+@callback(
+        Output("heatmap-normalized-gene-expression-08", "figure"), 
+        [Input("plot-genes-drop-down-button-08", "n_clicks"), Input("plot-genes-text-area-button-08", "n_clicks")],
+        [State("drop-down-conditions-08", "value"), State("drop-down-genes-08", "value"), State("textarea-genes-08", "value")]
+)
+def update_heatmap(clicks_dd, clicks_ta, list_of_conditions, list_of_genes_dd, list_of_genes_ta):
+   
+    global bulk_df_counts_08
+    if bulk_df_counts_08 is None:
+        return px.imshow(np.array([[]]))
+    else:
+        trigger_id = ctx.triggered_id
+        df = bulk_df_counts_08.copy()
+        df = df.drop(columns=['sample'])
+        df = df.T.reset_index()
+        df = df.rename(columns={'index': 'gene_id'})
+        df = df.set_index('gene_id')
+        df.columns = df.loc['condition']
+        df = df.drop('condition')
+        #print(df)
+
+        # sort by gene_id
+        df = df.sort_values('gene_id', key=lambda x: x.str.lower())
+      
+        # gene from drop down
+        list_of_genes = [gene for gene in list_of_genes_dd if gene in set(df.index)]
+
+        gene_df = pd.DataFrame({'gene_id': list_of_genes})
+        df_data = gene_df.merge(df, on='gene_id', how='left')
+        df_data = df_data[list_of_conditions]
+        
+        zscores_df = df_data.sub(df_data.mean(axis=1), axis=0).div(df_data.std(axis=1), axis=0)
+     
+        fig_1 = px.imshow(zscores_df, 
+                        y=list_of_genes,
+                        labels=dict(x="Conditions", y="Genes", color="z-score"),
+                        aspect='auto')
+
+        fig_1.update_layout(
+            yaxis=dict(
+                tickfont=dict(
+                    style="italic",  # Italicizes text
+                )
+            )
+        )
+        
+        # genes from text area
+        list_of_genes_ta = list_of_genes_ta.replace(" ","")
+        list_of_genes_ta = list_of_genes_ta.replace("\n","")
+        list_of_genes_ta = list_of_genes_ta.replace("\t","")
+        list_of_genes_ta = list_of_genes_ta.split(",")
+        list_of_genes_ta = list(dict.fromkeys(list_of_genes_ta))
+
+        elements_to_remove = []
+        for i in range(len(list_of_genes_ta)):
+            if list_of_genes_ta[i] not in gene_list_08:
+                elements_to_remove.append(list_of_genes_ta[i])
+        for i in elements_to_remove:
+            list_of_genes_ta.remove(i)
+
+        list_of_genes = [gene for gene in list_of_genes_ta if gene in set(df.index)]
+      
+        gene_df = pd.DataFrame({'gene_id': list_of_genes})
+        df_data = gene_df.merge(df, on='gene_id', how='left')
+        df_data = df_data[list_of_conditions]
+
+        zscores_df = df_data.sub(df_data.mean(axis=1), axis=0).div(df_data.std(axis=1), axis=0)
+        
+        fig_2 = px.imshow(zscores_df, 
+                    y=list_of_genes,
+                    labels=dict(x="Conditions", y="Genes", color="z-score"),
+                    aspect='auto')
+        fig_2.update_layout(
+            yaxis=dict(
+                tickfont=dict(
+                    style="italic", 
+                )
+            )
+        )
+        
+        if(trigger_id == "plot-genes-drop-down-button-08"): 
+            fig = fig_1 
+        else:
+            fig = fig_2
+
+        return fig
+    
+@callback(
+    Output("lg-gene-list-dd-copy-08", "content"),
+    Input("lg-gene-list-dd-copy-08", "n_clicks"),
+    State("lg-drop-down-genes-08", "value"),
+)
+def custom_copy(n_clicks, value):
+    str_to_return = ""    
+    for i in value:
+        str_to_return = str_to_return + i + ","
+    str_to_return = str_to_return[:-1]
+    return str_to_return
+
+@callback(
+    Output("gene-list-text-copy-08", "content"),
+    Input("gene-list-text-copy-08", "n_clicks"),
+    State("textarea-genes-08", "value"),
+)
+def custom_copy(n_clicks, value):
+    return value
+
+#--------------------------------------------------------------------------------
+ 
+@callback(
+        Output("lg-normalized-gene-expression-08", "figure"),
+        Output("grid-slope-pval-08", "columnDefs"),
+        Output("grid-slope-pval-08", "rowData"),
+        [Input("lg-plot-genes-drop-down-button-08", "n_clicks")],
+        [State("lg-drop-down-conditions-08", "value"), 
+        State("lg-drop-down-genes-08", "value"), 
+        State("lg-radio-item-yaxis-metric-08","value")]
+)
+def update_lg(clicks_dd, list_of_conditions, list_of_genes_dd, gene_count_metric):
+    global bulk_df_counts_08, bulk_df_tpm_08
+    if (gene_count_metric=='Raw counts'):
+        df = bulk_df_counts_08    
+    elif(gene_count_metric=='TPM (transcripts per million)'):
+        df = bulk_df_tpm_08
+    
+    if df is None:
+        return px.imshow(np.array([[]])),[],[]
+    else:
+        fig = go.Figure(
+                    layout=go.Layout(
+                        xaxis_title="weeks",
+                        yaxis_title="expression"
+                    )
+                )
+        condition = ['brain_male']
+        df['age'] = df['condition'].str.split("_", expand=True)[0].astype(int)
+
+        df_lg = pd.DataFrame(columns=['condition','gene','slope', 'R²', 'p-value'])
+    
+        if len(list_of_conditions) > 0 and len(list_of_genes_dd) > 0:
+            color_pos = 0
+          
+            for i in list_of_conditions:
+                for j in list_of_genes_dd:
+                    if(i == condition[0]):
+                        df_filter = df[[j, 'age']]
+                    
+                    color_m = custom_colors[color_pos]
+                    color_pos = color_pos + 1
+
+                    fig.add_trace(go.Scatter(
+                        x=df_filter["age"], 
+                        y=df_filter[j], 
+                        mode='markers', 
+                        name=f"{i}_{j}",
+                        opacity=0.7,
+                        marker=dict(size=10,color=color_m)
+                    ))
+                    coeffs = np.polyfit(df_filter["age"], df_filter[j], 1)  
+                    slope, intercept, r_value, p_value, std_err = linregress(df_filter["age"], df_filter[j])
+
+                    y_fit = slope * df_filter["age"] + intercept
+                    
+                    df_lg.loc[len(df_lg)] = [i, j, round(slope, 2), "{:.2g}".format(r_value**2), "{:.2g}".format(p_value)]
+
+                    fig.add_trace(go.Scatter(
+                        x=df_filter["age"],
+                        y=y_fit,
+                        mode='lines',
+                        name=f"{i}_{j}",
+                        line=dict(color=color_m)
+                    ))
+
+        return fig, [{'field': f} for f in df_lg.columns], df_lg.to_dict("records")
+
+@callback(
+    Output("gene-list-dd-copy-08", "content"),
+    Input("gene-list-dd-copy-08", "n_clicks"),
+    State("drop-down-genes-08", "value"),
+)
+def custom_copy(n_clicks, value):
+    str_to_return = ""    
+    for i in value:
+        str_to_return = str_to_return + i + ","
+    str_to_return = str_to_return[:-1]
+    return str_to_return
+
+@callback(
+    Output("grid-slope-pval-08", "exportDataAsCsv"),
+    Input("button-download-slope-08", "n_clicks"),
+)
+def export_data_as_csv(n_clicks):
+    if n_clicks:
+        return True
+    return False
+
+#--------------------------------------------------------------------------------
+
+@callback(
+    Output("bargraph-normalized-gene-expression-08", "figure"),
+    Input("plot-button-boxplot-08", "n_clicks"),
+    [
+        State("drop-down-conditions-for-bargraph-08","value"),
+        State("drop-down-genes-for-bargraph-08", "value"),
+        State("radio-item-yaxis-scale-08", "value"),
+        State("radio-item-yaxis-metric-08", "value"),
+    ]
+)
+def update_box_plot(clicks, conditions, genes, radio_value, metric):
+    global bulk_df_counts_08, bulk_df_tpm_08
+    if metric=="Raw counts":
+        df_transposed = bulk_df_counts_08
+    elif metric=="TPM (transcripts per million)":
+        df_transposed = bulk_df_tpm_08
+
+    if conditions==None or len(genes)==0 or df_transposed is None:
+        return {} 
+
+    if type(genes)==str:
+        cols = [genes] + ['condition']
+    else:
+        cols = genes + ['condition']
+        
+    df_tmp = df_transposed[cols].copy()
+
+    df_tmp['condition'] = df_tmp['condition'].str[:-2]
+    
+    # This is done to resolve the issue of log(0) = infinity
+    df_tmp.replace(0.0, 0.01, inplace=True)
+
+    df_tmp = df_tmp[df_tmp['condition'].isin(conditions)]
+
+    # Create a mapping dictionary
+    order_map = {key: i for i, key in enumerate(conditions)}
+
+    # Sort using the mapping
+    df_tmp = df_tmp.sort_values(by='condition', key=lambda x: x.map(order_map))
+
+    figure = px.box(df_tmp, color='condition', color_discrete_sequence=custom_colors, labels=dict(variable="genes", value="expression"))
+    figure.update_traces(boxpoints='all', 
+                         jitter=0.3, 
+                         pointpos=0.0,
+                         marker=dict(opacity=1, size=10),
+                         hoverinfo='skip', 
+                         hovertemplate=None)
+    figure.update_layout(
+        #modebar_remove=['select', 'lasso'],
+        legend={
+            'x': 0.3,  # Horizontal position (0 to 1)
+            'y': 1,  # Vertical position (0 to 1)
+            'xanchor': 'left',  # Horizontal anchor ('left', 'center', 'right')
+            'yanchor': 'bottom',    # Vertical anchor ('top', 'middle', 'bottom')
+            'orientation': 'h' 
+        },
+        #autosize=True,
+        plot_bgcolor='#FAF9F6',  # White background
+        xaxis=dict(
+            linecolor='black',  # Black x-axis
+            gridcolor='lightgray',  # Light gray grid lines
+            tickfont=dict(
+                style='italic',  # Italicizes text
+            )
+        ),
+        yaxis=dict(
+            linecolor='black',  # Black y-axis
+            gridcolor='lightgray',  # Light gray grid lines
+        )  
+    )
+    if(radio_value=='Log'):
+        figure.update_yaxes(type='log')
+    return figure
+
+@callback(
+    Output("gene-list-dd-copy-boxplot-08", "content"),
+    Input("gene-list-dd-copy-boxplot-08", "n_clicks"),
+    State("drop-down-genes-for-bargraph-08", "value"),
+)
+def custom_copy_list(n_clicks, value):
+    str_to_return = ""    
+    for i in value:
+        str_to_return = str_to_return + i + ","
+    str_to_return = str_to_return[:-1]
+    return str_to_return
+
+#--------------------------------------------------------------------------------
+
+@callback(
+    Output("grid-gene-expression-08", "columnDefs"),
+    Output("grid-gene-expression-08", "rowData"),
+    Input("plot-button-table-08", "n_clicks"),
+    State("drop-down-condition-for-table-08","value")
+)
+def update_grid(clicks, conditions):
+    # column headers are gene_id, rho_, pval_*, pval_adj_*. This was generated by performing 
+    # spearmans correlation followed by FDR coorection on normalized counts.
+    # This is used in table
+    global bulk_df_08_rho_pval
+    if bulk_df_08_rho_pval is None:
+        return [],[]
+    else:
+        new_list = [prefix + x for x in conditions for prefix in ['rho_', 'pval_adj_']]
+        new_list.insert(0, 'gene_id') 
+        return [{'field': f} for f in new_list], bulk_df_08_rho_pval.to_dict("records")
+   
+@callback(
+    Output("grid-gene-expression-08", "exportDataAsCsv"),
+    Input("button-download-csv-08", "n_clicks"),
+)
+def export_data_as_csv(n_clicks):
+    if n_clicks:
+        return True
+    return False
+
+@callback(
+    Output("grid-gene-expression-08", "dashGridOptions"),
+    Input("input-page-size-08", "value"),
+    State("grid-gene-expression-08", "dashGridOptions"),
+)
+def update_page_size(page_size, grid_options):
+    page_size = 1 if page_size is None else page_size
+    grid_options["paginationPageSize"] = page_size
+    return grid_options
+
+@callback(
+    Output("button-copy-genes-08", "content"),
+    Input("button-copy-genes-08", "n_clicks"),
+    State("grid-gene-expression-08", "virtualRowData"),
+)
+def get_virtual_data(nclicks, virtual):
+    if virtual is None:
+        return ""
+    result = [d['gene_id'] for d in virtual]
+    return str(result).replace("[","").replace("]","").replace("'","")
 
 #--------------------------------------------------------------------------------

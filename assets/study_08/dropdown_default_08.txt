@@ -1,0 +1,151 @@
+{
+    "08": {
+        "summary": {
+            "abstract":
+            '''
+            The brains of teleost fish show extensive adult neurogenesis and neuronal regeneration. 
+                The patterns of gene regulation during fish brain aging are unknown. The short-lived 
+                teleost fish _Nothobranchius_ _furzeri_ shows markers of brain aging including reduced 
+                learning performances, gliosis, and reduced adult neurogenesis. We used RNA-seq to 
+                quantify genome-wide transcript regulation and sampled five different time points to 
+                characterize whole-genome transcript regulation during brain aging of N. furzeri. 
+                Comparison with human datasets revealed conserved up-regulation of ribosome, lysosome, 
+                and complement activation and conserved down-regulation of synapse, mitochondrion, 
+                proteasome, and spliceosome. Down-regulated genes differ in their temporal profiles: 
+                neurogenesis and extracellular matrix genes showed rapid decay, synaptic and axonal 
+                genes a progressive decay. A substantial proportion of differentially expressed genes 
+                (~40%) showed inversion of their temporal profiles in the last time point: spliceosome 
+                and proteasome showed initial down-regulation and stress-response genes initial 
+                up-regulation. Extensive regulation was detected for chromatin remodelers of the DNMT 
+                and CBX families as well as members of the polycomb complex and was mirrored by an 
+                up-regulation of the H3K27me3 epigenetic mark. Network analysis showed extensive 
+                coregulation of cell cycle/DNA synthesis genes with the uncharacterized zinc-finger 
+                protein _ZNF367_ as central hub. In situ hybridization showed that _ZNF367_ is expressed 
+                in neuronal stem cell niches of both embryonic zebrafish and adult N. furzeri. Other 
+                genes down-regulated with age, not previously associated with adult neurogenesis and 
+                with similar patterns of expression are _AGR2_, _DNMT3A_, _KRCP_, _MEX3A_, _SCML4_, and _CBX1_. _CBX7_, 
+                on the other hand, was up-regulated with age.
+            ''',
+            "doi": "10.1111/acel.12257",
+            "link_to_publication": "https://doi.org/10.1111/acel.12257",
+            "dataset_id": "GSE52462",
+            "link_to_dataset": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE52462"
+        },
+        "linegraph": {
+            "list_of_conditions": [
+                {'label': 'Brain Male', 'value': 'brain_male'
+                }
+            ],
+            "list_of_conditions_default_value": ['brain_male'
+            ],
+            "list_of_genes_default_value": []
+        },
+        "heatmap": {
+            "list_of_conditions": [
+                {'label': '5 weeks 1', 'value': '5_weeks_1'
+                },
+                {'label': '5 weeks 2', 'value': '5_weeks_2'
+                },
+                {'label': '5 weeks 3', 'value': '5_weeks_3'
+                },
+                {'label': '5 weeks 4', 'value': '5_weeks_4'
+                },
+                {'label': '5 weeks 5', 'value': '5_weeks_5'
+                },
+                {'label': '12 weeks 1', 'value': '12_weeks_1'
+                },
+                {'label': '12 weeks 2', 'value': '12_weeks_2'
+                },
+                {'label': '12 weeks 3', 'value': '12_weeks_3'
+                },
+                {'label': '12 weeks 4', 'value': '12_weeks_4'
+                },
+                {'label': '12 weeks 5', 'value': '12_weeks_5'
+                },
+                {'label': '20 weeks 1', 'value': '20_weeks_1'
+                },
+                {'label': '20 weeks 2', 'value': '20_weeks_2'
+                },
+                {'label': '20 weeks 3', 'value': '20_weeks_3'
+                },
+                {'label': '20 weeks 4', 'value': '20_weeks_4'
+                },
+                {'label': '20 weeks 5', 'value': '20_weeks_5'
+                },
+                {'label': '27 weeks 1', 'value': '27_weeks_1'
+                },
+                {'label': '27 weeks 2', 'value': '27_weeks_2'
+                },
+                {'label': '27 weeks 3', 'value': '27_weeks_3'
+                },
+                {'label': '27 weeks 4', 'value': '27_weeks_4'
+                },
+                {'label': '27 weeks 5', 'value': '27_weeks_5'
+                },
+                {'label': '39 weeks 1', 'value': '39_weeks_1'
+                },
+                {'label': '39 weeks 2', 'value': '39_weeks_2'
+                },
+                {'label': '39 weeks 3', 'value': '39_weeks_3'
+                },
+                {'label': '39 weeks 4', 'value': '39_weeks_4'
+                },
+                {'label': '39 weeks 5', 'value': '39_weeks_5'
+                }
+            ],
+            "list_of_conditions_default_value": [
+                '5_weeks_1',
+                '5_weeks_2',
+                '5_weeks_3',
+                '5_weeks_4',
+                '5_weeks_5',
+                '12_weeks_1',
+                '12_weeks_2',
+                '12_weeks_3',
+                '12_weeks_4',
+                '12_weeks_5',
+                '20_weeks_1',
+                '20_weeks_2',
+                '20_weeks_3',
+                '20_weeks_4',
+                '20_weeks_5',
+                '27_weeks_1',
+                '27_weeks_2',
+                '27_weeks_3',
+                '27_weeks_4',
+                '27_weeks_5',
+                '39_weeks_1',
+                '39_weeks_2',
+                '39_weeks_3',
+                '39_weeks_4',
+                '39_weeks_5',
+            ],
+            "list_of_genes_default_value": []
+        },
+        "boxplot": {
+            "list_of_conditions": [
+                {'label': '5 weeks', 'value': '5_weeks'
+                },
+                {'label': '12 weeks', 'value': '12_weeks'
+                },
+                {'label': '20 weeks', 'value': '20_weeks'
+                },
+                {'label': '27 weeks', 'value': '27_weeks'
+                },
+                {'label': '39 weeks', 'value': '39_weeks'
+                }
+            ],
+            "list_of_conditions_default_value": ['5 weeks','12_weeks', '20_weeks', '27_weeks', '39_weeks'
+            ],
+            "list_of_genes_default_value": []
+        },
+        "table": {
+            "list_of_conditions": [
+                {'label': 'Brain Male', 'value': 'brain_male'
+                }
+            ],
+            "list_of_conditions_default_value": ['brain_male'
+            ]
+        }
+    }
+}
