@@ -1,0 +1,129 @@
+{
+    "04": {
+        "summary": {
+            "abstract":'''
+                Gut bacteria occupy the interface between the organism and the external
+                environment, contributing to homeostasis and disease. Yet, the causal role of the gut microbiota
+                during host aging is largely unexplored. Here, using the African turquoise killifish (_Nothobranchius_ _furzeri_
+                ), a naturally short-lived vertebrate, we show that the gut microbiota plays a key role in
+                modulating vertebrate life span. Recolonizing the gut of middle-age individuals with bacteria from
+                young donors resulted in life span extension and delayed behavioral decline. This intervention
+                prevented the decrease in microbial diversity associated with host aging and maintained a younglike
+                gut bacterial community, characterized by overrepresentation of the key genera _Exiguobacterium_, _Planococcus_,
+                _Propionigenium_ and _Psychrobacter_. Our findings demonstrate that the natural microbial gut community of young individuals can
+                causally induce long-lasting beneficial systemic effects that lead to life span extension in a vertebrate model.
+            ''',
+            "doi": "10.7554/eLife.27014.001",
+            "link_to_publication": "https://elifesciences.org/articles/27014",
+            "dataset_id": "BioProject: PRJNA379208",
+            "link_to_dataset": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA379208"
+        },
+        "volcanoplot": {
+            "list_of_conditions": [
+                {'label': 'WT 16wk vs WT 6wk', 'value': 'old_WT_16wk_vs_young_WT_6wk'
+                },
+                {'label': 'old microbiota transfer 16wk vs WT 16wk', 'value': 'old_microbiota_transfer_16wk_vs_old_WT_16wk'
+                },
+                {'label': 'old microbiota transfer 16wk vs WT 6wk', 'value': 'old_microbiota_transfer_16wk_vs_young_WT_6wk'
+                },
+                {'label': 'young microbiota transfer 16wk vs WT 16wk', 'value': 'young_microbiota_transfer_16wk_vs_old_WT_16wk'
+                },
+                {'label': 'young microbiota transfer 16wk vs old microbiota transfer 16wk', 'value': 'young_microbiota_transfer_16wk_vs_old_microbiota_transfer_16wk'
+                },
+                {'label': 'young microbiota transfer 16wk vs WT 6wk', 'value': 'young_microbiota_transfer_16wk_vs_young_WT_6wk'
+                }
+            ],
+            "list_of_conditions_default_value":'old_WT_16wk_vs_young_WT_6wk',
+            "list_of_genes_default_value": [
+                "mme",
+                "cfap65"
+            ],
+        },
+        "heatmap": {
+            "list_of_conditions": [
+                {'label': 'WT 16wk 1', 'value': 'old_WT_16wk_1'
+                },
+                {'label': 'WT 16wk 2', 'value': 'old_WT_16wk_2'
+                },
+                {'label': 'WT 16wk 3', 'value': 'old_WT_16wk_3'
+                },
+                {'label': 'WT 16wk 4', 'value': 'old_WT_16wk_4'
+                },
+                {'label': 'old microbiota transfer 16wk 1', 'value': 'old_microbiota_transfer_16wk_1'
+                },
+                {'label': 'old microbiota transfer 16wk 2', 'value': 'old_microbiota_transfer_16wk_2'
+                },
+                {'label': 'old microbiota transfer 16wk 3', 'value': 'old_microbiota_transfer_16wk_3'
+                },
+                {'label': 'old microbiota transfer 16wk 4', 'value': 'old_microbiota_transfer_16wk_4'
+                },
+                {'label': 'WT 6wk 1', 'value': 'young_WT_6wk_1'
+                },
+                {'label': 'WT 6wk 2', 'value': 'young_WT_6wk_2'
+                },
+                {'label': 'WT 6wk 3', 'value': 'young_WT_6wk_3'
+                },
+                {'label': 'WT 6wk 4', 'value': 'young_WT_6wk_4'
+                },
+                {'label': 'young microbiota transfer 16wk 1', 'value': 'young_microbiota_transfer_16wk_1'
+                },
+                {'label': 'young microbiota transfer 16wk 2', 'value': 'young_microbiota_transfer_16wk_2'
+                },
+                {'label': 'young microbiota transfer 16wk 3', 'value': 'young_microbiota_transfer_16wk_3'
+                },
+                {'label': 'young microbiota transfer 16wk 4', 'value': 'young_microbiota_transfer_16wk_4'
+                }
+            ],
+            "list_of_conditions_default_value": [
+                "old_WT_16wk_1",
+                "old_WT_16wk_2",
+                "old_WT_16wk_3",
+                "old_WT_16wk_4",
+                "young_WT_6wk_1",
+                "young_WT_6wk_2",
+                "young_WT_6wk_3",
+                "young_WT_6wk_4"
+            ],
+            "list_of_genes_default_value": [
+                "mme",
+                "cfap65"
+            ],
+        },
+        "table": {
+            "list_of_conditions": [
+                {'label': 'WT 16wk vs WT 6wk', 'value': 'old_WT_16wk_vs_young_WT_6wk'
+                },
+                {'label': 'old microbiota transfer 16wk vs WT 16wk', 'value': 'old_microbiota_transfer_16wk_vs_old_WT_16wk'
+                },
+                {'label': 'old microbiota transfer 16wk vs WT 6wk', 'value': 'old_microbiota_transfer_16wk_vs_young_WT_6wk'
+                },
+                {'label': 'young microbiota transfer 16wk vs WT 16wk', 'value': 'young_microbiota_transfer_16wk_vs_old_WT_16wk'
+                },
+                {'label': 'young microbiota transfer 16wk vs old microbiota transfer 16wk', 'value': 'young_microbiota_transfer_16wk_vs_old_microbiota_transfer_16wk'
+                },
+                {'label': 'young microbiota transfer 16wk vs WT 6wk', 'value': 'young_microbiota_transfer_16wk_vs_young_WT_6wk'
+                }
+            ],
+            "list_of_conditions_default_value": "old_WT_16wk_vs_young_WT_6wk",
+        },
+        "boxplot": {
+            "list_of_conditions": [
+                {'label': 'WT 16wk', 'value': 'old_WT_16wk'
+                },
+                {'label': 'old microbiota transfer 16wk', 'value': 'old_microbiota_transfer_16wk'
+                },
+                {'label': 'WT 6wk', 'value': 'young_WT_6wk'
+                },
+                {'label': 'young microbiota transfer 16wk', 'value': 'young_microbiota_transfer_16wk'
+                }
+            ],
+            "list_of_conditions_default_value": [
+                "young_microbiota_transfer_16wk",
+                "old_microbiota_transfer_16wk"
+            ],
+            "list_of_genes_default_value": [
+                "lyz"
+            ]
+        }
+    }
+}
