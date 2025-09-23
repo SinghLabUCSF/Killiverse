@@ -10,6 +10,7 @@ import plotly.graph_objects as go
 import json
 import time
 import shared
+import ast
 
 pd.set_option('future.no_silent_downcasting', True) 
 
@@ -23,29 +24,26 @@ with open('./assets/study_03/column_names.json', 'r') as f:
 
 gene_list_03 = shared.gene_list
 
+# SET code for the study
+code = "03"
+
+with open("./assets/study_03/dropdown_default_03.txt") as f:
+    data = ast.literal_eval(f.read())
+
+x = data[code]
+
 #--------------------------------------------------------------------------------
 
 summary = dbc.Tab(label='Summary', children=[
     html.Div([
         html.Br(),
-        dcc.Markdown('''
-                Classical evolutionary theories propose tradeoffs among reproduction, damage repair and lifespan. However, the specific role of the
-                germline in shaping vertebrate aging remains largely unknown. In this study, we used the turquoise killifish (_Nothobranchius furzeri_) 
-                 to genetically arrest germline development at discrete stages and examine how different modes of infertility impact life history. We 
-                 first constructed a comprehensive single-cell gonadal atlas, providing cell-type-specific markers for downstream phenotypic analysis. 
-                 We show here that germline depletion—but not arresting germline differentiation—enhances damage repair in female killifish. Conversely, 
-                 germline-depleted males instead showed an extension in lifespan and rejuvenated metabolic functions. Through further transcriptomic 
-                 nalysis, we highlight enrichment of pro-longevity pathways and genes in germline-depleted male killifish and demonstrate functional 
-                 conservation of how these factors may regulate longevity in germline-depleted _Caenorhabditis elegans_. Our results, therefore, 
-                 demonstrate that different germline manipulation paradigms can yield pronounced sexually dimorphic phenotypes, implying alternative 
-                 responses to classical evolutionary tradeoffs.
-            '''),
-        html.A("DOI: 10.1038/s43587-024-00632-0", 
-               href="https://doi.org/10.1038/s43587-024-00632-0", 
+        dcc.Markdown(x['summary']['abstract']),
+        html.A("DOI: " + x['summary']['doi'], 
+               href= x['summary']['link_to_publication'], 
                target="_blank"),
         html.Br(),
-        html.A("BioProject: PRJNA1045681", 
-               href="https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1045681", 
+        html.A("GEO: " + x['summary']['dataset_id'], 
+               href=x['summary']['link_to_dataset'], 
                target="_blank"),
     ])
 ])
@@ -74,7 +72,6 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                     id="grid-gene-expression-volcano-plot-03",
                     rowData=[],
                     columnDefs=[],
-                    #columnDefs=[{"field": i} for i in column_names_03],
                     defaultColDef={"resizable": True, "sortable": True, "filter": True},
                     columnSize="sizeToFit",
                     csvExportParams={"fileName": "Killiverse_gene_expression.csv", },
@@ -93,8 +90,8 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                 html.Br(),
                 "Select a condition",
                 dcc.Dropdown(
-                    [col.replace('_log2FC', '') for col in column_names_03 if col.endswith('_log2FC')],
-                    '5w_WT_female_vs_25w_WT_female',
+                    x['volcanoplot']["list_of_conditions"],
+                    x['volcanoplot']["list_of_conditions_default_value"],
                     placeholder="Select an option...",
                     clearable=False, 
                     id="drop-down-condition-03"
@@ -103,7 +100,7 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                 "Select genes",
                 dcc.Dropdown(
                     gene_list_03,
-                    ["mcm3","mcm6","mcm5"],
+                    x['volcanoplot']["list_of_genes_default_value"],
                     multi=True, 
                     placeholder="Select genes",
                     id="drop-down-genes-volcano-03",
@@ -168,8 +165,8 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                         html.Br(),
                         "Select conditions",
                         dcc.Dropdown(
-                            [col for col in column_names_03 if col.endswith(("_1","_2","_3","_4"))],
-                            ["5w_WT_male_1", "5w_WT_male_2", "5w_WT_male_3", "25w_WT_male_1", "25w_WT_male_2", "25w_WT_male_3", "25w_WT_male_4"],
+                            x['heatmap']['list_of_conditions'],
+                            x['heatmap']["list_of_conditions_default_value"],
                             id="drop-down-conditions-03",
                             multi=True,  
                             placeholder="Select conditions"),
@@ -177,7 +174,7 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                         "Select genes",
                         dcc.Dropdown(
                             gene_list_03,
-                            ["mcm3","mcm6","mcm5"],
+                            x['heatmap']["list_of_genes_default_value"],
                             id="drop-down-genes-03",
                             multi=True,
                             placeholder="Select genes"),
@@ -210,6 +207,7 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                 ])
             ])
         ])
+
 #--------------------------------------------------------------------------------
 
 table = dbc.Tab(label='Table', children=[
@@ -232,15 +230,25 @@ table = dbc.Tab(label='Table', children=[
                         "rowSelection":"multiple"},
                     style={'height': '75vh'}
                 ),
-                html.Button("Download CSV", id="button-download-csv-03", n_clicks=0),
+                dbc.Row([
+                    dbc.Col(html.Button("Download as CSV", 
+                        id="button-download-csv-03", 
+                        n_clicks=0), width=1),
+                    "Copy genes",
+                    dbc.Col( 
+                        dcc.Clipboard(
+                        id="button-copy-genes-03", 
+                        style={"fontSize":20}), 
+                        ),
+                ]),
             ], width=8),
             dbc.Col([
                 html.Br(),
                 html.Br(),
                 "Select a condition",
                 dcc.Dropdown(
-                    [col.replace('_log2FC', '') for col in column_names_03 if col.endswith('_log2FC')],
-                    "5w_WT_female_vs_25w_WT_female",
+                    x['table']['list_of_conditions'],
+                    x['table']['list_of_conditions_default_value'],
                     clearable=False,
                     id="drop-down-condition-for-table-03"
                 ),
@@ -261,6 +269,7 @@ table = dbc.Tab(label='Table', children=[
         ])
     ])       
 ])
+
 #--------------------------------------------------------------------------------
 
 box_plot = dbc.Tab(label='Box plot', children=[
@@ -282,8 +291,8 @@ box_plot = dbc.Tab(label='Box plot', children=[
                 html.Br(),
                 "Select conditions",
                 dcc.Dropdown(
-                    [f'{x}_{y}_{z}' for x in ['5w', '25w'] for y in ['WT', 'dnd_mutant'] for z in ['male', 'female'] ],
-                    ["5w_WT_male", "25w_WT_male", "5w_WT_female", "25w_WT_female"],
+                    x['boxplot']['list_of_conditions'],
+                    x['boxplot']['list_of_conditions_default_value'],
                     clearable=False, 
                     multi=True,
                     id="drop-down-conditions-for-bargraph-03",
@@ -292,7 +301,7 @@ box_plot = dbc.Tab(label='Box plot', children=[
                 "Select genes",
                 dcc.Dropdown(
                     gene_list_03,
-                    ["mcm3","mcm6","mcm5"],
+                    x['boxplot']['list_of_genes_default_value'],
                     multi=True,
                     id="drop-down-genes-for-bargraph-03",
                 ),
@@ -310,8 +319,8 @@ box_plot = dbc.Tab(label='Box plot', children=[
                 html.Br(),
                 "Gene expression metric",
                 dcc.RadioItems(
-                    ['Raw counts', 'TPM (transcripts per million)'], 
-                    'Raw counts', 
+                    ['Normalized counts', 'TPM (transcripts per million)'], 
+                    'Normalized counts', 
                     id="radio-item-yaxis-metric-03",
                 ),
                 html.Br(),
@@ -716,6 +725,16 @@ def update_grid(clicks, conditions, rowdata):
     else:
         return [],[]
   
+@callback(
+    Output("button-copy-genes-03", "content"),
+    Input("button-copy-genes-03", "n_clicks"),
+    State("grid-gene-expression-03", "virtualRowData"),
+)
+def get_virtual_data(nclicks, virtual):
+    if virtual is None:
+        return ""
+    result = [d['gene_id'] for d in virtual]
+    return str(result).replace("[","").replace("]","").replace("'","")
 #--------------------------------------------------------------------------------
  
 @callback(
@@ -738,7 +757,7 @@ def update_box_plot(clicks, conditions, genes, radio_value, metric):
     df_transposed['condition'] = df_transposed['condition'].str.replace(r'_\d+$', '', regex=True)
     df_transposed.to_json('df_transposed_03.json', orient='columns')
     """
-    if metric=="Raw counts":
+    if metric=="Normalized counts":
         df_transposed = pd.read_json('./assets/study_03/df_transposed_03.json', orient='columns')
     elif metric=="TPM (transcripts per million)":
         df_transposed = pd.read_json('./assets/study_03/df_transposed_tpm_03.json', orient='columns')
