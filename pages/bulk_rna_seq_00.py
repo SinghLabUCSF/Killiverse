@@ -264,7 +264,17 @@ table = dbc.Tab(label='Table', children=[
                         "rowSelection":"multiple"},
                     style={'height': '75vh'}
                 ),
-                html.Button("Download CSV", id="button-download-csv-00", n_clicks=0),
+                dbc.Row([
+                    dbc.Col(html.Button("Download as CSV", 
+                        id="button-download-csv-00", 
+                        n_clicks=0), width=1),
+                    "Copy genes",
+                    dbc.Col( 
+                        dcc.Clipboard(
+                        id="button-copy-genes-00", 
+                        style={"fontSize":20}), 
+                        ),
+                ]),
             ], width=9),
             dbc.Col([
                 html.Br(),
@@ -674,6 +684,21 @@ def export_data_as_csv(n_clicks):
     if n_clicks:
         return True
     return False
+
+
+#---------------------------------------------
+# copy genes from table
+
+@callback(
+    Output("button-copy-genes-00", "content"),
+    Input("button-copy-genes-00", "n_clicks"),
+    State("grid-gene-expression-00", "virtualRowData"),
+)
+def get_virtual_data(nclicks, virtual):
+    if virtual is None:
+        return ""
+    result = [d['gene_id'] for d in virtual]
+    return str(result).replace("[","").replace("]","").replace("'","")
 
 #---------------------------------------------
 
