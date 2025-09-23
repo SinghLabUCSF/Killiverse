@@ -175,8 +175,8 @@ linegraph = dbc.Tab(label='Line graph', children=[
                         html.Br(),
                         "Gene expression metric",
                         dcc.RadioItems(
-                            ['Raw counts', 'TPM (transcripts per million)'], 
-                            'Raw counts', 
+                            ['Normalized counts', 'TPM (transcripts per million)'], 
+                            'Normalized counts', 
                             id="lg-radio-item-yaxis-metric-10",
                         ),
                         html.Br(),
@@ -253,8 +253,8 @@ box_plot = dbc.Tab(label='Box plot', children=[
                 html.Br(),
                 "Gene expression metric",
                 dcc.RadioItems(
-                    ['Raw counts', 'TPM (transcripts per million)'], 
-                    'Raw counts', 
+                    ['Normalized counts', 'TPM (transcripts per million)'], 
+                    'Normalized counts', 
                     id="radio-item-yaxis-metric-10",
                 ),
                 html.Br(),
@@ -486,7 +486,7 @@ def custom_copy(n_clicks, value):
 )
 def update_lg(clicks_dd, list_of_conditions, list_of_genes_dd, gene_count_metric):
     global bulk_df_counts_10, bulk_df_tpm_10
-    if (gene_count_metric=='Raw counts'):
+    if (gene_count_metric=='Normalized counts'):
         df = bulk_df_counts_10    
     elif(gene_count_metric=='TPM (transcripts per million)'):
         df = bulk_df_tpm_10
@@ -581,7 +581,7 @@ def export_data_as_csv(n_clicks):
 )
 def update_box_plot(clicks, conditions, genes, radio_value, metric):
     global bulk_df_counts_10, bulk_df_tpm_10
-    if metric=="Raw counts":
+    if metric=="Normalized counts":
         df_transposed = bulk_df_counts_10
     elif metric=="TPM (transcripts per million)":
         df_transposed = bulk_df_tpm_10
