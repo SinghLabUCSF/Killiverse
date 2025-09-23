@@ -63,13 +63,13 @@
         },
         "boxplot": {
             "list_of_conditions": [
-                {'label':'Pre-diapause', 'value':'PreD'
+                {'label':'pre-diapause', 'value':'PreD'
+                },
+                {'label':'diapause 3-day', 'value':'D3d'
                 },
                 {'label':'diapause 6-day', 'value':'D6d'
                 },
                 {'label':'diapause 1-month', 'value':'D1m'
-                },
-                {'label':'diapause 3-day', 'value':'D3d'
                 },
                 {'label':'non-diapause', 'value':'NonD'
                 }
