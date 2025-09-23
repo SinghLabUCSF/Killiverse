@@ -233,7 +233,17 @@ table = dbc.Tab(label='Table', children=[
                         "rowSelection":"multiple"},
                     style={'height': '75vh'}
                 ),
-                html.Button("Download CSV", id="button-download-csv-06", n_clicks=0),
+                dbc.Row([
+                    dbc.Col(html.Button("Download as CSV", 
+                        id="button-download-csv-06", 
+                        n_clicks=0), width=1),
+                    "Copy genes",
+                    dbc.Col( 
+                        dcc.Clipboard(
+                        id="button-copy-genes-06", 
+                        style={"fontSize":20}), 
+                        ),
+                ]),
             ], width=9),
             dbc.Col([
                 html.Br(),
@@ -312,8 +322,8 @@ box_plot = dbc.Tab(label='Box plot', children=[
                 html.Br(),
                 "Gene expression metric",
                 dcc.RadioItems(
-                    ['Raw counts', 'TPM (transcripts per million)'], 
-                    'Raw counts', 
+                    ['Normalized counts', 'TPM (transcripts per million)'], 
+                    'Normalized counts', 
                     id="radio-item-yaxis-metric-06",
                 ),
                 html.Br(),
@@ -648,6 +658,19 @@ def export_data_as_csv(n_clicks):
         return True
     return False
 
+# copy genes from table
+
+@callback(
+    Output("button-copy-genes-06", "content"),
+    Input("button-copy-genes-06", "n_clicks"),
+    State("grid-gene-expression-06", "virtualRowData"),
+)
+def get_virtual_data(nclicks, virtual):
+    if virtual is None:
+        return ""
+    result = [d['gene_id'] for d in virtual]
+    return str(result).replace("[","").replace("]","").replace("'","")
+
 @callback(
     Output("grid-gene-expression-06", "dashGridOptions"),
     Input("input-page-size-06", "value"),
@@ -724,7 +747,7 @@ def update_box_plot(clicks, conditions, genes, radio_value, metric):
     df_transposed.to_json('df_transposed_tpm_06.json', orient='columns')
     """
     
-    if metric=="Raw counts":
+    if metric=="Normalized counts":
         df_transposed = pd.read_json('./assets/study_06/df_transposed_06.json', orient='columns')
     elif metric=="TPM (transcripts per million)":
         df_transposed = pd.read_json('./assets/study_06/df_transposed_tpm_06.json', orient='columns')
