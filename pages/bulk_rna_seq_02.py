@@ -264,7 +264,17 @@ table = dbc.Tab(label='Table', children=[
                         "rowSelection":"multiple"},
                     style={'height': '75vh'}
                 ),
-                html.Button("Download CSV", id="button-download-csv-02", n_clicks=0),
+                dbc.Row([
+                    dbc.Col(html.Button("Download as CSV", 
+                        id="button-download-csv-02", 
+                        n_clicks=0), width=1),
+                    "Copy genes",
+                    dbc.Col( 
+                        dcc.Clipboard(
+                        id="button-copy-genes-02", 
+                        style={"fontSize":20}), 
+                        ),
+                ]),
             ], width=9),
             dbc.Col([
                 html.Br(),
@@ -675,6 +685,20 @@ def export_data_as_csv(n_clicks):
     return False
 
 #---------------------------------------------
+# copy genes from table
+
+@callback(
+    Output("button-copy-genes-02", "content"),
+    Input("button-copy-genes-02", "n_clicks"),
+    State("grid-gene-expression-02", "virtualRowData"),
+)
+def get_virtual_data(nclicks, virtual):
+    if virtual is None:
+        return ""
+    result = [d['gene_id'] for d in virtual]
+    return str(result).replace("[","").replace("]","").replace("'","")
+
+#---------------------------------------------
 
 # change page size, no. of rows which are displayed
 
@@ -699,12 +723,26 @@ def update_page_size(page_size, grid_options):
 )
 def update_item_dropdown(condition):
 
-    first = condition.split("_vs_")[0]
-    first_columns = [col for col in column_names_02 if col.startswith(first) and col.endswith(('1','2','3','4'))]  
+    first = condition.split("_vs_")[0] 
+    first_columns = [col for col in column_names_02 if col.startswith(first)]  
 
     second = condition.split("_vs_")[1]
-    second_columns = [col for col in column_names_02 if col.startswith(second) and col.endswith(('1','2','3','4'))]
-
+    second_columns = [col for col in column_names_02 if col.startswith(second)]
+    
+    m = []
+    for i in first_columns:
+        if ('padj' in i.split("_")) or ('log2FC' in i.split("_")):
+            m.append(i)
+    for i in m:
+        first_columns.remove(i)
+    
+    m = []
+    for i in second_columns:
+        if ('padj' in i.split("_")) or ('log2FC' in i.split("_")):
+            m.append(i)
+    for i in m:
+        second_columns.remove(i)
+    
     all_columns = ['gene_id'] + first_columns + second_columns + [condition+"_log2FC"] + [condition+"_padj"]
 
     return all_columns, all_columns
