@@ -8,8 +8,8 @@ import plotly.io as pio
 import dash_ag_grid as dag
 import plotly.graph_objects as go
 import json
-import time
 import shared
+import ast
 
 pd.set_option('future.no_silent_downcasting', True) 
 
@@ -24,29 +24,26 @@ with open('./assets/study_04/column_names.json', 'r') as f:
 
 gene_list_04 = shared.gene_list
 
+# SET code for the study
+code = "04"
+
+with open("./assets/study_04/dropdown_default_04.txt") as f:
+    data = ast.literal_eval(f.read())
+
+x = data[code]
+
 #--------------------------------------------------------------------------------
 
 summary = dbc.Tab(label='Summary', children=[
     html.Div([
         html.Br(),
-        dcc.Markdown('''
-                Gut bacteria occupy the interface between the organism and the external
-                environment, contributing to homeostasis and disease. Yet, the causal role of the gut microbiota
-                during host aging is largely unexplored. Here, using the African turquoise killifish (_Nothobranchius_ _furzeri_
-                ), a naturally short-lived vertebrate, we show that the gut microbiota plays a key role in
-                modulating vertebrate life span. Recolonizing the gut of middle-age individuals with bacteria from
-                young donors resulted in life span extension and delayed behavioral decline. This intervention
-                prevented the decrease in microbial diversity associated with host aging and maintained a younglike
-                gut bacterial community, characterized by overrepresentation of the key genera _Exiguobacterium_, _Planococcus_,
-                _Propionigenium_ and _Psychrobacter_. Our findings demonstrate that the natural microbial gut community of young individuals can
-                causally induce long-lasting beneficial systemic effects that lead to life span extension in a vertebrate model.
-            '''),
-        html.A("DOI: 10.7554/eLife.27014.001", 
-               href="https://elifesciences.org/articles/27014", 
+        dcc.Markdown(x['summary']['abstract']),
+        html.A("DOI: " + x['summary']['doi'], 
+               href= x['summary']['link_to_publication'], 
                target="_blank"),
         html.Br(),
-        html.A("BioProject: PRJNA379208", 
-               href="https://www.ncbi.nlm.nih.gov/bioproject/PRJNA379208", 
+        html.A("GEO: " + x['summary']['dataset_id'], 
+               href=x['summary']['link_to_dataset'], 
                target="_blank"),
     ])
 ])
@@ -73,7 +70,6 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                     id="grid-gene-expression-volcano-plot-04",
                     rowData=[],
                     columnDefs=[],
-                    #columnDefs=[{"field": i} for i in column_names_04],
                     defaultColDef={"resizable": True, "sortable": True, "filter": True},
                     columnSize="sizeToFit",
                     csvExportParams={"fileName": "Killiverse_gene_expression.csv", },
@@ -92,9 +88,8 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                 html.Br(),
                 "Select a condition",
                 dcc.Dropdown(
-                    [col.replace('_log2FC', '') for col in column_names_04 if col.endswith('_log2FC')],
-                    # modify
-                    'old_WT_16wk_vs_young_WT_6wk',
+                    x['volcanoplot']['list_of_conditions'],
+                    x['volcanoplot']['list_of_conditions_default_value'],
                     placeholder="Select an option...",
                     clearable=False, 
                     id="drop-down-condition-04"
@@ -103,7 +98,7 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                 "Select genes",
                 dcc.Dropdown(
                     gene_list_04,
-                    ["mme","cfap65"],
+                    x['volcanoplot']['list_of_genes_default_value'],
                     multi=True, 
                     placeholder="Select genes",
                     id="drop-down-genes-volcano-04",
@@ -166,8 +161,8 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                         html.Br(),
                         "Select conditions",
                         dcc.Dropdown(
-                            [col for col in column_names_04 if col.endswith(("_1","_2","_3","_4"))],
-                            ["old_WT_16wk_1", "old_WT_16wk_2", "old_WT_16wk_3", "old_WT_16wk_4","young_WT_6wk_1", "young_WT_6wk_2", "young_WT_6wk_3", "young_WT_6wk_4"],
+                            x['heatmap']['list_of_conditions'],
+                            x['heatmap']['list_of_conditions_default_value'],
                             id="drop-down-conditions-04",
                             multi=True,  
                             placeholder="Select conditions"),
@@ -175,7 +170,7 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                         "Select genes",
                         dcc.Dropdown(
                             gene_list_04,
-                            ["mme","cfap65"],
+                            x['heatmap']['list_of_genes_default_value'],
                             id="drop-down-genes-04",
                             multi=True,
                             placeholder="Select genes"),
@@ -229,7 +224,17 @@ table = dbc.Tab(label='Table', children=[
                         "rowSelection":"multiple"},
                     style={'height': '75vh'}
                 ),
-                html.Button("Download CSV", id="button-download-csv-04", n_clicks=0),
+                dbc.Row([
+                    dbc.Col(html.Button("Download as CSV", 
+                        id="button-download-csv-04", 
+                        n_clicks=0), width=1),
+                    "Copy genes",
+                    dbc.Col( 
+                        dcc.Clipboard(
+                        id="button-copy-genes-04", 
+                        style={"fontSize":20}), 
+                        ),
+                ]),
             ], width=9),
             dbc.Col([
                 html.Br(),
@@ -237,8 +242,8 @@ table = dbc.Tab(label='Table', children=[
                 "Select a condition",
                 dcc.Dropdown(
                     # modify
-                    [col.replace('_log2FC', '') for col in column_names_04 if col.endswith('_log2FC')],
-                    "old_WT_16wk_vs_young_WT_6wk",
+                    x['table']['list_of_conditions'],
+                    x['table']['list_of_conditions_default_value'],
                     clearable=False,
                     id="drop-down-condition-for-table-04"
                 ),
@@ -280,8 +285,8 @@ box_plot = dbc.Tab(label='Box plot', children=[
                 "Select conditions",
                 dcc.Dropdown(
                     # modify 
-                    ["young_WT_6wk", "old_WT_16wk", "young_microbiota_transfer_16wk", "old_microbiota_transfer_16wk"],
-                    ["young_microbiota_transfer_16wk", "old_microbiota_transfer_16wk"],
+                    x['boxplot']['list_of_conditions'],
+                    x['boxplot']['list_of_conditions_default_value'],
                     clearable=False, 
                     multi=True,
                     id="drop-down-conditions-for-bargraph-04",
@@ -290,7 +295,7 @@ box_plot = dbc.Tab(label='Box plot', children=[
                 "Select genes",
                 dcc.Dropdown(
                     gene_list_04,
-                    ["lyz"],
+                    x['boxplot']['list_of_genes_default_value'],
                     multi=True,
                     id="drop-down-genes-for-bargraph-04",
                 ),
@@ -308,8 +313,8 @@ box_plot = dbc.Tab(label='Box plot', children=[
                 html.Br(),
                 "Gene expression metric",
                 dcc.RadioItems(
-                    ['Raw counts', 'TPM (transcripts per million)'], 
-                    'Raw counts', 
+                    ['Normalized counts', 'TPM (transcripts per million)'], 
+                    'Normalized counts', 
                     id="radio-item-yaxis-metric-04",
                 ),
                 html.Br(),
@@ -644,6 +649,19 @@ def export_data_as_csv(n_clicks):
         return True
     return False
 
+# copy genes from table
+
+@callback(
+    Output("button-copy-genes-04", "content"),
+    Input("button-copy-genes-04", "n_clicks"),
+    State("grid-gene-expression-04", "virtualRowData"),
+)
+def get_virtual_data(nclicks, virtual):
+    if virtual is None:
+        return ""
+    result = [d['gene_id'] for d in virtual]
+    return str(result).replace("[","").replace("]","").replace("'","")
+
 @callback(
     Output("grid-gene-expression-04", "dashGridOptions"),
     Input("input-page-size-04", "value"),
@@ -709,7 +727,7 @@ def update_box_plot(clicks, conditions, genes, radio_value, metric):
     df_transposed['condition'] = df_transposed['condition'].str.replace(r'_\d+$', '', regex=True)
     df_transposed.to_json('df_transposed_04.json', orient='columns')
     """
-    if metric=="Raw counts":
+    if metric=="Normalized counts":
         df_transposed = pd.read_json('./assets/study_04/df_transposed_04.json', orient='columns')
     elif metric=="TPM (transcripts per million)":
         df_transposed = pd.read_json('./assets/study_04/df_transposed_tpm_04.json', orient='columns')
