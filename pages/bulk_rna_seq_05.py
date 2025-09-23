@@ -8,8 +8,8 @@ import plotly.io as pio
 import dash_ag_grid as dag
 import plotly.graph_objects as go
 import json
-import time
 import shared
+import ast
 
 pd.set_option('future.no_silent_downcasting', True) 
 
@@ -23,37 +23,40 @@ column_names_05 = []
 with open('./assets/study_05/column_names.json', 'r') as f:
     column_names_05 = json.load(f)
 
-
 gene_list_05 = shared.gene_list
+
+# volcano plot
+#print([col.replace('_log2FC', '') for col in column_names_05 if col.endswith('_log2FC')])
+
+# heatmap
+#print([col for col in column_names_05 if col.endswith(("_1","_2","_3","_4"))])    
+
+#table
+#print([col.replace('_log2FC', '') for col in column_names_05 if col.endswith('_log2FC')])
+
+#boxplot
+#print([f'{x}_{y}_{z}' for x in ['Dietary_restriction', 'Ad_libitum'] for y in ['male', 'female'] for z in ['brain', 'liver'] ])
+
+# SET code for the study
+code = "05"
+
+with open("./assets/study_05/dropdown_default_05.txt") as f:
+    data = ast.literal_eval(f.read())
+
+x = data[code]
 
 #--------------------------------------------------------------------------------
 
 summary = dbc.Tab(label='Summary', children=[
     html.Div([
         html.Br(),
-        dcc.Markdown('''
-                The African turquoise killifish is an exciting new vertebrate model for aging studies.
-                A significant challenge for any model organism is the control over its diet in space and
-                time. To address this challenge, we created an automated and networked fish feeding system.
-                Our automated feeder is designed to be open-source, easily transferable, and built from widely
-                available components. Compared to manual feeding, our automated system is highly precise and
-                flexible. As a proof of concept for the feeding flexibility of these automated feeders, we
-                define a favorable regimen for growth and fertility for the African killifish and a dietary
-                restriction regimen where both feeding time and quantity are reduced. We show that this dietary
-                restriction regimen extends lifespan in males (but not in females) and impacts the transcriptomes
-                of killifish livers in a sex-specific manner. Moreover, combining our automated feeding system
-                with a video camera, we establish a quantitative associative learning assay to provide an integrative
-                measure of cognitive performance for the killifish. The ability to precisely control food delivery
-                in the killifish opens new areas to assess lifespan and cognitive behavior dynamics and to screen for
-                dietary interventions and drugs in a scalable manner previously impossible with traditional vertebrate
-                model organisms.
-            '''),
-        html.A("DOI: https://doi.org/10.7554/eLife.69008", 
-               href="https://doi.org/10.7554/eLife.69008", 
+        dcc.Markdown(x['summary']['abstract']),
+        html.A("DOI: " + x['summary']['doi'], 
+               href= x['summary']['link_to_publication'], 
                target="_blank"),
         html.Br(),
-        html.A("Gene Expression Omnibus, GSE216369", 
-               href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE216369", 
+        html.A("GEO: " + x['summary']['dataset_id'], 
+               href=x['summary']['link_to_dataset'], 
                target="_blank"),
     ])
 ])
@@ -98,9 +101,8 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                 html.Br(),
                 "Select a condition",
                 dcc.Dropdown(
-                    [col.replace('_log2FC', '') for col in column_names_05 if col.endswith('_log2FC')],
-                    # modify
-                    'Ad_libitum_female_liver_vs_Dietary_restriction_female_liver',
+                    x['volcanoplot']['list_of_conditions'],
+                    x['volcanoplot']['list_of_conditions_default_value'],
                     placeholder="Select an option...",
                     clearable=False, 
                     id="drop-down-condition-05"
@@ -109,7 +111,7 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                 "Select genes",
                 dcc.Dropdown(
                     gene_list_05,
-                    ["nell2","znf516"],
+                    x['volcanoplot']['list_of_genes_default_value'],
                     multi=True, 
                     placeholder="Select genes",
                     id="drop-down-genes-volcano-05",
@@ -172,9 +174,8 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                         html.Br(),
                         "Select conditions",
                         dcc.Dropdown(
-                            # modify
-                            [col for col in column_names_05 if col.endswith(("_1","_2","_3","_4"))],
-                            ["Ad_libitum_female_liver_1", "Ad_libitum_female_liver_2", "Ad_libitum_female_liver_3", "Ad_libitum_female_liver_4", "Dietary_restriction_female_liver_1", "Dietary_restriction_female_liver_2", "Dietary_restriction_female_liver_3", "Dietary_restriction_female_liver_4"],
+                            x['heatmap']['list_of_conditions'],
+                            x['heatmap']['list_of_conditions_default_value'],
                             id="drop-down-conditions-05",
                             multi=True,  
                             placeholder="Select conditions"),
@@ -182,7 +183,7 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                         "Select genes",
                         dcc.Dropdown(
                             gene_list_05,
-                            ["nell2","znf516"],
+                            x['heatmap']['list_of_genes_default_value'],
                             id="drop-down-genes-05",
                             multi=True,
                             placeholder="Select genes"),
@@ -236,16 +237,25 @@ table = dbc.Tab(label='Table', children=[
                         "rowSelection":"multiple"},
                     style={'height': '75vh'}
                 ),
-                html.Button("Download CSV", id="button-download-csv-05", n_clicks=0),
+                dbc.Row([
+                    dbc.Col(html.Button("Download as CSV", 
+                        id="button-download-csv-05", 
+                        n_clicks=0), width=1),
+                    "Copy genes",
+                    dbc.Col( 
+                        dcc.Clipboard(
+                        id="button-copy-genes-05", 
+                        style={"fontSize":20}), 
+                        ),
+                ]),
             ], width=8),
             dbc.Col([
                 html.Br(),
                 html.Br(),
                 "Select a condition",
                 dcc.Dropdown(
-                    # modify
-                    [col.replace('_log2FC', '') for col in column_names_05 if col.endswith('_log2FC')],
-                    "Ad_libitum_male_liver_vs_Dietary_restriction_male_liver",
+                    x['table']['list_of_conditions'],
+                    x['table']['list_of_conditions_default_value'],
                     clearable=False,
                     id="drop-down-condition-for-table-05"
                 ),
@@ -286,9 +296,8 @@ box_plot = dbc.Tab(label='Box plot', children=[
                 html.Br(),
                 "Select conditions",
                 dcc.Dropdown(
-                    # modify 
-                    [f'{x}_{y}_{z}' for x in ['Dietary_restriction', 'Ad_libitum'] for y in ['male', 'female'] for z in ['brain', 'liver'] ],
-                    ["Dietary_restriction_male_liver", "Ad_libitum_male_liver"],
+                    x['boxplot']['list_of_conditions'],
+                    x['boxplot']['list_of_conditions_default_value'],
                     clearable=False, 
                     multi=True,
                     id="drop-down-conditions-for-bargraph-05",
@@ -297,7 +306,7 @@ box_plot = dbc.Tab(label='Box plot', children=[
                 "Select genes",
                 dcc.Dropdown(
                     gene_list_05,
-                    ["nell2", "znf516"],
+                    x['boxplot']['list_of_genes_default_value'],
                     multi=True,
                     id="drop-down-genes-for-bargraph-05",
                 ),
@@ -315,8 +324,8 @@ box_plot = dbc.Tab(label='Box plot', children=[
                 html.Br(),
                 "Gene expression metric",
                 dcc.RadioItems(
-                    ['Raw counts', 'TPM (transcripts per million)'], 
-                    'Raw counts', 
+                    ['Normalized counts', 'TPM (transcripts per million)'], 
+                    'Normalized counts', 
                     id="radio-item-yaxis-metric-05",
                 ),
                 html.Br(),
@@ -651,6 +660,19 @@ def export_data_as_csv(n_clicks):
         return True
     return False
 
+# copy genes from table
+
+@callback(
+    Output("button-copy-genes-05", "content"),
+    Input("button-copy-genes-05", "n_clicks"),
+    State("grid-gene-expression-05", "virtualRowData"),
+)
+def get_virtual_data(nclicks, virtual):
+    if virtual is None:
+        return ""
+    result = [d['gene_id'] for d in virtual]
+    return str(result).replace("[","").replace("]","").replace("'","")
+
 @callback(
     Output("grid-gene-expression-05", "dashGridOptions"),
     Input("input-page-size-05", "value"),
@@ -716,7 +738,7 @@ def update_box_plot(clicks, conditions, genes, radio_value, metric):
     df_transposed['condition'] = df_transposed['condition'].str.replace(r'_\d+$', '', regex=True)
     df_transposed.to_json('df_transposed_05.json', orient='columns')
     """
-    if metric=="Raw counts":
+    if metric=="Normalized counts":
         df_transposed = pd.read_json('./assets/study_05/df_transposed_05.json', orient='columns')
     elif metric=="TPM (transcripts per million)":
         df_transposed = pd.read_json('./assets/study_05/df_transposed_tpm_05.json', orient='columns')
