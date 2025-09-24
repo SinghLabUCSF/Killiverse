@@ -7,9 +7,8 @@ import numpy as np
 import plotly.io as pio
 import dash_ag_grid as dag
 import plotly.graph_objects as go
-import json
 import shared
-import re
+import ast
 
 #silent downcasting when Pandas changes the dtype of your data without warning after an operation
 pd.set_option('future.no_silent_downcasting', True)
@@ -22,6 +21,15 @@ bulk_df_T_tpm_00 = None
 
 column_names = pd.read_csv('./assets/study_00/column_names.csv')
 column_names_00 = column_names['0'].to_list()
+
+# SET code for the study
+code = "00"
+
+with open("./assets/study_00/dropdown_default_00.txt") as f:
+    data = ast.literal_eval(f.read())
+
+x = data[code]
+
 
 #---------------------------------------------
 
@@ -65,8 +73,8 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                 html.Br(),
                 "Select a condition",
                 dcc.Dropdown(
-                    [{'label': 'pre-diapause vs diapause day-3', 'value': 'PreD_vs_D3d'}, {'label': 'pre-diapause(PreD) vs diapause 6-day(D6d)', 'value': 'PreD_vs_D6d'}, {'label': 'pre-diapause(PreD) vs diapause 1-month(D1m)', 'value': 'PreD_vs_D1m'}, {'label': 'non-diapause(NonD) vs diapause 3-day(D3d)', 'value': 'NonD_vs_D3d'}, {'label': 'non-diapause(NonD) vs diapause 6-day(D6d)', 'value': 'NonD_vs_D6d'}, {'label': 'non-diapause(NonD) vs diapause 1-month(D1m)', 'value': 'NonD_vs_D1m'}, {'label': 'pre-diapause(PreD) vs non-diapause(NonD)', 'value': 'PreD_vs_NonD'}],
-                    'PreD_vs_D6d',
+                    x['volcanoplot']['list_of_conditions'],
+                    x['volcanoplot']['list_of_conditions_default_value'],
                     placeholder="Select an option...",
                     clearable=False, 
                     id="drop-down-condition-00"
@@ -75,7 +83,7 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                 "Select genes",
                 dcc.Dropdown(
                     shared.gene_list,
-                    ['sephs1', 'rpa1', 'stard10'],
+                    x['volcanoplot']['list_of_genes_default_value'],
                     multi=True, 
                     placeholder="Select genes",
                     id="drop-down-genes-volcano-00",
@@ -139,8 +147,8 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                         html.Br(),
                         "Select conditions",
                         dcc.Dropdown(
-                            [{'label': 'pre-diapause 1', 'value': 'PreD1'}, {'label': 'pre-diapause 2', 'value': 'PreD2'}, {'label': 'pre-diapause 3', 'value': 'PreD3'}, {'label': 'non-diapause 1', 'value': 'NonD1'}, {'label': 'non-diapause 2', 'value': 'NonD2'}, {'label': 'non-diapause 3', 'value': 'NonD3'}, {'label': 'diapause 3-day 1', 'value': 'D3d1'}, {'label': 'diapause 3-day 2', 'value': 'D3d2'}, {'label': 'diapause 3-day 3', 'value': 'D3d3'}, {'label': 'diapause 6-day 1', 'value': 'D6d1'}, {'label': 'diapause 6-day 2', 'value': 'D6d2'}, {'label': 'diapause 6-day 3', 'value': 'D6d3'}, {'label': 'diapause 1-month 1', 'value': 'D1m1'}, {'label': 'diapause 1-month 2', 'value': 'D1m2'}, {'label': 'diapause 1-month 3', 'value': 'D1m3'}],
-                            ['D1m1', 'D1m2', 'PreD2', 'PreD3'],
+                            x['heatmap']['list_of_conditions'],
+                            x['heatmap']['list_of_conditions_default_value'],
                             id="drop-down-conditions-00",
                             multi=True,  
                             placeholder="Select conditions"),
@@ -148,7 +156,7 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                         "Select genes",
                         dcc.Dropdown(
                             shared.gene_list,
-                            ['sephs1', 'rpa1', 'stard10'],
+                            x['heatmap']['list_of_genes_default_value'],
                             id="drop-down-genes-00",
                             multi=True,
                             placeholder="Select genes"),
@@ -181,6 +189,7 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                 ])
             ])
         ])
+
 #---------------------------------------------
 
 box_plot = dbc.Tab(label='Box plot', children=[
@@ -202,8 +211,8 @@ box_plot = dbc.Tab(label='Box plot', children=[
                 html.Br(),
                 "Select conditions",
                 dcc.Dropdown(
-                    [{'label': 'Pre-diapause', 'value': 'PreD'}, {'label': 'diapause 6-day', 'value': 'D6d'}, {'label': 'diapause 1-month', 'value': 'D1m'}, {'label': 'diapause 3-day', 'value': 'D3d'}, {'label': 'non-diapause', 'value': 'NonD'}],
-                    ['D6d', 'PreD'],
+                    x['boxplot']['list_of_conditions'],
+                    x['boxplot']['list_of_conditions_default_value'],
                     clearable=False, 
                     multi=True,
                     id="drop-down-conditions-for-bargraph-00",
@@ -212,7 +221,7 @@ box_plot = dbc.Tab(label='Box plot', children=[
                 "Select genes",
                 dcc.Dropdown(
                     shared.gene_list,
-                    ['sephs1', 'rpa1', 'stard10'],
+                    x['boxplot']['list_of_genes_default_value'],
                     multi=True,
                     id="drop-down-genes-for-bargraph-00",
                 ),
@@ -242,6 +251,7 @@ box_plot = dbc.Tab(label='Box plot', children=[
         ])
     ])
 ]) 
+
 #---------------------------------------------
 
 table = dbc.Tab(label='Table', children=[
@@ -281,8 +291,8 @@ table = dbc.Tab(label='Table', children=[
                 html.Br(),
                 "Select a condition",
                 dcc.Dropdown(
-                    [{'label': 'pre-diapause(PreD) vs diapause 3-day(D3d)', 'value': 'PreD_vs_D3d'}, {'label': 'pre-diapause(PreD) vs diapause 6-day(D6d)', 'value': 'PreD_vs_D6d'}, {'label': 'pre-diapause(PreD) vs diapause 1-month(D1m)', 'value': 'PreD_vs_D1m'}, {'label': 'non-diapause(NonD) vs diapause 3-day(D3d)', 'value': 'NonD_vs_D3d'}, {'label': 'non-diapause(NonD) vs diapause 6-day(D6d)', 'value': 'NonD_vs_D6d'}, {'label': 'non-diapause(NonD) vs diapause 1-month(D1m)', 'value': 'NonD_vs_D1m'}, {'label': 'pre-diapause(PreD) vs non-diapause(NonD)', 'value': 'PreD_vs_NonD'}],
-                    'PreD_vs_D1m',
+                    x['table']['list_of_conditions'],
+                    x['table']['list_of_conditions_default_value'],
                     clearable=False,
                     id="drop-down-condition-for-table-00"
                 ),
@@ -309,30 +319,17 @@ table = dbc.Tab(label='Table', children=[
 summary = dbc.Tab(label='Summary', children=[
     html.Div([
         html.Br(),
-        dcc.Markdown(
-                '''
-                Diapause is a state of suspended development that helps organisms survive extreme environments.
-                How diapause protects living organisms is largely unknown. Using the African turquoise killifish
-                (_Nothobranchius furzeri_), we show that diapause preserves complex organisms for extremely long
-                periods of time without trade-offs for subsequent adult growth, fertility, and life span. Transcriptome
-                analyses indicate that diapause is an active state, with dynamic regulation of metabolism and
-                organ development genes. The most up-regulated genes in diapause include Polycomb complex members.
-                The chromatin mark regulated by Polycomb, H3K27me3, is maintained at key developmental genes in
-                diapause, and the Polycomb member CBX7 mediates repression of metabolism and muscle genes in diapause.
-                CBX7 is functionally required for muscle preservation and diapause maintenance.
-                Thus, vertebrate diapause is a state of suspended life that is actively maintained by specific chromatin
-                regulators, and this has implications for long-term organism preservation.
-                '''
-                ),
-        html.A("DOI: 10.1126/science.aaw2601", 
-               href="https://www.science.org/doi/10.1126/science.aaw2601", 
+        dcc.Markdown(x['summary']['abstract']),
+        html.A("DOI: " + x['summary']['doi'], 
+               href= x['summary']['link_to_publication'], 
                target="_blank"),
         html.Br(),
-        html.A("BioProject: PRJNA503701", 
-               href="https://www.ncbi.nlm.nih.gov/bioproject/PRJNA503701", 
+        html.A("BioProject: " + x['summary']['dataset_id'], 
+               href=x['summary']['link_to_dataset'], 
                target="_blank"),
     ])
 ])
+
 
 #---------------------------------------------
 
@@ -378,7 +375,13 @@ def load_file(layout_id, flag_data):
         bulk_df_00 = bulk_df_00.sort_values(by="gene_id", key=lambda col: col.str.lower())
 
         # convert columns type to numeric wherever possible
-        bulk_df_00 = bulk_df_00.apply(pd.to_numeric, errors='ignore')
+        # bulk_df_00 = bulk_df_00.apply(pd.to_numeric, errors='ignore')
+        for col in bulk_df_00.columns:
+            try:
+                bulk_df_00[col] = pd.to_numeric(bulk_df_00[col])
+            except (ValueError, TypeError):
+                # Leave column as is
+                pass
 
         columns_to_round = [
             col for col in bulk_df_00.select_dtypes(include=['number']).columns 
