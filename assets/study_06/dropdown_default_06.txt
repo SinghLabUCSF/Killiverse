@@ -1,0 +1,43 @@
+{
+    "06": {
+        "summary": {
+            "abstract":'''
+                Late-life-initiated dietary interventions show limited efficacy in extending longevity or mitigating frailty,
+                yet the underlying causes remain unclear. Here we studied the age-related fasting response of the short-lived
+                killifish _Nothobranchius_ _furzeri_. Transcriptomic analysis uncovered the existence of a fasting-like transcriptional
+                program in the adipose tissue of old fish that overrides the feeding response, setting the tissue in persistent
+                metabolic quiescence. The fasting-refeeding cycle triggers an inverse oscillatory expression of genes encoding
+                the AMP-activated protein kinase (AMPK) regulatory subunits _Prkag1_ (γ1) and _Prkag2_ (γ2) in young individuals.
+                Aging blunts such regulation, resulting in reduced _Prkag1_ expression. Transgenic fish with sustained AMPKγ1
+                countered the fasting-like transcriptional program, exhibiting a more youthful feeding and fasting response
+                in older age, improved metabolic health and longevity. Accordingly, Prkag1 expression declines with age in human
+                tissues and is associated with multimorbidity and multidimensional frailty risk. Thus, selective activation of
+                AMPKγ1 prevents metabolic quiescence and preserves healthy aging in vertebrates, offering potential avenues for intervention.
+            ''',
+            "doi": "10.1038/s43587-023-00521-y",
+            "link_to_publication": "https://doi.org/10.1038/s43587-023-00521-y",
+            "dataset_id": "BioProject PRJNA817434",
+            "link_to_dataset": "https://www.ncbi.nlm.nih.gov/bioproject/?term=PRJNA817434"
+        },
+        "volcanoplot": {
+            "list_of_conditions":[{'label': 'old fasted WT vs old fasted mutant', 'value': 'old_fasted_WT_vs_old_fasted_mut'}, {'label': 'old fed WT vs old fasted WT', 'value': 'old_fed_WT_vs_old_fasted_WT'}, {'label': 'old fed WT vs old fed mutant', 'value': 'old_fed_WT_vs_old_fed_mut'}, {'label': 'old fed mutant vs old fasted mutant', 'value': 'old_fed_mut_vs_old_fasted_mut'}, {'label': 'young fasted WT vs old fasted WT', 'value': 'young_fasted_WT_vs_old_fasted_WT'}, {'label': 'young fasted WT vs young fasted mutant', 'value': 'young_fasted_WT_vs_young_fasted_mut'}, {'label': 'young fasted mutant vs old fasted mutant', 'value': 'young_fasted_mut_vs_old_fasted_mut'}, {'label': 'young fed WT vs old fed WT', 'value': 'young_fed_WT_vs_old_fed_WT'}, {'label': 'young fed WT vs young fasted WT', 'value': 'young_fed_WT_vs_young_fasted_WT'}, {'label': 'young fed WT vs young fed mutant', 'value': 'young_fed_WT_vs_young_fed_mut'}, {'label': 'young fed mutant vs old fed mutant', 'value': 'young_fed_mut_vs_old_fed_mut'}, {'label': 'young fed mutant vs young fasted mutant', 'value': 'young_fed_mut_vs_young_fasted_mut'}],
+            "list_of_conditions_default_value":'young_fed_WT_vs_old_fed_WT',
+            "list_of_genes_default_value":["pglyrp2","slc25a29"]
+        },
+        "heatmap": {
+            "list_of_conditions":[{'label': 'old fasted WT 1', 'value': 'old_fasted_WT_1'}, {'label': 'old fasted WT 2', 'value': 'old_fasted_WT_2'}, {'label': 'old fasted WT 3', 'value': 'old_fasted_WT_3'}, {'label': 'old fasted WT 4', 'value': 'old_fasted_WT_4'}, {'label': 'old fasted WT 5', 'value': 'old_fasted_WT_5'}, {'label': 'old fasted mutant 1', 'value': 'old_fasted_mut_1'}, {'label': 'old fasted mutant 2', 'value': 'old_fasted_mut_2'}, {'label': 'old fasted mutant 3', 'value': 'old_fasted_mut_3'}, {'label': 'old fasted mutant 4', 'value': 'old_fasted_mut_4'}, {'label': 'old fasted mutant 5', 'value': 'old_fasted_mut_5'}, {'label': 'old fed WT 1', 'value': 'old_fed_WT_1'}, {'label': 'old fed WT 2', 'value': 'old_fed_WT_2'}, {'label': 'old fed WT 3', 'value': 'old_fed_WT_3'}, {'label': 'old fed WT 4', 'value': 'old_fed_WT_4'}, {'label': 'old fed WT 5', 'value': 'old_fed_WT_5'}, {'label': 'old fed mutant 1', 'value': 'old_fed_mut_1'}, {'label': 'old fed mutant 2', 'value': 'old_fed_mut_2'}, {'label': 'old fed mutant 3', 'value': 'old_fed_mut_3'}, {'label': 'old fed mutant 4', 'value': 'old_fed_mut_4'}, {'label': 'old fed mutant 5', 'value': 'old_fed_mut_5'}, {'label': 'young fasted WT 1', 'value': 'young_fasted_WT_1'}, {'label': 'young fasted WT 2', 'value': 'young_fasted_WT_2'}, {'label': 'young fasted WT 3', 'value': 'young_fasted_WT_3'}, {'label': 'young fasted WT 4', 'value': 'young_fasted_WT_4'}, {'label': 'young fasted mutant 1', 'value': 'young_fasted_mut_1'}, {'label': 'young fasted mutant 2', 'value': 'young_fasted_mut_2'}, {'label': 'young fasted mutant 3', 'value': 'young_fasted_mut_3'}, {'label': 'young fasted mutant 4', 'value': 'young_fasted_mut_4'}, {'label': 'young fed WT 1', 'value': 'young_fed_WT_1'}, {'label': 'young fed WT 2', 'value': 'young_fed_WT_2'}, {'label': 'young fed WT 3', 'value': 'young_fed_WT_3'}, {'label': 'young fed WT 4', 'value': 'young_fed_WT_4'}, {'label': 'young fed mutant 1', 'value': 'young_fed_mut_1'}, {'label': 'young fed mutant 2', 'value': 'young_fed_mut_2'}, {'label': 'young fed mutant 3', 'value': 'young_fed_mut_3'}, {'label': 'young fed mutant 4', 'value': 'young_fed_mut_4'}],
+            "list_of_conditions_default_value":["young_fed_WT_1", "young_fed_WT_2", "young_fed_WT_3", "young_fed_WT_4", "old_fed_WT_1", "old_fed_WT_2", "old_fed_WT_3", "old_fed_WT_4"],
+            "list_of_genes_default_value":["pglyrp2","slc25a29"],
+        },
+        "table": {
+            "list_of_conditions":[{'label': 'old fasted WT vs old fasted mutant', 'value': 'old_fasted_WT_vs_old_fasted_mut'}, {'label': 'old fed WT vs old fasted WT', 'value': 'old_fed_WT_vs_old_fasted_WT'}, {'label': 'old fed WT vs old fed mutant', 'value': 'old_fed_WT_vs_old_fed_mut'}, {'label': 'old fed mutant vs old fasted mutant', 'value': 'old_fed_mut_vs_old_fasted_mut'}, {'label': 'young fasted WT vs old fasted WT', 'value': 'young_fasted_WT_vs_old_fasted_WT'}, {'label': 'young fasted WT vs young fasted mutant', 'value': 'young_fasted_WT_vs_young_fasted_mut'}, {'label': 'young fasted mutant vs old fasted mutant', 'value': 'young_fasted_mut_vs_old_fasted_mut'}, {'label': 'young fed WT vs old fed WT', 'value': 'young_fed_WT_vs_old_fed_WT'}, {'label': 'young fed WT vs young fasted WT', 'value': 'young_fed_WT_vs_young_fasted_WT'}, {'label': 'young fed WT vs young fed mutant', 'value': 'young_fed_WT_vs_young_fed_mut'}, {'label': 'young fed mutant vs old fed mutant', 'value': 'young_fed_mut_vs_old_fed_mut'}, {'label': 'young fed mutant vs young fasted mutant', 'value': 'young_fed_mut_vs_young_fasted_mut'}],
+            "list_of_conditions_default_value":"old_fed_WT_vs_old_fasted_WT",
+        },
+        "boxplot": {
+            "list_of_conditions":[{'label': 'old fasted WT', 'value': 'old_fasted_WT'}, {'label': 'old fasted mutant', 'value': 'old_fasted_mut'}, {'label': 'old fed WT', 'value': 'old_fed_WT'}, {'label': 'old fed mutant', 'value': 'old_fed_mut'}, {'label': 'young fasted WT', 'value': 'young_fasted_WT'}, {'label': 'young fasted mutant', 'value': 'young_fasted_mut'}, {'label': 'young fed WT', 'value': 'young_fed_WT'}, {'label': 'young fed mutant', 'value': 'young_fed_mut'}],
+            "list_of_conditions_default_value":["young_fasted_WT", "old_fasted_WT"],
+            "list_of_genes_default_value":["pglyrp2","slc25a29"] 
+        }
+    }
+}
+
