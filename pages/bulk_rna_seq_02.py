@@ -7,9 +7,8 @@ import numpy as np
 import plotly.io as pio
 import dash_ag_grid as dag
 import plotly.graph_objects as go
-import json
 import shared
-import re
+import ast
 
 #silent downcasting when Pandas changes the dtype of your data without warning after an operation
 pd.set_option('future.no_silent_downcasting', True)
@@ -22,6 +21,14 @@ bulk_df_T_tpm_02 = None
 
 column_names = pd.read_csv('./assets/study_02/column_names.csv')
 column_names_02 = column_names['0'].to_list()
+
+# SET code for the study
+code = "02"
+
+with open("./assets/study_02/dropdown_default_02.txt") as f:
+    data = ast.literal_eval(f.read())
+
+x = data[code]
 
 #---------------------------------------------
 
@@ -65,8 +72,8 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                 html.Br(),
                 "Select a condition",
                 dcc.Dropdown(
-                    [{'label': '6w Female Brain vs 16w Female Brain', 'value': '6w_Female_Brain_vs_16w_Female_Brain'}, {'label': '16w Male Brain vs 16w Female Brain', 'value': '16w_Male_Brain_vs_16w_Female_Brain'}, {'label': '6w Male Brain vs 16w Male Brain', 'value': '6w_Male_Brain_vs_16w_Male_Brain'}, {'label': '6w Male Brain vs 6w Female Brain', 'value': '6w_Male_Brain_vs_6w_Female_Brain'}, {'label': '6w Female Heart vs 16w Female Heart', 'value': '6w_Female_Heart_vs_16w_Female_Heart'}, {'label': '16w Male Heart vs 16w Female Heart', 'value': '16w_Male_Heart_vs_16w_Female_Heart'}, {'label': '6w Male Heart vs 16w Male Heart', 'value': '6w_Male_Heart_vs_16w_Male_Heart'}, {'label': '6w Male Heart vs 6w Female Heart', 'value': '6w_Male_Heart_vs_6w_Female_Heart'}, {'label': '6w Female Muscle vs 16w Female Muscle', 'value': '6w_Female_Muscle_vs_16w_Female_Muscle'}, {'label': '16w Male Muscle vs 16w Female Muscle', 'value': '16w_Male_Muscle_vs_16w_Female_Muscle'}, {'label': '6w Male Muscle vs 16w Male Muscle', 'value': '6w_Male_Muscle_vs_16w_Male_Muscle'}, {'label': '6w Male Muscle vs 6w Female Muscle', 'value': '6w_Male_Muscle_vs_6w_Female_Muscle'}, {'label': '6w Female Spleen vs 16w Female Spleen', 'value': '6w_Female_Spleen_vs_16w_Female_Spleen'}, {'label': '16w Male Spleen vs 16w Female Spleen', 'value': '16w_Male_Spleen_vs_16w_Female_Spleen'}, {'label': '6w Male Spleen vs 16w Male Spleen', 'value': '6w_Male_Spleen_vs_16w_Male_Spleen'}, {'label': '6w Male Spleen vs 6w Female Spleen', 'value': '6w_Male_Spleen_vs_6w_Female_Spleen'}],
-                    '6w_Female_Heart_vs_16w_Female_Heart',
+                    x['volcanoplot']['list_of_conditions'],
+                    x['volcanoplot']['list_of_conditions_default_value'],
                     placeholder="Select an option...",
                     clearable=False, 
                     id="drop-down-condition-02"
@@ -75,7 +82,7 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                 "Select genes",
                 dcc.Dropdown(
                     shared.gene_list,
-                    ['isyna1', 'purg'],
+                    x['volcanoplot']['list_of_genes_default_value'],
                     multi=True, 
                     placeholder="Select genes",
                     id="drop-down-genes-volcano-02",
@@ -99,18 +106,15 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                 ),
 
                 html.Br(),
-
                 "Select cutoff for log2(fold change)",
                 dcc.Slider(0, 6, 0.5,
                     value=2,
                     id="slider-log2fc-02"
                 ),
-
                 html.Br(),
                 html.Button("Plot", 
                         id="plot-button-volcanoplot-02", 
                         n_clicks=0)
-
             ])           
         ])
     ])    
@@ -139,8 +143,8 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                         html.Br(),
                         "Select conditions",
                         dcc.Dropdown(
-                            [{'label': '16w Female Brain 8225', 'value': '16w_Female_Brain_8225'}, {'label': '16w Female Brain 8232', 'value': '16w_Female_Brain_8232'}, {'label': '16w Female Brain 8241', 'value': '16w_Female_Brain_8241'}, {'label': '16w Female Brain 8249', 'value': '16w_Female_Brain_8249'}, {'label': '16w Female Brain 8273', 'value': '16w_Female_Brain_8273'}, {'label': '16w Female Heart 8225', 'value': '16w_Female_Heart_8225'}, {'label': '16w Female Heart 8232', 'value': '16w_Female_Heart_8232'}, {'label': '16w Female Heart 8241', 'value': '16w_Female_Heart_8241'}, {'label': '16w Female Heart 8249', 'value': '16w_Female_Heart_8249'}, {'label': '16w Female Heart 8273', 'value': '16w_Female_Heart_8273'}, {'label': '16w Female Muscle 8225', 'value': '16w_Female_Muscle_8225'}, {'label': '16w Female Muscle 8232', 'value': '16w_Female_Muscle_8232'}, {'label': '16w Female Muscle 8241', 'value': '16w_Female_Muscle_8241'}, {'label': '16w Female Muscle 8249', 'value': '16w_Female_Muscle_8249'}, {'label': '16w Female Muscle 8273', 'value': '16w_Female_Muscle_8273'}, {'label': '16w Female Spleen 8225', 'value': '16w_Female_Spleen_8225'}, {'label': '16w Female Spleen 8232', 'value': '16w_Female_Spleen_8232'}, {'label': '16w Female Spleen 8241', 'value': '16w_Female_Spleen_8241'}, {'label': '16w Female Spleen 8249', 'value': '16w_Female_Spleen_8249'}, {'label': '16w Female Spleen 8273', 'value': '16w_Female_Spleen_8273'}, {'label': '16w Male Brain 8222', 'value': '16w_Male_Brain_8222'}, {'label': '16w Male Brain 8226', 'value': '16w_Male_Brain_8226'}, {'label': '16w Male Brain 8229', 'value': '16w_Male_Brain_8229'}, {'label': '16w Male Brain 8244', 'value': '16w_Male_Brain_8244'}, {'label': '16w Male Brain 8245', 'value': '16w_Male_Brain_8245'}, {'label': '16w Male Heart 8222', 'value': '16w_Male_Heart_8222'}, {'label': '16w Male Heart 8226', 'value': '16w_Male_Heart_8226'}, {'label': '16w Male Heart 8229', 'value': '16w_Male_Heart_8229'}, {'label': '16w Male Heart 8244', 'value': '16w_Male_Heart_8244'}, {'label': '16w Male Heart 8245', 'value': '16w_Male_Heart_8245'}, {'label': '16w Male Muscle 8222', 'value': '16w_Male_Muscle_8222'}, {'label': '16w Male Muscle 8226', 'value': '16w_Male_Muscle_8226'}, {'label': '16w Male Muscle 8229', 'value': '16w_Male_Muscle_8229'}, {'label': '16w Male Muscle 8244', 'value': '16w_Male_Muscle_8244'}, {'label': '16w Male Muscle 8245', 'value': '16w_Male_Muscle_8245'}, {'label': '16w Male Spleen 8222', 'value': '16w_Male_Spleen_8222'}, {'label': '16w Male Spleen 8226', 'value': '16w_Male_Spleen_8226'}, {'label': '16w Male Spleen 8229', 'value': '16w_Male_Spleen_8229'}, {'label': '16w Male Spleen 8244', 'value': '16w_Male_Spleen_8244'}, {'label': '16w Male Spleen 8245', 'value': '16w_Male_Spleen_8245'}, {'label': '6w Female Brain 8233', 'value': '6w_Female_Brain_8233'}, {'label': '6w Female Brain 8235', 'value': '6w_Female_Brain_8235'}, {'label': '6w Female Brain 8236', 'value': '6w_Female_Brain_8236'}, {'label': '6w Female Brain 8239', 'value': '6w_Female_Brain_8239'}, {'label': '6w Female Brain 8240', 'value': '6w_Female_Brain_8240'}, {'label': '6w Female Heart 8233', 'value': '6w_Female_Heart_8233'}, {'label': '6w Female Heart 8235', 'value': '6w_Female_Heart_8235'}, {'label': '6w Female Heart 8236', 'value': '6w_Female_Heart_8236'}, {'label': '6w Female Heart 8239', 'value': '6w_Female_Heart_8239'}, {'label': '6w Female Heart 8240', 'value': '6w_Female_Heart_8240'}, {'label': '6w Female Muscle 8235', 'value': '6w_Female_Muscle_8235'}, {'label': '6w Female Muscle 8236', 'value': '6w_Female_Muscle_8236'}, {'label': '6w Female Muscle 8239', 'value': '6w_Female_Muscle_8239'}, {'label': '6w Female Muscle 8240', 'value': '6w_Female_Muscle_8240'}, {'label': '6w Female Spleen 8233', 'value': '6w_Female_Spleen_8233'}, {'label': '6w Female Spleen 8235', 'value': '6w_Female_Spleen_8235'}, {'label': '6w Female Spleen 8239', 'value': '6w_Female_Spleen_8239'}, {'label': '6w Female Spleen 8240', 'value': '6w_Female_Spleen_8240'}, {'label': '6w Male Brain 8218', 'value': '6w_Male_Brain_8218'}, {'label': '6w Male Brain 8221', 'value': '6w_Male_Brain_8221'}, {'label': '6w Male Brain 8227', 'value': '6w_Male_Brain_8227'}, {'label': '6w Male Brain 8248', 'value': '6w_Male_Brain_8248'}, {'label': '6w Male Brain 8250', 'value': '6w_Male_Brain_8250'}, {'label': '6w Male Heart 8218', 'value': '6w_Male_Heart_8218'}, {'label': '6w Male Heart 8221', 'value': '6w_Male_Heart_8221'}, {'label': '6w Male Heart 8227', 'value': '6w_Male_Heart_8227'}, {'label': '6w Male Heart 8248', 'value': '6w_Male_Heart_8248'}, {'label': '6w Male Heart 8250', 'value': '6w_Male_Heart_8250'}, {'label': '6w Male Muscle 8218', 'value': '6w_Male_Muscle_8218'}, {'label': '6w Male Muscle 8221', 'value': '6w_Male_Muscle_8221'}, {'label': '6w Male Muscle 8227', 'value': '6w_Male_Muscle_8227'}, {'label': '6w Male Muscle 8248', 'value': '6w_Male_Muscle_8248'}, {'label': '6w Male Muscle 8250', 'value': '6w_Male_Muscle_8250'}, {'label': '6w Male Spleen 8218', 'value': '6w_Male_Spleen_8218'}, {'label': '6w Male Spleen 8221', 'value': '6w_Male_Spleen_8221'}, {'label': '6w Male Spleen 8227', 'value': '6w_Male_Spleen_8227'}, {'label': '6w Male Spleen 8248', 'value': '6w_Male_Spleen_8248'}, {'label': '6w Male Spleen 8250', 'value': '6w_Male_Spleen_8250'}],
-                            ['6w_Male_Brain_8218', '6w_Male_Brain_8221', '6w_Male_Brain_8227', '6w_Male_Brain_8248', '6w_Male_Brain_8250', '16w_Male_Brain_8222', '16w_Male_Brain_8226', '16w_Male_Brain_8229', '16w_Male_Brain_8244', '16w_Male_Brain_8245'],
+                            x['heatmap']['list_of_conditions'],
+                            x['heatmap']['list_of_conditions_default_value'],
                             id="drop-down-conditions-02",
                             multi=True,  
                             placeholder="Select conditions"),
@@ -148,7 +152,7 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                         "Select genes",
                         dcc.Dropdown(
                             shared.gene_list,
-                            ['isyna1', 'purg'],
+                            x['heatmap']['list_of_genes_default_value'],
                             id="drop-down-genes-02",
                             multi=True,
                             placeholder="Select genes"),
@@ -181,6 +185,7 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                 ])
             ])
         ])
+
 #---------------------------------------------
 
 box_plot = dbc.Tab(label='Box plot', children=[
@@ -202,8 +207,8 @@ box_plot = dbc.Tab(label='Box plot', children=[
                 html.Br(),
                 "Select conditions",
                 dcc.Dropdown(
-                    [{'label': '6w Male Heart', 'value': '6w_Male_Heart'}, {'label': '6w Male Brain', 'value': '6w_Male_Brain'}, {'label': '6w Male Spleen', 'value': '6w_Male_Spleen'}, {'label': '6w Male Muscle', 'value': '6w_Male_Muscle'}, {'label': '6w Female Heart', 'value': '6w_Female_Heart'}, {'label': '6w Female Brain', 'value': '6w_Female_Brain'}, {'label': '6w Female Spleen', 'value': '6w_Female_Spleen'}, {'label': '6w Female Muscle', 'value': '6w_Female_Muscle'}, {'label': '16w Male Heart', 'value': '16w_Male_Heart'}, {'label': '16w Male Brain', 'value': '16w_Male_Brain'}, {'label': '16w Male Spleen', 'value': '16w_Male_Spleen'}, {'label': '16w Male Muscle', 'value': '16w_Male_Muscle'}, {'label': '16w Female Heart', 'value': '16w_Female_Heart'}, {'label': '16w Female Brain', 'value': '16w_Female_Brain'}, {'label': '16w Female Spleen', 'value': '16w_Female_Spleen'}, {'label': '16w Female Muscle', 'value': '16w_Female_Muscle'}],
-                    ['6w_Male_Brain', '16w_Male_Brain'],
+                    x['boxplot']['list_of_conditions'],
+                    x['boxplot']['list_of_conditions_default_value'],
                     clearable=False, 
                     multi=True,
                     id="drop-down-conditions-for-bargraph-02",
@@ -212,7 +217,7 @@ box_plot = dbc.Tab(label='Box plot', children=[
                 "Select genes",
                 dcc.Dropdown(
                     shared.gene_list,
-                    ['isyna1', 'purg'],
+                    x['boxplot']['list_of_genes_default_value'],
                     multi=True,
                     id="drop-down-genes-for-bargraph-02",
                 ),
@@ -242,6 +247,7 @@ box_plot = dbc.Tab(label='Box plot', children=[
         ])
     ])
 ]) 
+
 #---------------------------------------------
 
 table = dbc.Tab(label='Table', children=[
@@ -281,8 +287,8 @@ table = dbc.Tab(label='Table', children=[
                 html.Br(),
                 "Select a condition",
                 dcc.Dropdown(
-                    [{'label': '6w Female Brain vs 16w Female Brain', 'value': '6w_Female_Brain_vs_16w_Female_Brain'}, {'label': '16w Male Brain vs 16w Female Brain', 'value': '16w_Male_Brain_vs_16w_Female_Brain'}, {'label': '6w Male Brain vs 16w Male Brain', 'value': '6w_Male_Brain_vs_16w_Male_Brain'}, {'label': '6w Male Brain vs 6w Female Brain', 'value': '6w_Male_Brain_vs_6w_Female_Brain'}, {'label': '6w Female Heart vs 16w Female Heart', 'value': '6w_Female_Heart_vs_16w_Female_Heart'}, {'label': '16w Male Heart vs 16w Female Heart', 'value': '16w_Male_Heart_vs_16w_Female_Heart'}, {'label': '6w Male Heart vs 16w Male Heart', 'value': '6w_Male_Heart_vs_16w_Male_Heart'}, {'label': '6w Male Heart vs 6w Female Heart', 'value': '6w_Male_Heart_vs_6w_Female_Heart'}, {'label': '6w Female Muscle vs 16w Female Muscle', 'value': '6w_Female_Muscle_vs_16w_Female_Muscle'}, {'label': '16w Male Muscle vs 16w Female Muscle', 'value': '16w_Male_Muscle_vs_16w_Female_Muscle'}, {'label': '6w Male Muscle vs 16w Male Muscle', 'value': '6w_Male_Muscle_vs_16w_Male_Muscle'}, {'label': '6w Male Muscle vs 6w Female Muscle', 'value': '6w_Male_Muscle_vs_6w_Female_Muscle'}, {'label': '6w Female Spleen vs 16w Female Spleen', 'value': '6w_Female_Spleen_vs_16w_Female_Spleen'}, {'label': '16w Male Spleen vs 16w Female Spleen', 'value': '16w_Male_Spleen_vs_16w_Female_Spleen'}, {'label': '6w Male Spleen vs 16w Male Spleen', 'value': '6w_Male_Spleen_vs_16w_Male_Spleen'}, {'label': '6w Male Spleen vs 6w Female Spleen', 'value': '6w_Male_Spleen_vs_6w_Female_Spleen'}],
-                    '6w_Female_Spleen_vs_16w_Female_Spleen',
+                    x['table']['list_of_conditions'],
+                    x['table']['list_of_conditions_default_value'],
                     clearable=False,
                     id="drop-down-condition-for-table-02"
                 ),
@@ -309,25 +315,13 @@ table = dbc.Tab(label='Table', children=[
 summary = dbc.Tab(label='Summary', children=[
     html.Div([
         html.Br(),
-        dcc.Markdown(
-                '''
-                The African turquoise killifish is an emerging vertebrate model organism with great potential for aging research due to its
-                naturally short lifespan. Thus far, turquoise killifish aging 'omic' studies have examined a single organ, single sex and/or
-                evaluated samples from non-reference strains. Here, we describe a resource dataset of ribosomal RNA-depleted RNA-seq libraries
-                generated from the brain, heart, muscle, and spleen from both sexes, as well as young and old animals, in the reference GRZ
-                turquoise killifish strain. We provide basic quality control steps and demonstrate the utility of our dataset by performing
-                differential gene expression and gene ontology analyses by age and sex. Importantly, we show that age has a greater impact than
-                sex on transcriptional landscapes across probed tissues. Finally, we confirm transcription of transposable elements (TEs), which
-                are highly abundant and increase in expression with age in brain tissue. This dataset will be a useful resource for exploring
-                gene and TE expression as a function of both age and sex in a powerful naturally short-lived vertebrate model.
-                '''
-                ),
-        html.A("DOI: 10.1038/s41597-023-02609-x", 
-               href="https://doi.org/10.1038/s41597-023-02609-x", 
+        dcc.Markdown(x['summary']['abstract']),
+        html.A("DOI: " + x['summary']['doi'], 
+               href= x['summary']['link_to_publication'], 
                target="_blank"),
         html.Br(),
-        html.A("BioProject: SRP430823", 
-               href="https://trace.ncbi.nlm.nih.gov/Traces/?view=study&acc=SRP430823", 
+        html.A("GEO: " + x['summary']['dataset_id'], 
+               href=x['summary']['link_to_dataset'], 
                target="_blank"),
     ])
 ])
@@ -376,7 +370,13 @@ def load_file(layout_id, flag_data):
         bulk_df_02 = bulk_df_02.sort_values(by="gene_id", key=lambda col: col.str.lower())
 
         # convert columns type to numeric wherever possible
-        bulk_df_02 = bulk_df_02.apply(pd.to_numeric, errors='ignore')
+        #bulk_df_02 = bulk_df_02.apply(pd.to_numeric, errors='ignore')
+        for col in bulk_df_02.columns:
+            try:
+                bulk_df_02[col] = pd.to_numeric(bulk_df_02[col])
+            except (ValueError, TypeError):
+                # Leave column as is
+                pass
 
         columns_to_round = [
             col for col in bulk_df_02.select_dtypes(include=['number']).columns 
