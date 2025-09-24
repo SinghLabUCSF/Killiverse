@@ -25,19 +25,6 @@ with open('./assets/study_05/column_names.json', 'r') as f:
 
 gene_list_05 = shared.gene_list
 
-# volcano plot
-#print([col.replace('_log2FC', '') for col in column_names_05 if col.endswith('_log2FC')])
-
-# heatmap
-#print([col for col in column_names_05 if col.endswith(("_1","_2","_3","_4"))])    
-
-#table
-#print([col.replace('_log2FC', '') for col in column_names_05 if col.endswith('_log2FC')])
-
-#boxplot
-#print([f'{x}_{y}_{z}' for x in ['Dietary_restriction', 'Ad_libitum'] for y in ['male', 'female'] for z in ['brain', 'liver'] ])
-
-# SET code for the study
 code = "05"
 
 with open("./assets/study_05/dropdown_default_05.txt") as f:
