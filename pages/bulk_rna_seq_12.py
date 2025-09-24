@@ -8,11 +8,8 @@ import plotly.io as pio
 import dash_ag_grid as dag
 import plotly.graph_objects as go
 import json
-import shared
-import re
 from scipy.stats import linregress
 from google.cloud import storage
-import io
 import ast
 import gcsfs
 
@@ -175,7 +172,7 @@ linegraph = dbc.Tab(label='Line graph', children=[
                         html.Br(),
                         "Gene expression metric",
                         dcc.RadioItems(
-                            ['Normalized counts'], 
+                            ['Normalized counts', 'TPM (transcripts per million)'], 
                             'Normalized counts', 
                             id="lg-radio-item-yaxis-metric-12",
                         ),
