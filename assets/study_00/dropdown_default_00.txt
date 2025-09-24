@@ -1,7 +1,5 @@
 {
     "00": {
-        "tab_title": "Vertebrate diapause preserves organisms long term through Polycomb complex members",
-        "list_of_genes": "shared.gene_list",
         "volcanoplot": {
             "list_of_conditions": [
                 {'label':'pre-diapause vs diapause day-3', 'value':'PreD_vs_D3d'
@@ -19,7 +17,7 @@
                 {'label':'pre-diapause(PreD) vs non-diapause(NonD)', 'value':'PreD_vs_NonD'
                 }
             ],
-            "list_of_conditions_default_value": """'PreD_vs_D6d'""",
+            "list_of_conditions_default_value": 'PreD_vs_D6d',
             "list_of_genes_default_value": ['sephs1','rpa1','stard10'
             ]
         },
@@ -96,10 +94,10 @@
                 {'label':'pre-diapause(PreD) vs non-diapause(NonD)', 'value':'PreD_vs_NonD'
                 }
             ],
-            "list_of_conditions_default_value": """'PreD_vs_D1m'"""
+            "list_of_conditions_default_value": 'PreD_vs_D1m'
         },
         "summary": {
-            "abstract": """
+            "abstract":
                 '''
                 Diapause is a state of suspended development that helps organisms survive extreme environments.
                 How diapause protects living organisms is largely unknown. Using the African turquoise killifish
@@ -112,16 +110,11 @@
                 CBX7 is functionally required for muscle preservation and diapause maintenance.
                 Thus, vertebrate diapause is a state of suspended life that is actively maintained by specific chromatin
                 regulators, and this has implications for long-term organism preservation.
-                '''
-                ""","doi": "10.1126/science.aaw2601","link_to_publication": "https: //www.science.org/doi/10.1126/science.aaw2601",
+                ''',
+            "doi": "10.1126/science.aaw2601",
+            "link_to_publication": "https: //www.science.org/doi/10.1126/science.aaw2601",
             "dataset_id": "PRJNA503701",
             "link_to_dataset": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA503701"
-        },
-        "callbacks_volcanoplot": {
-            "criteria": "col.endswith(('1','2','3','4'))"
-        },
-        "callbacks_table": {
-            "criteria": "col.endswith(('1','2','3','4'))"
         },
     }
 }
