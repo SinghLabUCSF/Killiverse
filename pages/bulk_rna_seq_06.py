@@ -8,8 +8,8 @@ import plotly.io as pio
 import dash_ag_grid as dag
 import plotly.graph_objects as go
 import json
-import time
 import shared
+import ast
 
 pd.set_option('future.no_silent_downcasting', True) 
 
@@ -20,37 +20,43 @@ bulk_df_06 = None
 
 column_names_06 = []
 
-
 with open('./assets/study_06/column_names.json', 'r') as f:
     column_names_06 = json.load(f)
 
-
 gene_list_06 = shared.gene_list
+
+code = "06"
+
+with open("./assets/study_06/dropdown_default_06.txt") as f:
+    data = ast.literal_eval(f.read())
+
+x = data[code]
+
+#volcano
+#print([col.replace('_log2FC', '') for col in column_names_06 if col.endswith('_log2FC')])
+                    
+#heatmap
+#print([col for col in column_names_06 if col.endswith(("_1","_2","_3","_4","_5"))])
+
+#table
+#print([col.replace('_log2FC', '') for col in column_names_06 if col.endswith('_log2FC')])
+
+
+#boxplot
+#print([f'{x}_{y}_{z}' for x in ['young', 'old'] for y in ['fasted', 'fed'] for z in ['WT', 'mut'] ])
 
 #--------------------------------------------------------------------------------
 
 summary = dbc.Tab(label='Summary', children=[
     html.Div([
         html.Br(),
-        dcc.Markdown('''
-                Late-life-initiated dietary interventions show limited efficacy in extending longevity or mitigating frailty,
-                yet the underlying causes remain unclear. Here we studied the age-related fasting response of the short-lived
-                killifish _Nothobranchius_ _furzeri_. Transcriptomic analysis uncovered the existence of a fasting-like transcriptional
-                program in the adipose tissue of old fish that overrides the feeding response, setting the tissue in persistent
-                metabolic quiescence. The fasting-refeeding cycle triggers an inverse oscillatory expression of genes encoding
-                the AMP-activated protein kinase (AMPK) regulatory subunits _Prkag1_ (γ1) and _Prkag2_ (γ2) in young individuals.
-                Aging blunts such regulation, resulting in reduced _Prkag1_ expression. Transgenic fish with sustained AMPKγ1
-                countered the fasting-like transcriptional program, exhibiting a more youthful feeding and fasting response
-                in older age, improved metabolic health and longevity. Accordingly, Prkag1 expression declines with age in human
-                tissues and is associated with multimorbidity and multidimensional frailty risk. Thus, selective activation of
-                AMPKγ1 prevents metabolic quiescence and preserves healthy aging in vertebrates, offering potential avenues for intervention.
-            '''),
-        html.A("DOI: 10.1038/s43587-023-00521-y", 
-               href="https://doi.org/10.1038/s43587-023-00521-y", 
+        dcc.Markdown(x['summary']['abstract']),
+        html.A("DOI: " + x['summary']['doi'], 
+               href= x['summary']['link_to_publication'], 
                target="_blank"),
         html.Br(),
-        html.A("BioProject PRJNA817434", 
-               href="https://www.ncbi.nlm.nih.gov/bioproject/?term=PRJNA817434", 
+        html.A("GEO: " + x['summary']['dataset_id'], 
+               href=x['summary']['link_to_dataset'], 
                target="_blank"),
     ])
 ])
@@ -95,9 +101,8 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                 html.Br(),
                 "Select a condition",
                 dcc.Dropdown(
-                    [col.replace('_log2FC', '') for col in column_names_06 if col.endswith('_log2FC')],
-                    # modify
-                    'young_fed_WT_vs_old_fed_WT',
+                    x['volcanoplot']['list_of_conditions'],
+                    x['volcanoplot']['list_of_conditions_default_value'],
                     placeholder="Select an option...",
                     clearable=False, 
                     id="drop-down-condition-06"
@@ -106,7 +111,7 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                 "Select genes",
                 dcc.Dropdown(
                     gene_list_06,
-                    ["pglyrp2","slc25a29"],
+                    x['volcanoplot']['list_of_genes_default_value'],
                     multi=True, 
                     placeholder="Select genes",
                     id="drop-down-genes-volcano-06",
@@ -169,9 +174,8 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                         html.Br(),
                         "Select conditions",
                         dcc.Dropdown(
-                            # modify
-                            [col for col in column_names_06 if col.endswith(("_1","_2","_3","_4","_5"))],
-                            ["young_fed_WT_1", "young_fed_WT_2", "young_fed_WT_3", "young_fed_WT_4", "old_fed_WT_1", "old_fed_WT_2", "old_fed_WT_3", "old_fed_WT_4"],
+                            x['heatmap']['list_of_conditions'],
+                            x['heatmap']['list_of_conditions_default_value'],
                             id="drop-down-conditions-06",
                             multi=True,  
                             placeholder="Select conditions"),
@@ -179,7 +183,7 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                         "Select genes",
                         dcc.Dropdown(
                             gene_list_06,
-                            ["pglyrp2","slc25a29"],
+                            x['heatmap']['list_of_genes_default_value'],
                             id="drop-down-genes-06",
                             multi=True,
                             placeholder="Select genes"),
@@ -250,9 +254,8 @@ table = dbc.Tab(label='Table', children=[
                 html.Br(),
                 "Select a condition",
                 dcc.Dropdown(
-                    # modify
-                    [col.replace('_log2FC', '') for col in column_names_06 if col.endswith('_log2FC')],
-                    "old_fed_WT_vs_old_fasted_WT",
+                    x['table']['list_of_conditions'],
+                    x['table']['list_of_conditions_default_value'],
                     clearable=False,
                     id="drop-down-condition-for-table-06"
                 ),
@@ -293,9 +296,8 @@ box_plot = dbc.Tab(label='Box plot', children=[
                 html.Br(),
                 "Select conditions",
                 dcc.Dropdown(
-                    # modify 
-                    [f'{x}_{y}_{z}' for x in ['young', 'old'] for y in ['fasted', 'fed'] for z in ['WT', 'mut'] ],
-                    ["young_fasted_WT", "old_fasted_WT"],
+                    x['boxplot']['list_of_conditions'],
+                    x['boxplot']['list_of_conditions_default_value'],
                     clearable=False, 
                     multi=True,
                     id="drop-down-conditions-for-bargraph-06",
@@ -304,7 +306,7 @@ box_plot = dbc.Tab(label='Box plot', children=[
                 "Select genes",
                 dcc.Dropdown(
                     gene_list_06,
-                    ["pglyrp2","slc25a29"],
+                    x['boxplot']['list_of_genes_default_value'],
                     multi=True,
                     id="drop-down-genes-for-bargraph-06",
                 ),
@@ -659,7 +661,6 @@ def export_data_as_csv(n_clicks):
     return False
 
 # copy genes from table
-
 @callback(
     Output("button-copy-genes-06", "content"),
     Input("button-copy-genes-06", "n_clicks"),
