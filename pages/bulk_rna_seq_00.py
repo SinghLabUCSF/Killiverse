@@ -688,7 +688,6 @@ def export_data_as_csv(n_clicks):
         return True
     return False
 
-
 #---------------------------------------------
 # copy genes from table
 

@@ -9,7 +9,6 @@ import dash_ag_grid as dag
 import plotly.graph_objects as go
 import json
 import shared
-import re
 from scipy.stats import linregress
 import gcsfs
 

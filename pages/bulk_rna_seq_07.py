@@ -8,7 +8,6 @@ import plotly.io as pio
 import dash_ag_grid as dag
 import plotly.graph_objects as go
 import json
-import time
 import shared
 
 pd.set_option('future.no_silent_downcasting', True) 

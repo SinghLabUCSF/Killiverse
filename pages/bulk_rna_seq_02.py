@@ -377,7 +377,7 @@ def load_file(layout_id, flag_data):
             except (ValueError, TypeError):
                 # Leave column as is
                 pass
-
+                
         columns_to_round = [
             col for col in bulk_df_02.select_dtypes(include=['number']).columns 
             if not col.endswith('_padj')
