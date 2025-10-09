@@ -1,0 +1,73 @@
+{
+    "09": {
+        "summary": {
+            "abstract":
+                '''
+                Suspended animation states allow organisms to survive extreme environments. 
+                The African turquoise killifish has evolved diapause as a form of suspended 
+                development to survive a complete drought. However, the mechanisms underlying 
+                the evolution of extreme survival states are unknown. To understand diapause 
+                evolution, we performed integrative multi-omics (gene expression, chromatin 
+                accessibility, and lipidomics) in the embryos of multiple killifish species. 
+                We find that diapause evolved by a recent remodeling of regulatory elements 
+                at very ancient gene duplicates (paralogs) present in all vertebrates. CRISPR-Cas9-based 
+                perturbations identify the transcription factors REST/NRSF and FOXOs as critical 
+                for the diapause gene expression program, including genes involved in lipid 
+                metabolism. Indeed, diapause shows a distinct lipid profile, with an increase 
+                in triglycerides with very-long-chain fatty acids. Our work suggests a mechanism 
+                for the evolution of complex adaptations and offers strategies to promote 
+                long-term survival by activating suspended animation programs in other species.
+                ''',
+            "doi": "10.1016/j.cell.2024.04.048",
+            "link_to_publication": "https://doi.org/10.1016/j.cell.2024.04.048",
+            "dataset_id": "GEO: GSE185817",
+            "link_to_dataset": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE185817"
+        },
+        "volcanoplot": {
+            "list_of_conditions": [
+                {'label':'Diapause (6-days) vs Development', 'value':'Diapause_(6_days)_vs_Development'
+                }
+            ],
+            "list_of_conditions_default_value": 'Diapause_(6_days)_vs_Development',
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        },
+        "heatmap": {
+            "list_of_conditions": [
+                {
+                    'label':'Diapause (6-days)', 'value':'Diapause_(6_days)'
+                },
+                {
+                    'label':'Development', 'value':'Development'
+                },
+            ],
+            "list_of_conditions_default_value": [ 'Diapause_(6_days)', 'Development'
+            ],
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        },
+        "boxplot": {
+            "list_of_conditions": [
+                {
+                    'label':'Diapause (6-days)', 'value':'Diapause_(6_days)'
+                },
+                {
+                    'label':'Development', 'value':'Development'
+                },
+            ],
+            "list_of_conditions_default_value": [ 'Diapause_(6_days)', 'Development'
+            ],
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        },
+        "table": {
+            "list_of_conditions": [
+                {
+                    'label':'Diapause (6-days) vs Development', 
+                    'value':'Diapause_(6_days)_vs_Development'
+                }
+            ],
+            "list_of_conditions_default_value": 'Diapause_(6_days)_vs_Development'
+        }
+    }
+}
