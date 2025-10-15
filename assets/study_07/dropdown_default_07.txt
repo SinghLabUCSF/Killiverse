@@ -1,0 +1,122 @@
+{
+    "07": {
+        "summary": {
+            "abstract":
+                '''
+                During aging, the loss of metabolic homeostasis drives a myriad of pathologies. A central regulator of cellular energy, the AMP-activated protein kinase (AMPK), orchestrates organismal metabolism. However, direct genetic manipulations of the AMPK complex in mice have, so far, produced detrimental phenotypes. Here, as an alternative approach, we alter energy homeostasis by manipulating the upstream nucleotide pool. Using the turquoise killifish, we mutate APRT, a key enzyme in AMP biosynthesis, and extend the lifespan of heterozygous males. Next, we apply an integrated omics approach to show that metabolic functions are rejuvenated in old mutants, which also display a fasting-like metabolic profile and resistance to high-fat diet. At the cellular level, heterozygous cells exhibit enhanced nutrient sensitivity, reduced ATP levels, and AMPK activation. Finally, lifelong intermittent fasting abolishes the longevity benefits. Our findings suggest that perturbing AMP biosynthesis may modulate vertebrate lifespan and propose APRT as a promising target for promoting metabolic health.
+                ''',
+            "doi": "10.1016/j.devcel.2023.05.015",
+            "link_to_publication": "https://doi.org/10.1016/j.devcel.2023.05.015",
+            "dataset_id": "GEO: GSE190757",
+            "link_to_dataset": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE190757"
+        },
+        "volcanoplot": {
+            "list_of_conditions": [
+                {'label': 'liver female fasted 15 weeks WT vs liver female fasted 15 weeks APRT heterozygous', 'value': 'liver_female_fasted_15_weeks_WT_vs_liver_female_fasted_15_weeks_APRT_heterozygous'},
+                {'label': 'liver female fasted 6.5 weeks APRT heterozygous vs liver female fasted 15 weeks APRT heterozygous', 'value': 'liver_female_fasted_6.5_weeks_APRT_heterozygous_vs_liver_female_fasted_15_weeks_APRT_heterozygous'},
+                {'label': 'liver female fasted 6.5 weeks WT vs liver female fasted 15 weeks WT', 'value': 'liver_female_fasted_6.5_weeks_WT_vs_liver_female_fasted_15_weeks_WT'},
+                {'label': 'liver female fasted 6.5 weeks WT vs liver female fasted 6.5 weeks APRT heterozygous', 'value': 'liver_female_fasted_6.5_weeks_WT_vs_liver_female_fasted_6.5_weeks_APRT_heterozygous'},
+                {'label': 'liver male fasted 15 weeks WT vs liver male fasted 15 weeks APRT heterozygous', 'value': 'liver_male_fasted_15_weeks_WT_vs_liver_male_fasted_15_weeks_APRT_heterozygous'},
+                {'label': 'liver male fasted 6.5 weeks APRT heterozygous vs liver male fasted 15 weeks APRT heterozygous', 'value': 'liver_male_fasted_6.5_weeks_APRT_heterozygous_vs_liver_male_fasted_15_weeks_APRT_heterozygous'},
+                {'label': 'liver male fasted 6.5 weeks WT vs liver male fasted 15 weeks WT', 'value': 'liver_male_fasted_6.5_weeks_WT_vs_liver_male_fasted_15_weeks_WT'},
+                {'label': 'liver male fasted 6.5 weeks WT vs liver male fasted 6.5 weeks APRT heterozygous', 'value': 'liver_male_fasted_6.5_weeks_WT_vs_liver_male_fasted_6.5_weeks_APRT_heterozygous'},
+                {'label': 'liver male fully fed 15 weeks WT vs liver male fully fed 15 weeks APRT heterozygous', 'value': 'liver_male_fully_fed_15_weeks_WT_vs_liver_male_fully_fed_15_weeks_APRT_heterozygous'},
+                {'label': 'liver male fully fed 6.5 weeks APRT heterozygous vs liver male fully fed 15 weeks APRT heterozygous', 'value': 'liver_male_fully_fed_6.5_weeks_APRT_heterozygous_vs_liver_male_fully_fed_15_weeks_APRT_heterozygous'},
+                {'label': 'liver male fully fed 6.5 weeks WT vs liver male fully fed 15 weeks WT', 'value': 'liver_male_fully_fed_6.5_weeks_WT_vs_liver_male_fully_fed_15_weeks_WT'},
+                {'label': 'liver male fully fed 6.5 weeks WT vs liver male fully fed 6.5 weeks APRT heterozygous', 'value': 'liver_male_fully_fed_6.5_weeks_WT_vs_liver_male_fully_fed_6.5_weeks_APRT_heterozygous'},
+                {'label': 'muscle female fasted 15 weeks WT vs muscle female fasted 15 weeks APRT heterozygous', 'value': 'muscle_female_fasted_15_weeks_WT_vs_muscle_female_fasted_15_weeks_APRT_heterozygous'},
+                {'label': 'muscle female fasted 6.5 weeks APRT heterozygous vs muscle female fasted 15 weeks APRT heterozygous', 'value': 'muscle_female_fasted_6.5_weeks_APRT_heterozygous_vs_muscle_female_fasted_15_weeks_APRT_heterozygous'},
+                {'label': 'muscle female fasted 6.5 weeks WT vs muscle female fasted 15 weeks WT', 'value': 'muscle_female_fasted_6.5_weeks_WT_vs_muscle_female_fasted_15_weeks_WT'},
+                {'label': 'muscle female fasted 6.5 weeks WT vs muscle female fasted 6.5 weeks APRT heterozygous', 'value': 'muscle_female_fasted_6.5_weeks_WT_vs_muscle_female_fasted_6.5_weeks_APRT_heterozygous'},
+                {'label': 'muscle male fasted 15 weeks WT vs muscle male fasted 15 weeks APRT heterozygous', 'value': 'muscle_male_fasted_15_weeks_WT_vs_muscle_male_fasted_15_weeks_APRT_heterozygous'},
+                {'label': 'muscle male fasted 6.5 weeks APRT heterozygous vs muscle male fasted 15 weeks APRT heterozygous', 'value': 'muscle_male_fasted_6.5_weeks_APRT_heterozygous_vs_muscle_male_fasted_15_weeks_APRT_heterozygous'},
+                {'label': 'muscle male fasted 6.5 weeks WT vs muscle male fasted 15 weeks WT', 'value': 'muscle_male_fasted_6.5_weeks_WT_vs_muscle_male_fasted_15_weeks_WT'},
+                {'label': 'muscle male fasted 6.5 weeks WT vs muscle male fasted 6.5 weeks APRT heterozygous', 'value': 'muscle_male_fasted_6.5_weeks_WT_vs_muscle_male_fasted_6.5_weeks_APRT_heterozygous'}
+            ],
+            "list_of_conditions_default_value":'liver_female_fasted_6.5_weeks_WT_vs_liver_female_fasted_6.5_weeks_APRT_heterozygous',
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        },
+        "heatmap": {
+            "list_of_conditions": [
+                {'label': 'liver female fasted 15 weeks APRT heterozygous', 'value': 'liver_female_fasted_15_weeks_APRT_heterozygous'},
+                {'label': 'liver female fasted 15 weeks WT', 'value': 'liver_female_fasted_15_weeks_WT'},
+                {'label': 'liver female fasted 6.5 weeks APRT heterozygous', 'value': 'liver_female_fasted_6.5_weeks_APRT_heterozygous'},
+                {'label': 'liver female fasted 6.5 weeks WT', 'value': 'liver_female_fasted_6.5_weeks_WT'},
+                {'label': 'liver male fasted 15 weeks APRT heterozygous', 'value': 'liver_male_fasted_15_weeks_APRT_heterozygous'},
+                {'label': 'liver male fasted 15 weeks WT', 'value': 'liver_male_fasted_15_weeks_WT'},
+                {'label': 'liver male fasted 6.5 weeks APRT heterozygous', 'value': 'liver_male_fasted_6.5_weeks_APRT_heterozygous'},
+                {'label': 'liver male fasted 6.5 weeks WT', 'value': 'liver_male_fasted_6.5_weeks_WT'},
+                {'label': 'liver male fully fed 15 weeks APRT heterozygous', 'value': 'liver_male_fully_fed_15_weeks_APRT_heterozygous'},
+                {'label': 'liver male fully fed 15 weeks WT', 'value': 'liver_male_fully_fed_15_weeks_WT'},
+                {'label': 'liver male fully fed 6.5 weeks APRT heterozygous', 'value': 'liver_male_fully_fed_6.5_weeks_APRT_heterozygous'},
+                {'label': 'liver male fully fed 6.5 weeks WT', 'value': 'liver_male_fully_fed_6.5_weeks_WT'},
+                {'label': 'muscle female fasted 15 weeks APRT heterozygous', 'value': 'muscle_female_fasted_15_weeks_APRT_heterozygous'},
+                {'label': 'muscle female fasted 15 weeks WT', 'value': 'muscle_female_fasted_15_weeks_WT'},
+                {'label': 'muscle female fasted 6.5 weeks APRT heterozygous', 'value': 'muscle_female_fasted_6.5_weeks_APRT_heterozygous'},
+                {'label': 'muscle female fasted 6.5 weeks WT', 'value': 'muscle_female_fasted_6.5_weeks_WT'},
+                {'label': 'muscle male fasted 15 weeks APRT heterozygous', 'value': 'muscle_male_fasted_15_weeks_APRT_heterozygous'},
+                {'label': 'muscle male fasted 15 weeks WT', 'value': 'muscle_male_fasted_15_weeks_WT'},
+                {'label': 'muscle male fasted 6.5 weeks APRT heterozygous', 'value': 'muscle_male_fasted_6.5_weeks_APRT_heterozygous'},
+                {'label': 'muscle male fasted 6.5 weeks WT', 'value': 'muscle_male_fasted_6.5_weeks_WT'}
+            ],
+            "list_of_conditions_default_value": ['liver male fasted 15 weeks WT', 'liver male fully fed 15 weeks WT'
+            ],
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        },
+        "boxplot": {
+            "list_of_conditions": [
+                {'label': 'liver female fasted 15 weeks APRT heterozygous', 'value': 'liver_female_fasted_15_weeks_APRT_heterozygous'},
+                {'label': 'liver female fasted 15 weeks WT', 'value': 'liver_female_fasted_15_weeks_WT'},
+                {'label': 'liver female fasted 6.5 weeks APRT heterozygous', 'value': 'liver_female_fasted_6.5_weeks_APRT_heterozygous'},
+                {'label': 'liver female fasted 6.5 weeks WT', 'value': 'liver_female_fasted_6.5_weeks_WT'},
+                {'label': 'liver male fasted 15 weeks APRT heterozygous', 'value': 'liver_male_fasted_15_weeks_APRT_heterozygous'},
+                {'label': 'liver male fasted 15 weeks WT', 'value': 'liver_male_fasted_15_weeks_WT'},
+                {'label': 'liver male fasted 6.5 weeks APRT heterozygous', 'value': 'liver_male_fasted_6.5_weeks_APRT_heterozygous'},
+                {'label': 'liver male fasted 6.5 weeks WT', 'value': 'liver_male_fasted_6.5_weeks_WT'},
+                {'label': 'liver male fully fed 15 weeks APRT heterozygous', 'value': 'liver_male_fully_fed_15_weeks_APRT_heterozygous'},
+                {'label': 'liver male fully fed 15 weeks WT', 'value': 'liver_male_fully_fed_15_weeks_WT'},
+                {'label': 'liver male fully fed 6.5 weeks APRT heterozygous', 'value': 'liver_male_fully_fed_6.5_weeks_APRT_heterozygous'},
+                {'label': 'liver male fully fed 6.5 weeks WT', 'value': 'liver_male_fully_fed_6.5_weeks_WT'},
+                {'label': 'muscle female fasted 15 weeks APRT heterozygous', 'value': 'muscle_female_fasted_15_weeks_APRT_heterozygous'},
+                {'label': 'muscle female fasted 15 weeks WT', 'value': 'muscle_female_fasted_15_weeks_WT'},
+                {'label': 'muscle female fasted 6.5 weeks APRT heterozygous', 'value': 'muscle_female_fasted_6.5_weeks_APRT_heterozygous'},
+                {'label': 'muscle female fasted 6.5 weeks WT', 'value': 'muscle_female_fasted_6.5_weeks_WT'},
+                {'label': 'muscle male fasted 15 weeks APRT heterozygous', 'value': 'muscle_male_fasted_15_weeks_APRT_heterozygous'},
+                {'label': 'muscle male fasted 15 weeks WT', 'value': 'muscle_male_fasted_15_weeks_WT'},
+                {'label': 'muscle male fasted 6.5 weeks APRT heterozygous', 'value': 'muscle_male_fasted_6.5_weeks_APRT_heterozygous'},
+                {'label': 'muscle male fasted 6.5 weeks WT', 'value': 'muscle_male_fasted_6.5_weeks_WT'}
+            ],
+            "list_of_conditions_default_value": ['liver male fasted 15 weeks WT', 'liver male fully fed 15 weeks WT'
+            ],
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        },
+        "table": {
+            "list_of_conditions": [
+                {'label': 'liver female fasted 15 weeks WT vs liver female fasted 15 weeks APRT heterozygous', 'value': 'liver_female_fasted_15_weeks_WT_vs_liver_female_fasted_15_weeks_APRT_heterozygous'},
+                {'label': 'liver female fasted 6.5 weeks APRT heterozygous vs liver female fasted 15 weeks APRT heterozygous', 'value': 'liver_female_fasted_6.5_weeks_APRT_heterozygous_vs_liver_female_fasted_15_weeks_APRT_heterozygous'},
+                {'label': 'liver female fasted 6.5 weeks WT vs liver female fasted 15 weeks WT', 'value': 'liver_female_fasted_6.5_weeks_WT_vs_liver_female_fasted_15_weeks_WT'},
+                {'label': 'liver female fasted 6.5 weeks WT vs liver female fasted 6.5 weeks APRT heterozygous', 'value': 'liver_female_fasted_6.5_weeks_WT_vs_liver_female_fasted_6.5_weeks_APRT_heterozygous'},
+                {'label': 'liver male fasted 15 weeks WT vs liver male fasted 15 weeks APRT heterozygous', 'value': 'liver_male_fasted_15_weeks_WT_vs_liver_male_fasted_15_weeks_APRT_heterozygous'},
+                {'label': 'liver male fasted 6.5 weeks APRT heterozygous vs liver male fasted 15 weeks APRT heterozygous', 'value': 'liver_male_fasted_6.5_weeks_APRT_heterozygous_vs_liver_male_fasted_15_weeks_APRT_heterozygous'},
+                {'label': 'liver male fasted 6.5 weeks WT vs liver male fasted 15 weeks WT', 'value': 'liver_male_fasted_6.5_weeks_WT_vs_liver_male_fasted_15_weeks_WT'},
+                {'label': 'liver male fasted 6.5 weeks WT vs liver male fasted 6.5 weeks APRT heterozygous', 'value': 'liver_male_fasted_6.5_weeks_WT_vs_liver_male_fasted_6.5_weeks_APRT_heterozygous'},
+                {'label': 'liver male fully fed 15 weeks WT vs liver male fully fed 15 weeks APRT heterozygous', 'value': 'liver_male_fully_fed_15_weeks_WT_vs_liver_male_fully_fed_15_weeks_APRT_heterozygous'},
+                {'label': 'liver male fully fed 6.5 weeks APRT heterozygous vs liver male fully fed 15 weeks APRT heterozygous', 'value': 'liver_male_fully_fed_6.5_weeks_APRT_heterozygous_vs_liver_male_fully_fed_15_weeks_APRT_heterozygous'},
+                {'label': 'liver male fully fed 6.5 weeks WT vs liver male fully fed 15 weeks WT', 'value': 'liver_male_fully_fed_6.5_weeks_WT_vs_liver_male_fully_fed_15_weeks_WT'},
+                {'label': 'liver male fully fed 6.5 weeks WT vs liver male fully fed 6.5 weeks APRT heterozygous', 'value': 'liver_male_fully_fed_6.5_weeks_WT_vs_liver_male_fully_fed_6.5_weeks_APRT_heterozygous'},
+                {'label': 'muscle female fasted 15 weeks WT vs muscle female fasted 15 weeks APRT heterozygous', 'value': 'muscle_female_fasted_15_weeks_WT_vs_muscle_female_fasted_15_weeks_APRT_heterozygous'},
+                {'label': 'muscle female fasted 6.5 weeks APRT heterozygous vs muscle female fasted 15 weeks APRT heterozygous', 'value': 'muscle_female_fasted_6.5_weeks_APRT_heterozygous_vs_muscle_female_fasted_15_weeks_APRT_heterozygous'},
+                {'label': 'muscle female fasted 6.5 weeks WT vs muscle female fasted 15 weeks WT', 'value': 'muscle_female_fasted_6.5_weeks_WT_vs_muscle_female_fasted_15_weeks_WT'},
+                {'label': 'muscle female fasted 6.5 weeks WT vs muscle female fasted 6.5 weeks APRT heterozygous', 'value': 'muscle_female_fasted_6.5_weeks_WT_vs_muscle_female_fasted_6.5_weeks_APRT_heterozygous'},
+                {'label': 'muscle male fasted 15 weeks WT vs muscle male fasted 15 weeks APRT heterozygous', 'value': 'muscle_male_fasted_15_weeks_WT_vs_muscle_male_fasted_15_weeks_APRT_heterozygous'},
+                {'label': 'muscle male fasted 6.5 weeks APRT heterozygous vs muscle male fasted 15 weeks APRT heterozygous', 'value': 'muscle_male_fasted_6.5_weeks_APRT_heterozygous_vs_muscle_male_fasted_15_weeks_APRT_heterozygous'},
+                {'label': 'muscle male fasted 6.5 weeks WT vs muscle male fasted 15 weeks WT', 'value': 'muscle_male_fasted_6.5_weeks_WT_vs_muscle_male_fasted_15_weeks_WT'},
+                {'label': 'muscle male fasted 6.5 weeks WT vs muscle male fasted 6.5 weeks APRT heterozygous', 'value': 'muscle_male_fasted_6.5_weeks_WT_vs_muscle_male_fasted_6.5_weeks_APRT_heterozygous'}
+            ],
+            "list_of_conditions_default_value":'liver_female_fasted_6.5_weeks_WT_vs_liver_female_fasted_6.5_weeks_APRT_heterozygous'
+        }
+    }
+}

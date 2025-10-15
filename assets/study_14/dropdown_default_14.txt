@@ -1,0 +1,60 @@
+{
+    "14": {
+        "summary": {
+            "abstract":
+                '''
+                A progressive loss of protein homeostasis is characteristic of aging and a driver of neurodegeneration. To investigate this process quantitatively, we characterized proteome dynamics during brain aging in the short‐lived vertebrate *Nothobranchius furzeri* combining transcriptomics and proteomics. We detected a progressive reduction in the correlation between protein and mRNA, mainly due to post‐transcriptional mechanisms that account for over 40% of the age‐regulated proteins. These changes cause a progressive loss of stoichiometry in several protein complexes, including ribosomes, which show impaired assembly/disassembly and are enriched in protein aggregates in old brains. Mechanistically, we show that reduction of proteasome activity is an early event during brain aging and is sufficient to induce proteomic signatures of aging and loss of stoichiometry in vivo. Using longitudinal transcriptomic data, we show that the magnitude of early life decline in proteasome levels is a major risk factor for mortality. Our work defines causative events in the aging process that can be targeted to prevent loss of protein homeostasis and delay the onset of age‐related neurodegeneration.
+                ''',
+            "doi": "10.15252/msb.20209596",
+            "link_to_publication": "https://doi.org/10.15252/msb.20209596",
+            "dataset_id": "GEO: GSE150318",
+            "link_to_dataset": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE150318"
+        },
+        "volcanoplot": {
+            "list_of_conditions": [
+                {'label':'10 weeks vs 20 weeks', 'value':'10_weeks_vs_20_weeks'
+                }
+            ],
+            "list_of_conditions_default_value":'10_weeks_vs_20_weeks',
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        },
+        "heatmap": {
+            "list_of_conditions": [
+                {
+                    'label':'10 weeks', 'value':'10_weeks'
+                },
+                {
+                    'label':'20 weeks', 'value':'20_weeks'
+                },
+            ],
+            "list_of_conditions_default_value": ['10_weeks', '20_weeks'
+            ],
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        },
+        "boxplot": {
+            "list_of_conditions": [
+                {
+                    'label':'10 weeks', 'value':'10_weeks'
+                },
+                {
+                    'label':'20_weeks', 'value':'20_weeks'
+                },
+            ],
+            "list_of_conditions_default_value": ['10_weeks', '20_weeks'
+            ],
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        },
+        "table": {
+            "list_of_conditions": [
+                {
+                   'label':'10 weeks vs 20 weeks', 
+                   'value':'10_weeks_vs_20_weeks'
+                }
+            ],
+            "list_of_conditions_default_value": '10_weeks_vs_20_weeks'
+        }
+    }
+}

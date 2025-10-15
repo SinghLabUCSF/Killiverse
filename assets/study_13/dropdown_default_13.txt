@@ -1,0 +1,67 @@
+{
+    "13": {
+        "summary": {
+            "abstract":
+                '''
+                Background     
+                A widespread modulation of gene expression occurs in the aging brain, but little is known as to the upstream drivers of these changes. MicroRNAs emerged as fine regulators of gene expression in many biological contexts and they are modulated by age. MicroRNAs may therefore be part of the upstream drivers of the global gene expression modulation correlated with aging and aging-related phenotypes.
+
+                Results     
+                Here, we show that microRNA-29 (miR-29) is induced during aging in short-lived turquoise killifish brain and genetic antagonism of its function induces a gene-expression signature typical of aging. Mechanicistically, we identified Ireb2 (a master gene for intracellular iron delivery that encodes for IRP2 protein), as a novel miR-29 target. MiR-29 is induced by iron loading and, in turn, it﻿﻿ reduces IRP2 expression in vivo, therefore limiting intracellular iron delivery in neurons. Genetically modified fish with neuro-specific miR-29 deficiency exhibit increased levels of IRP2 and transferrin receptor, increased iron content, and oxidative stress.
+
+                Conclusions    
+                Our results demonstrate that age-dependent miR-29 upregulation is an adaptive mechanism that counteracts the expression of some aging-related phenotypes and its anti-aging activity is primarily exerted by regulating intracellular iron homeostasis limiting excessive iron-exposure in neurons. 
+                ''',
+            "doi": "10.1186/s12915-017-0354-x",
+            "link_to_publication": "https://doi.org/10.1186/s12915-017-0354-x",
+            "dataset_id": "GEO: GSE79825",
+            "link_to_dataset": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE79825"
+        },
+        "volcanoplot": {
+            "list_of_conditions": [
+                {'label':'WT vs miR-29-sponge', 'value':'WT_vs_miR-29-sponge'
+                }
+            ],
+            "list_of_conditions_default_value":'WT_vs_miR-29-sponge',
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        },
+        "heatmap": {
+            "list_of_conditions": [
+                {
+                    'label':'WT', 'value':'WT'
+                },
+                {
+                    'label':'miR-29-sponge', 'value':'miR-29-sponge'
+                },
+            ],
+            "list_of_conditions_default_value": [ 'WT', 'miR-29-sponge'
+            ],
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        },
+        "boxplot": {
+            "list_of_conditions": [
+                {
+                    'label':'WT', 'value':'WT'
+                },
+                {
+                    'label':'miR-29-sponge', 'value':'miR-29-sponge'
+                },
+            ],
+            "list_of_conditions_default_value": [ 'WT', 'miR-29-sponge'
+            ],
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        },
+        "table": {
+            "list_of_conditions": [
+                {
+                   'label':'WT vs miR-29-sponge', 
+                   'value':'WT_vs_miR-29-sponge'
+                }
+            ],
+            "list_of_conditions_default_value": 'WT_vs_miR-29-sponge'
+        }
+    }
+}
