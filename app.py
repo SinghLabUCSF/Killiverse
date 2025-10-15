@@ -14,7 +14,8 @@ Compress(server)  # Enable Gzip compression
 navbar = dbc.Nav(
     [
         dbc.NavItem(dbc.NavLink("About", href="/")),
-        dbc.NavItem(dbc.NavLink("Datasets", href="/datasets")),
+        dbc.NavItem(dbc.NavLink("Datasets (killifish)", href="/datasets")),
+        dbc.NavItem(dbc.NavLink("Datasets (human and mouse)", href="/datasets_others")),
         dbc.NavItem(dbc.NavLink("Contact", href="/contact")),
         dbc.NavItem(dbc.NavLink("Help", href="/help")),
     ],
@@ -26,7 +27,6 @@ footer = html.Footer(
             "© Param Singh Lab @ University of California, San Francisco",
             className="bg-secondary text-white text-center py-3",
             style={
-         #       "backgroundColor": "#ed1c24",
                 'position': 'fixed',
                 'left': '0',
                 'bottom': '0',
@@ -36,7 +36,7 @@ footer = html.Footer(
             }
         )
 
-app.layout = html.Div([ 
+app.layout = html.Div([             
     html.Div([navbar]),
     dcc.Loading(
         id="loading-landing",
