@@ -35,7 +35,7 @@ colorscales = px.colors.named_colorscales()
 umap_df_01 = None
 
 # Load gene names
-gene_list = pd.read_csv("./assets/study_01/gene_names.csv", index_col=0).values.flatten().tolist()
+gene_list = pd.read_csv("../assets/study_01/gene_names.csv", index_col=0).values.flatten().tolist()
 
 summary = dbc.Tab(label='Summary', children=[
     html.Div([
