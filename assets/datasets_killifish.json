@@ -2,35 +2,8 @@
         
 [   
     {
-        "Strain": ["human (Homo sapiens)"],
-        "Tissue": ["Adipose Tissue","Adrenal Gland","Bladder","Blood","Blood Vessel",	"Bone Marrow", "Brain",	"Breast","Cervix Uteri","Colon","Esophagus","Fallopian Tube","Heart","Kidney","Liver","Lung","Muscle","Nerve","Ovary","Pancreas","Pituitary","Prostate","Skin","Spleen","Stomach","Testis","Thyroid","Uterus","Vagina"],
-        "Sex": ["male","female"],
-        "Library": ["bulk RNA-seq"],
-        "Condition": ["20-29 years", "30-39 years", "40-49 years", "50-59 years", "60-69 years", "70-79 years"],
-        "Theme": ["aging"],
-        "title": ["GTEx Analysis Release V10 (dbGaP Accession phs000424.v10.p2)"],
-        "href": ["bulk-rna-seq-12"],
-        "description": [
-            "RNA-seq datasets were generated from 53 different tissue sites across 6 age groups in both male and female humans."
-        ]
-    },
-    {
-        "Strain": ["mouse (Mus musculus)"],
-        "Tissue": ["Mesenteric Fat", "Subcutaneous Fat", "WBC", "Pancreas", "Lung", "Kidney", "Marrow", "Spleen", "Heart", "Brain", "Gonadal Fat", "Skin", "Liver", "Bone", "Brown Fat", "Limb Muscle", "Small Intestine"],
-        "Sex": ["male","female"],
-        "Library": ["bulk RNA-seq"],
-        "Condition": ["1 month", "3 months", "6 months", "9 months", "12 months", "15 months", "18 months", "21 months", "24 months", "27 months"],
-        "Theme": ["aging"],
-        "title": ["Ageing hallmarks exhibit organ-specific temporal signatures"],
-        "href": ["bulk-rna-seq-11"],
-        "description": [
-            "RNA-seq datasets were generated from 17 different tissues across 10 age points in both male and female mouse."
-        ]
-    },
-
-    {
-        "Strain": ["GRZ"],
-        "Tissue": ["Bone","Brain","Eye","Fat", "Gut","Heart","Kidney","Liver","Muscle","Ovary","Skin","Spinal Cord","Spleen","Testis"],
+        "Strain": ["N. furzeri (GRZ)"],
+        "Tissue": ["bone","brain","eye","fat", "gut","heart","kidney","liver","muscle","ovary","skin","spinal cord","spleen","testis"],
         "Sex": ["male","female"],
         "Library": ["bulk RNA-seq"],
         "Condition": ["7 weeks", "11 weeks", "15 weeks", "19 weeks", "21.5 weeks", "23 weeks"],
@@ -43,7 +16,7 @@
     },
 
     {
-        "Strain": ["GRZ"],
+        "Strain": ["N. furzeri (GRZ)"],
         "Tissue": ["embryo"],
         "Sex": ["not determined"],
         "Library": ["bulk RNA-seq"],
@@ -57,7 +30,7 @@
     },
 
     {
-        "Strain": ["GRZ"],
+        "Strain": ["N. furzeri (GRZ)"],
         "Tissue": ["blood","kidney","liver","spleen"],
         "Sex": ["male","female"],
         "Library": ["scRNA-seq"],
@@ -71,7 +44,7 @@
     },
 
     {
-        "Strain": ["GRZ"],
+        "Strain": ["N. furzeri (GRZ)"],
         "Tissue": ["brain","heart","muscle","spleen"],
         "Sex": ["male","female"],
         "Library": ["bulk RNA-seq"],
@@ -85,7 +58,7 @@
     },
 
     {
-        "Strain": ["GRZ"],
+        "Strain": ["N. furzeri (GRZ)"],
         "Tissue": ["liver"],
         "Sex": ["male","female"],
         "Library": ["bulk RNA-seq"],
@@ -99,7 +72,7 @@
     },
 
     {
-        "Strain": ["GRZ"],
+        "Strain": ["N. furzeri (GRZ)"],
         "Tissue": ["intestine"],
         "Sex": ["male"],
         "Library": ["bulk RNA-seq"],
@@ -113,7 +86,7 @@
     },
 
     {
-        "Strain": ["GRZ"],
+        "Strain": ["N. furzeri (GRZ)"],
         "Tissue": ["brain", "liver"],
         "Sex": ["male","female"],
         "Library": ["bulk RNA-seq"],
@@ -127,7 +100,7 @@
     },
 
     {
-        "Strain": ["GRZ"],
+        "Strain": ["N. furzeri (GRZ)"],
         "Tissue": ["visceral adipose tissue"],
         "Sex": ["male"],
         "Library": ["bulk RNA-seq"],
@@ -142,7 +115,7 @@
 
 
     {
-        "Strain": ["GRZ"],
+        "Strain": ["N. furzeri (GRZ)"],
         "Tissue": ["liver", "muscle"],
         "Sex": ["male","female"],
         "Library": ["bulk RNA-seq"],
@@ -156,7 +129,7 @@
     },
 
     {
-        "Strain": ["MZM-04/10"],
+        "Strain": ["N. furzeri (MZM-04/10)"],
         "Tissue": ["brain"],
         "Sex": ["male"],
         "Library": ["bulk RNA-seq"],
@@ -170,17 +143,44 @@
     },
 
     {
-        "Strain": ["GRZ"],
+        "Strain": ["N. furzeri (GRZ)"],
         "Tissue": ["embryo"],
         "Sex": ["not determined"],
         "Library": ["bulk RNA-seq"],
-        "Condition": ["pre-diapause", "diapause", "without diapause"],
+        "Condition": ["diapause", "without diapause"],
         "Theme": ["development"],
         "title": ["Evolution of diapause in the African turquoise killifish by remodeling the ancient gene regulatory landscape"],
         "href": ["bulk-rna-seq-09"],
         "description": [
             "RNA-seq datasets were generated from embryos in various stages of development - pre-diapause, 6-day diapause, 1 month diapause, and 1 day old developing (without diapause). Authors note upregulated expression of ancient paralogs during diapause."
         ]
-    }
+    },
 
+    {
+        "Strain": ["N. furzeri (MZM-04/10)"],
+        "Tissue": ["brain"],
+        "Sex": ["male"],
+        "Library": ["bulk RNA-seq"],
+        "Condition": ["12 weeks","miR-29 knock-down"],
+        "Theme": ["aging"],
+        "title": ["MicroRNA miR-29 controls a compensatory response to limit neuronal iron accumulation during adult life and aging"],
+        "href": ["bulk-rna-seq-13"],
+        "description": [
+            "RNA-seq data generated from the brains of 12-week-old WT and miRNA-29 knockdown killifish."
+        ]
+    },
+
+    {
+        "Strain": ["N. furzeri (MZM-04/10)"],
+        "Tissue": ["fin"],
+        "Sex": ["male"],
+        "Library": ["bulk RNA-seq"],
+        "Condition": ["10 weeks","20 weeks"],
+        "Theme": ["aging"],
+        "title": ["Reduced proteasome activity in the aging brain results in ribosome stoichiometry loss and aggregation"],
+        "href": ["bulk-rna-seq-14"],
+        "description": [
+            "RNA-seq data generated from the caudal fin of 10-week-old and 20-week old killifish."
+        ]
+    }
 ]
