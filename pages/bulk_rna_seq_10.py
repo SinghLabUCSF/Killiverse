@@ -29,7 +29,7 @@ custom_colors = (
 )  
 
 column_names_10 = []
-with open('./assets/study_10/column_names.json', 'r') as f:
+with open('../assets/study_10/column_names.json', 'r') as f:
     column_names_10 = json.load(f)
 
 gene_list_10 = shared.gene_list
@@ -39,7 +39,7 @@ import ast
 # SET code for the study
 code = "10"
 
-with open("./assets/study_10/dropdown_default_10.txt") as f:
+with open("../assets/study_10/dropdown_default_10.txt") as f:
     data = ast.literal_eval(f.read())
 
 x = data[code]
@@ -396,8 +396,9 @@ def update_heatmap(clicks_dd, clicks_ta, list_of_conditions, list_of_genes_dd, l
         df_data = gene_df.merge(df, on='gene_id', how='left')
         df_data = df_data[list_of_conditions]
         
-        zscores_df = df_data.sub(df_data.mean(axis=1), axis=0).div(df_data.std(axis=1), axis=0)
-     
+        df_data = df_data.apply(pd.to_numeric, errors='coerce')
+        zscores_df = df_data.sub(df_data.mean(axis=1), axis=0).div(df_data.std(axis=1), axis=0).fillna(0)
+        
         fig_1 = px.imshow(zscores_df, 
                         y=list_of_genes,
                         labels=dict(x="Conditions", y="Genes", color="z-score"),
@@ -431,7 +432,8 @@ def update_heatmap(clicks_dd, clicks_ta, list_of_conditions, list_of_genes_dd, l
         df_data = gene_df.merge(df, on='gene_id', how='left')
         df_data = df_data[list_of_conditions]
 
-        zscores_df = df_data.sub(df_data.mean(axis=1), axis=0).div(df_data.std(axis=1), axis=0)
+        df_data = df_data.apply(pd.to_numeric, errors='coerce')
+        zscores_df = df_data.sub(df_data.mean(axis=1), axis=0).div(df_data.std(axis=1), axis=0).fillna(0)
         
         fig_2 = px.imshow(zscores_df, 
                     y=list_of_genes,
