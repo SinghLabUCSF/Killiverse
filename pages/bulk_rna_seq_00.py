@@ -9,6 +9,7 @@ import dash_ag_grid as dag
 import plotly.graph_objects as go
 import shared
 import ast
+from scipy.stats import zscore
 
 #silent downcasting when Pandas changes the dtype of your data without warning after an operation
 pd.set_option('future.no_silent_downcasting', True)
@@ -19,13 +20,13 @@ bulk_df_00 = None
 bulk_df_T_counts_00 = None
 bulk_df_T_tpm_00 = None
 
-column_names = pd.read_csv('./assets/study_00/column_names.csv')
+column_names = pd.read_csv('../assets/study_00/column_names.csv')
 column_names_00 = column_names['0'].to_list()
 
 # SET code for the study
 code = "00"
 
-with open("./assets/study_00/dropdown_default_00.txt") as f:
+with open("../assets/study_00/dropdown_default_00.txt") as f:
     data = ast.literal_eval(f.read())
 
 x = data[code]
@@ -591,9 +592,10 @@ def update_heatmap(clicks_dd, clicks_ta, list_of_conditions, list_of_genes_dd, l
         gene_df = pd.DataFrame({'gene_id': list_of_genes})
         df_data = gene_df.merge(bulk_df_00, on='gene_id', how='left')
         df_data = df_data[list_of_conditions]
-
-        zscores_df = df_data.sub(df_data.mean(axis=1), axis=0).div(df_data.std(axis=1), axis=0)
-
+        
+        zscores_df = df_data.sub(df_data.mean(axis=1), axis=0).div(df_data.std(axis=1), axis=0).fillna(0)
+        
+        print(zscores_df)
         fig_1 = px.imshow(zscores_df, 
                         y=list_of_genes,
                         labels=dict(x="Conditions", y="Genes", color="z-score"),

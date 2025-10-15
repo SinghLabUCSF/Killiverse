@@ -20,14 +20,14 @@ bulk_df_05 = None
 column_names_05 = []
 
 
-with open('./assets/study_05/column_names.json', 'r') as f:
+with open('../assets/study_05/column_names.json', 'r') as f:
     column_names_05 = json.load(f)
 
 gene_list_05 = shared.gene_list
 
 code = "05"
 
-with open("./assets/study_05/dropdown_default_05.txt") as f:
+with open("../assets/study_05/dropdown_default_05.txt") as f:
     data = ast.literal_eval(f.read())
 
 x = data[code]
@@ -560,7 +560,7 @@ def update_heatmap(clicks_dd, clicks_ta, list_of_conditions, list_of_genes_dd, l
         df_data = gene_df.merge(bulk_df_05, on='gene_id', how='left')
         df_data = df_data[list_of_conditions]
         
-        zscores_df = df_data.sub(df_data.mean(axis=1), axis=0).div(df_data.std(axis=1), axis=0)
+        zscores_df = df_data.sub(df_data.mean(axis=1), axis=0).div(df_data.std(axis=1), axis=0).fillna(0)
      
         fig_1 = px.imshow(zscores_df, 
                         y=list_of_genes,
@@ -595,7 +595,7 @@ def update_heatmap(clicks_dd, clicks_ta, list_of_conditions, list_of_genes_dd, l
         df_data = gene_df.merge(bulk_df_05, on='gene_id', how='left')
         df_data = df_data[list_of_conditions]
 
-        zscores_df = df_data.sub(df_data.mean(axis=1), axis=0).div(df_data.std(axis=1), axis=0)
+        zscores_df = df_data.sub(df_data.mean(axis=1), axis=0).div(df_data.std(axis=1), axis=0).fillna(0)
         
         fig_2 = px.imshow(zscores_df, 
                     y=list_of_genes,
@@ -647,8 +647,6 @@ def export_data_as_csv(n_clicks):
         return True
     return False
 
-# copy genes from table
-
 @callback(
     Output("button-copy-genes-05", "content"),
     Input("button-copy-genes-05", "n_clicks"),
@@ -678,10 +676,10 @@ def update_page_size(page_size, grid_options):
 def update_item_dropdown(condition):
 
     first = condition.split("_vs_")[0]
-    first_columns = [col for col in column_names_05 if col.startswith(first) and col.endswith(("_1","_2","_3","_4"))]  
+    first_columns = sorted([col for col in column_names_05 if col.startswith(first) and col.endswith(("_1","_2","_3","_4"))])  
 
     second = condition.split("_vs_")[1]
-    second_columns = [col for col in column_names_05 if col.startswith(second) and col.endswith(("_1","_2","_3","_4"))]
+    second_columns = sorted([col for col in column_names_05 if col.startswith(second) and col.endswith(("_1","_2","_3","_4"))])
 
     all_columns = ['gene_id'] + first_columns + second_columns + [condition+"_log2FC"] + [condition+"_padj"]
 

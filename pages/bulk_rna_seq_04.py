@@ -19,7 +19,7 @@ bulk_df_04 = None
 
 column_names_04 = []
 
-with open('./assets/study_04/column_names.json', 'r') as f:
+with open('../assets/study_04/column_names.json', 'r') as f:
     column_names_04 = json.load(f)
 
 gene_list_04 = shared.gene_list
@@ -27,7 +27,7 @@ gene_list_04 = shared.gene_list
 # SET code for the study
 code = "04"
 
-with open("./assets/study_04/dropdown_default_04.txt") as f:
+with open("../assets/study_04/dropdown_default_04.txt") as f:
     data = ast.literal_eval(f.read())
 
 x = data[code]
@@ -562,7 +562,7 @@ def update_heatmap(clicks_dd, clicks_ta, list_of_conditions, list_of_genes_dd, l
         df_data = gene_df.merge(bulk_df_04, on='gene_id', how='left')
         df_data = df_data[list_of_conditions]
         
-        zscores_df = df_data.sub(df_data.mean(axis=1), axis=0).div(df_data.std(axis=1), axis=0)
+        zscores_df = df_data.sub(df_data.mean(axis=1), axis=0).div(df_data.std(axis=1), axis=0).fillna(0)
      
         fig_1 = px.imshow(zscores_df, 
                         y=list_of_genes,
@@ -597,7 +597,7 @@ def update_heatmap(clicks_dd, clicks_ta, list_of_conditions, list_of_genes_dd, l
         df_data = gene_df.merge(bulk_df_04, on='gene_id', how='left')
         df_data = df_data[list_of_conditions]
 
-        zscores_df = df_data.sub(df_data.mean(axis=1), axis=0).div(df_data.std(axis=1), axis=0)
+        zscores_df = df_data.sub(df_data.mean(axis=1), axis=0).div(df_data.std(axis=1), axis=0).fillna(0)
         
         fig_2 = px.imshow(zscores_df, 
                     y=list_of_genes,
