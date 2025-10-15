@@ -135,7 +135,7 @@
                 {'label': '39 weeks', 'value': '39_weeks'
                 }
             ],
-            "list_of_conditions_default_value": ['5 weeks','12_weeks', '20_weeks', '27_weeks', '39_weeks'
+            "list_of_conditions_default_value": ['5_weeks', '12_weeks', '20_weeks', '27_weeks', '39_weeks'
             ],
             "list_of_genes_default_value": []
         },
