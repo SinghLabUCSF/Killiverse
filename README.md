@@ -69,3 +69,9 @@ gcloud auth application-default login
 ```
 /Users/abhinav_mittal/.config/gcloud/application_default_credentials.json
 ```
+
+## Got a warning on setting server on Rue's machine
+
+```
+Your application has authenticated using end user credentials from Google Cloud SDK without a quota project. You might receive a "quota exceeded" or "API not enabled" error. See the following page for troubleshooting: https://cloud.google.com/docs/authentication/adc-troubleshooting/user-creds.
+```
