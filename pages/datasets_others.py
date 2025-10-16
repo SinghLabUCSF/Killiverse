@@ -215,18 +215,24 @@ def load_file(layout_id, flag_data, cards, filter_clicks):
 #------------------------------------------------------------------------------------
 
 def filter(datasets_dict, criteria_dict):
-    #print(criteria_dict)
-    list_of_datasets = []
-    for i in criteria_dict:
-        #print("i",i)
-        for j in criteria_dict[i]:
-            #print("j",j)
-            for k in datasets_dict:
-                #print("k",k[i])
-                if j in k[i]:
-                    if k not in list_of_datasets:
-                        list_of_datasets.append(k)
-    return list_of_datasets
+    filter_datasets_dict = datasets_dict.copy()
+    to_remove = []
+    for i in datasets_dict: 
+        f_i = 1       
+        for j in criteria_dict:
+            f_j = 0
+            for k in criteria_dict[j]:
+                if k in i[j]:
+                    f_j = 1
+            if f_j == 0 and criteria_dict[j]!=[]:
+                f_i = 0
+        if (f_i == 0):
+            if(i not in to_remove):
+                to_remove.append(i)
+            
+    for i in to_remove:
+        filter_datasets_dict.remove(i)
+    return filter_datasets_dict
 
 #--------------------------------show datasets on button click-----------------------
 
