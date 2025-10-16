@@ -182,5 +182,62 @@
         "description": [
             "RNA-seq data generated from the caudal fin of 10-week-old and 20-week old killifish."
         ]
+    },
+
+    {
+        "Strain": ["N. furzeri (MZM-04/10)"],
+        "Tissue": ["muscle"],
+        "Sex": ["male"],
+        "Library": ["bulk RNA-seq"],
+        "Condition": ["5 weeks","20 weeks", "35 weeks"],
+        "Theme": ["aging"],
+        "title": ["Aging Triggers H3K27 Trimethylation Hoarding in the Chromatin of Nothobranchius furzeri Skeletal Muscle"],
+        "href": ["bulk-rna-seq-15"],
+        "description": [
+            "RNA-seq data generated from the skeletal muscles of 5-week-old, 20-week-old and 35-week old male killifish."
+        ]
+    },
+
+    {
+        "Strain": ["N. furzeri (GRZ)"],
+        "Tissue": ["ovary","testis"],
+        "Sex": ["male","female"],
+        "Library": ["bulk RNA-seq"],
+        "Condition": ["5 weeks","10 weeks", "15 weeks"],
+        "Theme": ["aging"],
+        "title": ["Dynamic regulation of gonadal transposon control across the lifespan of the naturally short-lived African turquoise killifish"],
+        "href": ["bulk-rna-seq-16"],
+        "description": [
+            "RNA-seq data generated from the ovary and testis of 5-week-old, 10-week-old and 15-week old female and male killifish respectively."
+        ]
+    },
+
+    {
+        "Strain": ["N. furzeri (GRZ)"],
+        "Tissue": ["brain","muscle"],
+        "Sex": ["male"],
+        "Library": ["bulk RNA-seq"],
+        "Condition": ["3.5 weeks","8.5 weeks", "14 weeks"],
+        "Theme": ["aging"],
+        "title": ["Circular RNAs in the ageing African turquoise killifish"],
+        "href": ["bulk-rna-seq-17"],
+        "description": [
+            "RNA-seq data generated from the muscle and brain of 3.5-week-old, 8.5-week-old and 14-week old male killifish."
+        ]
+    },
+    
+    {
+        "Strain": ["N. guentheri (Zanzibar TAN 14-02)"],
+        "Tissue": ["brain"],
+        "Sex": ["male","female"],
+        "Library": ["bulk RNA-seq"],
+        "Condition": ["3 months", "7 months","12 months", "meclofenoxate treatment"],
+        "Theme": ["aging"],
+        "title": ["The Effect of Meclofenoxate on the Transcriptome of Aging Brain of Nothobranchius guentheri Annual Killifish"],
+        "href": ["bulk-rna-seq-18"],
+        "description": [
+            "RNA-seq data generated from brain of 3-month-old, 7-month-old and 12-month old male and female annual killifish."
+        ]
     }
+
 ]

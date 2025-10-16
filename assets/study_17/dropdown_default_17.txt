@@ -1,0 +1,67 @@
+{
+    "17": {
+        "summary": {
+            "abstract":
+                '''
+                CircRNAs are a subgroup of RNAs which form a circular molecule. During the splicing process the 3’ splice donor loops back to form a covalent bond with an upstream 5’ splice acceptor instead of the downstream 5’ acceptor. The majority of circRNAs are non-coding splice isoforms of protein coding genes showing tissue and time specific expression. Because circRNAs have no 5’ cap nor 3’ poly-A tail, they degrade slower than their linear host genes. Only few studies were able to show a specific function for circRNAs.
+                In this work we sequenced 23 samples from three tissues (brain, muscle, and gut) at three (two for gut) time points throughout the life of the naturally short-lived African turquoise killifish (*Nothobranchius furzeri*). We identified 1810 unique circRNAs, half of which are conserved with humans and mice. With this study we provide a comprehensive atlas to the circRNA landscape in the ageing African turquoise killifish, which serves as a novel resource to the circRNA as well as the ageing community.
+                ''',
+            "doi": "10.1101/699694",
+            "link_to_publication": "https://doi.org/10.1101/699694",
+            "dataset_id": "GEO: GSE134065",
+            "link_to_dataset": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE134065"
+        },
+        "volcanoplot": {
+            "list_of_conditions": [
+                {'label': '3.5 weeks brain vs 14 weeks brain', 'value': '3.5_weeks_brain_vs_14_weeks_brain'},
+                {'label': '3.5 weeks brain vs 8.5 weeks brain', 'value': '3.5_weeks_brain_vs_8.5_weeks_brain'},
+                {'label': '3.5 weeks muscle vs 14 weeks muscle', 'value': '3.5_weeks_muscle_vs_14_weeks_muscle'},
+                {'label': '3.5 weeks muscle vs 8.5 weeks muscle', 'value': '3.5_weeks_muscle_vs_8.5_weeks_muscle'},
+                {'label': '8.5 weeks brain vs 14 weeks brain', 'value': '8.5_weeks_brain_vs_14_weeks_brain'},
+                {'label': '8.5 weeks muscle vs 14 weeks muscle', 'value': '8.5_weeks_muscle_vs_14_weeks_muscle'},
+            ],
+            "list_of_conditions_default_value":'3.5_weeks_brain_vs_14_weeks_brain',
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        },
+        "heatmap": {
+            "list_of_conditions": [
+                {'label': '14 weeks brain', 'value': '14_weeks_brain'},
+                {'label': '14 weeks muscle', 'value': '14_weeks_muscle'},
+                {'label': '3.5 weeks brain', 'value': '3.5_weeks_brain'},
+                {'label': '3.5 weeks muscle', 'value': '3.5_weeks_muscle'},
+                {'label': '8.5 weeks brain', 'value': '8.5_weeks_brain'},
+                {'label': '8.5 weeks muscle', 'value': '8.5_weeks_muscle'},
+                ],
+            "list_of_conditions_default_value": ['3.5_weeks_brain', '14_weeks_brain'
+            ],
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        },
+        "boxplot": {
+            "list_of_conditions": [
+                {'label': '14 weeks brain', 'value': '14_weeks_brain'},
+                {'label': '14 weeks muscle', 'value': '14_weeks_muscle'},
+                {'label': '3.5 weeks brain', 'value': '3.5_weeks_brain'},
+                {'label': '3.5 weeks muscle', 'value': '3.5_weeks_muscle'},
+                {'label': '8.5 weeks brain', 'value': '8.5_weeks_brain'},
+                {'label': '8.5 weeks muscle', 'value': '8.5_weeks_muscle'},
+                ],
+            "list_of_conditions_default_value": ['3.5_weeks_brain', '14_weeks_brain'
+            ],
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        },
+        "table": {
+            "list_of_conditions": [
+                {'label': '3.5 weeks brain vs 14 weeks brain', 'value': '3.5_weeks_brain_vs_14_weeks_brain'},
+                {'label': '3.5 weeks brain vs 8.5 weeks brain', 'value': '3.5_weeks_brain_vs_8.5_weeks_brain'},
+                {'label': '3.5 weeks muscle vs 14 weeks muscle', 'value': '3.5_weeks_muscle_vs_14_weeks_muscle'},
+                {'label': '3.5 weeks muscle vs 8.5 weeks muscle', 'value': '3.5_weeks_muscle_vs_8.5_weeks_muscle'},
+                {'label': '8.5 weeks brain vs 14 weeks brain', 'value': '8.5_weeks_brain_vs_14_weeks_brain'},
+                {'label': '8.5 weeks muscle vs 14 weeks muscle', 'value': '8.5_weeks_muscle_vs_14_weeks_muscle'},
+            ],
+            "list_of_conditions_default_value":'3.5_weeks_brain_vs_14_weeks_brain'
+        }
+    }
+}

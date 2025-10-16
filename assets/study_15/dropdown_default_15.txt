@@ -1,0 +1,66 @@
+{
+    "15": {
+        "summary": {
+            "abstract":
+                '''
+                Aging associates with progressive loss of skeletal muscle function, sometimes leading to sarcopenia, a process characterized by impaired mobility and weakening of muscle strength. Since aging associates with profound epigenetic changes, epigenetic landscape alteration analysis in the skeletal muscle promises to highlight molecular mechanisms of age-associated alteration in skeletal muscle. This study was conducted exploiting the short-lived turquoise killifish *Nothobranchius furzeri* (Nfu), a relatively new model for aging studies. The epigenetic analysis suggested a less accessible and more condensed chromatin in old Nfu skeletal muscle. Specifically, an accumulation of heterochromatin regions was observed as a consequence of increased levels of H3K27me3, HP1α, polycomb complex subunits, and senescence-associated heterochromatic foci (SAHFs). Consistently, euchromatin histone marks, including H3K9ac, were significantly reduced. In this context, integrated bioinformatics analysis of RNASeq and ChIPSeq, related to skeletal muscle of Nfu at different ages, revealed a down-modulation of genes involved in cell cycle, differentiation, and DNA repair and an up-regulation of inflammation and senescence genes. Undoubtedly, more studies are needed to disclose the detailed mechanisms; however, our approach enlightened unprecedented features of Nfu skeletal muscle aging, potentially associated with swimming impairment and reduced mobility typical of old Nfu.
+                ''',
+            "doi": "10.3390/cells8101169",
+            "link_to_publication": "https://doi.org/10.3390/cells8101169",
+            "dataset_id": "GEO: GSE135032",
+            "link_to_dataset": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE135032"
+        },
+        "volcanoplot": {
+            "list_of_conditions": [
+                {'label': '20wk vs 35wk', 'value': '20wk_vs_35wk'
+                },
+                {'label': '5wk vs 20wk', 'value': '5wk_vs_20wk'
+                },
+                {'label': '5wk vs 35wk', 'value': '5wk_vs_35wk'
+                }
+            ],
+            "list_of_conditions_default_value":'5wk_vs_35wk',
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        },
+        "heatmap": {
+            "list_of_conditions": [
+                {'label': '20wk', 'value': '20wk'
+                },
+                {'label': '35wk', 'value': '35wk'
+                },
+                {'label': '5wk', 'value': '5wk'
+                }
+            ],
+            "list_of_conditions_default_value": ['5wk', '35wk'
+            ],
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        },
+        "boxplot": {
+            "list_of_conditions": [
+                {'label': '20wk', 'value': '20wk'
+                },
+                {'label': '35wk', 'value': '35wk'
+                },
+                {'label': '5wk', 'value': '5wk'
+                }
+            ],
+            "list_of_conditions_default_value": ['5wk', '35wk'
+            ],
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        },
+        "table": {
+            "list_of_conditions": [
+                {'label': '20wk vs 35wk', 'value': '20wk_vs_35wk'
+                },
+                {'label': '5wk vs 20wk', 'value': '5wk_vs_20wk'
+                },
+                {'label': '5wk vs 35wk', 'value': '5wk_vs_35wk'
+                }
+            ],
+            "list_of_conditions_default_value":'5wk_vs_35wk'
+        }
+    }
+}

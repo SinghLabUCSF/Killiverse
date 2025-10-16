@@ -1,0 +1,74 @@
+{
+    "18": {
+        "summary": {
+            "abstract":
+                '''
+                Annual fish of the genus *Nothobranchius* are promising models for aging research. *Nothobranchius* reproduces typical aspects of vertebrate aging, including hallmarks of brain aging. Meclofenoxate (MF) is a well-known compound that can enhance cognitive performance. The drug is prescribed for asthenic conditions, trauma, and vascular diseases of the brain. It is believed that MF is able to delay age-dependent changes in the human brain. However, until now, there has been no study of the MF effect on the brain transcriptome. In the present work, we performed an RNA-Seq study of brain tissues from aged *Nothobranchius guentheri*, which were almost lifetime administered with MF, as well as young and aged control fish. As expected, in response to MF, we revealed significant overexpression of neuron-specific genes including genes involved in synaptic activity and plasticity, neurotransmitter secretion, and neuron projection. The effect was more pronounced in female fish. In this aspect, MF alleviated age-dependent decreased expression of genes involved in neuronal activity. In both treated and untreated animals, we observed strong aging-associated overexpression of immune and inflammatory response genes. MF treatment did not prevent this effect, and moreover, some of these genes tended to be slightly upregulated under MF treatment. Additionally, we noticed upregulation of some genes associated with aging and cellular senescence, including isoforms of putative vascular cell adhesion molecule 1 (VCAM1), protein O-GlcNAcase (OGA), protein kinase C alpha type (KPCA), prolow-density lipoprotein receptor-related protein 1 (LRP1). Noteworthy, MF treatment was also associated with the elevated transcription of transposons, which are highly abundant in the N. guentheri genome. In conclusion, MF compensates for the age-dependent downregulation of neuronal activity genes, but its effect on aging brain transcriptome still cannot be considered unambiguously positive.
+                ''',
+            "doi": "10.3390/ijms23052491",
+            "link_to_publication": "https://doi.org/10.3390/ijms23052491",
+            "dataset_id": "BioProject: PRJNA7792525",
+            "link_to_dataset": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA779252"
+        },
+        "volcanoplot": {
+            "list_of_conditions": [
+                {'label': '12 months female untreated vs 12 months female meclofenoxate treatment', 'value': '12_months_female_untreated_vs_12_months_female_meclofenoxate_treatment'},
+                {'label': '12 months male untreated vs 12 months male meclofenoxate treatment', 'value': '12_months_male_untreated_vs_12_months_male_meclofenoxate_treatment'},
+                {'label': '3 months female untreated vs 12 months female untreated', 'value': '3_months_female_untreated_vs_12_months_female_untreated'},
+                {'label': '3 months female untreated vs 7 months female untreated', 'value': '3_months_female_untreated_vs_7_months_female_untreated'},
+                {'label': '3 months male untreated vs 12 months male untreated', 'value': '3_months_male_untreated_vs_12_months_male_untreated'},
+                {'label': '3 months male untreated vs 7 months male untreated', 'value': '3_months_male_untreated_vs_7_months_male_untreated'},
+                {'label': '7 months female untreated vs 12 months female untreated', 'value': '7_months_female_untreated_vs_12_months_female_untreated'},
+                {'label': '7 months male untreated vs 12 months male untreated', 'value': '7_months_male_untreated_vs_12_months_male_untreated'},
+            ],
+            "list_of_conditions_default_value":'3_months_male_untreated_vs_12_months_male_untreated',
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        },
+        "heatmap": {
+            "list_of_conditions": [
+                {'label': '12 months female meclofenoxate treatment', 'value': '12_months_female_meclofenoxate_treatment'},
+                {'label': '12 months female untreated', 'value': '12_months_female_untreated'},
+                {'label': '12 months male meclofenoxate treatment', 'value': '12_months_male_meclofenoxate_treatment'},
+                {'label': '12 months male untreated', 'value': '12_months_male_untreated'},
+                {'label': '3 months female untreated', 'value': '3_months_female_untreated'},
+                {'label': '3 months male untreated', 'value': '3_months_male_untreated'},
+                {'label': '7 months female untreated', 'value': '7_months_female_untreated'},
+                {'label': '7 months male untreated', 'value': '7_months_male_untreated'}
+            ],
+            "list_of_conditions_default_value": ['3_months_female_untreated','7_months_female_untreated','12_months_female_untreated'
+            ],
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        },
+        "boxplot": {
+            "list_of_conditions": [
+                {'label': '12 months female meclofenoxate treatment', 'value': '12_months_female_meclofenoxate_treatment'},
+                {'label': '12 months female untreated', 'value': '12_months_female_untreated'},
+                {'label': '12 months male meclofenoxate treatment', 'value': '12_months_male_meclofenoxate_treatment'},
+                {'label': '12 months male untreated', 'value': '12_months_male_untreated'},
+                {'label': '3 months female untreated', 'value': '3_months_female_untreated'},
+                {'label': '3 months male untreated', 'value': '3_months_male_untreated'},
+                {'label': '7 months female untreated', 'value': '7_months_female_untreated'},
+                {'label': '7 months male untreated', 'value': '7_months_male_untreated'}
+            ],
+            "list_of_conditions_default_value": ['3_months_female_untreated','7_months_female_untreated','12_months_female_untreated'
+            ],
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        },
+        "table": {
+            "list_of_conditions": [
+                {'label': '12 months female untreated vs 12 months female meclofenoxate treatment', 'value': '12_months_female_untreated_vs_12_months_female_meclofenoxate_treatment'},
+                {'label': '12 months male untreated vs 12 months male meclofenoxate treatment', 'value': '12_months_male_untreated_vs_12_months_male_meclofenoxate_treatment'},
+                {'label': '3 months female untreated vs 12 months female untreated', 'value': '3_months_female_untreated_vs_12_months_female_untreated'},
+                {'label': '3 months female untreated vs 7 months female untreated', 'value': '3_months_female_untreated_vs_7_months_female_untreated'},
+                {'label': '3 months male untreated vs 12 months male untreated', 'value': '3_months_male_untreated_vs_12_months_male_untreated'},
+                {'label': '3 months male untreated vs 7 months male untreated', 'value': '3_months_male_untreated_vs_7_months_male_untreated'},
+                {'label': '7 months female untreated vs 12 months female untreated', 'value': '7_months_female_untreated_vs_12_months_female_untreated'},
+                {'label': '7 months male untreated vs 12 months male untreated', 'value': '7_months_male_untreated_vs_12_months_male_untreated'},
+            ],
+            "list_of_conditions_default_value":'3_months_male_untreated_vs_12_months_male_untreated'
+        }
+    }
+}
