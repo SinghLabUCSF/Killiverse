@@ -238,6 +238,65 @@
         "description": [
             "RNA-seq data generated from brain of 3-month-old, 7-month-old and 12-month old male and female annual killifish."
         ]
+    },
+
+    {
+        "Strain": ["N. furzeri (MZM-04/10)"],
+        "Tissue": ["brain", "liver", "muscle", "skin"],
+        "Sex": ["male","female"],
+        "Library": ["bulk RNA-seq"],
+        "Condition": ["9 weeks", "27 weeks","exercise"],
+        "Theme": ["aging"],
+        "title": ["Exercise dataset"],
+        "href": ["bulk-rna-seq-19"],
+        "description": [
+            "Comparison of gene expression profiles from Nothobranchius furzeri (strain: MZM-04/10p) muscle, skin, brain, and liver for 2 age groups after physical exercise (swim-tunnel)."
+        ]
+    },
+
+    {
+        "Strain": ["N. furzeri (MZM-04/10)"],
+        "Tissue": ["brain","liver","skin"],
+        "Sex": ["male"],
+        "Library": ["bulk RNA-seq"],
+        "Condition": ["9 weeks", "27 weeks","DMSO","Rotenone"],
+        "Theme": ["aging"],
+        "title": ["Longitudinal RNA-Seq Analysis of Vertebrate Aging Identifies Mitochondrial Complex I as a Small-Molecule-Sensitive Modifier of Lifespan"],
+        "href": ["bulk-rna-seq-20"],
+        "description": [
+            "Comparison of gene expression profiles from Nothobranchius furzeri (strain: MZM-04/10p) brain, liver and skin for 2 age groups after treatment with DMSO (control) and rotenone (mitochondrial complex I inhibitor)."
+        ]
+    },
+
+
+    {
+        "Strain": ["N. furzeri (MZM-A41)"],
+        "Tissue": ["brain"],
+        "Sex": ["male","female"],
+        "Library": ["bulk RNA-seq"],
+        "Condition": ["39 dph", "73 dph","108 dph"],
+        "Theme": ["aging"],
+        "title": ["RNAseq Analysis of Brain Aging in Wild Specimens of Short-Lived Turquoise Killifish: Commonalities and Differences With Aging Under Laboratory Conditions"],
+        "href": ["bulk-rna-seq-21"],
+        "description": [
+            "Comparison of brain gene expression profiles across three age groups in the wild-derived Nothobranchius furzeri strain MZM-A41."
+        ]
+    },
+
+    {
+        "Strain": ["N. furzeri (MZM-A41)","N. furzeri (MZM-04/10)"],
+        "Tissue": ["brain"],
+        "Sex": ["male"],
+        "Library": ["bulk RNA-seq"],
+        "Condition": ["35 dph", "39 dph"],
+        "Theme": ["aging"],
+        "title": ["RNAseq Analysis of Brain Aging in Wild Specimens of Short-Lived Turquoise Killifish: Commonalities and Differences With Aging Under Laboratory Conditions"],
+        "href": ["bulk-rna-seq-22"],
+        "description": [
+            "Comparison of brain gene expression profiles in the wild-derived strain MZM-A41 and captive raised strain MZM-0410 of Nothobranchius furzeri ."
+        ]
     }
+
+
 
 ]
