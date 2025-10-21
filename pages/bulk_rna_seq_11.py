@@ -28,7 +28,7 @@ custom_colors = (
 )  
 
 
-with open('../assets/study_11/genes_mouse.json', 'r') as f:
+with open('./assets/study_11/genes_mouse.json', 'r') as f:
     gene_list_11 = json.load(f)
 
 import ast
@@ -36,7 +36,7 @@ import ast
 # SET code for the study
 code = "11"
 
-with open("../assets/study_11/dropdown_default_11.txt") as f:
+with open("./assets/study_11/dropdown_default_11.txt") as f:
     data = ast.literal_eval(f.read())
 
 x = data[code]

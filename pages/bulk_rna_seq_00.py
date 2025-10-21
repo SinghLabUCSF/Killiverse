@@ -20,13 +20,13 @@ bulk_df_00 = None
 bulk_df_T_counts_00 = None
 bulk_df_T_tpm_00 = None
 
-column_names = pd.read_csv('../assets/study_00/column_names.csv')
+column_names = pd.read_csv('./assets/study_00/column_names.csv')
 column_names_00 = column_names['0'].to_list()
 
 # SET code for the study
 code = "00"
 
-with open("../assets/study_00/dropdown_default_00.txt") as f:
+with open("./assets/study_00/dropdown_default_00.txt") as f:
     data = ast.literal_eval(f.read())
 
 x = data[code]
@@ -595,7 +595,7 @@ def update_heatmap(clicks_dd, clicks_ta, list_of_conditions, list_of_genes_dd, l
         
         zscores_df = df_data.sub(df_data.mean(axis=1), axis=0).div(df_data.std(axis=1), axis=0).fillna(0)
         
-        print(zscores_df)
+        #print(zscores_df)
         fig_1 = px.imshow(zscores_df, 
                         y=list_of_genes,
                         labels=dict(x="Conditions", y="Genes", color="z-score"),

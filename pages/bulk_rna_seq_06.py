@@ -20,14 +20,14 @@ bulk_df_06 = None
 
 column_names_06 = []
 
-with open('../assets/study_06/column_names.json', 'r') as f:
+with open('./assets/study_06/column_names.json', 'r') as f:
     column_names_06 = json.load(f)
 
 gene_list_06 = shared.gene_list
 
 code = "06"
 
-with open("../assets/study_06/dropdown_default_06.txt") as f:
+with open("./assets/study_06/dropdown_default_06.txt") as f:
     data = ast.literal_eval(f.read())
 
 x = data[code]

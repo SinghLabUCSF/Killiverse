@@ -198,7 +198,7 @@ def load_file(layout_id, flag_data, cards, filter_clicks):
     cards.append(html.Br())
     if datasets is None:
             # Open and load the JSON data
-            with open('../assets/datasets_killifish.json', 'r') as f:
+            with open('./assets/datasets_killifish.json', 'r') as f:
                  datasets = json.load(f)
             for i in datasets:
                  strain = strain + i["Strain"]

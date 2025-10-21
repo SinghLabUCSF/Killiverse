@@ -18,13 +18,13 @@ bulk_df_counts_07 = None
 bulk_df_tpm_07 = None
 bulk_df_07 = None
 
-column_names = pd.read_csv('../assets/study_07/column_names.csv')
+column_names = pd.read_csv('./assets/study_07/column_names.csv')
 column_names_07 = column_names['0'].to_list()
 
 # SET code for the study
 code = "07"
 
-with open("../assets/study_07/dropdown_default_07.txt") as f:
+with open("./assets/study_07/dropdown_default_07.txt") as f:
     data = ast.literal_eval(f.read())
 
 x = data[code]
@@ -359,8 +359,8 @@ def load_file(layout_id, flag_data):
 
     if bulk_df_counts_07 is None or bulk_df_tpm_07 is None:
 
-        bulk_df_counts_07 = pd.read_parquet('../assets/study_07/normalized_counts_df_07.parquet')
-        bulk_df_tpm_07 = pd.read_parquet('../assets/study_07/tpm_df_07.parquet')
+        bulk_df_counts_07 = pd.read_parquet('./assets/study_07/normalized_counts_df_07.parquet')
+        bulk_df_tpm_07 = pd.read_parquet('./assets/study_07/tpm_df_07.parquet')
     
         bulk_df_07 = bulk_df_counts_07.drop('condition', axis=1)
         bulk_df_07 = bulk_df_07.T
@@ -528,24 +528,38 @@ def update_volcano_plot_grid(selected_data, clicks, condition):
     if bulk_df_07 is None:
         return [],[]
     else:
+        local_df = bulk_df_07.copy()
+
         first = condition.split("_vs_")[0]
-        first_columns = [col for col in bulk_df_07.columns if col.startswith(first) and col.endswith(('1','2','3','4'))]
+        first_columns = [col for col in local_df.columns if col.startswith(first) and col.endswith(('1','2','3','4'))]
 
         second = condition.split("_vs_")[1]
-        second_columns = [col for col in bulk_df_07.columns if col.startswith(second) and col.endswith(('1','2','3','4'))]
+        second_columns = [col for col in local_df.columns if col.startswith(second) and col.endswith(('1','2','3','4'))]
 
         all_columns = ['gene_id'] + first_columns + second_columns + [condition+"_log2FC"] + [condition+"_padj"]
 
+        # working around the point in column names
+        column_list = []
+        for i in all_columns:
+            column_list.append(i.replace(".","pt"))
+        all_columns = column_list
+
+        # working around the point in column names
+        column_list = []
+        for i in local_df.columns:
+            column_list.append(i.replace(".","pt"))
+        local_df.columns = column_list
+        
         columns = [{"field": i} for i in all_columns]
 
         if(selected_data!=None and len(selected_data['points']) != 0):
             gene_list = [item["hovertext"] for item in selected_data['points'] if item.get("hovertext") is not None]
-            filtered_df = bulk_df_07[bulk_df_07['gene_id'].isin(gene_list)]
+            filtered_df = local_df[local_df['gene_id'].isin(gene_list)]
             rows = filtered_df.to_dict("records")
         elif(selected_data!=None and len(selected_data['points']) == 0):
             rows = []
         elif((selected_data==None)):    
-            rows = bulk_df_07.to_dict("records")  # Show all rows if nothing is selected 
+            rows = local_df.to_dict("records")  # Show all rows if nothing is selected 
 
         return columns, rows   
 
@@ -766,16 +780,16 @@ def update_grid(clicks, conditions, rowdata):
 
     # Take a copy to round of
     table = bulk_df_07.copy()
+
+    # working around the point in column names
     new_column_names = []
     for i in table.columns:
-        new_column_names.append(i.replace("6.5","65"))
+        new_column_names.append(i.replace(".","pt"))
     table.columns = new_column_names
-    print(table.columns)
 
     new_conditions = []
     for i in conditions:
-        new_conditions.append(i.replace("6.5","65"))
-    print(new_conditions)
+        new_conditions.append(i.replace(".","pt"))
 
     # Select columns that do NOT end with '_padj'
     cols_to_round = [col for col in table.columns if not col.endswith(('_padj','gene_id'))]

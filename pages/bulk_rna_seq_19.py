@@ -359,8 +359,8 @@ def load_file(layout_id, flag_data):
 
     if bulk_df_counts_19 is None or bulk_df_tpm_19 is None:
 
-        bulk_df_counts_19 = pd.read_parquet('../assets/study_19/normalized_counts_df_19.parquet')
-        bulk_df_tpm_19 = pd.read_parquet('../assets/study_19/tpm_df_19.parquet')
+        bulk_df_counts_19 = pd.read_parquet('./assets/study_19/normalized_counts_df_19.parquet')
+        bulk_df_tpm_19 = pd.read_parquet('./assets/study_19/tpm_df_19.parquet')
     
         bulk_df_19 = bulk_df_counts_19.drop('condition', axis=1)
         bulk_df_19 = bulk_df_19.T

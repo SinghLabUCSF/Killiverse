@@ -18,7 +18,7 @@ dash.register_page(__name__, title="The killifish germline regulates longevity a
 bulk_df_03 = None
 
 column_names_03 = []
-with open('../assets/study_03/column_names.json', 'r') as f:
+with open('./assets/study_03/column_names.json', 'r') as f:
     column_names_03 = json.load(f)
 
 gene_list_03 = shared.gene_list
@@ -26,7 +26,7 @@ gene_list_03 = shared.gene_list
 # SET code for the study
 code = "03"
 
-with open("../assets/study_03/dropdown_default_03.txt") as f:
+with open("./assets/study_03/dropdown_default_03.txt") as f:
     data = ast.literal_eval(f.read())
 
 x = data[code]
@@ -360,7 +360,7 @@ def load_file(layout_id, flag_data):
 #    if not flag["running"] and bulk_df_03 is None:
     if bulk_df_03 is None:
             
-            df = pd.read_csv('../assets/study_03/results_PRJNA1045681_modified.csv')
+            df = pd.read_csv('./assets/study_03/results_PRJNA1045681_modified.csv')
 
             # Copy the DataFrame
             df_rounded_up = df.copy()
@@ -757,9 +757,9 @@ def update_box_plot(clicks, conditions, genes, radio_value, metric):
     df_transposed.to_json('df_transposed_03.json', orient='columns')
     """
     if metric=="Normalized counts":
-        df_transposed = pd.read_json('../assets/study_03/df_transposed_03.json', orient='columns')
+        df_transposed = pd.read_json('./assets/study_03/df_transposed_03.json', orient='columns')
     elif metric=="TPM (transcripts per million)":
-        df_transposed = pd.read_json('../assets/study_03/df_transposed_tpm_03.json', orient='columns')
+        df_transposed = pd.read_json('./assets/study_03/df_transposed_tpm_03.json', orient='columns')
         
     if conditions==None or len(genes)==0:
         return {} 

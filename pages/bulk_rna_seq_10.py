@@ -29,7 +29,7 @@ custom_colors = (
 )  
 
 column_names_10 = []
-with open('../assets/study_10/column_names.json', 'r') as f:
+with open('./assets/study_10/column_names.json', 'r') as f:
     column_names_10 = json.load(f)
 
 gene_list_10 = shared.gene_list
@@ -39,7 +39,7 @@ import ast
 # SET code for the study
 code = "10"
 
-with open("../assets/study_10/dropdown_default_10.txt") as f:
+with open("./assets/study_10/dropdown_default_10.txt") as f:
     data = ast.literal_eval(f.read())
 
 x = data[code]

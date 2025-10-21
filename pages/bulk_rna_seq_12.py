@@ -34,10 +34,10 @@ code = "12"
 
 column_names_12 = []
 
-with open('../assets/study_12/genes_human.json', 'r') as f:
+with open('./assets/study_12/genes_human.json', 'r') as f:
     gene_list_12 = json.load(f)
 
-with open("../assets/study_12/dropdown_default_12.txt") as f:
+with open("./assets/study_12/dropdown_default_12.txt") as f:
     data = ast.literal_eval(f.read())
 
 x = data[code]

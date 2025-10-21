@@ -19,13 +19,13 @@ bulk_df_02 = None
 bulk_df_T_counts_02 = None
 bulk_df_T_tpm_02 = None
 
-column_names = pd.read_csv('../assets/study_02/column_names.csv')
+column_names = pd.read_csv('./assets/study_02/column_names.csv')
 column_names_02 = column_names['0'].to_list()
 
 # SET code for the study
 code = "02"
 
-with open("../assets/study_02/dropdown_default_02.txt") as f:
+with open("./assets/study_02/dropdown_default_02.txt") as f:
     data = ast.literal_eval(f.read())
 
 x = data[code]

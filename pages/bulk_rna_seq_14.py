@@ -18,13 +18,13 @@ bulk_df_counts_14 = None
 bulk_df_tpm_14 = None
 bulk_df_14 = None
 
-column_names = pd.read_csv('../assets/study_14/column_names.csv')
+column_names = pd.read_csv('./assets/study_14/column_names.csv')
 column_names_14 = column_names['0'].to_list()
 
 # SET code for the study
 code = "14"
 
-with open("../assets/study_14/dropdown_default_14.txt") as f:
+with open("./assets/study_14/dropdown_default_14.txt") as f:
     data = ast.literal_eval(f.read())
 
 x = data[code]
@@ -359,8 +359,8 @@ def load_file(layout_id, flag_data):
 
     if bulk_df_counts_14 is None or bulk_df_tpm_14 is None:
 
-        bulk_df_counts_14 = pd.read_parquet('../assets/study_14/normalized_counts_df_14.parquet')
-        bulk_df_tpm_14 = pd.read_parquet('../assets/study_14/tpm_df_14.parquet')
+        bulk_df_counts_14 = pd.read_parquet('./assets/study_14/normalized_counts_df_14.parquet')
+        bulk_df_tpm_14 = pd.read_parquet('./assets/study_14/tpm_df_14.parquet')
     
         bulk_df_14 = bulk_df_counts_14.drop('condition', axis=1)
         bulk_df_14 = bulk_df_14.T

@@ -528,11 +528,13 @@ def update_volcano_plot_grid(selected_data, clicks, condition):
     if bulk_df_09 is None:
         return [],[]
     else:
+        for_endswith = tuple(str(i) for i in range(10))
+    
         first = condition.split("_vs_")[0]
-        first_columns = [col for col in bulk_df_09.columns if col.startswith(first) and col.endswith(('1','2','3','4'))]
+        first_columns = [col for col in bulk_df_09.columns if col.startswith(first) and col.endswith(for_endswith)]
 
         second = condition.split("_vs_")[1]
-        second_columns = [col for col in bulk_df_09.columns if col.startswith(second) and col.endswith(('1','2','3','4'))]
+        second_columns = [col for col in bulk_df_09.columns if col.startswith(second) and col.endswith(for_endswith)]
 
         all_columns = ['gene_id'] + first_columns + second_columns + [condition+"_log2FC"] + [condition+"_padj"]
 
@@ -585,15 +587,21 @@ def update_heatmap(clicks_dd, clicks_ta, list_of_conditions, list_of_genes_dd, l
     else:
         trigger_id = ctx.triggered_id
 
+        l = []
+        for i in list_of_conditions:
+            for col in column_names_09:
+                if not col.endswith(('log2FC','padj')) and col.startswith(i):
+                    l.append(col)
+        
         # gene from drop down
         list_of_genes = [gene for gene in list_of_genes_dd if gene in set(bulk_df_09['gene_id'])]
-
+        
         gene_df = pd.DataFrame({'gene_id': list_of_genes})
         df_data = gene_df.merge(bulk_df_09, on='gene_id', how='left')
-        df_data = df_data.drop(['Diapause_(6_days)_vs_Development_log2FC', 'Diapause_(6_days)_vs_Development_padj','gene_id'], axis=1)
-        print(df_data)
-
-        zscores_df = df_data.sub(df_data.mean(axis=1), axis=0).div(df_data.std(axis=1), axis=0)
+        df_data = df_data[l]
+        
+        df_data = df_data.apply(pd.to_numeric, errors='coerce')
+        zscores_df = df_data.sub(df_data.mean(axis=1), axis=0).div(df_data.std(axis=1), axis=0).fillna(0)
 
         fig_1 = px.imshow(zscores_df, 
                         y=list_of_genes,
@@ -626,10 +634,10 @@ def update_heatmap(clicks_dd, clicks_ta, list_of_conditions, list_of_genes_dd, l
 
         gene_df = pd.DataFrame({'gene_id': list_of_genes})
         df_data = gene_df.merge(bulk_df_09, on='gene_id', how='left')
-        df_data = df_data.drop(['Diapause_(6_days)_vs_Development_log2FC', 'Diapause_(6_days)_vs_Development_padj','gene_id'], axis=1)
-        #df_data = df_data[list_of_conditions]
-
-        zscores_df = df_data.sub(df_data.mean(axis=1), axis=0).div(df_data.std(axis=1), axis=0)
+        df_data = df_data[l]
+        
+        df_data = df_data.apply(pd.to_numeric, errors='coerce')
+        zscores_df = df_data.sub(df_data.mean(axis=1), axis=0).div(df_data.std(axis=1), axis=0).fillna(0)
 
         fig_2 = px.imshow(zscores_df, 
                     y=list_of_genes,
@@ -729,11 +737,13 @@ def update_page_size(page_size, grid_options):
 )
 def update_item_dropdown(condition):
 
+    for_endswith = tuple(str(i) for i in range(9))
+
     first = condition.split("_vs_")[0]
-    first_columns = [col for col in column_names_09 if col.startswith(first) and col.endswith(('1','2','3','4'))]  
+    first_columns = [col for col in column_names_09 if col.startswith(first) and col.endswith(for_endswith)]
 
     second = condition.split("_vs_")[1]
-    second_columns = [col for col in column_names_09 if col.startswith(second) and col.endswith(('1','2','3','4'))]
+    second_columns = [col for col in column_names_09 if col.startswith(second) and col.endswith(for_endswith)]
 
     all_columns = ['gene_id'] + first_columns + second_columns + [condition+"_log2FC"] + [condition+"_padj"]
 
