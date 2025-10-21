@@ -1,0 +1,90 @@
+{
+    "19": {
+        "summary": {
+            "abstract":
+                '''
+                Sequencing of *Nothobranchius furzeri* (strain: MZM-04/10p) muscle, skin, liver, and skin after physical exercise in 2 age groups.
+                ''',
+            "doi": "",
+            "link_to_publication": "",
+            "dataset_id": "BioProject: PRJNA407099(muscle), PRJNA407101(skin), PRJNA407084(brain), PRJNA407091(liver)",
+            "link_to_dataset": ""
+        },
+        "volcanoplot": {
+            "list_of_conditions": [
+                {'label': '9 weeks none brain vs 27 weeks swim tunnel brain', 'value': '9_weeks_none_brain_vs_27_weeks_swim_tunnel_brain'},
+                {'label': '9 weeks none brain vs 9 weeks swim tunnel brain', 'value': '9_weeks_none_brain_vs_9_weeks_swim_tunnel_brain'},
+                {'label': '9 weeks none liver vs 27 weeks swim tunnel liver', 'value': '9_weeks_none_liver_vs_27_weeks_swim_tunnel_liver'},
+                {'label': '9 weeks none liver vs 9 weeks swim tunnel liver', 'value': '9_weeks_none_liver_vs_9_weeks_swim_tunnel_liver'},
+                {'label': '9 weeks none muscle vs 27 weeks swim tunnel muscle', 'value': '9_weeks_none_muscle_vs_27_weeks_swim_tunnel_muscle'},
+                {'label': '9 weeks none muscle vs 9 weeks swim tunnel muscle', 'value': '9_weeks_none_muscle_vs_9_weeks_swim_tunnel_muscle'},
+                {'label': '9 weeks none skin vs 27 weeks swim tunnel skin', 'value': '9_weeks_none_skin_vs_27_weeks_swim_tunnel_skin'},
+                {'label': '9 weeks none skin vs 9 weeks swim tunnel skin', 'value': '9_weeks_none_skin_vs_9_weeks_swim_tunnel_skin'},
+                {'label': '9 weeks swim tunnel brain vs 27 weeks swim tunnel brain', 'value': '9_weeks_swim_tunnel_brain_vs_27_weeks_swim_tunnel_brain'},
+                {'label': '9 weeks swim tunnel liver vs 27 weeks swim tunnel liver', 'value': '9_weeks_swim_tunnel_liver_vs_27_weeks_swim_tunnel_liver'},
+                {'label': '9 weeks swim tunnel muscle vs 27 weeks swim tunnel muscle', 'value': '9_weeks_swim_tunnel_muscle_vs_27_weeks_swim_tunnel_muscle'},
+                {'label': '9 weeks swim tunnel skin vs 27 weeks swim tunnel skin', 'value': '9_weeks_swim_tunnel_skin_vs_27_weeks_swim_tunnel_skin'},
+            ],
+            "list_of_conditions_default_value":'9_weeks_none_liver_vs_27_weeks_swim_tunnel_liver',
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        },
+        "heatmap": {
+            "list_of_conditions": [
+                {'label': '27 weeks swim tunnel brain', 'value': '27_weeks_swim_tunnel_brain'},
+                {'label': '27 weeks swim tunnel liver', 'value': '27_weeks_swim_tunnel_liver'},
+                {'label': '27 weeks swim tunnel muscle', 'value': '27_weeks_swim_tunnel_muscle'},
+                {'label': '27 weeks swim tunnel skin', 'value': '27_weeks_swim_tunnel_skin'},
+                {'label': '9 weeks none brain', 'value': '9_weeks_none_brain'},
+                {'label': '9 weeks none liver', 'value': '9_weeks_none_liver'},
+                {'label': '9 weeks none muscle', 'value': '9_weeks_none_muscle'},
+                {'label': '9 weeks none skin', 'value': '9_weeks_none_skin'},
+                {'label': '9 weeks swim tunnel brain', 'value': '9_weeks_swim_tunnel_brain'},
+                {'label': '9 weeks swim tunnel liver', 'value': '9_weeks_swim_tunnel_liver'},
+                {'label': '9 weeks swim tunnel muscle', 'value': '9_weeks_swim_tunnel_muscle'},
+                {'label': '9 weeks swim tunnel skin', 'value': '9_weeks_swim_tunnel_skin'},
+            ],
+            "list_of_conditions_default_value": ['9_weeks_swim_tunnel_liver','27_weeks_swim_tunnel_liver','9_weeks_none_liver'
+            ],
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        },
+        "boxplot": {
+            "list_of_conditions": [
+                {'label': '27 weeks swim tunnel brain', 'value': '27_weeks_swim_tunnel_brain'},
+                {'label': '27 weeks swim tunnel liver', 'value': '27_weeks_swim_tunnel_liver'},
+                {'label': '27 weeks swim tunnel muscle', 'value': '27_weeks_swim_tunnel_muscle'},
+                {'label': '27 weeks swim tunnel skin', 'value': '27_weeks_swim_tunnel_skin'},
+                {'label': '9 weeks none brain', 'value': '9_weeks_none_brain'},
+                {'label': '9 weeks none liver', 'value': '9_weeks_none_liver'},
+                {'label': '9 weeks none muscle', 'value': '9_weeks_none_muscle'},
+                {'label': '9 weeks none skin', 'value': '9_weeks_none_skin'},
+                {'label': '9 weeks swim tunnel brain', 'value': '9_weeks_swim_tunnel_brain'},
+                {'label': '9 weeks swim tunnel liver', 'value': '9_weeks_swim_tunnel_liver'},
+                {'label': '9 weeks swim tunnel muscle', 'value': '9_weeks_swim_tunnel_muscle'},
+                {'label': '9 weeks swim tunnel skin', 'value': '9_weeks_swim_tunnel_skin'},
+            ],
+            "list_of_conditions_default_value": ['9_weeks_swim_tunnel_liver','27_weeks_swim_tunnel_liver','9_weeks_none_liver'
+            ],
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        },
+        "table": {
+           "list_of_conditions": [
+                {'label': '9 weeks none brain vs 27 weeks swim tunnel brain', 'value': '9_weeks_none_brain_vs_27_weeks_swim_tunnel_brain'},
+                {'label': '9 weeks none brain vs 9 weeks swim tunnel brain', 'value': '9_weeks_none_brain_vs_9_weeks_swim_tunnel_brain'},
+                {'label': '9 weeks none liver vs 27 weeks swim tunnel liver', 'value': '9_weeks_none_liver_vs_27_weeks_swim_tunnel_liver'},
+                {'label': '9 weeks none liver vs 9 weeks swim tunnel liver', 'value': '9_weeks_none_liver_vs_9_weeks_swim_tunnel_liver'},
+                {'label': '9 weeks none muscle vs 27 weeks swim tunnel muscle', 'value': '9_weeks_none_muscle_vs_27_weeks_swim_tunnel_muscle'},
+                {'label': '9 weeks none muscle vs 9 weeks swim tunnel muscle', 'value': '9_weeks_none_muscle_vs_9_weeks_swim_tunnel_muscle'},
+                {'label': '9 weeks none skin vs 27 weeks swim tunnel skin', 'value': '9_weeks_none_skin_vs_27_weeks_swim_tunnel_skin'},
+                {'label': '9 weeks none skin vs 9 weeks swim tunnel skin', 'value': '9_weeks_none_skin_vs_9_weeks_swim_tunnel_skin'},
+                {'label': '9 weeks swim tunnel brain vs 27 weeks swim tunnel brain', 'value': '9_weeks_swim_tunnel_brain_vs_27_weeks_swim_tunnel_brain'},
+                {'label': '9 weeks swim tunnel liver vs 27 weeks swim tunnel liver', 'value': '9_weeks_swim_tunnel_liver_vs_27_weeks_swim_tunnel_liver'},
+                {'label': '9 weeks swim tunnel muscle vs 27 weeks swim tunnel muscle', 'value': '9_weeks_swim_tunnel_muscle_vs_27_weeks_swim_tunnel_muscle'},
+                {'label': '9 weeks swim tunnel skin vs 27 weeks swim tunnel skin', 'value': '9_weeks_swim_tunnel_skin_vs_27_weeks_swim_tunnel_skin'},
+            ],
+            "list_of_conditions_default_value":'9_weeks_none_liver_vs_27_weeks_swim_tunnel_liver'
+        }
+    }
+}

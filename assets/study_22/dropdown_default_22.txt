@@ -1,0 +1,54 @@
+{
+    "22": {
+        "summary": {
+            "abstract":
+                '''
+                A vast body of studies is available that describe age-dependent gene expression in relation to aging in a number of different model species. These data were obtained from animals kept in conditions with reduced environmental challenges, abundant food, and deprivation of natural sensory stimulation.
+
+                Here, we compared wild- and captive aging in the short-lived turquoise killifish (*Nothobranchius furzeri*). These fish inhabit temporary ponds in the African savannah. When the ponds are flooded, eggs hatch synchronously, enabling a precise timing of their individual and population age. We collected the brains of wild fish of different ages and quantified the global age-dependent regulation of transcripts using RNAseq. A major difference between captive and wild populations is that wild populations had unlimited access to food and hence grew to larger sizes and reached asymptotic size more rapidly, enabling the analysis of age-dependent gene expression without the confounding effect of adult brain growth.
+
+                We found that the majority of differentially expressed genes show the same direction of regulation in wild and captive populations. However, a number of genes were regulated in opposite direction. Genes downregulated in the wild and upregulated in captivity were enriched for terms related to neuronal communication. Genes upregulated in the wild and downregulated in captive conditions were enriched in terms related to DNA replication.
+
+                Finally, the rate of age-dependent gene regulation was higher in wild animals, suggesting a phenomenon of accelerated aging.
+                ''',
+            "doi": "10.1093/molbev/msac219",
+            "link_to_publication": "https://doi.org/10.1093/molbev/msac219",
+            "dataset_id": "GEO: GSE183037",
+            "link_to_dataset": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE183037"
+        },
+        "volcanoplot": {
+            "list_of_conditions": [
+                {'label': '35 dph 0410 vs 39 dph A41', 'value': '35_dph_0410_vs_39_dph_A41'},
+            ],
+            "list_of_conditions_default_value":'35_dph_0410_vs_39_dph_A41',
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        },
+        "heatmap": {
+            "list_of_conditions": [
+                {'label': '35 dph 0410', 'value': '35_dph_0410'},
+                {'label': '39 dph A41', 'value': '39_dph_A41'},
+            ],
+            "list_of_conditions_default_value": ['35_dph_0410', '39_dph_A41'
+            ],
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        },
+        "boxplot": {
+            "list_of_conditions": [
+                {'label': '35 dph 0410', 'value': '35_dph_0410'},
+                {'label': '39 dph A41', 'value': '39_dph_A41'},
+            ],
+            "list_of_conditions_default_value": ['35_dph_0410', '39_dph_A41'
+            ],
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        },
+        "table": {
+            "list_of_conditions": [
+                {'label': '35 dph 0410 vs 39 dph A41', 'value': '35_dph_0410_vs_39_dph_A41'},
+            ],
+            "list_of_conditions_default_value":'35_dph_0410_vs_39_dph_A41',
+        }
+    }
+}
