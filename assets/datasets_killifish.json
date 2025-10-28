@@ -295,6 +295,20 @@
         "description": [
             "Comparison of brain gene expression profiles in the wild-derived strain MZM-A41 and captive raised strain MZM-0410 of Nothobranchius furzeri ."
         ]
+    },
+
+    {
+        "Strain": ["N. furzeri (MZM-04/10)"],
+        "Tissue": ["liver","skin"],
+        "Sex": ["male"],
+        "Library": ["bulk RNA-seq"],
+        "Condition": ["5 weeks", "12 weeks", "20 weeks", "27 weeks", "39 weeks"],
+        "Theme": ["aging"],
+        "title": ["Longitudinal RNA-Seq Analysis of Vertebrate Aging Identifies Mitochondrial Complex I as a Small-Molecule-Sensitive Modifier of Lifespan"],
+        "href": ["bulk-rna-seq-23"],
+        "description": [
+            "RNA-seq datasets from male animals in 5 age-groups (5, 12, 20, 27, and 39 weeks). These ages correspond to sexual maturity, young adult, adult, median lifespan, and old in MZM-04/10 strain."
+        ]
     }
 
 
