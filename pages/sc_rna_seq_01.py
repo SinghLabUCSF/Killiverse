@@ -7,18 +7,10 @@ import numpy as np
 import plotly.io as pio
 import dash_ag_grid as dag
 import plotly.graph_objects as go
-#import json
-import sys
-import requests
-import os
-import gcsfs
-#import humanize
-#from pympler import asizeof
 
 import scanpy as sc
 import scipy.sparse as sp
 from scipy.io import mmread
-#import matplotlib.pyplot as plt
 
 dash.register_page(__name__, title="Widespread sex-dimorphism in aging and age-related diseases")
 
@@ -404,6 +396,7 @@ def load_file(layout_id, flag_data):
             #path_parquet = "gs://killiverse_data/study_01/umap_df_01.parquet"
             #umap_df_01 = pd.read_parquet(path_parquet, filesystem=gcsfs.GCSFileSystem())
             umap_df_01 = pd.read_parquet("./assets/study_01/umap_df_01.parquet", engine="pyarrow") 
+            #umap_df_01.to_csv('test_parquet.csv',index=False)
             flag_data =[{"completed":True}]
             return flag_data
     return flag_data    
@@ -762,90 +755,76 @@ def update_umap(n_clicks_condition, n_clicks_gene, n_clicks_ta,
   
     if umap_df_01 is None:
         return px.scatter(), checklist_store_data
-
-
-    current = {'sex_list': checklist_sex, 'tissue_list': checklist_tissue, 'cell_type_list': checklist_cell_type}
-    if(checklist_store_data != current):
-    # Add column x based on condition
-        umap_df_01['x'] = (umap_df_01['Sex'].isin(checklist_sex)) & (umap_df_01['Tissue'].isin(checklist_tissue)) & (umap_df_01['cell_type'].isin(checklist_cell_type))
-
-    
-    if type(condition_value)==str:
-        tmp = condition_value
-        condition_value = [tmp]
-
-    if len(condition_value) > 1:    
-        umap_df_01["combined"] = umap_df_01[condition_value].astype(str).agg("-".join, axis=1)
-    elif len(condition_value)==1:
-        umap_df_01["combined"] = umap_df_01[condition_value]
-    # print(umap_df_01["combined"].unique())
-
-    fig_condition = px.scatter(
-        umap_df_01[umap_df_01['x']], x="UMAP1", y="UMAP2",
-        color="combined",  
-        opacity=0.7,
-        color_discrete_sequence=custom_colors,
-        hover_data={"UMAP1": False, "UMAP2": False, "cell_type":True, "Sex":True, "Tissue":True}
-    )
-    fig_condition.update_layout(coloraxis_colorbar=dict(title="Expression"), uirevision=True)
-    fig_condition.update_traces(marker_size=marker_size_slider, visible=True)
-    
-
-    # plot for drop down menu genes
-    umap_df_01['avg_expr'] = umap_df_01[genes_dd].mean(axis=1)
-    fig_gene_1 = px.scatter(
-        umap_df_01[umap_df_01['x']], x="UMAP1", y="UMAP2",
-        color='avg_expr',  # Color by gene expression
-        color_continuous_scale=colorscale_value,  # Adjust color scheme
-        opacity=0.7,
-        hover_data={"UMAP1": False, "UMAP2": False, "cell_type":True, "Sex":True, "Tissue":True}
-    )
-    fig_gene_1.update_layout(coloraxis_colorbar=dict(title="avg. expression"), uirevision=True)
-    fig_gene_1.update_traces(marker_size=marker_size_slider, visible=True)
-
-    # text area genes
-    ta_genes = ta_value
-    ta_genes = ta_genes.replace(" ","")
-    ta_genes = ta_genes.replace("\n","")
-    ta_genes = ta_genes.replace("\t","")
-    ta_genes = ta_genes.split(",")
-    ta_genes = list(dict.fromkeys(ta_genes))
-  
-    elements_to_remove = []
-    for i in range(len(ta_genes)):
-        if ta_genes[i] not in gene_list:
-            elements_to_remove.append(ta_genes[i])
-    for i in elements_to_remove:
-        ta_genes.remove(i)
-
-    # plot for text area genes
-    umap_df_01['avg_expr'] = umap_df_01[ta_genes].mean(axis=1)
-    fig_gene_2 = px.scatter(
-        umap_df_01[umap_df_01['x']], x="UMAP1", y="UMAP2",
-        color='avg_expr',  # Color by gene expression
-        color_continuous_scale=colorscale_value,  # Adjust color scheme
-        opacity=0.7,
-        hover_data={"UMAP1": False, "UMAP2": False, "cell_type":True, "Sex":True, "Tissue":True}
-    )
-    fig_gene_2.update_layout(coloraxis_colorbar=dict(title="avg. expression"), uirevision=True)
-    fig_gene_2.update_traces(marker_size=marker_size_slider, visible=True)
-
-    trigger_id = ctx.triggered_id
-
-    if trigger_id=="plot-genes-drop-down-umap-01":
-        fig = fig_gene_1
-    elif trigger_id=="plot-genes-text-area-button-umap-01":
-        fig = fig_gene_2
     else:
-        fig = fig_condition
-    
-    # Iterate over all traces and set 'visible' to True
-    # if len(fig["data"]) > 1:
-    #    print(fig["data"])
-    #    for trace in range(len(fig["data"])):
-    #        fig["data"][trace]['visible'] = True  # Set all traces to visible
+        current = {'sex_list': checklist_sex, 'tissue_list': checklist_tissue, 'cell_type_list': checklist_cell_type}
+        if(checklist_store_data != current):
+        # Add column x based on condition
+            umap_df_01['x'] = (umap_df_01['Sex'].isin(checklist_sex)) & (umap_df_01['Tissue'].isin(checklist_tissue)) & (umap_df_01['cell_type'].isin(checklist_cell_type))
 
-   # with open('data.json', 'w') as f:
-   #     json.dump(fig["data"], f)
+        trigger_id = ctx.triggered_id
+        
+        # plot based on annotation selected from drop down menu:
+        if trigger_id=="plot-conditions-drop-down-umap-01":
+            if type(condition_value)==str:
+                tmp = condition_value
+                condition_value = [tmp]
 
-    return fig, current
+            if len(condition_value) > 1:    
+                umap_df_01["combined"] = umap_df_01[condition_value].astype(str).agg("-".join, axis=1)
+            elif len(condition_value)==1:
+                umap_df_01["combined"] = umap_df_01[condition_value]
+
+            fig_condition = px.scatter(
+                umap_df_01.loc[umap_df_01['x'],["UMAP1","UMAP2","combined","cell_type","Sex","Tissue"]], x="UMAP1", y="UMAP2",
+                color="combined",  
+                opacity=0.7,
+                color_discrete_sequence=custom_colors,
+                hover_data={"UMAP1": False, "UMAP2": False, "cell_type":True, "Sex":True, "Tissue":True}
+            )
+            fig_condition.update_layout(coloraxis_colorbar=dict(title="Expression"), uirevision=True)
+            fig_condition.update_traces(marker_size=marker_size_slider, visible=True)
+            return fig_condition, current
+
+        # plot for drop down menu genes    
+        elif trigger_id=="plot-genes-drop-down-umap-01":
+        
+            umap_df_01['avg_expr'] = umap_df_01[genes_dd].mean(axis=1)
+            fig_gene_1 = px.scatter(
+                umap_df_01.loc[umap_df_01['x'],["UMAP1","UMAP2","combined","cell_type","Sex","Tissue","avg_expr"]], x="UMAP1", y="UMAP2",
+                color='avg_expr',  # Color by gene expression
+                color_continuous_scale=colorscale_value,  # Adjust color scheme
+                opacity=0.7,
+                hover_data={"UMAP1": False, "UMAP2": False, "cell_type":True, "Sex":True, "Tissue":True}
+            )
+            fig_gene_1.update_layout(coloraxis_colorbar=dict(title="avg. expression"), uirevision=True)
+            fig_gene_1.update_traces(marker_size=marker_size_slider, visible=True)
+            return fig_gene_1, current
+
+        # plot for text area genes
+        elif trigger_id=="plot-genes-text-area-button-umap-01":
+            
+            ta_genes = ta_value
+            ta_genes = ta_genes.replace(" ","")
+            ta_genes = ta_genes.replace("\n","")
+            ta_genes = ta_genes.replace("\t","")
+            ta_genes = ta_genes.split(",")
+            ta_genes = list(dict.fromkeys(ta_genes))
+        
+            elements_to_remove = []
+            for i in range(len(ta_genes)):
+                if ta_genes[i] not in gene_list:
+                    elements_to_remove.append(ta_genes[i])
+            for i in elements_to_remove:
+                ta_genes.remove(i)
+
+            umap_df_01['avg_expr'] = umap_df_01[ta_genes].mean(axis=1)
+            fig_gene_2 = px.scatter(
+                umap_df_01.loc[umap_df_01['x'],["UMAP1","UMAP2","combined","cell_type","Sex","Tissue","avg_expr"]], x="UMAP1", y="UMAP2",
+                color='avg_expr',  # Color by gene expression
+                color_continuous_scale=colorscale_value,  # Adjust color scheme
+                opacity=0.7,
+                hover_data={"UMAP1": False, "UMAP2": False, "cell_type":True, "Sex":True, "Tissue":True}
+            )
+            fig_gene_2.update_layout(coloraxis_colorbar=dict(title="avg. expression"), uirevision=True)
+            fig_gene_2.update_traces(marker_size=marker_size_slider, visible=True)
+            return fig_gene_2, current
