@@ -388,13 +388,19 @@ def update_heatmap(clicks_dd, clicks_ta, list_of_conditions, list_of_genes_dd, l
 
         # sort by gene_id
         df = df.sort_values('gene_id', key=lambda x: x.str.lower())
-      
+
+        l = []
+        for i in list_of_conditions:
+            for col in column_names_10:
+                if col.startswith(i):
+                    l.append(col)
+
         # gene from drop down
         list_of_genes = [gene for gene in list_of_genes_dd if gene in set(df.index)]
 
         gene_df = pd.DataFrame({'gene_id': list_of_genes})
         df_data = gene_df.merge(df, on='gene_id', how='left')
-        df_data = df_data[list_of_conditions]
+        df_data = df_data[l]
         
         df_data = df_data.apply(pd.to_numeric, errors='coerce')
         zscores_df = df_data.sub(df_data.mean(axis=1), axis=0).div(df_data.std(axis=1), axis=0).fillna(0)
@@ -430,7 +436,7 @@ def update_heatmap(clicks_dd, clicks_ta, list_of_conditions, list_of_genes_dd, l
       
         gene_df = pd.DataFrame({'gene_id': list_of_genes})
         df_data = gene_df.merge(df, on='gene_id', how='left')
-        df_data = df_data[list_of_conditions]
+        df_data = df_data[l]
 
         df_data = df_data.apply(pd.to_numeric, errors='coerce')
         zscores_df = df_data.sub(df_data.mean(axis=1), axis=0).div(df_data.std(axis=1), axis=0).fillna(0)

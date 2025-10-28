@@ -121,1387 +121,296 @@
         },
         "heatmap": {
             "list_of_conditions": [
-                {'label': 'Bone Female 7-weeks 1', 'value': 'Bone_F_1_1'
+                {'label': 'Bone Female 7-weeks', 'value': 'Bone_F_1'
                 },
-                {'label': 'Bone Female 7-weeks 2', 'value': 'Bone_F_1_2'
+                {'label': 'Bone Female 11-weeks', 'value': 'Bone_F_2'
                 },
-                {'label': 'Bone Female 7-weeks 3', 'value': 'Bone_F_1_3'
+                {'label': 'Bone Female 15-weeks', 'value': 'Bone_F_3'
                 },
-                {'label': 'Bone Female 7-weeks 4', 'value': 'Bone_F_1_4'
+                {'label': 'Bone Female 19-weeks', 'value': 'Bone_F_4'
                 },
-                {'label': 'Bone Female 7-weeks 5', 'value': 'Bone_F_1_5'
+                {'label': 'Bone Female 21.5-weeks', 'value': 'Bone_F_5'
                 },
-                {'label': 'Bone Female 7-weeks 6', 'value': 'Bone_F_1_6'
+                {'label': 'Bone Male 7-weeks', 'value': 'Bone_M_1'
                 },
-                {'label': 'Bone Female 11-weeks 1', 'value': 'Bone_F_2_1'
+                {'label': 'Bone Male 11-weeks', 'value': 'Bone_M_2'
                 },
-                {'label': 'Bone Female 11-weeks 2', 'value': 'Bone_F_2_2'
+                {'label': 'Bone Male 15-weeks', 'value': 'Bone_M_3'
                 },
-                {'label': 'Bone Female 11-weeks 3', 'value': 'Bone_F_2_3'
+                {'label': 'Bone Male 19-weeks', 'value': 'Bone_M_4'
                 },
-                {'label': 'Bone Female 11-weeks 4', 'value': 'Bone_F_2_4'
+                {'label': 'Bone Male 21.5-weeks', 'value': 'Bone_M_5'
                 },
-                {'label': 'Bone Female 11-weeks 5', 'value': 'Bone_F_2_5'
+                {'label': 'Bone Male 23-weeks', 'value': 'Bone_M_6'
                 },
-                {'label': 'Bone Female 15-weeks 1', 'value': 'Bone_F_3_1'
+                {'label': 'Brain Female 7-weeks', 'value': 'Brain_F_1'
                 },
-                {'label': 'Bone Female 15-weeks 2', 'value': 'Bone_F_3_2'
+                {'label': 'Brain Female 11-weeks', 'value': 'Brain_F_2'
                 },
-                {'label': 'Bone Female 15-weeks 3', 'value': 'Bone_F_3_3'
+                {'label': 'Brain Female 15-weeks', 'value': 'Brain_F_3'
                 },
-                {'label': 'Bone Female 19-weeks 1', 'value': 'Bone_F_4_1'
+                {'label': 'Brain Female 19-weeks', 'value': 'Brain_F_4'
                 },
-                {'label': 'Bone Female 19-weeks 2', 'value': 'Bone_F_4_2'
+                {'label': 'Brain Female 21.5-weeks', 'value': 'Brain_F_5'
                 },
-                {'label': 'Bone Female 19-weeks 3', 'value': 'Bone_F_4_3'
+                {'label': 'Brain Male 7-weeks', 'value': 'Brain_M_1'
                 },
-                {'label': 'Bone Female 19-weeks 4', 'value': 'Bone_F_4_4'
+                {'label': 'Brain Male 11-weeks', 'value': 'Brain_M_2'
                 },
-                {'label': 'Bone Female 21.5-weeks 1', 'value': 'Bone_F_5_1'
+                {'label': 'Brain Male 15-weeks', 'value': 'Brain_M_3'
                 },
-                {'label': 'Bone Female 21.5-weeks 2', 'value': 'Bone_F_5_2'
+                {'label': 'Brain Male 19-weeks', 'value': 'Brain_M_4'
                 },
-                {'label': 'Bone Female 21.5-weeks 3', 'value': 'Bone_F_5_3'
+                {'label': 'Brain Male 21.5-weeks', 'value': 'Brain_M_5'
                 },
-                {'label': 'Bone Male 7-weeks 1', 'value': 'Bone_M_1_1'
+                {'label': 'Brain Male 23-weeks', 'value': 'Brain_M_6'
                 },
-                {'label': 'Bone Male 7-weeks 2', 'value': 'Bone_M_1_2'
+                {'label': 'Eye Female 7-weeks', 'value': 'Eye_F_1'
                 },
-                {'label': 'Bone Male 7-weeks 3', 'value': 'Bone_M_1_3'
+                {'label': 'Eye Female 11-weeks', 'value': 'Eye_F_2'
                 },
-                {'label': 'Bone Male 7-weeks 4', 'value': 'Bone_M_1_4'
+                {'label': 'Eye Female 15-weeks', 'value': 'Eye_F_3'
                 },
-                {'label': 'Bone Male 7-weeks 5', 'value': 'Bone_M_1_5'
+                {'label': 'Eye Female 21.5-weeks', 'value': 'Eye_F_5'
                 },
-                {'label': 'Bone Male 7-weeks 6', 'value': 'Bone_M_1_6'
+                {'label': 'Eye Male 7-weeks', 'value': 'Eye_M_1'
                 },
-                {'label': 'Bone Male 11-weeks 1', 'value': 'Bone_M_2_1'
+                {'label': 'Eye Male 11-weeks', 'value': 'Eye_M_2'
                 },
-                {'label': 'Bone Male 11-weeks 2', 'value': 'Bone_M_2_2'
+                {'label': 'Eye Male 15-weeks', 'value': 'Eye_M_3'
                 },
-                {'label': 'Bone Male 11-weeks 3', 'value': 'Bone_M_2_3'
+                {'label': 'Eye Male 19-weeks', 'value': 'Eye_M_4'
                 },
-                {'label': 'Bone Male 11-weeks 4', 'value': 'Bone_M_2_4'
+                {'label': 'Eye Male 21.5-weeks', 'value': 'Eye_M_5'
                 },
-                {'label': 'Bone Male 11-weeks 5', 'value': 'Bone_M_2_5'
+                {'label': 'Eye Male 23-weeks', 'value': 'Eye_M_6'
                 },
-                {'label': 'Bone Male 11-weeks 6', 'value': 'Bone_M_2_6'
+                {'label': 'Fat Female 7-weeks', 'value': 'Fat_F_1'
                 },
-                {'label': 'Bone Male 15-weeks 1', 'value': 'Bone_M_3_1'
+                {'label': 'Fat Female 11-weeks', 'value': 'Fat_F_2'
                 },
-                {'label': 'Bone Male 15-weeks 2', 'value': 'Bone_M_3_2'
+                {'label': 'Fat Female 15-weeks', 'value': 'Fat_F_3'
                 },
-                {'label': 'Bone Male 15-weeks 3', 'value': 'Bone_M_3_3'
+                {'label': 'Fat Female 19-weeks', 'value': 'Fat_F_4'
                 },
-                {'label': 'Bone Male 19-weeks 1', 'value': 'Bone_M_4_1'
+                {'label': 'Fat Female 21.5-weeks', 'value': 'Fat_F_5'
                 },
-                {'label': 'Bone Male 19-weeks 2', 'value': 'Bone_M_4_2'
+                {'label': 'Fat Male 7-weeks', 'value': 'Fat_M_1'
                 },
-                {'label': 'Bone Male 19-weeks 3', 'value': 'Bone_M_4_3'
+                {'label': 'Fat Male 11-weeks', 'value': 'Fat_M_2'
                 },
-                {'label': 'Bone Male 19-weeks 4', 'value': 'Bone_M_4_4'
+                {'label': 'Fat Male 15-weeks', 'value': 'Fat_M_3'
                 },
-                {'label': 'Bone Male 19-weeks 5', 'value': 'Bone_M_4_5'
+                {'label': 'Fat Male 19-weeks', 'value': 'Fat_M_4'
                 },
-                {'label': 'Bone Male 21.5-weeks 1', 'value': 'Bone_M_5_1'
+                {'label': 'Fat Male 21.5-weeks', 'value': 'Fat_M_5'
                 },
-                {'label': 'Bone Male 21.5-weeks 2', 'value': 'Bone_M_5_2'
+                {'label': 'Fat Male 23-weeks', 'value': 'Fat_M_6'
                 },
-                {'label': 'Bone Male 21.5-weeks 3', 'value': 'Bone_M_5_3'
+                {'label': 'Gut Female 7-weeks', 'value': 'Gut_F_1'
                 },
-                {'label': 'Bone Male 21.5-weeks 4', 'value': 'Bone_M_5_4'
+                {'label': 'Gut Female 11-weeks', 'value': 'Gut_F_2'
                 },
-                {'label': 'Bone Male 23-weeks 1', 'value': 'Bone_M_6_1'
+                {'label': 'Gut Female 15-weeks', 'value': 'Gut_F_3'
                 },
-                {'label': 'Bone Male 23-weeks 2', 'value': 'Bone_M_6_2'
+                {'label': 'Gut Female 19-weeks', 'value': 'Gut_F_4'
                 },
-                {'label': 'Bone Male 23-weeks 3', 'value': 'Bone_M_6_3'
+                {'label': 'Gut Female 21.5-weeks', 'value': 'Gut_F_5'
                 },
-                {'label': 'Bone Male 23-weeks 4', 'value': 'Bone_M_6_4'
+                {'label': 'Gut Male 7-weeks', 'value': 'Gut_M_1'
                 },
-                {'label': 'Bone Male 23-weeks 5', 'value': 'Bone_M_6_5'
+                {'label': 'Gut Male 11-weeks', 'value': 'Gut_M_2'
                 },
-                {'label': 'Bone Male 23-weeks 6', 'value': 'Bone_M_6_6'
+                {'label': 'Gut Male 15-weeks', 'value': 'Gut_M_3'
                 },
-                {'label': 'Brain Female 7-weeks 1', 'value': 'Brain_F_1_1'
+                {'label': 'Gut Male 19-weeks', 'value': 'Gut_M_4'
                 },
-                {'label': 'Brain Female 7-weeks 2', 'value': 'Brain_F_1_2'
+                {'label': 'Gut Male 21.5-weeks', 'value': 'Gut_M_5'
                 },
-                {'label': 'Brain Female 7-weeks 3', 'value': 'Brain_F_1_3'
+                {'label': 'Gut Male 23-weeks', 'value': 'Gut_M_6'
                 },
-                {'label': 'Brain Female 7-weeks 4', 'value': 'Brain_F_1_4'
+                {'label': 'Heart Female 7-weeks', 'value': 'Heart_F_1'
                 },
-                {'label': 'Brain Female 7-weeks 5', 'value': 'Brain_F_1_5'
+                {'label': 'Heart Female 11-weeks', 'value': 'Heart_F_2'
                 },
-                {'label': 'Brain Female 7-weeks 6', 'value': 'Brain_F_1_6'
+                {'label': 'Heart Female 15-weeks', 'value': 'Heart_F_3'
                 },
-                {'label': 'Brain Female 11-weeks 1', 'value': 'Brain_F_2_1'
+                {'label': 'Heart Female 19-weeks', 'value': 'Heart_F_4'
                 },
-                {'label': 'Brain Female 11-weeks 2', 'value': 'Brain_F_2_2'
+                {'label': 'Heart Female 21.5-weeks', 'value': 'Heart_F_5'
                 },
-                {'label': 'Brain Female 11-weeks 3', 'value': 'Brain_F_2_3'
+                {'label': 'Heart Male 7-weeks', 'value': 'Heart_M_1'
                 },
-                {'label': 'Brain Female 11-weeks 4', 'value': 'Brain_F_2_4'
+                {'label': 'Heart Male 11-weeks', 'value': 'Heart_M_2'
                 },
-                {'label': 'Brain Female 11-weeks 5', 'value': 'Brain_F_2_5'
+                {'label': 'Heart Male 15-weeks', 'value': 'Heart_M_3'
                 },
-                {'label': 'Brain Female 11-weeks 6', 'value': 'Brain_F_2_6'
+                {'label': 'Heart Male 19-weeks', 'value': 'Heart_M_4'
                 },
-                {'label': 'Brain Female 15-weeks 1', 'value': 'Brain_F_3_1'
+                {'label': 'Heart Male 21.5-weeks', 'value': 'Heart_M_5'
                 },
-                {'label': 'Brain Female 15-weeks 2', 'value': 'Brain_F_3_2'
+                {'label': 'Heart Male 23-weeks', 'value': 'Heart_M_6'
                 },
-                {'label': 'Brain Female 15-weeks 3', 'value': 'Brain_F_3_3'
+                {'label': 'Kidney Female 7-weeks', 'value': 'Kidney_F_1'
                 },
-                {'label': 'Brain Female 19-weeks 1', 'value': 'Brain_F_4_1'
+                {'label': 'Kidney Female 11-weeks', 'value': 'Kidney_F_2'
                 },
-                {'label': 'Brain Female 19-weeks 2', 'value': 'Brain_F_4_2'
+                {'label': 'Kidney Female 15-weeks', 'value': 'Kidney_F_3'
                 },
-                {'label': 'Brain Female 19-weeks 3', 'value': 'Brain_F_4_3'
+                {'label': 'Kidney Female 19-weeks', 'value': 'Kidney_F_4'
                 },
-                {'label': 'Brain Female 19-weeks 4', 'value': 'Brain_F_4_4'
+                {'label': 'Kidney Female 21.5-weeks', 'value': 'Kidney_F_5'
                 },
-                {'label': 'Brain Female 21.5-weeks 1', 'value': 'Brain_F_5_1'
+                {'label': 'Kidney Male 7-weeks', 'value': 'Kidney_M_1'
                 },
-                {'label': 'Brain Female 21.5-weeks 2', 'value': 'Brain_F_5_2'
+                {'label': 'Kidney Male 11-weeks', 'value': 'Kidney_M_2'
                 },
-                {'label': 'Brain Female 21.5-weeks 3', 'value': 'Brain_F_5_3'
+                {'label': 'Kidney Male 15-weeks', 'value': 'Kidney_M_3'
                 },
-                {'label': 'Brain Female 21.5-weeks 4', 'value': 'Brain_F_5_4'
+                {'label': 'Kidney Male 19-weeks', 'value': 'Kidney_M_4'
                 },
-                {'label': 'Brain Male 7-weeks 1', 'value': 'Brain_M_1_1'
+                {'label': 'Kidney Male 21.5-weeks', 'value': 'Kidney_M_5'
                 },
-                {'label': 'Brain Male 7-weeks 2', 'value': 'Brain_M_1_2'
+                {'label': 'Kidney Male 23-weeks', 'value': 'Kidney_M_6'
                 },
-                {'label': 'Brain Male 7-weeks 3', 'value': 'Brain_M_1_3'
+                {'label': 'Liver Female 7-weeks', 'value': 'Liver_F_1'
                 },
-                {'label': 'Brain Male 7-weeks 4', 'value': 'Brain_M_1_4'
+                {'label': 'Liver Female 11-weeks', 'value': 'Liver_F_2'
                 },
-                {'label': 'Brain Male 7-weeks 5', 'value': 'Brain_M_1_5'
+                {'label': 'Liver Female 15-weeks', 'value': 'Liver_F_3'
                 },
-                {'label': 'Brain Male 11-weeks 1', 'value': 'Brain_M_2_1'
+                {'label': 'Liver Female 19-weeks', 'value': 'Liver_F_4'
                 },
-                {'label': 'Brain Male 11-weeks 2', 'value': 'Brain_M_2_2'
+                {'label': 'Liver Female 21.5-weeks', 'value': 'Liver_F_5'
                 },
-                {'label': 'Brain Male 11-weeks 3', 'value': 'Brain_M_2_3'
+                {'label': 'Liver Male 7-weeks', 'value': 'Liver_M_1'
                 },
-                {'label': 'Brain Male 11-weeks 4', 'value': 'Brain_M_2_4'
+                {'label': 'Liver Male 11-weeks', 'value': 'Liver_M_2'
                 },
-                {'label': 'Brain Male 11-weeks 5', 'value': 'Brain_M_2_5'
+                {'label': 'Liver Male 15-weeks', 'value': 'Liver_M_3'
                 },
-                {'label': 'Brain Male 11-weeks 6', 'value': 'Brain_M_2_6'
+                {'label': 'Liver Male 19-weeks', 'value': 'Liver_M_4'
                 },
-                {'label': 'Brain Male 15-weeks 1', 'value': 'Brain_M_3_1'
+                {'label': 'Liver Male 21.5-weeks', 'value': 'Liver_M_5'
                 },
-                {'label': 'Brain Male 15-weeks 2', 'value': 'Brain_M_3_2'
+                {'label': 'Liver Male 23-weeks', 'value': 'Liver_M_6'
                 },
-                {'label': 'Brain Male 15-weeks 3', 'value': 'Brain_M_3_3'
+                {'label': 'Muscle Female 7-weeks', 'value': 'Muscle_F_1'
                 },
-                {'label': 'Brain Male 15-weeks 4', 'value': 'Brain_M_3_4'
+                {'label': 'Muscle Female 11-weeks', 'value': 'Muscle_F_2'
                 },
-                {'label': 'Brain Male 19-weeks 1', 'value': 'Brain_M_4_1'
+                {'label': 'Muscle Female 15-weeks', 'value': 'Muscle_F_3'
                 },
-                {'label': 'Brain Male 19-weeks 2', 'value': 'Brain_M_4_2'
+                {'label': 'Muscle Female 19-weeks', 'value': 'Muscle_F_4'
                 },
-                {'label': 'Brain Male 19-weeks 3', 'value': 'Brain_M_4_3'
+                {'label': 'Muscle Female 21.5-weeks', 'value': 'Muscle_F_5'
                 },
-                {'label': 'Brain Male 19-weeks 4', 'value': 'Brain_M_4_4'
+                {'label': 'Muscle Male 7-weeks', 'value': 'Muscle_M_1'
                 },
-                {'label': 'Brain Male 19-weeks 5', 'value': 'Brain_M_4_5'
+                {'label': 'Muscle Male 11-weeks', 'value': 'Muscle_M_2'
                 },
-                {'label': 'Brain Male 19-weeks 6', 'value': 'Brain_M_4_6'
+                {'label': 'Muscle Male 15-weeks', 'value': 'Muscle_M_3'
                 },
-                {'label': 'Brain Male 21.5-weeks 1', 'value': 'Brain_M_5_1'
+                {'label': 'Muscle Male 19-weeks', 'value': 'Muscle_M_4'
                 },
-                {'label': 'Brain Male 21.5-weeks 2', 'value': 'Brain_M_5_2'
+                {'label': 'Muscle Male 21.5-weeks', 'value': 'Muscle_M_5'
                 },
-                {'label': 'Brain Male 21.5-weeks 3', 'value': 'Brain_M_5_3'
+                {'label': 'Muscle Male 23-weeks', 'value': 'Muscle_M_6'
                 },
-                {'label': 'Brain Male 21.5-weeks 4', 'value': 'Brain_M_5_4'
+                {'label': 'Ovary Female 7-weeks', 'value': 'Ovary_F_1'
                 },
-                {'label': 'Brain Male 23-weeks 1', 'value': 'Brain_M_6_1'
+                {'label': 'Ovary Female 11-weeks', 'value': 'Ovary_F_2'
                 },
-                {'label': 'Brain Male 23-weeks 2', 'value': 'Brain_M_6_2'
+                {'label': 'Ovary Female 15-weeks', 'value': 'Ovary_F_3'
                 },
-                {'label': 'Brain Male 23-weeks 3', 'value': 'Brain_M_6_3'
+                {'label': 'Ovary Female 19-weeks', 'value': 'Ovary_F_4'
                 },
-                {'label': 'Brain Male 23-weeks 4', 'value': 'Brain_M_6_4'
+                {'label': 'Ovary Female 21.5-weeks', 'value': 'Ovary_F_5'
                 },
-                {'label': 'Brain Male 23-weeks 5', 'value': 'Brain_M_6_5'
+                {'label': 'Skin Female 7-weeks', 'value': 'Skin_F_1'
                 },
-                {'label': 'Brain Male 23-weeks 6', 'value': 'Brain_M_6_6'
+                {'label': 'Skin Female 11-weeks', 'value': 'Skin_F_2'
                 },
-                {'label': 'Eye Female 7-weeks 1', 'value': 'Eye_F_1_1'
+                {'label': 'Skin Female 15-weeks', 'value': 'Skin_F_3'
                 },
-                {'label': 'Eye Female 7-weeks 2', 'value': 'Eye_F_1_2'
+                {'label': 'Skin Female 19-weeks', 'value': 'Skin_F_4'
                 },
-                {'label': 'Eye Female 11-weeks 1', 'value': 'Eye_F_2_1'
+                {'label': 'Skin Female 21.5-weeks', 'value': 'Skin_F_5'
                 },
-                {'label': 'Eye Female 11-weeks 2', 'value': 'Eye_F_2_2'
+                {'label': 'Skin Male 7-weeks', 'value': 'Skin_M_1'
                 },
-                {'label': 'Eye Female 11-weeks 3', 'value': 'Eye_F_2_3'
+                {'label': 'Skin Male 11-weeks', 'value': 'Skin_M_2'
                 },
-                {'label': 'Eye Female 11-weeks 4', 'value': 'Eye_F_2_4'
+                {'label': 'Skin Male 15-weeks', 'value': 'Skin_M_3'
                 },
-                {'label': 'Eye Female 15-weeks 1', 'value': 'Eye_F_3_1'
+                {'label': 'Skin Male 19-weeks', 'value': 'Skin_M_4'
                 },
-                {'label': 'Eye Female 15-weeks 2', 'value': 'Eye_F_3_2'
+                {'label': 'Skin Male 21.5-weeks', 'value': 'Skin_M_5'
                 },
-                {'label': 'Eye Female 15-weeks 3', 'value': 'Eye_F_3_3'
+                {'label': 'Skin Male 23-weeks', 'value': 'Skin_M_6'
                 },
-                {'label': 'Eye Female 15-weeks 4', 'value': 'Eye_F_3_4'
+                {'label': 'Spinal Cord Female 7-weeks', 'value': 'Spinal Cord_F_1'
                 },
-                {'label': 'Eye Female 15-weeks 5', 'value': 'Eye_F_3_5'
+                {'label': 'Spinal Cord Female 11-weeks', 'value': 'Spinal Cord_F_2'
                 },
-                {'label': 'Eye Female 15-weeks 6', 'value': 'Eye_F_3_6'
+                {'label': 'Spinal Cord Female 15-weeks', 'value': 'Spinal Cord_F_3'
                 },
-                {'label': 'Eye Female 21.5-weeks 1', 'value': 'Eye_F_5_1'
+                {'label': 'Spinal Cord Female 19-weeks', 'value': 'Spinal Cord_F_4'
                 },
-                {'label': 'Eye Female 21.5-weeks 2', 'value': 'Eye_F_5_2'
+                {'label': 'Spinal Cord Female 21.5-weeks', 'value': 'Spinal Cord_F_5'
                 },
-                {'label': 'Eye Male 7-weeks 1', 'value': 'Eye_M_1_1'
+                {'label': 'Spinal Cord Male 7-weeks', 'value': 'Spinal Cord_M_1'
                 },
-                {'label': 'Eye Male 7-weeks 2', 'value': 'Eye_M_1_2'
+                {'label': 'Spinal Cord Male 11-weeks', 'value': 'Spinal Cord_M_2'
                 },
-                {'label': 'Eye Male 11-weeks 1', 'value': 'Eye_M_2_1'
+                {'label': 'Spinal Cord Male 15-weeks', 'value': 'Spinal Cord_M_3'
                 },
-                {'label': 'Eye Male 11-weeks 2', 'value': 'Eye_M_2_2'
+                {'label': 'Spinal Cord Male 19-weeks', 'value': 'Spinal Cord_M_4'
                 },
-                {'label': 'Eye Male 11-weeks 3', 'value': 'Eye_M_2_3'
+                {'label': 'Spinal Cord Male 21.5-weeks', 'value': 'Spinal Cord_M_5'
                 },
-                {'label': 'Eye Male 11-weeks 4', 'value': 'Eye_M_2_4'
+                {'label': 'Spinal Cord Male 23-weeks', 'value': 'Spinal Cord_M_6'
                 },
-                {'label': 'Eye Male 15-weeks 1', 'value': 'Eye_M_3_1'
+                {'label': 'Spleen Female 7-weeks', 'value': 'Spleen_F_1'
                 },
-                {'label': 'Eye Male 15-weeks 2', 'value': 'Eye_M_3_2'
+                {'label': 'Spleen Female 11-weeks', 'value': 'Spleen_F_2'
                 },
-                {'label': 'Eye Male 15-weeks 3', 'value': 'Eye_M_3_3'
+                {'label': 'Spleen Female 15-weeks', 'value': 'Spleen_F_3'
                 },
-                {'label': 'Eye Male 15-weeks 4', 'value': 'Eye_M_3_4'
+                {'label': 'Spleen Female 19-weeks', 'value': 'Spleen_F_4'
                 },
-                {'label': 'Eye Male 15-weeks 5', 'value': 'Eye_M_3_5'
+                {'label': 'Spleen Female 21.5-weeks', 'value': 'Spleen_F_5'
                 },
-                {'label': 'Eye Male 19-weeks 1', 'value': 'Eye_M_4_1'
+                {'label': 'Spleen Male 7-weeks', 'value': 'Spleen_M_1'
                 },
-                {'label': 'Eye Male 21.5-weeks 1', 'value': 'Eye_M_5_1'
+                {'label': 'Spleen Male 11-weeks', 'value': 'Spleen_M_2'
                 },
-                {'label': 'Eye Male 21.5-weeks 2', 'value': 'Eye_M_5_2'
+                {'label': 'Spleen Male 15-weeks', 'value': 'Spleen_M_3'
                 },
-                {'label': 'Eye Male 21.5-weeks 3', 'value': 'Eye_M_5_3'
+                {'label': 'Spleen Male 19-weeks', 'value': 'Spleen_M_4'
                 },
-                {'label': 'Eye Male 21.5-weeks 4', 'value': 'Eye_M_5_4'
+                {'label': 'Spleen Male 21.5-weeks', 'value': 'Spleen_M_5'
                 },
-                {'label': 'Eye Male 21.5-weeks 5', 'value': 'Eye_M_5_5'
+                {'label': 'Spleen Male 23-weeks', 'value': 'Spleen_M_6'
                 },
-                {'label': 'Eye Male 21.5-weeks 6', 'value': 'Eye_M_5_6'
+                {'label': 'Testis Male 7-weeks', 'value': 'Testis_M_1'
                 },
-                {'label': 'Eye Male 23-weeks 1', 'value': 'Eye_M_6_1'
+                {'label': 'Testis Male 11-weeks', 'value': 'Testis_M_2'
                 },
-                {'label': 'Eye Male 23-weeks 2', 'value': 'Eye_M_6_2'
+                {'label': 'Testis Male 15-weeks', 'value': 'Testis_M_3'
                 },
-                {'label': 'Eye Male 23-weeks 3', 'value': 'Eye_M_6_3'
+                {'label': 'Testis Male 19-weeks', 'value': 'Testis_M_4'
                 },
-                {'label': 'Eye Male 23-weeks 4', 'value': 'Eye_M_6_4'
+                {'label': 'Testis Male 21.5-weeks', 'value': 'Testis_M_5'
                 },
-                {'label': 'Eye Male 23-weeks 5', 'value': 'Eye_M_6_5'
-                },
-                {'label': 'Fat Female 7-weeks 1', 'value': 'Fat_F_1_1'
-                },
-                {'label': 'Fat Female 7-weeks 2', 'value': 'Fat_F_1_2'
-                },
-                {'label': 'Fat Female 7-weeks 3', 'value': 'Fat_F_1_3'
-                },
-                {'label': 'Fat Female 7-weeks 4', 'value': 'Fat_F_1_4'
-                },
-                {'label': 'Fat Female 7-weeks 5', 'value': 'Fat_F_1_5'
-                },
-                {'label': 'Fat Female 7-weeks 6', 'value': 'Fat_F_1_6'
-                },
-                {'label': 'Fat Female 11-weeks 1', 'value': 'Fat_F_2_1'
-                },
-                {'label': 'Fat Female 11-weeks 2', 'value': 'Fat_F_2_2'
-                },
-                {'label': 'Fat Female 11-weeks 3', 'value': 'Fat_F_2_3'
-                },
-                {'label': 'Fat Female 11-weeks 4', 'value': 'Fat_F_2_4'
-                },
-                {'label': 'Fat Female 11-weeks 5', 'value': 'Fat_F_2_5'
-                },
-                {'label': 'Fat Female 11-weeks 6', 'value': 'Fat_F_2_6'
-                },
-                {'label': 'Fat Female 15-weeks 1', 'value': 'Fat_F_3_1'
-                },
-                {'label': 'Fat Female 15-weeks 2', 'value': 'Fat_F_3_2'
-                },
-                {'label': 'Fat Female 15-weeks 3', 'value': 'Fat_F_3_3'
-                },
-                {'label': 'Fat Female 19-weeks 1', 'value': 'Fat_F_4_1'
-                },
-                {'label': 'Fat Female 19-weeks 2', 'value': 'Fat_F_4_2'
-                },
-                {'label': 'Fat Female 19-weeks 3', 'value': 'Fat_F_4_3'
-                },
-                {'label': 'Fat Female 19-weeks 4', 'value': 'Fat_F_4_4'
-                },
-                {'label': 'Fat Female 21.5-weeks 1', 'value': 'Fat_F_5_1'
-                },
-                {'label': 'Fat Female 21.5-weeks 2', 'value': 'Fat_F_5_2'
-                },
-                {'label': 'Fat Female 21.5-weeks 3', 'value': 'Fat_F_5_3'
-                },
-                {'label': 'Fat Female 21.5-weeks 4', 'value': 'Fat_F_5_4'
-                },
-                {'label': 'Fat Male 7-weeks 1', 'value': 'Fat_M_1_1'
-                },
-                {'label': 'Fat Male 7-weeks 2', 'value': 'Fat_M_1_2'
-                },
-                {'label': 'Fat Male 7-weeks 3', 'value': 'Fat_M_1_3'
-                },
-                {'label': 'Fat Male 7-weeks 4', 'value': 'Fat_M_1_4'
-                },
-                {'label': 'Fat Male 7-weeks 5', 'value': 'Fat_M_1_5'
-                },
-                {'label': 'Fat Male 7-weeks 6', 'value': 'Fat_M_1_6'
-                },
-                {'label': 'Fat Male 11-weeks 1', 'value': 'Fat_M_2_1'
-                },
-                {'label': 'Fat Male 11-weeks 2', 'value': 'Fat_M_2_2'
-                },
-                {'label': 'Fat Male 11-weeks 3', 'value': 'Fat_M_2_3'
-                },
-                {'label': 'Fat Male 11-weeks 4', 'value': 'Fat_M_2_4'
-                },
-                {'label': 'Fat Male 11-weeks 5', 'value': 'Fat_M_2_5'
-                },
-                {'label': 'Fat Male 15-weeks 1', 'value': 'Fat_M_3_1'
-                },
-                {'label': 'Fat Male 15-weeks 2', 'value': 'Fat_M_3_2'
-                },
-                {'label': 'Fat Male 15-weeks 3', 'value': 'Fat_M_3_3'
-                },
-                {'label': 'Fat Male 15-weeks 4', 'value': 'Fat_M_3_4'
-                },
-                {'label': 'Fat Male 19-weeks 1', 'value': 'Fat_M_4_1'
-                },
-                {'label': 'Fat Male 19-weeks 2', 'value': 'Fat_M_4_2'
-                },
-                {'label': 'Fat Male 19-weeks 3', 'value': 'Fat_M_4_3'
-                },
-                {'label': 'Fat Male 19-weeks 4', 'value': 'Fat_M_4_4'
-                },
-                {'label': 'Fat Male 19-weeks 5', 'value': 'Fat_M_4_5'
-                },
-                {'label': 'Fat Male 21.5-weeks 1', 'value': 'Fat_M_5_1'
-                },
-                {'label': 'Fat Male 21.5-weeks 2', 'value': 'Fat_M_5_2'
-                },
-                {'label': 'Fat Male 21.5-weeks 3', 'value': 'Fat_M_5_3'
-                },
-                {'label': 'Fat Male 21.5-weeks 4', 'value': 'Fat_M_5_4'
-                },
-                {'label': 'Fat Male 23-weeks 1', 'value': 'Fat_M_6_1'
-                },
-                {'label': 'Fat Male 23-weeks 2', 'value': 'Fat_M_6_2'
-                },
-                {'label': 'Fat Male 23-weeks 3', 'value': 'Fat_M_6_3'
-                },
-                {'label': 'Fat Male 23-weeks 4', 'value': 'Fat_M_6_4'
-                },
-                {'label': 'Fat Male 23-weeks 5', 'value': 'Fat_M_6_5'
-                },
-                {'label': 'Fat Male 23-weeks 6', 'value': 'Fat_M_6_6'
-                },
-                {'label': 'Gut Female 7-weeks 1', 'value': 'Gut_F_1_1'
-                },
-                {'label': 'Gut Female 7-weeks 2', 'value': 'Gut_F_1_2'
-                },
-                {'label': 'Gut Female 7-weeks 3', 'value': 'Gut_F_1_3'
-                },
-                {'label': 'Gut Female 7-weeks 4', 'value': 'Gut_F_1_4'
-                },
-                {'label': 'Gut Female 7-weeks 5', 'value': 'Gut_F_1_5'
-                },
-                {'label': 'Gut Female 7-weeks 6', 'value': 'Gut_F_1_6'
-                },
-                {'label': 'Gut Female 11-weeks 1', 'value': 'Gut_F_2_1'
-                },
-                {'label': 'Gut Female 11-weeks 2', 'value': 'Gut_F_2_2'
-                },
-                {'label': 'Gut Female 11-weeks 3', 'value': 'Gut_F_2_3'
-                },
-                {'label': 'Gut Female 11-weeks 4', 'value': 'Gut_F_2_4'
-                },
-                {'label': 'Gut Female 11-weeks 5', 'value': 'Gut_F_2_5'
-                },
-                {'label': 'Gut Female 11-weeks 6', 'value': 'Gut_F_2_6'
-                },
-                {'label': 'Gut Female 15-weeks 1', 'value': 'Gut_F_3_1'
-                },
-                {'label': 'Gut Female 15-weeks 2', 'value': 'Gut_F_3_2'
-                },
-                {'label': 'Gut Female 15-weeks 3', 'value': 'Gut_F_3_3'
-                },
-                {'label': 'Gut Female 19-weeks 1', 'value': 'Gut_F_4_1'
-                },
-                {'label': 'Gut Female 19-weeks 2', 'value': 'Gut_F_4_2'
-                },
-                {'label': 'Gut Female 19-weeks 3', 'value': 'Gut_F_4_3'
-                },
-                {'label': 'Gut Female 19-weeks 4', 'value': 'Gut_F_4_4'
-                },
-                {'label': 'Gut Female 21.5-weeks 1', 'value': 'Gut_F_5_1'
-                },
-                {'label': 'Gut Female 21.5-weeks 2', 'value': 'Gut_F_5_2'
-                },
-                {'label': 'Gut Female 21.5-weeks 3', 'value': 'Gut_F_5_3'
-                },
-                {'label': 'Gut Female 21.5-weeks 4', 'value': 'Gut_F_5_4'
-                },
-                {'label': 'Gut Male 7-weeks 1', 'value': 'Gut_M_1_1'
-                },
-                {'label': 'Gut Male 7-weeks 2', 'value': 'Gut_M_1_2'
-                },
-                {'label': 'Gut Male 7-weeks 3', 'value': 'Gut_M_1_3'
-                },
-                {'label': 'Gut Male 7-weeks 4', 'value': 'Gut_M_1_4'
-                },
-                {'label': 'Gut Male 7-weeks 5', 'value': 'Gut_M_1_5'
-                },
-                {'label': 'Gut Male 7-weeks 6', 'value': 'Gut_M_1_6'
-                },
-                {'label': 'Gut Male 11-weeks 1', 'value': 'Gut_M_2_1'
-                },
-                {'label': 'Gut Male 11-weeks 2', 'value': 'Gut_M_2_2'
-                },
-                {'label': 'Gut Male 11-weeks 3', 'value': 'Gut_M_2_3'
-                },
-                {'label': 'Gut Male 11-weeks 4', 'value': 'Gut_M_2_4'
-                },
-                {'label': 'Gut Male 11-weeks 5', 'value': 'Gut_M_2_5'
-                },
-                {'label': 'Gut Male 11-weeks 6', 'value': 'Gut_M_2_6'
-                },
-                {'label': 'Gut Male 15-weeks 1', 'value': 'Gut_M_3_1'
-                },
-                {'label': 'Gut Male 15-weeks 2', 'value': 'Gut_M_3_2'
-                },
-                {'label': 'Gut Male 15-weeks 3', 'value': 'Gut_M_3_3'
-                },
-                {'label': 'Gut Male 15-weeks 4', 'value': 'Gut_M_3_4'
-                },
-                {'label': 'Gut Male 19-weeks 1', 'value': 'Gut_M_4_1'
-                },
-                {'label': 'Gut Male 19-weeks 2', 'value': 'Gut_M_4_2'
-                },
-                {'label': 'Gut Male 19-weeks 3', 'value': 'Gut_M_4_3'
-                },
-                {'label': 'Gut Male 19-weeks 4', 'value': 'Gut_M_4_4'
-                },
-                {'label': 'Gut Male 19-weeks 5', 'value': 'Gut_M_4_5'
-                },
-                {'label': 'Gut Male 19-weeks 6', 'value': 'Gut_M_4_6'
-                },
-                {'label': 'Gut Male 21.5-weeks 1', 'value': 'Gut_M_5_1'
-                },
-                {'label': 'Gut Male 21.5-weeks 2', 'value': 'Gut_M_5_2'
-                },
-                {'label': 'Gut Male 21.5-weeks 3', 'value': 'Gut_M_5_3'
-                },
-                {'label': 'Gut Male 21.5-weeks 4', 'value': 'Gut_M_5_4'
-                },
-                {'label': 'Gut Male 23-weeks 1', 'value': 'Gut_M_6_1'
-                },
-                {'label': 'Gut Male 23-weeks 2', 'value': 'Gut_M_6_2'
-                },
-                {'label': 'Gut Male 23-weeks 3', 'value': 'Gut_M_6_3'
-                },
-                {'label': 'Gut Male 23-weeks 4', 'value': 'Gut_M_6_4'
-                },
-                {'label': 'Gut Male 23-weeks 5', 'value': 'Gut_M_6_5'
-                },
-                {'label': 'Gut Male 23-weeks 6', 'value': 'Gut_M_6_6'
-                },
-                {'label': 'Heart Female 7-weeks 1', 'value': 'Heart_F_1_1'
-                },
-                {'label': 'Heart Female 7-weeks 2', 'value': 'Heart_F_1_2'
-                },
-                {'label': 'Heart Female 7-weeks 3', 'value': 'Heart_F_1_3'
-                },
-                {'label': 'Heart Female 7-weeks 4', 'value': 'Heart_F_1_4'
-                },
-                {'label': 'Heart Female 7-weeks 5', 'value': 'Heart_F_1_5'
-                },
-                {'label': 'Heart Female 11-weeks 1', 'value': 'Heart_F_2_1'
-                },
-                {'label': 'Heart Female 11-weeks 2', 'value': 'Heart_F_2_2'
-                },
-                {'label': 'Heart Female 11-weeks 3', 'value': 'Heart_F_2_3'
-                },
-                {'label': 'Heart Female 11-weeks 4', 'value': 'Heart_F_2_4'
-                },
-                {'label': 'Heart Female 11-weeks 5', 'value': 'Heart_F_2_5'
-                },
-                {'label': 'Heart Female 11-weeks 6', 'value': 'Heart_F_2_6'
-                },
-                {'label': 'Heart Female 15-weeks 1', 'value': 'Heart_F_3_1'
-                },
-                {'label': 'Heart Female 15-weeks 2', 'value': 'Heart_F_3_2'
-                },
-                {'label': 'Heart Female 15-weeks 3', 'value': 'Heart_F_3_3'
-                },
-                {'label': 'Heart Female 19-weeks 1', 'value': 'Heart_F_4_1'
-                },
-                {'label': 'Heart Female 19-weeks 2', 'value': 'Heart_F_4_2'
-                },
-                {'label': 'Heart Female 19-weeks 3', 'value': 'Heart_F_4_3'
-                },
-                {'label': 'Heart Female 19-weeks 4', 'value': 'Heart_F_4_4'
-                },
-                {'label': 'Heart Female 21.5-weeks 1', 'value': 'Heart_F_5_1'
-                },
-                {'label': 'Heart Female 21.5-weeks 2', 'value': 'Heart_F_5_2'
-                },
-                {'label': 'Heart Female 21.5-weeks 3', 'value': 'Heart_F_5_3'
-                },
-                {'label': 'Heart Female 21.5-weeks 4', 'value': 'Heart_F_5_4'
-                },
-                {'label': 'Heart Male 7-weeks 1', 'value': 'Heart_M_1_1'
-                },
-                {'label': 'Heart Male 7-weeks 2', 'value': 'Heart_M_1_2'
-                },
-                {'label': 'Heart Male 7-weeks 3', 'value': 'Heart_M_1_3'
-                },
-                {'label': 'Heart Male 7-weeks 4', 'value': 'Heart_M_1_4'
-                },
-                {'label': 'Heart Male 7-weeks 5', 'value': 'Heart_M_1_5'
-                },
-                {'label': 'Heart Male 7-weeks 6', 'value': 'Heart_M_1_6'
-                },
-                {'label': 'Heart Male 11-weeks 1', 'value': 'Heart_M_2_1'
-                },
-                {'label': 'Heart Male 11-weeks 2', 'value': 'Heart_M_2_2'
-                },
-                {'label': 'Heart Male 11-weeks 3', 'value': 'Heart_M_2_3'
-                },
-                {'label': 'Heart Male 11-weeks 4', 'value': 'Heart_M_2_4'
-                },
-                {'label': 'Heart Male 11-weeks 5', 'value': 'Heart_M_2_5'
-                },
-                {'label': 'Heart Male 11-weeks 6', 'value': 'Heart_M_2_6'
-                },
-                {'label': 'Heart Male 15-weeks 1', 'value': 'Heart_M_3_1'
-                },
-                {'label': 'Heart Male 15-weeks 2', 'value': 'Heart_M_3_2'
-                },
-                {'label': 'Heart Male 15-weeks 3', 'value': 'Heart_M_3_3'
-                },
-                {'label': 'Heart Male 15-weeks 4', 'value': 'Heart_M_3_4'
-                },
-                {'label': 'Heart Male 19-weeks 1', 'value': 'Heart_M_4_1'
-                },
-                {'label': 'Heart Male 19-weeks 2', 'value': 'Heart_M_4_2'
-                },
-                {'label': 'Heart Male 19-weeks 3', 'value': 'Heart_M_4_3'
-                },
-                {'label': 'Heart Male 19-weeks 4', 'value': 'Heart_M_4_4'
-                },
-                {'label': 'Heart Male 19-weeks 5', 'value': 'Heart_M_4_5'
-                },
-                {'label': 'Heart Male 19-weeks 6', 'value': 'Heart_M_4_6'
-                },
-                {'label': 'Heart Male 21.5-weeks 1', 'value': 'Heart_M_5_1'
-                },
-                {'label': 'Heart Male 21.5-weeks 2', 'value': 'Heart_M_5_2'
-                },
-                {'label': 'Heart Male 21.5-weeks 3', 'value': 'Heart_M_5_3'
-                },
-                {'label': 'Heart Male 21.5-weeks 4', 'value': 'Heart_M_5_4'
-                },
-                {'label': 'Heart Male 23-weeks 1', 'value': 'Heart_M_6_1'
-                },
-                {'label': 'Heart Male 23-weeks 2', 'value': 'Heart_M_6_2'
-                },
-                {'label': 'Heart Male 23-weeks 3', 'value': 'Heart_M_6_3'
-                },
-                {'label': 'Heart Male 23-weeks 4', 'value': 'Heart_M_6_4'
-                },
-                {'label': 'Heart Male 23-weeks 5', 'value': 'Heart_M_6_5'
-                },
-                {'label': 'Heart Male 23-weeks 6', 'value': 'Heart_M_6_6'
-                },
-                {'label': 'Kidney Female 7-weeks 1', 'value': 'Kidney_F_1_1'
-                },
-                {'label': 'Kidney Female 7-weeks 2', 'value': 'Kidney_F_1_2'
-                },
-                {'label': 'Kidney Female 7-weeks 3', 'value': 'Kidney_F_1_3'
-                },
-                {'label': 'Kidney Female 7-weeks 4', 'value': 'Kidney_F_1_4'
-                },
-                {'label': 'Kidney Female 7-weeks 5', 'value': 'Kidney_F_1_5'
-                },
-                {'label': 'Kidney Female 7-weeks 6', 'value': 'Kidney_F_1_6'
-                },
-                {'label': 'Kidney Female 11-weeks 1', 'value': 'Kidney_F_2_1'
-                },
-                {'label': 'Kidney Female 11-weeks 2', 'value': 'Kidney_F_2_2'
-                },
-                {'label': 'Kidney Female 11-weeks 3', 'value': 'Kidney_F_2_3'
-                },
-                {'label': 'Kidney Female 11-weeks 4', 'value': 'Kidney_F_2_4'
-                },
-                {'label': 'Kidney Female 11-weeks 5', 'value': 'Kidney_F_2_5'
-                },
-                {'label': 'Kidney Female 11-weeks 6', 'value': 'Kidney_F_2_6'
-                },
-                {'label': 'Kidney Female 15-weeks 1', 'value': 'Kidney_F_3_1'
-                },
-                {'label': 'Kidney Female 15-weeks 2', 'value': 'Kidney_F_3_2'
-                },
-                {'label': 'Kidney Female 15-weeks 3', 'value': 'Kidney_F_3_3'
-                },
-                {'label': 'Kidney Female 19-weeks 1', 'value': 'Kidney_F_4_1'
-                },
-                {'label': 'Kidney Female 19-weeks 2', 'value': 'Kidney_F_4_2'
-                },
-                {'label': 'Kidney Female 19-weeks 3', 'value': 'Kidney_F_4_3'
-                },
-                {'label': 'Kidney Female 19-weeks 4', 'value': 'Kidney_F_4_4'
-                },
-                {'label': 'Kidney Female 21.5-weeks 1', 'value': 'Kidney_F_5_1'
-                },
-                {'label': 'Kidney Female 21.5-weeks 2', 'value': 'Kidney_F_5_2'
-                },
-                {'label': 'Kidney Female 21.5-weeks 3', 'value': 'Kidney_F_5_3'
-                },
-                {'label': 'Kidney Female 21.5-weeks 4', 'value': 'Kidney_F_5_4'
-                },
-                {'label': 'Kidney Male 7-weeks 1', 'value': 'Kidney_M_1_1'
-                },
-                {'label': 'Kidney Male 7-weeks 2', 'value': 'Kidney_M_1_2'
-                },
-                {'label': 'Kidney Male 7-weeks 3', 'value': 'Kidney_M_1_3'
-                },
-                {'label': 'Kidney Male 7-weeks 4', 'value': 'Kidney_M_1_4'
-                },
-                {'label': 'Kidney Male 7-weeks 5', 'value': 'Kidney_M_1_5'
-                },
-                {'label': 'Kidney Male 7-weeks 6', 'value': 'Kidney_M_1_6'
-                },
-                {'label': 'Kidney Male 11-weeks 1', 'value': 'Kidney_M_2_1'
-                },
-                {'label': 'Kidney Male 11-weeks 2', 'value': 'Kidney_M_2_2'
-                },
-                {'label': 'Kidney Male 11-weeks 3', 'value': 'Kidney_M_2_3'
-                },
-                {'label': 'Kidney Male 11-weeks 4', 'value': 'Kidney_M_2_4'
-                },
-                {'label': 'Kidney Male 11-weeks 5', 'value': 'Kidney_M_2_5'
-                },
-                {'label': 'Kidney Male 11-weeks 6', 'value': 'Kidney_M_2_6'
-                },
-                {'label': 'Kidney Male 15-weeks 1', 'value': 'Kidney_M_3_1'
-                },
-                {'label': 'Kidney Male 15-weeks 2', 'value': 'Kidney_M_3_2'
-                },
-                {'label': 'Kidney Male 15-weeks 3', 'value': 'Kidney_M_3_3'
-                },
-                {'label': 'Kidney Male 15-weeks 4', 'value': 'Kidney_M_3_4'
-                },
-                {'label': 'Kidney Male 19-weeks 1', 'value': 'Kidney_M_4_1'
-                },
-                {'label': 'Kidney Male 19-weeks 2', 'value': 'Kidney_M_4_2'
-                },
-                {'label': 'Kidney Male 19-weeks 3', 'value': 'Kidney_M_4_3'
-                },
-                {'label': 'Kidney Male 19-weeks 4', 'value': 'Kidney_M_4_4'
-                },
-                {'label': 'Kidney Male 19-weeks 5', 'value': 'Kidney_M_4_5'
-                },
-                {'label': 'Kidney Male 19-weeks 6', 'value': 'Kidney_M_4_6'
-                },
-                {'label': 'Kidney Male 21.5-weeks 1', 'value': 'Kidney_M_5_1'
-                },
-                {'label': 'Kidney Male 21.5-weeks 2', 'value': 'Kidney_M_5_2'
-                },
-                {'label': 'Kidney Male 21.5-weeks 3', 'value': 'Kidney_M_5_3'
-                },
-                {'label': 'Kidney Male 21.5-weeks 4', 'value': 'Kidney_M_5_4'
-                },
-                {'label': 'Kidney Male 23-weeks 1', 'value': 'Kidney_M_6_1'
-                },
-                {'label': 'Kidney Male 23-weeks 2', 'value': 'Kidney_M_6_2'
-                },
-                {'label': 'Kidney Male 23-weeks 3', 'value': 'Kidney_M_6_3'
-                },
-                {'label': 'Kidney Male 23-weeks 4', 'value': 'Kidney_M_6_4'
-                },
-                {'label': 'Kidney Male 23-weeks 5', 'value': 'Kidney_M_6_5'
-                },
-                {'label': 'Kidney Male 23-weeks 6', 'value': 'Kidney_M_6_6'
-                },
-                {'label': 'Liver Female 7-weeks 1', 'value': 'Liver_F_1_1'
-                },
-                {'label': 'Liver Female 7-weeks 2', 'value': 'Liver_F_1_2'
-                },
-                {'label': 'Liver Female 7-weeks 3', 'value': 'Liver_F_1_3'
-                },
-                {'label': 'Liver Female 7-weeks 4', 'value': 'Liver_F_1_4'
-                },
-                {'label': 'Liver Female 7-weeks 5', 'value': 'Liver_F_1_5'
-                },
-                {'label': 'Liver Female 7-weeks 6', 'value': 'Liver_F_1_6'
-                },
-                {'label': 'Liver Female 11-weeks 1', 'value': 'Liver_F_2_1'
-                },
-                {'label': 'Liver Female 11-weeks 2', 'value': 'Liver_F_2_2'
-                },
-                {'label': 'Liver Female 11-weeks 3', 'value': 'Liver_F_2_3'
-                },
-                {'label': 'Liver Female 11-weeks 4', 'value': 'Liver_F_2_4'
-                },
-                {'label': 'Liver Female 11-weeks 5', 'value': 'Liver_F_2_5'
-                },
-                {'label': 'Liver Female 11-weeks 6', 'value': 'Liver_F_2_6'
-                },
-                {'label': 'Liver Female 15-weeks 1', 'value': 'Liver_F_3_1'
-                },
-                {'label': 'Liver Female 15-weeks 2', 'value': 'Liver_F_3_2'
-                },
-                {'label': 'Liver Female 15-weeks 3', 'value': 'Liver_F_3_3'
-                },
-                {'label': 'Liver Female 19-weeks 1', 'value': 'Liver_F_4_1'
-                },
-                {'label': 'Liver Female 19-weeks 2', 'value': 'Liver_F_4_2'
-                },
-                {'label': 'Liver Female 19-weeks 3', 'value': 'Liver_F_4_3'
-                },
-                {'label': 'Liver Female 19-weeks 4', 'value': 'Liver_F_4_4'
-                },
-                {'label': 'Liver Female 21.5-weeks 1', 'value': 'Liver_F_5_1'
-                },
-                {'label': 'Liver Female 21.5-weeks 2', 'value': 'Liver_F_5_2'
-                },
-                {'label': 'Liver Female 21.5-weeks 3', 'value': 'Liver_F_5_3'
-                },
-                {'label': 'Liver Female 21.5-weeks 4', 'value': 'Liver_F_5_4'
-                },
-                {'label': 'Liver Male 7-weeks 1', 'value': 'Liver_M_1_1'
-                },
-                {'label': 'Liver Male 7-weeks 2', 'value': 'Liver_M_1_2'
-                },
-                {'label': 'Liver Male 7-weeks 3', 'value': 'Liver_M_1_3'
-                },
-                {'label': 'Liver Male 7-weeks 4', 'value': 'Liver_M_1_4'
-                },
-                {'label': 'Liver Male 7-weeks 5', 'value': 'Liver_M_1_5'
-                },
-                {'label': 'Liver Male 11-weeks 1', 'value': 'Liver_M_2_1'
-                },
-                {'label': 'Liver Male 11-weeks 2', 'value': 'Liver_M_2_2'
-                },
-                {'label': 'Liver Male 11-weeks 3', 'value': 'Liver_M_2_3'
-                },
-                {'label': 'Liver Male 11-weeks 4', 'value': 'Liver_M_2_4'
-                },
-                {'label': 'Liver Male 11-weeks 5', 'value': 'Liver_M_2_5'
-                },
-                {'label': 'Liver Male 11-weeks 6', 'value': 'Liver_M_2_6'
-                },
-                {'label': 'Liver Male 15-weeks 1', 'value': 'Liver_M_3_1'
-                },
-                {'label': 'Liver Male 15-weeks 2', 'value': 'Liver_M_3_2'
-                },
-                {'label': 'Liver Male 15-weeks 3', 'value': 'Liver_M_3_3'
-                },
-                {'label': 'Liver Male 15-weeks 4', 'value': 'Liver_M_3_4'
-                },
-                {'label': 'Liver Male 19-weeks 1', 'value': 'Liver_M_4_1'
-                },
-                {'label': 'Liver Male 19-weeks 2', 'value': 'Liver_M_4_2'
-                },
-                {'label': 'Liver Male 19-weeks 3', 'value': 'Liver_M_4_3'
-                },
-                {'label': 'Liver Male 19-weeks 4', 'value': 'Liver_M_4_4'
-                },
-                {'label': 'Liver Male 19-weeks 5', 'value': 'Liver_M_4_5'
-                },
-                {'label': 'Liver Male 19-weeks 6', 'value': 'Liver_M_4_6'
-                },
-                {'label': 'Liver Male 21.5-weeks 1', 'value': 'Liver_M_5_1'
-                },
-                {'label': 'Liver Male 21.5-weeks 2', 'value': 'Liver_M_5_2'
-                },
-                {'label': 'Liver Male 21.5-weeks 3', 'value': 'Liver_M_5_3'
-                },
-                {'label': 'Liver Male 21.5-weeks 4', 'value': 'Liver_M_5_4'
-                },
-                {'label': 'Liver Male 23-weeks 1', 'value': 'Liver_M_6_1'
-                },
-                {'label': 'Liver Male 23-weeks 2', 'value': 'Liver_M_6_2'
-                },
-                {'label': 'Liver Male 23-weeks 3', 'value': 'Liver_M_6_3'
-                },
-                {'label': 'Liver Male 23-weeks 4', 'value': 'Liver_M_6_4'
-                },
-                {'label': 'Liver Male 23-weeks 5', 'value': 'Liver_M_6_5'
-                },
-                {'label': 'Liver Male 23-weeks 6', 'value': 'Liver_M_6_6'
-                },
-                {'label': 'Muscle Female 7-weeks 1', 'value': 'Muscle_F_1_1'
-                },
-                {'label': 'Muscle Female 7-weeks 2', 'value': 'Muscle_F_1_2'
-                },
-                {'label': 'Muscle Female 7-weeks 3', 'value': 'Muscle_F_1_3'
-                },
-                {'label': 'Muscle Female 7-weeks 4', 'value': 'Muscle_F_1_4'
-                },
-                {'label': 'Muscle Female 7-weeks 5', 'value': 'Muscle_F_1_5'
-                },
-                {'label': 'Muscle Female 7-weeks 6', 'value': 'Muscle_F_1_6'
-                },
-                {'label': 'Muscle Female 11-weeks 1', 'value': 'Muscle_F_2_1'
-                },
-                {'label': 'Muscle Female 11-weeks 2', 'value': 'Muscle_F_2_2'
-                },
-                {'label': 'Muscle Female 11-weeks 3', 'value': 'Muscle_F_2_3'
-                },
-                {'label': 'Muscle Female 11-weeks 4', 'value': 'Muscle_F_2_4'
-                },
-                {'label': 'Muscle Female 11-weeks 5', 'value': 'Muscle_F_2_5'
-                },
-                {'label': 'Muscle Female 11-weeks 6', 'value': 'Muscle_F_2_6'
-                },
-                {'label': 'Muscle Female 15-weeks 1', 'value': 'Muscle_F_3_1'
-                },
-                {'label': 'Muscle Female 15-weeks 2', 'value': 'Muscle_F_3_2'
-                },
-                {'label': 'Muscle Female 15-weeks 3', 'value': 'Muscle_F_3_3'
-                },
-                {'label': 'Muscle Female 19-weeks 1', 'value': 'Muscle_F_4_1'
-                },
-                {'label': 'Muscle Female 19-weeks 2', 'value': 'Muscle_F_4_2'
-                },
-                {'label': 'Muscle Female 19-weeks 3', 'value': 'Muscle_F_4_3'
-                },
-                {'label': 'Muscle Female 19-weeks 4', 'value': 'Muscle_F_4_4'
-                },
-                {'label': 'Muscle Female 21.5-weeks 1', 'value': 'Muscle_F_5_1'
-                },
-                {'label': 'Muscle Female 21.5-weeks 2', 'value': 'Muscle_F_5_2'
-                },
-                {'label': 'Muscle Female 21.5-weeks 3', 'value': 'Muscle_F_5_3'
-                },
-                {'label': 'Muscle Female 21.5-weeks 4', 'value': 'Muscle_F_5_4'
-                },
-                {'label': 'Muscle Male 7-weeks 1', 'value': 'Muscle_M_1_1'
-                },
-                {'label': 'Muscle Male 7-weeks 2', 'value': 'Muscle_M_1_2'
-                },
-                {'label': 'Muscle Male 7-weeks 3', 'value': 'Muscle_M_1_3'
-                },
-                {'label': 'Muscle Male 7-weeks 4', 'value': 'Muscle_M_1_4'
-                },
-                {'label': 'Muscle Male 7-weeks 5', 'value': 'Muscle_M_1_5'
-                },
-                {'label': 'Muscle Male 7-weeks 6', 'value': 'Muscle_M_1_6'
-                },
-                {'label': 'Muscle Male 11-weeks 1', 'value': 'Muscle_M_2_1'
-                },
-                {'label': 'Muscle Male 11-weeks 2', 'value': 'Muscle_M_2_2'
-                },
-                {'label': 'Muscle Male 11-weeks 3', 'value': 'Muscle_M_2_3'
-                },
-                {'label': 'Muscle Male 11-weeks 4', 'value': 'Muscle_M_2_4'
-                },
-                {'label': 'Muscle Male 11-weeks 5', 'value': 'Muscle_M_2_5'
-                },
-                {'label': 'Muscle Male 11-weeks 6', 'value': 'Muscle_M_2_6'
-                },
-                {'label': 'Muscle Male 15-weeks 1', 'value': 'Muscle_M_3_1'
-                },
-                {'label': 'Muscle Male 15-weeks 2', 'value': 'Muscle_M_3_2'
-                },
-                {'label': 'Muscle Male 15-weeks 3', 'value': 'Muscle_M_3_3'
-                },
-                {'label': 'Muscle Male 15-weeks 4', 'value': 'Muscle_M_3_4'
-                },
-                {'label': 'Muscle Male 19-weeks 1', 'value': 'Muscle_M_4_1'
-                },
-                {'label': 'Muscle Male 19-weeks 2', 'value': 'Muscle_M_4_2'
-                },
-                {'label': 'Muscle Male 19-weeks 3', 'value': 'Muscle_M_4_3'
-                },
-                {'label': 'Muscle Male 19-weeks 4', 'value': 'Muscle_M_4_4'
-                },
-                {'label': 'Muscle Male 19-weeks 5', 'value': 'Muscle_M_4_5'
-                },
-                {'label': 'Muscle Male 19-weeks 6', 'value': 'Muscle_M_4_6'
-                },
-                {'label': 'Muscle Male 21.5-weeks 1', 'value': 'Muscle_M_5_1'
-                },
-                {'label': 'Muscle Male 21.5-weeks 2', 'value': 'Muscle_M_5_2'
-                },
-                {'label': 'Muscle Male 21.5-weeks 3', 'value': 'Muscle_M_5_3'
-                },
-                {'label': 'Muscle Male 21.5-weeks 4', 'value': 'Muscle_M_5_4'
-                },
-                {'label': 'Muscle Male 23-weeks 1', 'value': 'Muscle_M_6_1'
-                },
-                {'label': 'Muscle Male 23-weeks 2', 'value': 'Muscle_M_6_2'
-                },
-                {'label': 'Muscle Male 23-weeks 3', 'value': 'Muscle_M_6_3'
-                },
-                {'label': 'Muscle Male 23-weeks 4', 'value': 'Muscle_M_6_4'
-                },
-                {'label': 'Muscle Male 23-weeks 5', 'value': 'Muscle_M_6_5'
-                },
-                {'label': 'Muscle Male 23-weeks 6', 'value': 'Muscle_M_6_6'
-                },
-                {'label': 'Ovary Female 7-weeks 1', 'value': 'Ovary_F_1_1'
-                },
-                {'label': 'Ovary Female 7-weeks 2', 'value': 'Ovary_F_1_2'
-                },
-                {'label': 'Ovary Female 7-weeks 3', 'value': 'Ovary_F_1_3'
-                },
-                {'label': 'Ovary Female 7-weeks 4', 'value': 'Ovary_F_1_4'
-                },
-                {'label': 'Ovary Female 11-weeks 1', 'value': 'Ovary_F_2_1'
-                },
-                {'label': 'Ovary Female 11-weeks 2', 'value': 'Ovary_F_2_2'
-                },
-                {'label': 'Ovary Female 11-weeks 3', 'value': 'Ovary_F_2_3'
-                },
-                {'label': 'Ovary Female 11-weeks 4', 'value': 'Ovary_F_2_4'
-                },
-                {'label': 'Ovary Female 11-weeks 5', 'value': 'Ovary_F_2_5'
-                },
-                {'label': 'Ovary Female 15-weeks 1', 'value': 'Ovary_F_3_1'
-                },
-                {'label': 'Ovary Female 15-weeks 2', 'value': 'Ovary_F_3_2'
-                },
-                {'label': 'Ovary Female 19-weeks 1', 'value': 'Ovary_F_4_1'
-                },
-                {'label': 'Ovary Female 21.5-weeks 1', 'value': 'Ovary_F_5_1'
-                },
-                {'label': 'Ovary Female 21.5-weeks 2', 'value': 'Ovary_F_5_2'
-                },
-                {'label': 'Ovary Female 21.5-weeks 3', 'value': 'Ovary_F_5_3'
-                },
-                {'label': 'Skin Female 7-weeks 1', 'value': 'Skin_F_1_1'
-                },
-                {'label': 'Skin Female 7-weeks 2', 'value': 'Skin_F_1_2'
-                },
-                {'label': 'Skin Female 7-weeks 3', 'value': 'Skin_F_1_3'
-                },
-                {'label': 'Skin Female 7-weeks 4', 'value': 'Skin_F_1_4'
-                },
-                {'label': 'Skin Female 7-weeks 5', 'value': 'Skin_F_1_5'
-                },
-                {'label': 'Skin Female 7-weeks 6', 'value': 'Skin_F_1_6'
-                },
-                {'label': 'Skin Female 11-weeks 1', 'value': 'Skin_F_2_1'
-                },
-                {'label': 'Skin Female 11-weeks 2', 'value': 'Skin_F_2_2'
-                },
-                {'label': 'Skin Female 11-weeks 3', 'value': 'Skin_F_2_3'
-                },
-                {'label': 'Skin Female 11-weeks 4', 'value': 'Skin_F_2_4'
-                },
-                {'label': 'Skin Female 11-weeks 5', 'value': 'Skin_F_2_5'
-                },
-                {'label': 'Skin Female 15-weeks 1', 'value': 'Skin_F_3_1'
-                },
-                {'label': 'Skin Female 15-weeks 2', 'value': 'Skin_F_3_2'
-                },
-                {'label': 'Skin Female 15-weeks 3', 'value': 'Skin_F_3_3'
-                },
-                {'label': 'Skin Female 19-weeks 1', 'value': 'Skin_F_4_1'
-                },
-                {'label': 'Skin Female 19-weeks 2', 'value': 'Skin_F_4_2'
-                },
-                {'label': 'Skin Female 19-weeks 3', 'value': 'Skin_F_4_3'
-                },
-                {'label': 'Skin Female 19-weeks 4', 'value': 'Skin_F_4_4'
-                },
-                {'label': 'Skin Female 21.5-weeks 1', 'value': 'Skin_F_5_1'
-                },
-                {'label': 'Skin Female 21.5-weeks 2', 'value': 'Skin_F_5_2'
-                },
-                {'label': 'Skin Female 21.5-weeks 3', 'value': 'Skin_F_5_3'
-                },
-                {'label': 'Skin Female 21.5-weeks 4', 'value': 'Skin_F_5_4'
-                },
-                {'label': 'Skin Male 7-weeks 1', 'value': 'Skin_M_1_1'
-                },
-                {'label': 'Skin Male 7-weeks 2', 'value': 'Skin_M_1_2'
-                },
-                {'label': 'Skin Male 7-weeks 3', 'value': 'Skin_M_1_3'
-                },
-                {'label': 'Skin Male 7-weeks 4', 'value': 'Skin_M_1_4'
-                },
-                {'label': 'Skin Male 7-weeks 5', 'value': 'Skin_M_1_5'
-                },
-                {'label': 'Skin Male 7-weeks 6', 'value': 'Skin_M_1_6'
-                },
-                {'label': 'Skin Male 11-weeks 1', 'value': 'Skin_M_2_1'
-                },
-                {'label': 'Skin Male 11-weeks 2', 'value': 'Skin_M_2_2'
-                },
-                {'label': 'Skin Male 11-weeks 3', 'value': 'Skin_M_2_3'
-                },
-                {'label': 'Skin Male 11-weeks 4', 'value': 'Skin_M_2_4'
-                },
-                {'label': 'Skin Male 11-weeks 5', 'value': 'Skin_M_2_5'
-                },
-                {'label': 'Skin Male 11-weeks 6', 'value': 'Skin_M_2_6'
-                },
-                {'label': 'Skin Male 15-weeks 1', 'value': 'Skin_M_3_1'
-                },
-                {'label': 'Skin Male 15-weeks 2', 'value': 'Skin_M_3_2'
-                },
-                {'label': 'Skin Male 15-weeks 3', 'value': 'Skin_M_3_3'
-                },
-                {'label': 'Skin Male 15-weeks 4', 'value': 'Skin_M_3_4'
-                },
-                {'label': 'Skin Male 19-weeks 1', 'value': 'Skin_M_4_1'
-                },
-                {'label': 'Skin Male 19-weeks 2', 'value': 'Skin_M_4_2'
-                },
-                {'label': 'Skin Male 19-weeks 3', 'value': 'Skin_M_4_3'
-                },
-                {'label': 'Skin Male 19-weeks 4', 'value': 'Skin_M_4_4'
-                },
-                {'label': 'Skin Male 19-weeks 5', 'value': 'Skin_M_4_5'
-                },
-                {'label': 'Skin Male 19-weeks 6', 'value': 'Skin_M_4_6'
-                },
-                {'label': 'Skin Male 21.5-weeks 1', 'value': 'Skin_M_5_1'
-                },
-                {'label': 'Skin Male 21.5-weeks 2', 'value': 'Skin_M_5_2'
-                },
-                {'label': 'Skin Male 21.5-weeks 3', 'value': 'Skin_M_5_3'
-                },
-                {'label': 'Skin Male 21.5-weeks 4', 'value': 'Skin_M_5_4'
-                },
-                {'label': 'Skin Male 23-weeks 1', 'value': 'Skin_M_6_1'
-                },
-                {'label': 'Skin Male 23-weeks 2', 'value': 'Skin_M_6_2'
-                },
-                {'label': 'Skin Male 23-weeks 3', 'value': 'Skin_M_6_3'
-                },
-                {'label': 'Skin Male 23-weeks 4', 'value': 'Skin_M_6_4'
-                },
-                {'label': 'Skin Male 23-weeks 5', 'value': 'Skin_M_6_5'
-                },
-                {'label': 'Skin Male 23-weeks 6', 'value': 'Skin_M_6_6'
-                },
-                {'label': 'Spinal Cord Female 7-weeks 1', 'value': 'Spinal Cord_F_1_1'
-                },
-                {'label': 'Spinal Cord Female 7-weeks 2', 'value': 'Spinal Cord_F_1_2'
-                },
-                {'label': 'Spinal Cord Female 7-weeks 3', 'value': 'Spinal Cord_F_1_3'
-                },
-                {'label': 'Spinal Cord Female 7-weeks 4', 'value': 'Spinal Cord_F_1_4'
-                },
-                {'label': 'Spinal Cord Female 7-weeks 5', 'value': 'Spinal Cord_F_1_5'
-                },
-                {'label': 'Spinal Cord Female 7-weeks 6', 'value': 'Spinal Cord_F_1_6'
-                },
-                {'label': 'Spinal Cord Female 11-weeks 1', 'value': 'Spinal Cord_F_2_1'
-                },
-                {'label': 'Spinal Cord Female 11-weeks 2', 'value': 'Spinal Cord_F_2_2'
-                },
-                {'label': 'Spinal Cord Female 11-weeks 3', 'value': 'Spinal Cord_F_2_3'
-                },
-                {'label': 'Spinal Cord Female 11-weeks 4', 'value': 'Spinal Cord_F_2_4'
-                },
-                {'label': 'Spinal Cord Female 11-weeks 5', 'value': 'Spinal Cord_F_2_5'
-                },
-                {'label': 'Spinal Cord Female 11-weeks 6', 'value': 'Spinal Cord_F_2_6'
-                },
-                {'label': 'Spinal Cord Female 15-weeks 1', 'value': 'Spinal Cord_F_3_1'
-                },
-                {'label': 'Spinal Cord Female 15-weeks 2', 'value': 'Spinal Cord_F_3_2'
-                },
-                {'label': 'Spinal Cord Female 15-weeks 3', 'value': 'Spinal Cord_F_3_3'
-                },
-                {'label': 'Spinal Cord Female 19-weeks 1', 'value': 'Spinal Cord_F_4_1'
-                },
-                {'label': 'Spinal Cord Female 19-weeks 2', 'value': 'Spinal Cord_F_4_2'
-                },
-                {'label': 'Spinal Cord Female 19-weeks 3', 'value': 'Spinal Cord_F_4_3'
-                },
-                {'label': 'Spinal Cord Female 19-weeks 4', 'value': 'Spinal Cord_F_4_4'
-                },
-                {'label': 'Spinal Cord Female 21.5-weeks 1', 'value': 'Spinal Cord_F_5_1'
-                },
-                {'label': 'Spinal Cord Female 21.5-weeks 2', 'value': 'Spinal Cord_F_5_2'
-                },
-                {'label': 'Spinal Cord Female 21.5-weeks 3', 'value': 'Spinal Cord_F_5_3'
-                },
-                {'label': 'Spinal Cord Female 21.5-weeks 4', 'value': 'Spinal Cord_F_5_4'
-                },
-                {'label': 'Spinal Cord Male 7-weeks 1', 'value': 'Spinal Cord_M_1_1'
-                },
-                {'label': 'Spinal Cord Male 7-weeks 2', 'value': 'Spinal Cord_M_1_2'
-                },
-                {'label': 'Spinal Cord Male 7-weeks 3', 'value': 'Spinal Cord_M_1_3'
-                },
-                {'label': 'Spinal Cord Male 7-weeks 4', 'value': 'Spinal Cord_M_1_4'
-                },
-                {'label': 'Spinal Cord Male 7-weeks 5', 'value': 'Spinal Cord_M_1_5'
-                },
-                {'label': 'Spinal Cord Male 11-weeks 1', 'value': 'Spinal Cord_M_2_1'
-                },
-                {'label': 'Spinal Cord Male 11-weeks 2', 'value': 'Spinal Cord_M_2_2'
-                },
-                {'label': 'Spinal Cord Male 11-weeks 3', 'value': 'Spinal Cord_M_2_3'
-                },
-                {'label': 'Spinal Cord Male 11-weeks 4', 'value': 'Spinal Cord_M_2_4'
-                },
-                {'label': 'Spinal Cord Male 11-weeks 5', 'value': 'Spinal Cord_M_2_5'
-                },
-                {'label': 'Spinal Cord Male 11-weeks 6', 'value': 'Spinal Cord_M_2_6'
-                },
-                {'label': 'Spinal Cord Male 15-weeks 1', 'value': 'Spinal Cord_M_3_1'
-                },
-                {'label': 'Spinal Cord Male 15-weeks 2', 'value': 'Spinal Cord_M_3_2'
-                },
-                {'label': 'Spinal Cord Male 15-weeks 3', 'value': 'Spinal Cord_M_3_3'
-                },
-                {'label': 'Spinal Cord Male 15-weeks 4', 'value': 'Spinal Cord_M_3_4'
-                },
-                {'label': 'Spinal Cord Male 19-weeks 1', 'value': 'Spinal Cord_M_4_1'
-                },
-                {'label': 'Spinal Cord Male 19-weeks 2', 'value': 'Spinal Cord_M_4_2'
-                },
-                {'label': 'Spinal Cord Male 19-weeks 3', 'value': 'Spinal Cord_M_4_3'
-                },
-                {'label': 'Spinal Cord Male 19-weeks 4', 'value': 'Spinal Cord_M_4_4'
-                },
-                {'label': 'Spinal Cord Male 19-weeks 5', 'value': 'Spinal Cord_M_4_5'
-                },
-                {'label': 'Spinal Cord Male 19-weeks 6', 'value': 'Spinal Cord_M_4_6'
-                },
-                {'label': 'Spinal Cord Male 21.5-weeks 1', 'value': 'Spinal Cord_M_5_1'
-                },
-                {'label': 'Spinal Cord Male 21.5-weeks 2', 'value': 'Spinal Cord_M_5_2'
-                },
-                {'label': 'Spinal Cord Male 21.5-weeks 3', 'value': 'Spinal Cord_M_5_3'
-                },
-                {'label': 'Spinal Cord Male 21.5-weeks 4', 'value': 'Spinal Cord_M_5_4'
-                },
-                {'label': 'Spinal Cord Male 23-weeks 1', 'value': 'Spinal Cord_M_6_1'
-                },
-                {'label': 'Spinal Cord Male 23-weeks 2', 'value': 'Spinal Cord_M_6_2'
-                },
-                {'label': 'Spinal Cord Male 23-weeks 3', 'value': 'Spinal Cord_M_6_3'
-                },
-                {'label': 'Spinal Cord Male 23-weeks 4', 'value': 'Spinal Cord_M_6_4'
-                },
-                {'label': 'Spinal Cord Male 23-weeks 5', 'value': 'Spinal Cord_M_6_5'
-                },
-                {'label': 'Spinal Cord Male 23-weeks 6', 'value': 'Spinal Cord_M_6_6'
-                },
-                {'label': 'Spleen Female 7-weeks 1', 'value': 'Spleen_F_1_1'
-                },
-                {'label': 'Spleen Female 7-weeks 2', 'value': 'Spleen_F_1_2'
-                },
-                {'label': 'Spleen Female 7-weeks 3', 'value': 'Spleen_F_1_3'
-                },
-                {'label': 'Spleen Female 7-weeks 4', 'value': 'Spleen_F_1_4'
-                },
-                {'label': 'Spleen Female 7-weeks 5', 'value': 'Spleen_F_1_5'
-                },
-                {'label': 'Spleen Female 7-weeks 6', 'value': 'Spleen_F_1_6'
-                },
-                {'label': 'Spleen Female 11-weeks 1', 'value': 'Spleen_F_2_1'
-                },
-                {'label': 'Spleen Female 11-weeks 2', 'value': 'Spleen_F_2_2'
-                },
-                {'label': 'Spleen Female 11-weeks 3', 'value': 'Spleen_F_2_3'
-                },
-                {'label': 'Spleen Female 11-weeks 4', 'value': 'Spleen_F_2_4'
-                },
-                {'label': 'Spleen Female 11-weeks 5', 'value': 'Spleen_F_2_5'
-                },
-                {'label': 'Spleen Female 11-weeks 6', 'value': 'Spleen_F_2_6'
-                },
-                {'label': 'Spleen Female 15-weeks 1', 'value': 'Spleen_F_3_1'
-                },
-                {'label': 'Spleen Female 15-weeks 2', 'value': 'Spleen_F_3_2'
-                },
-                {'label': 'Spleen Female 15-weeks 3', 'value': 'Spleen_F_3_3'
-                },
-                {'label': 'Spleen Female 19-weeks 1', 'value': 'Spleen_F_4_1'
-                },
-                {'label': 'Spleen Female 19-weeks 2', 'value': 'Spleen_F_4_2'
-                },
-                {'label': 'Spleen Female 19-weeks 3', 'value': 'Spleen_F_4_3'
-                },
-                {'label': 'Spleen Female 19-weeks 4', 'value': 'Spleen_F_4_4'
-                },
-                {'label': 'Spleen Female 21.5-weeks 1', 'value': 'Spleen_F_5_1'
-                },
-                {'label': 'Spleen Female 21.5-weeks 2', 'value': 'Spleen_F_5_2'
-                },
-                {'label': 'Spleen Female 21.5-weeks 3', 'value': 'Spleen_F_5_3'
-                },
-                {'label': 'Spleen Female 21.5-weeks 4', 'value': 'Spleen_F_5_4'
-                },
-                {'label': 'Spleen Male 7-weeks 1', 'value': 'Spleen_M_1_1'
-                },
-                {'label': 'Spleen Male 7-weeks 2', 'value': 'Spleen_M_1_2'
-                },
-                {'label': 'Spleen Male 7-weeks 3', 'value': 'Spleen_M_1_3'
-                },
-                {'label': 'Spleen Male 7-weeks 4', 'value': 'Spleen_M_1_4'
-                },
-                {'label': 'Spleen Male 7-weeks 5', 'value': 'Spleen_M_1_5'
-                },
-                {'label': 'Spleen Male 7-weeks 6', 'value': 'Spleen_M_1_6'
-                },
-                {'label': 'Spleen Male 11-weeks 1', 'value': 'Spleen_M_2_1'
-                },
-                {'label': 'Spleen Male 11-weeks 2', 'value': 'Spleen_M_2_2'
-                },
-                {'label': 'Spleen Male 11-weeks 3', 'value': 'Spleen_M_2_3'
-                },
-                {'label': 'Spleen Male 11-weeks 4', 'value': 'Spleen_M_2_4'
-                },
-                {'label': 'Spleen Male 11-weeks 5', 'value': 'Spleen_M_2_5'
-                },
-                {'label': 'Spleen Male 11-weeks 6', 'value': 'Spleen_M_2_6'
-                },
-                {'label': 'Spleen Male 15-weeks 1', 'value': 'Spleen_M_3_1'
-                },
-                {'label': 'Spleen Male 15-weeks 2', 'value': 'Spleen_M_3_2'
-                },
-                {'label': 'Spleen Male 15-weeks 3', 'value': 'Spleen_M_3_3'
-                },
-                {'label': 'Spleen Male 15-weeks 4', 'value': 'Spleen_M_3_4'
-                },
-                {'label': 'Spleen Male 19-weeks 1', 'value': 'Spleen_M_4_1'
-                },
-                {'label': 'Spleen Male 19-weeks 2', 'value': 'Spleen_M_4_2'
-                },
-                {'label': 'Spleen Male 19-weeks 3', 'value': 'Spleen_M_4_3'
-                },
-                {'label': 'Spleen Male 19-weeks 4', 'value': 'Spleen_M_4_4'
-                },
-                {'label': 'Spleen Male 19-weeks 5', 'value': 'Spleen_M_4_5'
-                },
-                {'label': 'Spleen Male 19-weeks 6', 'value': 'Spleen_M_4_6'
-                },
-                {'label': 'Spleen Male 21.5-weeks 1', 'value': 'Spleen_M_5_1'
-                },
-                {'label': 'Spleen Male 21.5-weeks 2', 'value': 'Spleen_M_5_2'
-                },
-                {'label': 'Spleen Male 21.5-weeks 3', 'value': 'Spleen_M_5_3'
-                },
-                {'label': 'Spleen Male 21.5-weeks 4', 'value': 'Spleen_M_5_4'
-                },
-                {'label': 'Spleen Male 23-weeks 1', 'value': 'Spleen_M_6_1'
-                },
-                {'label': 'Spleen Male 23-weeks 2', 'value': 'Spleen_M_6_2'
-                },
-                {'label': 'Spleen Male 23-weeks 3', 'value': 'Spleen_M_6_3'
-                },
-                {'label': 'Spleen Male 23-weeks 4', 'value': 'Spleen_M_6_4'
-                },
-                {'label': 'Spleen Male 23-weeks 5', 'value': 'Spleen_M_6_5'
-                },
-                {'label': 'Spleen Male 23-weeks 6', 'value': 'Spleen_M_6_6'
-                },
-                {'label': 'Testis Male 7-weeks 1', 'value': 'Testis_M_1_1'
-                },
-                {'label': 'Testis Male 7-weeks 2', 'value': 'Testis_M_1_2'
-                },
-                {'label': 'Testis Male 7-weeks 3', 'value': 'Testis_M_1_3'
-                },
-                {'label': 'Testis Male 7-weeks 4', 'value': 'Testis_M_1_4'
-                },
-                {'label': 'Testis Male 7-weeks 5', 'value': 'Testis_M_1_5'
-                },
-                {'label': 'Testis Male 7-weeks 6', 'value': 'Testis_M_1_6'
-                },
-                {'label': 'Testis Male 11-weeks 1', 'value': 'Testis_M_2_1'
-                },
-                {'label': 'Testis Male 11-weeks 2', 'value': 'Testis_M_2_2'
-                },
-                {'label': 'Testis Male 11-weeks 3', 'value': 'Testis_M_2_3'
-                },
-                {'label': 'Testis Male 11-weeks 4', 'value': 'Testis_M_2_4'
-                },
-                {'label': 'Testis Male 11-weeks 5', 'value': 'Testis_M_2_5'
-                },
-                {'label': 'Testis Male 11-weeks 6', 'value': 'Testis_M_2_6'
-                },
-                {'label': 'Testis Male 15-weeks 1', 'value': 'Testis_M_3_1'
-                },
-                {'label': 'Testis Male 15-weeks 2', 'value': 'Testis_M_3_2'
-                },
-                {'label': 'Testis Male 15-weeks 3', 'value': 'Testis_M_3_3'
-                },
-                {'label': 'Testis Male 19-weeks 1', 'value': 'Testis_M_4_1'
-                },
-                {'label': 'Testis Male 19-weeks 2', 'value': 'Testis_M_4_2'
-                },
-                {'label': 'Testis Male 19-weeks 3', 'value': 'Testis_M_4_3'
-                },
-                {'label': 'Testis Male 19-weeks 4', 'value': 'Testis_M_4_4'
-                },
-                {'label': 'Testis Male 19-weeks 5', 'value': 'Testis_M_4_5'
-                },
-                {'label': 'Testis Male 19-weeks 6', 'value': 'Testis_M_4_6'
-                },
-                {'label': 'Testis Male 21.5-weeks 1', 'value': 'Testis_M_5_1'
-                },
-                {'label': 'Testis Male 21.5-weeks 2', 'value': 'Testis_M_5_2'
-                },
-                {'label': 'Testis Male 21.5-weeks 3', 'value': 'Testis_M_5_3'
-                },
-                {'label': 'Testis Male 21.5-weeks 4', 'value': 'Testis_M_5_4'
-                },
-                {'label': 'Testis Male 23-weeks 1', 'value': 'Testis_M_6_1'
-                },
-                {'label': 'Testis Male 23-weeks 2', 'value': 'Testis_M_6_2'
-                },
-                {'label': 'Testis Male 23-weeks 3', 'value': 'Testis_M_6_3'
-                },
-                {'label': 'Testis Male 23-weeks 4', 'value': 'Testis_M_6_4'
-                },
-                {'label': 'Testis Male 23-weeks 5', 'value': 'Testis_M_6_5'
-                },
-                {'label': 'Testis Male 23-weeks 6', 'value': 'Testis_M_6_6'
+                {'label': 'Testis Male 23-weeks', 'value': 'Testis_M_6'
                 }
             ],
-            "list_of_conditions_default_value": [
-                "Gut_F_1_1",
-                "Gut_F_1_2",
-                "Gut_F_1_3",
-                "Gut_F_1_4",
-                "Gut_F_1_5",
-                "Gut_F_1_6",
-                "Gut_F_2_1",
-                "Gut_F_2_2",
-                "Gut_F_2_3",
-                "Gut_F_2_4",
-                "Gut_F_2_5",
-                "Gut_F_2_6",
-                "Gut_F_3_1",
-                "Gut_F_3_2",
-                "Gut_F_3_3",
-                "Gut_F_4_1",
-                "Gut_F_4_2",
-                "Gut_F_4_3",
-                "Gut_F_4_4",
-                "Gut_F_5_1",
-                "Gut_F_5_2",
-                "Gut_F_5_3",
-                "Gut_F_5_4"
+            "list_of_conditions_default_value": ['Gut_F_1', 'Gut_F_2', 'Gut_F_3', 'Gut_F_4', 'Gut_F_5'
             ],
-            "list_of_genes_default_value": ['LOC107373777','LOC107383282'
+            "list_of_genes_default_value": [
+                "pgd",
+                "gle1"
             ]
         },
         "boxplot": {
