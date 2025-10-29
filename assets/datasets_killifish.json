@@ -309,8 +309,19 @@
         "description": [
             "RNA-seq datasets from male animals in 5 age-groups (5, 12, 20, 27, and 39 weeks). These ages correspond to sexual maturity, young adult, adult, median lifespan, and old in MZM-04/10 strain."
         ]
+    },
+
+    {
+        "Strain": ["N. furzeri (GRZ)"],
+        "Tissue": ["eye"],
+        "Sex": ["female"],
+        "Library": ["bulk RNA-seq"],
+        "Condition": ["6 weeks", "12 weeks", "18 weeks"],
+        "Theme": ["aging"],
+        "title": ["Age-related dysregulation of the retinal transcriptome in African turquoise killifish"],
+        "href": ["bulk-rna-seq-24"],
+        "description": [
+            "RNA-seq datasets from retina of female animals in 3 age-groups (6, 12, and 18 weeks)."
+        ]
     }
-
-
-
 ]

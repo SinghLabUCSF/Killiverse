@@ -1,0 +1,54 @@
+{
+    "24": {
+        "summary": {
+            "abstract":
+                '''
+                Age-related vision loss caused by retinal neurodegenerative pathologies is becoming more prevalent in our ageing society. To understand the physiological and molecular impact of ageing on retinal homeostasis, we used the short-lived African turquoise killifish, a model known to naturally develop central nervous system (CNS) ageing hallmarks and vision loss. Bulk and single-cell RNA-sequencing (scRNAseq) of three age groups (6-, 12-, and 18-week-old) identified transcriptional ageing fingerprints in the killifish retina, unveiling pathways also identified in the aged brain, including oxidative stress, gliosis, and inflammageing. These findings were comparable to observations in the ageing mouse retina. Additionally, transcriptional changes in genes related to retinal diseases, such as glaucoma and age-related macular degeneration, were observed. The cellular heterogeneity in the killifish retina was characterized, confirming the presence of all typical vertebrate retinal cell types. Data integration from age-matched samples between the bulk and scRNAseq experiments revealed a loss of cellular specificity in gene expression upon ageing, suggesting potential disruption in transcriptional homeostasis. Differential expression analysis within the identified cell types highlighted the role of glial/immune cells as important stress regulators during ageing. Our work emphasizes the value of the fast-ageing killifish in elucidating molecular signatures in age-associated retinal disease and vision decline. This study contributes to the understanding of how age-related changes in molecular pathways may impact CNS health, providing insights that may inform future therapeutic strategies for age-related pathologies.
+                ''',
+            "doi": "10.1111/acel.14192",
+            "link_to_publication": " https://doi.org/10.1111/acel.14192",
+            "dataset_id": "GEO: GSE255363",
+            "link_to_dataset": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE255363"
+        },
+        "volcanoplot": {
+            "list_of_conditions": [
+                {'label': '6 weeks vs 12 weeks', 'value': '6_weeks_vs_12_weeks'},
+                {'label': '6 weeks vs 18 weeks', 'value': '6_weeks_vs_18_weeks'},
+                {'label': '12 weeks vs 18 weeks', 'value': '12_weeks_vs_18_weeks'},
+            ],
+            "list_of_conditions_default_value":'6_weeks_vs_12_weeks',
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        },
+        "heatmap": {
+            "list_of_conditions": [
+                {'label': '6 weeks', 'value': '6_weeks'},
+                {'label': '12 weeks', 'value': '12_weeks'},
+                {'label': '18 weeks', 'value': '18_weeks'},
+            ],
+            "list_of_conditions_default_value": ['6_weeks', '12_weeks'
+            ],
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        },
+        "boxplot": {
+            "list_of_conditions": [
+                {'label': '6 weeks', 'value': '6_weeks'},
+                {'label': '12 weeks', 'value': '12_weeks'},
+                {'label': '18 weeks', 'value': '18_weeks'},
+            ],
+            "list_of_conditions_default_value": ['6_weeks', '12_weeks'
+            ],
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        },
+        "table": {
+            "list_of_conditions": [
+                {'label': '6 weeks vs 12 weeks', 'value': '6_weeks_vs_12_weeks'},
+                {'label': '6 weeks vs 18 weeks', 'value': '6_weeks_vs_18_weeks'},
+                {'label': '12 weeks vs 18 weeks', 'value': '12_weeks_vs_18_weeks'},
+            ],
+            "list_of_conditions_default_value":'6_weeks_vs_12_weeks',
+        }
+    }
+}
