@@ -736,7 +736,7 @@ def update_page_size(page_size, grid_options):
 )
 def update_item_dropdown(condition):
 
-    for_endswith = tuple(str(i) for i in range(9))
+    for_endswith = tuple(str(i) for i in range(10))
 
     first = condition.split("_vs_")[0]
     first_columns = [col for col in column_names_16 if col.startswith(first) and col.endswith(for_endswith)]
