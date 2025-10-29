@@ -18,8 +18,8 @@
             killifish. Our work provides a comprehensive resource for studying aging dynamics across 
             tissues in the killifish, a powerful vertebrate aging model.
             ''',
-            "doi": "https://doi.org/10.1101/2025.01.28.635350",
-            "link_to_publication": "",
+            "doi": "10.1101/2025.01.28.635350",
+            "link_to_publication": "https://doi.org/10.1101/2025.01.28.635350",
             "dataset_id": "",
             "link_to_dataset": ""
         },
