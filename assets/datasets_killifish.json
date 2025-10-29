@@ -323,5 +323,19 @@
         "description": [
             "RNA-seq datasets from retina of female animals in 3 age-groups (6, 12, and 18 weeks)."
         ]
-    }
+    },
+
+    {
+        "Strain": ["N. furzeri (GRZ)"],
+        "Tissue": ["fin"],
+        "Sex": ["not clear"],
+        "Library": ["bulk RNA-seq"],
+        "Condition": ["8 weeks","post-amputation"],
+        "Theme": ["regeneration"],
+        "title": ["Changes in regeneration-responsive enhancers shape regenerative capacities in vertebrates"],
+        "href": ["bulk-rna-seq-25"],
+        "description": [
+            "RNA-seq datasets from caudal fin of 2-month old animals undergoing regeneration post-amputation."
+        ]
+    } 
 ]

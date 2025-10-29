@@ -1,0 +1,85 @@
+{
+    "25": {
+        "summary": {
+            "abstract":
+            '''
+            Vertebrates vary in their ability to regenerate, and the genetic mechanisms underlying such disparityremain elusive. Comparative epigenomic profiling and single-cell sequencing of two related teleostfish uncovered species-specific and evolutionarily conserved genomic responses to regeneration. Theconserved response revealed several regeneration-responsive enhancers (RREs), including an elementupstream to *inhibin beta A (inhba)*, a known effector of vertebrate regeneration. This element activatedexpression in regenerating transgenic fish, and its genomic deletion perturbed caudal fin regenerationand abrogated cardiac regeneration altogether. The enhancer is present in mammals, shares functionallyessential activator protein 1 (AP-1)–binding motifs, and responds to injury, but it cannot rescueregeneration in fish. This work suggests that changes in AP-1–enriched RREs are likely a crucial sourceof loss of regenerative capacities in vertebrates.
+            ''',
+            "doi": "10.1126/science.aaz3090",
+            "link_to_publication": "https://doi.org/10.1126/science.aaz3090",
+            "dataset_id": "BioProject PRJNA559885",
+            "link_to_dataset": "https://www.ncbi.nlm.nih.gov/bioproject/?term=PRJNA559885"
+        },
+        "linegraph": {
+            "list_of_conditions": [
+                {'label': 'fin', 'value': 'fin'
+                },
+            ],
+            "list_of_conditions_default_value": ['fin'
+            ],
+            "list_of_genes_default_value": []
+        },
+        "heatmap": {
+            "list_of_conditions": [                
+                {'label': '0 hour(s)', 'value': '0_hour(s)'},
+                {'label': '3 hour(s)', 'value': '3_hour(s)'},
+                {'label': '6 hour(s)', 'value': '6_hour(s)'},
+                {'label': '14 hour(s)', 'value': '14_hour(s)'},
+                {'label': '24 hour(s)', 'value': '24_hour(s)'},
+                {'label': '48 hour(s)', 'value': '48_hour(s)'},
+                {'label': '72 hour(s)', 'value': '72_hour(s)'},
+                {'label': '96 hour(s)', 'value': '96_hour(s)'},
+                {'label': '168 hour(s)', 'value': '168_hour(s)'},
+                {'label': '432 hour(s)', 'value': '432_hour(s)'}
+            ],
+            "list_of_conditions_default_value": [
+                '0_hour(s)',
+                '3_hour(s)',
+                '6_hour(s)',
+                '14_hour(s)',
+                '24_hour(s)',
+                '48_hour(s)',
+                '72_hour(s)',
+                '96_hour(s)',
+                '168_hour(s)',
+                '432_hour(s)'
+            ],
+            "list_of_genes_default_value": []
+        },
+        "boxplot": {
+            "list_of_conditions": [                
+                {'label': '0 hour(s)', 'value': '0_hour(s)'},
+                {'label': '3 hour(s)', 'value': '3_hour(s)'},
+                {'label': '6 hour(s)', 'value': '6_hour(s)'},
+                {'label': '14 hour(s)', 'value': '14_hour(s)'},
+                {'label': '24 hour(s)', 'value': '24_hour(s)'},
+                {'label': '48 hour(s)', 'value': '48_hour(s)'},
+                {'label': '72 hour(s)', 'value': '72_hour(s)'},
+                {'label': '96 hour(s)', 'value': '96_hour(s)'},
+                {'label': '168 hour(s)', 'value': '168_hour(s)'},
+                {'label': '432 hour(s)', 'value': '432_hour(s)'}
+            ],
+            "list_of_conditions_default_value": [
+                '0_hour(s)',
+                '3_hour(s)',
+                '6_hour(s)',
+                '14_hour(s)',
+                '24_hour(s)',
+                '48_hour(s)',
+                '72_hour(s)',
+                '96_hour(s)'
+                '168_hour(s)',
+                '432_hour(s)'
+            ],
+            "list_of_genes_default_value": []
+        },
+        "table": {
+            "list_of_conditions": [
+                {'label': 'fin', 'value': 'fin'
+                }
+            ],
+            "list_of_conditions_default_value": ['fin'
+            ],
+        }
+    }
+}
