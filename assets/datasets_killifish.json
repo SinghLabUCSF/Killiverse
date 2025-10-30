@@ -339,7 +339,7 @@
         ]
     },
     
-    {
+    {     
         "Strain": ["N. furzeri (GRZ)"],
         "Tissue": ["brain"],
         "Sex": ["male"],
@@ -350,6 +350,20 @@
         "href": ["bulk-rna-seq-26"],
         "description": [
             "RNA-seq datasets from brain of male animals in 4 age-groups (5, 7, 10, and 14 weeks)."
+        ]
+    },
+
+    {
+        "Strain": ["A. limnaeus (Quisiro)"],
+        "Tissue": ["embryo"],
+        "Sex": ["not determined"],
+        "Library": ["bulk RNA-seq"],
+        "Condition": ["diapause","escape"],
+        "Theme": ["development"],
+        "title": ["Temperature-dependent vitamin D signaling regulates developmental trajectory associated with diapause in an annual killifish"],
+        "href": ["bulk-rna-seq-27"],
+        "description": [
+            "RNA-seq datasets from embryos at different stages for maturity."
         ]
     }
 ]
