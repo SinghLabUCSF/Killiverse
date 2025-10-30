@@ -343,7 +343,8 @@
                 are highly abundant and increase in expression with age in brain tissue. This dataset will be a useful resource for exploring
                 gene and TE expression as a function of both age and sex in a powerful naturally short-lived vertebrate model.
                 ''',
-            "doi": "10.1038/s41597-023-02609-x","link_to_publication": "https: //doi.org/10.1038/s41597-023-02609-x",
+            "doi": "10.1038/s41597-023-02609-x",
+            "link_to_publication": "https://doi.org/10.1038/s41597-023-02609-x",
             "dataset_id": "SRP430823",
             "link_to_dataset": "https://trace.ncbi.nlm.nih.gov/Traces/?view=study&acc=SRP430823"
         },
