@@ -352,17 +352,17 @@ def load_file(layout_id, flag_data):
         or bulk_df_23_rho_pval is None):
             
             #path_parquet = "gs://killiverse_data/study_23/norm_counts_df.parquet"
-            path_parquet = "./assets/study_23/normalized_counts_df.parquet"
+            path_parquet = "./assets/study_23/normalized_counts_df_23.parquet"
             bulk_df_counts_23 = pd.read_parquet(path_parquet)
             #print(bulk_df_counts_23)
 
             #path_parquet = "gs://killiverse_data/study_23/tpm_df.parquet"
-            path_parquet = "./assets/study_23/tpm_df.parquet"
+            path_parquet = "./assets/study_23/tpm_df_23.parquet"
             bulk_df_tpm_23 = pd.read_parquet(path_parquet)
             #print(bulk_df_tpm_23)
             
             #path_parquet = "gs://killiverse_data/study_23/rho_pval_norm_counts.parquet"
-            path_parquet = "./assets/study_23/rho_pval_norm_counts.parquet"
+            path_parquet = "./assets/study_23/rho_pval_norm_counts_23.parquet"
             bulk_df_23_rho_pval = pd.read_parquet(path_parquet)
             #print(bulk_df_23_rho_pval)
             
