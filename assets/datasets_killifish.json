@@ -337,5 +337,19 @@
         "description": [
             "RNA-seq datasets from caudal fin of 2-month old animals undergoing regeneration post-amputation."
         ]
-    } 
+    },
+    
+    {
+        "Strain": ["N. furzeri (GRZ)"],
+        "Tissue": ["brain"],
+        "Sex": ["male"],
+        "Library": ["bulk RNA-seq"],
+        "Condition": ["5 weeks","7 weeks","10 weeks","14 weeks"],
+        "Theme": ["aging"],
+        "title": ["Analysis of different strains of the turquoise killifish Nothobranchius furzeri identifies transcriptomic signatures associated with heritable lifespan differences"],
+        "href": ["bulk-rna-seq-26"],
+        "description": [
+            "RNA-seq datasets from brain of male animals in 4 age-groups (5, 7, 10, and 14 weeks)."
+        ]
+    }
 ]

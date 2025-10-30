@@ -1,0 +1,61 @@
+{
+    "26": {
+        "summary": {
+            "abstract":
+            '''
+            Analysis of different strains of the turquoise killifish *Nothobranchius furzeri* identifies transcriptomic signatures associated with heritable lifespan differences
+            ''',
+            "doi": "10.1101/2023.11.20.567823",
+            "link_to_publication": "https://doi.org/10.1101/2023.11.20.567823",
+            "dataset_id": "GEO: GSE103132",
+            "link_to_dataset": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE103132"
+        },
+        "linegraph": {
+            "list_of_conditions": [
+                {'label': 'brain', 'value': 'brain'
+                },
+            ],
+            "list_of_conditions_default_value": ['brain'
+            ],
+            "list_of_genes_default_value": []
+        },
+        "heatmap": {
+            "list_of_conditions": [                
+                {'label': '5 weeks', 'value': '5_weeks'},
+                {'label': '7 weeks', 'value': '7_weeks'},
+                {'label': '10 weeks', 'value': '10_weeks'},
+                {'label': '14 weeks', 'value': '14_weeks'},
+            ],
+            "list_of_conditions_default_value": [        
+                '5_weeks',
+                '7_weeks',
+                '10_weeks',
+                '14_weeks'
+            ],
+            "list_of_genes_default_value": []
+        },
+        "boxplot": {
+            "list_of_conditions": [                
+                {'label': '5 weeks', 'value': '5_weeks'},
+                {'label': '7 weeks', 'value': '7_weeks'},
+                {'label': '10 weeks', 'value': '10_weeks'},
+                {'label': '14 weeks', 'value': '14_weeks'},
+            ],
+            "list_of_conditions_default_value": [        
+                '5_weeks',
+                '7_weeks',
+                '10_weeks',
+                '14_weeks'
+            ],
+            "list_of_genes_default_value": []
+        },
+        "table": {
+            "list_of_conditions": [
+                {'label': 'brain', 'value': 'brain'
+                }
+            ],
+            "list_of_conditions_default_value": ['brain'
+            ],
+        }
+    }
+}
