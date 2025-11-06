@@ -1,0 +1,120 @@
+{
+    "29": {
+        "summary": {
+            "abstract":
+            '''
+            Within the same species, individuals exhibiting faster growth tend to have shorter lifespans, even if their fast growth arises from early-life pharmacological interventions. However, in vertebrates, the impact of the early-life environment on the growth rate and lifespan has not been fully elucidated. In this study, by utilizing the short-lived African turquoise killifish, which is suitable for a comprehensive life-stage analysis in a brief timeframe, we explored the effects of housing density during the juvenile stage on holistic life traits. As a result, we found that lower housing densities resulted in faster growth, but led to longer adult lifespan, which was contrary to the common notion. Furthermore, the single-housed adult fish displayed a longer egg-laying period than did their group-housed counterparts. Our transcriptome analysis also demonstrated that, in terms of internal transcriptional programs, the life stage progression and aging process of single-housed fish were slower than those of group-housed fish. Collectively, our results suggest that sharing housing with others in early life might influence whole-life attributes, potentially leading to specific life history traits beyond the typical relationship between the growth rate and lifespan.
+            ''',
+            "doi": "10.18632/aging.206111",
+            "link_to_publication": "https://doi.org/10.18632/aging.206111",
+            "dataset_id": "GSE245483",
+            "link_to_dataset": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE245483"
+        },
+        "linegraph": {
+            "list_of_conditions": [
+                'whole_body', 
+                'whole_body_single_housed', 
+                'whole_body_group_housed', 
+                'whole_body_single_housed_males', 
+                'whole_body_single_housed_females', 
+                'whole_body_group_housed_males', 
+                'whole_body_group_housed_females', 
+                'whole_body_males', 
+                'whole_body_females' 
+            ],
+            "list_of_conditions_default_value": ['whole_body_males'
+            ],
+            "list_of_genes_default_value": ['gle1','pgd'
+            ]
+        },
+        "heatmap": {
+            "list_of_conditions": [
+                {'label': 'whole body group housed females at 9 dph', 'value': 'whole_body_group_housed_females_at_9_dph'},
+                {'label': 'whole body group housed females at 13 dph', 'value': 'whole_body_group_housed_females_at_13_dph'},
+                {'label': 'whole body group housed females at 17 dph', 'value': 'whole_body_group_housed_females_at_17_dph'},
+                {'label': 'whole body group housed females at 21 dph', 'value': 'whole_body_group_housed_females_at_21_dph'},
+                {'label': 'whole body group housed females at 28 dph', 'value': 'whole_body_group_housed_females_at_28_dph'},
+                {'label': 'whole body group housed females at 35 dph', 'value': 'whole_body_group_housed_females_at_35_dph'},
+                {'label': 'whole body group housed males at 9 dph', 'value': 'whole_body_group_housed_males_at_9_dph'},
+                {'label': 'whole body group housed males at 13 dph', 'value': 'whole_body_group_housed_males_at_13_dph'},
+                {'label': 'whole body group housed males at 17 dph', 'value': 'whole_body_group_housed_males_at_17_dph'},
+                {'label': 'whole body group housed males at 21 dph', 'value': 'whole_body_group_housed_males_at_21_dph'},
+                {'label': 'whole body group housed males at 28 dph', 'value': 'whole_body_group_housed_males_at_28_dph'},
+                {'label': 'whole body group housed males at 35 dph', 'value': 'whole_body_group_housed_males_at_35_dph'},
+                {'label': 'whole body single housed females at 9 dph', 'value': 'whole_body_single_housed_females_at_9_dph'},
+                {'label': 'whole body single housed females at 10 dph', 'value': 'whole_body_single_housed_females_at_10_dph'},
+                {'label': 'whole body single housed females at 11 dph', 'value': 'whole_body_single_housed_females_at_11_dph'},
+                {'label': 'whole body single housed females at 17 dph', 'value': 'whole_body_single_housed_females_at_17_dph'},
+                {'label': 'whole body single housed females at 21 dph', 'value': 'whole_body_single_housed_females_at_21_dph'},
+                {'label': 'whole body single housed males at 9 dph', 'value': 'whole_body_single_housed_males_at_9_dph'},
+                {'label': 'whole body single housed males at 10 dph', 'value': 'whole_body_single_housed_males_at_10_dph'},
+                {'label': 'whole body single housed males at 11 dph', 'value': 'whole_body_single_housed_males_at_11_dph'},
+                {'label': 'whole body single housed males at 17 dph', 'value': 'whole_body_single_housed_males_at_17_dph'},
+                {'label': 'whole body single housed males at 21 dph', 'value': 'whole_body_single_housed_males_at_21_dph'}
+            ],
+            "list_of_conditions_default_value": [
+                'whole_body_single_housed_males_at_9_dph',
+                'whole_body_single_housed_males_at_10_dph',
+                'whole_body_single_housed_males_at_11_dph',
+                'whole_body_single_housed_males_at_17_dph',
+                'whole_body_single_housed_males_at_21_dph'
+            ],
+            "list_of_genes_default_value": [
+                "pgd",
+                "gle1"
+            ]
+        },
+        "boxplot": {
+           "list_of_conditions": [
+            {'label': 'whole body group housed females at 9 dph', 'value': 'whole_body_group_housed_females_at_9_dph'},
+            {'label': 'whole body group housed females at 13 dph', 'value': 'whole_body_group_housed_females_at_13_dph'},
+            {'label': 'whole body group housed females at 17 dph', 'value': 'whole_body_group_housed_females_at_17_dph'},
+            {'label': 'whole body group housed females at 21 dph', 'value': 'whole_body_group_housed_females_at_21_dph'},
+            {'label': 'whole body group housed females at 28 dph', 'value': 'whole_body_group_housed_females_at_28_dph'},
+            {'label': 'whole body group housed females at 35 dph', 'value': 'whole_body_group_housed_females_at_35_dph'},
+            {'label': 'whole body group housed males at 9 dph', 'value': 'whole_body_group_housed_males_at_9_dph'},
+            {'label': 'whole body group housed males at 13 dph', 'value': 'whole_body_group_housed_males_at_13_dph'},
+            {'label': 'whole body group housed males at 17 dph', 'value': 'whole_body_group_housed_males_at_17_dph'},
+            {'label': 'whole body group housed males at 21 dph', 'value': 'whole_body_group_housed_males_at_21_dph'},
+            {'label': 'whole body group housed males at 28 dph', 'value': 'whole_body_group_housed_males_at_28_dph'},
+            {'label': 'whole body group housed males at 35 dph', 'value': 'whole_body_group_housed_males_at_35_dph'},
+            {'label': 'whole body single housed females at 9 dph', 'value': 'whole_body_single_housed_females_at_9_dph'},
+            {'label': 'whole body single housed females at 10 dph', 'value': 'whole_body_single_housed_females_at_10_dph'},
+            {'label': 'whole body single housed females at 11 dph', 'value': 'whole_body_single_housed_females_at_11_dph'},
+            {'label': 'whole body single housed females at 17 dph', 'value': 'whole_body_single_housed_females_at_17_dph'},
+            {'label': 'whole body single housed females at 21 dph', 'value': 'whole_body_single_housed_females_at_21_dph'},
+            {'label': 'whole body single housed males at 9 dph', 'value': 'whole_body_single_housed_males_at_9_dph'},
+            {'label': 'whole body single housed males at 10 dph', 'value': 'whole_body_single_housed_males_at_10_dph'},
+            {'label': 'whole body single housed males at 11 dph', 'value': 'whole_body_single_housed_males_at_11_dph'},
+            {'label': 'whole body single housed males at 17 dph', 'value': 'whole_body_single_housed_males_at_17_dph'},
+            {'label': 'whole body single housed males at 21 dph', 'value': 'whole_body_single_housed_males_at_21_dph'}
+        ],
+        "list_of_conditions_default_value": [
+                'whole_body_single_housed_males_at_9_dph',
+                'whole_body_single_housed_males_at_10_dph',
+                'whole_body_single_housed_males_at_11_dph',
+                'whole_body_single_housed_males_at_17_dph',
+                'whole_body_single_housed_males_at_21_dph'
+        ],
+        "list_of_genes_default_value": [
+                "pgd",
+                "gle1"
+        ]
+        },
+        "table": {
+            "list_of_conditions": [
+                'whole_body', 
+                'whole_body_single', 
+                'whole_body_group', 
+                'whole_body_single_males', 
+                'whole_body_single_females', 
+                'whole_body_group_males', 
+                'whole_body_group_females', 
+                'whole_body_males', 
+                'whole_body_females', 
+            ],
+            "list_of_conditions_default_value": ['whole_body_males'
+            ],
+        }
+    }
+}
