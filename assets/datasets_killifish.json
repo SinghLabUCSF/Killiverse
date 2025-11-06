@@ -363,7 +363,50 @@
         "title": ["Temperature-dependent vitamin D signaling regulates developmental trajectory associated with diapause in an annual killifish"],
         "href": ["bulk-rna-seq-27"],
         "description": [
-            "RNA-seq datasets from embryos at different stages for maturity."
+            "RNA-seq datasets from embryos at different stages of maturity."
+        ]
+    },
+
+    {
+        "Strain": ["N. furzeri (GRZ)"],
+        "Tissue": ["testis","ovary"],
+        "Sex": ["male","female"],
+        "Library": ["bulk RNA-seq"],
+        "Condition": ["single housed","group housed", "3 weeks", "5 weeks","8 weeks","10 weeks","11 weeks"],
+        "Theme": ["aging"],
+        "title": ["Single housing of juveniles accelerates early-stage growth but extends adult lifespan in African turquoise killifish"],
+        "href": ["bulk-rna-seq-28"],
+        "description": [
+            "RNA-seq datasets from gonads of single housed and group housed animals."
+        ]
+    },
+
+
+    {
+        "Strain": ["N. furzeri (GRZ)"],
+        "Tissue": ["whole body"],
+        "Sex": ["male","female"],
+        "Library": ["bulk RNA-seq"],
+        "Condition": ["single housed","group housed","13 dph","17 dph","21 dph","28 dph","35 dph"],
+        "Theme": ["aging"],
+        "title": ["Single housing of juveniles accelerates early-stage growth but extends adult lifespan in African turquoise killifish"],
+        "href": ["bulk-rna-seq-29"],
+        "description": [
+            "Whole-body RNA-seq datasets from single housed and group housed animals."
+        ]
+    },
+
+    {
+        "Strain": ["N. furzeri (GRZ)"],
+        "Tissue": ["liver"],
+        "Sex": ["male"],
+        "Library": ["bulk RNA-seq"],
+        "Condition": ["single housed","group housed", "7 weeks", "14 weeks"],
+        "Theme": ["aging"],
+        "title": ["Single housing of juveniles accelerates early-stage growth but extends adult lifespan in African turquoise killifish"],
+        "href": ["bulk-rna-seq-30"],
+        "description": [
+            "RNA-seq datasets from liver of single housed and group housed male animals."
         ]
     }
 ]
