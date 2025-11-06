@@ -1,0 +1,94 @@
+{
+    "28": {
+        "summary": {
+            "abstract":
+            '''
+            Within the same species, individuals exhibiting faster growth tend to have shorter lifespans, even if their fast growth arises from early-life pharmacological interventions. However, in vertebrates, the impact of the early-life environment on the growth rate and lifespan has not been fully elucidated. In this study, by utilizing the short-lived African turquoise killifish, which is suitable for a comprehensive life-stage analysis in a brief timeframe, we explored the effects of housing density during the juvenile stage on holistic life traits. As a result, we found that lower housing densities resulted in faster growth, but led to longer adult lifespan, which was contrary to the common notion. Furthermore, the single-housed adult fish displayed a longer egg-laying period than did their group-housed counterparts. Our transcriptome analysis also demonstrated that, in terms of internal transcriptional programs, the life stage progression and aging process of single-housed fish were slower than those of group-housed fish. Collectively, our results suggest that sharing housing with others in early life might influence whole-life attributes, potentially leading to specific life history traits beyond the typical relationship between the growth rate and lifespan.
+            ''',
+            "doi": "10.18632/aging.206111",
+            "link_to_publication": "https://doi.org/10.18632/aging.206111",
+            "dataset_id": "GSE245483",
+            "link_to_dataset": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE245483"
+        },
+        "linegraph": {
+            "list_of_conditions": [ 
+                {'label':'ovary','value':'ovary'}, 
+                {'label':'testis','value':'testis'}, 
+                {'label':'ovary single housed','value':'ovary_single_housed'},
+                {'label':'ovary group housed', 'value':'ovary_group_housed'},
+                {'label':'testis single housed','value':'testis_single_housed'}, 
+                {'label':'testis group housed', 'value':'testis_group_housed'}
+            ],
+            "list_of_conditions_default_value": ['ovary'
+            ],
+            "list_of_genes_default_value": ['gle1','pgd'
+            ]
+        },
+        "heatmap": {
+            "list_of_conditions": [
+                {'label': 'ovary group housed females at 5 wph', 'value': 'ovary_group_housed_females_at_5_wph'},
+                {'label': 'ovary group housed females at 8 wph', 'value': 'ovary_group_housed_females_at_8_wph'},
+                {'label': 'ovary group housed females at 10 wph', 'value': 'ovary_group_housed_females_at_10_wph'},
+                {'label': 'ovary group housed females at 11 wph', 'value': 'ovary_group_housed_females_at_11_wph'},
+                {'label': 'ovary single housed females at 3 wph', 'value': 'ovary_single_housed_females_at_3_wph'},
+                {'label': 'ovary single housed females at 5 wph', 'value': 'ovary_single_housed_females_at_5_wph'},
+                {'label': 'ovary single housed females at 8 wph', 'value': 'ovary_single_housed_females_at_8_wph'},
+                {'label': 'ovary single housed females at 11 wph', 'value': 'ovary_single_housed_females_at_11_wph'},
+                {'label': 'testis group housed males at 5 wph', 'value': 'testis_group_housed_males_at_5_wph'},
+                {'label': 'testis group housed males at 8 wph', 'value': 'testis_group_housed_males_at_8_wph'},
+                {'label': 'testis group housed males at 10 wph', 'value': 'testis_group_housed_males_at_10_wph'},
+                {'label': 'testis group housed males at 11 wph', 'value': 'testis_group_housed_males_at_11_wph'},
+                {'label': 'testis single housed males at 3 wph', 'value': 'testis_single_housed_males_at_3_wph'},
+                {'label': 'testis single housed males at 5 wph', 'value': 'testis_single_housed_males_at_5_wph'},
+                {'label': 'testis single housed males at 8 wph', 'value': 'testis_single_housed_males_at_8_wph'},
+                {'label': 'testis single housed males at 11 wph', 'value': 'testis_single_housed_males_at_11_wph'}
+            ],
+            "list_of_conditions_default_value": [
+                'testis_single_housed_males_at_3_wph','testis_single_housed_males_at_5_wph','testis_single_housed_males_at_8_wph','testis_single_housed_males_at_11_wph'
+            ],
+            "list_of_genes_default_value": [
+                "pgd",
+                "gle1"
+            ]
+        },
+        "boxplot": {
+            "list_of_conditions": [
+                {'label': 'ovary group housed females at 5 wph', 'value': 'ovary_group_housed_females_at_5_wph'},
+                {'label': 'ovary group housed females at 8 wph', 'value': 'ovary_group_housed_females_at_8_wph'},
+                {'label': 'ovary group housed females at 10 wph', 'value': 'ovary_group_housed_females_at_10_wph'},
+                {'label': 'ovary group housed females at 11 wph', 'value': 'ovary_group_housed_females_at_11_wph'},
+                {'label': 'ovary single housed females at 3 wph', 'value': 'ovary_single_housed_females_at_3_wph'},
+                {'label': 'ovary single housed females at 5 wph', 'value': 'ovary_single_housed_females_at_5_wph'},
+                {'label': 'ovary single housed females at 8 wph', 'value': 'ovary_single_housed_females_at_8_wph'},
+                {'label': 'ovary single housed females at 11 wph', 'value': 'ovary_single_housed_females_at_11_wph'},
+                {'label': 'testis group housed males at 5 wph', 'value': 'testis_group_housed_males_at_5_wph'},
+                {'label': 'testis group housed males at 8 wph', 'value': 'testis_group_housed_males_at_8_wph'},
+                {'label': 'testis group housed males at 10 wph', 'value': 'testis_group_housed_males_at_10_wph'},
+                {'label': 'testis group housed males at 11 wph', 'value': 'testis_group_housed_males_at_11_wph'},
+                {'label': 'testis single housed males at 3 wph', 'value': 'testis_single_housed_males_at_3_wph'},
+                {'label': 'testis single housed males at 5 wph', 'value': 'testis_single_housed_males_at_5_wph'},
+                {'label': 'testis single housed males at 8 wph', 'value': 'testis_single_housed_males_at_8_wph'},
+                {'label': 'testis single housed males at 11 wph', 'value': 'testis_single_housed_males_at_11_wph'}
+            ],
+            "list_of_conditions_default_value": [
+                'testis_single_housed_males_at_3_wph','testis_single_housed_males_at_5_wph','testis_single_housed_males_at_8_wph','testis_single_housed_males_at_11_wph'
+            ],
+            "list_of_genes_default_value": [
+                "pgd",
+                "gle1"
+            ]
+        },
+        "table": {
+            "list_of_conditions": [ 
+                {'label':'ovary','value':'ovary'},
+                {'label':'testis','value':'testis'}, 
+                {'label':'ovary single housed','value':'ovary_single'}, 
+                {'label':'ovary group housed', 'value':'ovary_group'},
+                {'label':'testis single housed','value':'testis_single'}, 
+                {'label':'testis group housed', 'value':'testis_group'}
+            ],
+            "list_of_conditions_default_value": ['ovary'
+            ]
+        }
+    }
+}
