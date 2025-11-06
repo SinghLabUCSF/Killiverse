@@ -1,0 +1,60 @@
+{
+    "30": {
+        "summary": {
+            "abstract":
+            '''
+            Within the same species, individuals exhibiting faster growth tend to have shorter lifespans, even if their fast growth arises from early-life pharmacological interventions. However, in vertebrates, the impact of the early-life environment on the growth rate and lifespan has not been fully elucidated. In this study, by utilizing the short-lived African turquoise killifish, which is suitable for a comprehensive life-stage analysis in a brief timeframe, we explored the effects of housing density during the juvenile stage on holistic life traits. As a result, we found that lower housing densities resulted in faster growth, but led to longer adult lifespan, which was contrary to the common notion. Furthermore, the single-housed adult fish displayed a longer egg-laying period than did their group-housed counterparts. Our transcriptome analysis also demonstrated that, in terms of internal transcriptional programs, the life stage progression and aging process of single-housed fish were slower than those of group-housed fish. Collectively, our results suggest that sharing housing with others in early life might influence whole-life attributes, potentially leading to specific life history traits beyond the typical relationship between the growth rate and lifespan.
+            ''',
+            "doi": "10.18632/aging.206111",
+            "link_to_publication": "https://doi.org/10.18632/aging.206111",
+            "dataset_id": "GSE245483",
+            "link_to_dataset": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE245483"
+        },
+        "volcanoplot": {
+            "list_of_conditions": [
+                {'label': 'group housed 7 wph vs group housed 14 wph', 'value': 'group_housed_7_wph_vs_group_housed_14_wph'},
+                {'label': 'single housed 14 wph vs group housed 14 wph', 'value': 'single_housed_14_wph_vs_group_housed_14_wph'},
+                {'label': 'single housed 7 wph vs group housed 7 wph', 'value': 'single_housed_7_wph_vs_group_housed_7_wph'},
+                {'label': 'single housed 7 wph vs single housed 14 wph', 'value': 'single_housed_7_wph_vs_single_housed_14_wph'}
+            ],
+            "list_of_conditions_default_value":'group_housed_7_wph_vs_group_housed_14_wph',
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        },
+        "heatmap": {
+            "list_of_conditions": [
+                {'label': 'single housed 7 wph', 'value': 'single_housed_7_wph'},
+                {'label': 'group housed 7 wph', 'value': 'group_housed_7_wph'},
+                {'label': 'single housed 14 wph', 'value': 'single_housed_14_wph'},
+                {'label': 'group housed 14 wph', 'value': 'group_housed_14_wph'}
+            ],
+            "list_of_conditions_default_value": ['single_housed_7_wph', 'single_housed_14_wph'
+            ],
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        },
+        "boxplot": {
+            "list_of_conditions": [
+                {'label': 'single housed 7 wph', 'value': 'single_housed_7_wph'},
+                {'label': 'group housed 7 wph', 'value': 'group_housed_7_wph'},
+                {'label': 'single housed 14 wph', 'value': 'single_housed_14_wph'},
+                {'label': 'group housed 14 wph', 'value': 'group_housed_14_wph'}
+            ],
+            "list_of_conditions_default_value": ['single_housed_7_wph', 'single_housed_14_wph'
+            ],
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        },
+        "table": {
+            "list_of_conditions": [
+                {'label': 'group housed 7 wph vs group housed 14 wph', 'value': 'group_housed_7_wph_vs_group_housed_14_wph'},
+                {'label': 'single housed 14 wph vs group housed 14 wph', 'value': 'single_housed_14_wph_vs_group_housed_14_wph'},
+                {'label': 'single housed 7 wph vs group housed 7 wph', 'value': 'single_housed_7_wph_vs_group_housed_7_wph'},
+                {'label': 'single housed 7 wph vs single housed 14 wph', 'value': 'single_housed_7_wph_vs_single_housed_14_wph'}
+            ],
+            "list_of_conditions_default_value":'group_housed_7_wph_vs_group_housed_14_wph',
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        }
+    }
+}
