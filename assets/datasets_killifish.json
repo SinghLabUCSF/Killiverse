@@ -408,5 +408,65 @@
         "description": [
             "RNA-seq datasets from liver of single housed and group housed male animals."
         ]
-    }
+    },
+
+
+    {
+        "Strain": ["N. furzeri (GRZ)"],
+        "Tissue": ["ovary"],
+        "Sex": ["female"],
+        "Library": ["scRNA-seq"],
+        "Condition": ["dnd1 mutant","4 weeks"],
+        "Theme": ["aging"],
+        "title": ["The killifish germline regulates longevity and somatic repair in a sex-specific manner"],
+        "href": ["sc-rna-seq-31"],
+        "description": [
+            "Single cell RNA-seq dataset from ovary of WT and dnd1 knock-out 1 month old fish."
+        ]
+    },
+
+    {
+        "Strain": ["N. furzeri (GRZ)"],
+        "Tissue": ["testis"],
+        "Sex": ["male"],
+        "Library": ["scRNA-seq"],
+        "Condition": ["dnd1 mutant","4 weeks"],
+        "Theme": ["aging"],
+        "title": ["The killifish germline regulates longevity and somatic repair in a sex-specific manner"],
+        "href": ["sc-rna-seq-32"],
+        "description": [
+            "Single cell RNA-seq dataset from testis of WT and dnd1 knock-out 1 month old fish."
+        ]
+    },
+
+
+    {
+        "Strain": ["N. furzeri (GRZ)"],
+        "Tissue": ["ovary","testis"],
+        "Sex": ["female","male"],
+        "Library": ["scRNA-seq"],
+        "Condition": ["4 weeks"],
+        "Theme": ["aging"],
+        "title": ["The killifish germline regulates longevity and somatic repair in a sex-specific manner"],
+        "href": ["sc-rna-seq-33"],
+        "description": [
+            "Single cell RNA-seq dataset from ovary and testis of 1 month old fish."
+        ]
+    },
+
+    
+    {
+        "Strain": ["N. furzeri (GRZ)"],
+        "Tissue": ["ovary","testis"],
+        "Sex": ["female","male"],
+        "Library": ["scRNA-seq"],
+        "Condition": ["4 weeks"],
+        "Theme": ["aging"],
+        "title": ["The killifish germline regulates longevity and somatic repair in a sex-specific manner"],
+        "href": ["sc-rna-seq-34"],
+        "description": [
+            "Single cell RNA-seq dataset of somatic cells from ovary and testis of 1 month old fish."
+        ]
+    }  
+
 ]
