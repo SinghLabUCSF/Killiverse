@@ -1,0 +1,18 @@
+type_map = {
+'0':'sertoli',
+'1':'fibroblast',
+'2':'granulosa',
+'3':'neutrophil',
+'4':'smooth_muscle',
+'5':'monocytes_2',
+'6':'monocytes_1',
+'7':'leydig',
+'8':'piscidin/mixed',
+'9':'ovarian_epithelium',
+'10':'erythroid',
+'11':'theca'
+}
+type_map = {
+'WTM':'WT_male',
+'WTF':'WT_female'
+}
