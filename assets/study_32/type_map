@@ -1,0 +1,13 @@
+type_map = {
+'0':'smooth_muscle_1',
+'1':'gut',
+'2':'leydig',
+'3':'fibroblast',
+'4':'sertoli',
+'5':'mixed',
+'6':'neutrophil', 
+'7':'smooth_muscle_2',
+'8':'endothelial',
+'9':'pancreas_like',
+'10':'piscidin'
+}
