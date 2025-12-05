@@ -17,7 +17,7 @@ row_heading = html.Div(
     [
         dbc.Row(
             [
-                dbc.Col(html.Div(html.B("Strain"))),
+                dbc.Col(html.Div(html.B("Species (strain)"))),
                 dbc.Col(html.Div(html.B("Tissue"))),
                 dbc.Col(html.Div(html.B("Sex"))),
                 dbc.Col(html.Div(html.B("Library"))),
