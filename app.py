@@ -1,4 +1,3 @@
-
 import dash
 from dash import Dash, html, dcc, Input, Output, callback, State
 import dash_bootstrap_components as dbc
@@ -16,6 +15,7 @@ navbar = dbc.Nav(
         dbc.NavItem(dbc.NavLink("About", href="/")),
         dbc.NavItem(dbc.NavLink("Datasets (killifish)", href="/datasets")),
         dbc.NavItem(dbc.NavLink("Datasets (human and mouse)", href="/datasets_others")),
+        dbc.NavItem(dbc.NavLink("Homologs", href="/homologs")),
         dbc.NavItem(dbc.NavLink("Contact", href="/contact")),
         dbc.NavItem(dbc.NavLink("Help", href="/help")),
     ],
