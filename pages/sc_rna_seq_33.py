@@ -388,7 +388,7 @@ def update_grid(click, conditions, genes):
     #umap_df = pd.read_json(df_data)
 
     # condition by 'condition'
-    grouped = umap_df_33.groupby(conditions)
+    grouped = umap_df_33.groupby(conditions, observed=False)
 
     # Calculate number of cells
     number_of_cells = grouped.size().rename("number_of_cells")
@@ -507,13 +507,13 @@ def update_bar_plot(clicks, x_value, y_value, radio_value):
 
     df_for_bar_plot = (
         umap_df_33
-        .groupby(x_value + [y_value])
+        .groupby(x_value + [y_value], observed=False)
         .size()
         .reset_index(name="Counts")  # Rename the count column
     )
    
     # Compute the total count per conditionA
-    total_counts_per_conditionx = df_for_bar_plot.groupby(x_value)["Counts"].transform("sum")
+    total_counts_per_conditionx = df_for_bar_plot.groupby(x_value, observed=False)["Counts"].transform("sum")
 
     df_for_bar_plot['combined'] = df_for_bar_plot[x_value].agg('-'.join, axis=1)
     #print(df_for_bar_plot)
@@ -665,9 +665,7 @@ def update_umap(n_clicks_condition, n_clicks_gene, n_clicks_ta,
     global umap_df_33
   
     if umap_df_33 is None:
-        #return px.scatter(), checklist_store_data
-        print("---------------------")
-        return px.scatter(), {'condition': checklist_condition, 'cell_type': checklist_cell_type}
+        return px.scatter(), checklist_store_data
     else:
         current = {'condition': checklist_condition, 'cell_type': checklist_cell_type}
         if(checklist_store_data != current):
@@ -742,5 +740,4 @@ def update_umap(n_clicks_condition, n_clicks_gene, n_clicks_ta,
             fig_gene_2.update_traces(marker_size=marker_size_slider, visible=True)
             return fig_gene_2, current
         else:
-            print("-------else-------------")
             return px.scatter(), checklist_store_data

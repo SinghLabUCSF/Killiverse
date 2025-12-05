@@ -421,7 +421,7 @@ def update_grid(click, conditions, genes):
     #umap_df = pd.read_json(df_data)
 
     # Group by 'condition'
-    grouped = umap_df_01.groupby(conditions)
+    grouped = umap_df_01.groupby(conditions, observed=False)
 
     # Calculate number of cells
     number_of_cells = grouped.size().rename("number_of_cells")
@@ -595,13 +595,13 @@ def update_bar_plot(clicks, x_value, y_value, radio_value):
 
     df_for_bar_plot = (
         umap_df_01
-        .groupby(x_value + [y_value])
+        .groupby(x_value + [y_value], observed=False)
         .size()
         .reset_index(name="Counts")  # Rename the count column
     )
    
     # Compute the total count per conditionA
-    total_counts_per_conditionx = df_for_bar_plot.groupby(x_value)["Counts"].transform("sum")
+    total_counts_per_conditionx = df_for_bar_plot.groupby(x_value, observed=False)["Counts"].transform("sum")
 
     df_for_bar_plot['combined'] = df_for_bar_plot[x_value].agg('-'.join, axis=1)
     #print(df_for_bar_plot)
