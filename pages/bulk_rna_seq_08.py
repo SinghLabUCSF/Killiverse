@@ -353,15 +353,15 @@ def load_file(layout_id, flag_data):
             
             path_parquet = "gs://killiverse_data/study_08/norm_counts_df.parquet"
             bulk_df_counts_08 = pd.read_parquet(path_parquet, filesystem=gcsfs.GCSFileSystem())
-            print(bulk_df_counts_08)
+            #print(bulk_df_counts_08)
 
             path_parquet = "gs://killiverse_data/study_08/tpm_df.parquet"
             bulk_df_tpm_08 = pd.read_parquet(path_parquet, filesystem=gcsfs.GCSFileSystem())
-            print(bulk_df_tpm_08)
+            #print(bulk_df_tpm_08)
             
             path_parquet = "gs://killiverse_data/study_08/rho_pval_norm_counts.parquet"
             bulk_df_08_rho_pval = pd.read_parquet(path_parquet, filesystem=gcsfs.GCSFileSystem())
-            print(bulk_df_08_rho_pval)
+            #print(bulk_df_08_rho_pval)
             
             flag_data=[{"completed":True}]
             
