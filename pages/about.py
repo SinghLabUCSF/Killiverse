@@ -203,7 +203,7 @@ layout = html.Div(
                     
                     ###### Version 1.0
                     
-                    ###### _Last_ _updated_ _on_ _December_ _5,_ _2025_       
+                    ###### _Last_ _updated_ _on_ _Jan_ _5,_ _2026_       
                     ''')
             ], style = {'textAlign':'center'})
 
