@@ -15,7 +15,7 @@ navbar = dbc.Nav(
         dbc.NavItem(dbc.NavLink("About", href="/")),
         dbc.NavItem(dbc.NavLink("Datasets (killifish)", href="/datasets")),
         dbc.NavItem(dbc.NavLink("Datasets (human and mouse)", href="/datasets_others")),
-        dbc.NavItem(dbc.NavLink("Homologs", href="/homologs")),
+        dbc.NavItem(dbc.NavLink("Orthologs", href="/orthologs")),
         dbc.NavItem(dbc.NavLink("Contact", href="/contact")),
         dbc.NavItem(dbc.NavLink("Help", href="/help")),
     ],
@@ -50,6 +50,6 @@ app.layout = html.Div([
 ])
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    # app.run(debug=True)
     # For deployment on Google Cloud Run
-    # app.run(debug=False, host="0.0.0.0", port=8080)
+    app.run(debug=False, host="0.0.0.0", port=8080)

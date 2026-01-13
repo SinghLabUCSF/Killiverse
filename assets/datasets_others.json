@@ -8,7 +8,7 @@
         "Library": ["bulk RNA-seq"],
         "Condition": ["20-29 years", "30-39 years", "40-49 years", "50-59 years", "60-69 years", "70-79 years"],
         "Theme": ["aging"],
-        "title": ["GTEx Analysis Release V10 (dbGaP Accession phs000424.v10.p2)"],
+        "title": ["The human and non-human primate developmental GTEx projects"],
         "href": ["bulk-rna-seq-12"],
         "description": [
             "RNA-seq datasets were generated from 53 different tissue sites across 6 age groups in both male and female humans."

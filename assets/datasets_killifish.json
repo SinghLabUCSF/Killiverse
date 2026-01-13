@@ -191,7 +191,7 @@
         "Library": ["bulk RNA-seq"],
         "Condition": ["5 weeks","20 weeks", "35 weeks"],
         "Theme": ["aging"],
-        "title": ["Aging Triggers H3K27 Trimethylation Hoarding in the Chromatin of Nothobranchius furzeri Skeletal Muscle"],
+        "title": ["Aging triggers H3K27 trimethylation hoarding in the chromatin of Nothobranchius furzeri skeletal muscle"],
         "href": ["bulk-rna-seq-15"],
         "description": [
             "RNA-seq data generated from the skeletal muscles of 5-week-old, 20-week-old and 35-week old male killifish."
@@ -233,7 +233,7 @@
         "Library": ["bulk RNA-seq"],
         "Condition": ["3 months", "7 months","12 months", "meclofenoxate treatment"],
         "Theme": ["aging"],
-        "title": ["The Effect of Meclofenoxate on the Transcriptome of Aging Brain of Nothobranchius guentheri Annual Killifish"],
+        "title": ["The effect of meclofenoxate on the transcriptome of aging brain of Nothobranchius guentheri annual killifish"],
         "href": ["bulk-rna-seq-18"],
         "description": [
             "RNA-seq data generated from brain of 3-month-old, 7-month-old and 12-month old male and female annual killifish."
@@ -247,7 +247,7 @@
         "Library": ["bulk RNA-seq"],
         "Condition": ["9 weeks", "27 weeks","exercise"],
         "Theme": ["aging"],
-        "title": ["Exercise dataset"],
+        "title": ["Exercise datasets"],
         "href": ["bulk-rna-seq-19"],
         "description": [
             "Comparison of gene expression profiles from Nothobranchius furzeri (strain: MZM-04/10p) muscle, skin, brain, and liver for 2 age groups after physical exercise (swim-tunnel)."
@@ -261,13 +261,26 @@
         "Library": ["bulk RNA-seq"],
         "Condition": ["9 weeks", "27 weeks","DMSO","Rotenone"],
         "Theme": ["aging"],
-        "title": ["Longitudinal RNA-Seq Analysis of Vertebrate Aging Identifies Mitochondrial Complex I as a Small-Molecule-Sensitive Modifier of Lifespan"],
+        "title": ["Longitudinal RNA-seq analysis of vertebrate aging identifies mitochondrial complex I as a small-molecule-sensitive modifier of lifespan (part I)"],
         "href": ["bulk-rna-seq-20"],
         "description": [
             "Comparison of gene expression profiles from Nothobranchius furzeri (strain: MZM-04/10p) brain, liver and skin for 2 age groups after treatment with DMSO (control) and rotenone (mitochondrial complex I inhibitor)."
         ]
     },
 
+    {
+        "Strain": ["N. furzeri (MZM-04/10)"],
+        "Tissue": ["liver","skin"],
+        "Sex": ["male"],
+        "Library": ["bulk RNA-seq"],
+        "Condition": ["5 weeks", "12 weeks", "20 weeks", "27 weeks", "39 weeks"],
+        "Theme": ["aging"],
+        "title": ["Longitudinal RNA-seq analysis of vertebrate aging identifies mitochondrial complex I as a small-molecule-sensitive modifier of lifespan (part II)"],
+        "href": ["bulk-rna-seq-23"],
+        "description": [
+            "RNA-seq datasets from male animals in 5 age-groups (5, 12, 20, 27, and 39 weeks). These ages correspond to sexual maturity, young adult, adult, median lifespan, and old in MZM-04/10 strain."
+        ]
+    },
 
     {
         "Strain": ["N. furzeri (MZM-A41)"],
@@ -276,7 +289,7 @@
         "Library": ["bulk RNA-seq"],
         "Condition": ["39 dph", "73 dph","108 dph"],
         "Theme": ["aging"],
-        "title": ["RNAseq Analysis of Brain Aging in Wild Specimens of Short-Lived Turquoise Killifish: Commonalities and Differences With Aging Under Laboratory Conditions"],
+        "title": ["RNAseq analysis of brain aging in wild specimens of short-lived turquoise killifish: Commonalities and differences with aging under laboratory conditions (part I)"],
         "href": ["bulk-rna-seq-21"],
         "description": [
             "Comparison of brain gene expression profiles across three age groups in the wild-derived Nothobranchius furzeri strain MZM-A41."
@@ -290,27 +303,14 @@
         "Library": ["bulk RNA-seq"],
         "Condition": ["35 dph", "39 dph"],
         "Theme": ["aging"],
-        "title": ["RNAseq Analysis of Brain Aging in Wild Specimens of Short-Lived Turquoise Killifish: Commonalities and Differences With Aging Under Laboratory Conditions"],
+        "title": ["RNAseq analysis of brain aging in wild specimens of short-lived turquoise killifish: Commonalities and differences with aging under laboratory conditions (part II)"],
         "href": ["bulk-rna-seq-22"],
         "description": [
             "Comparison of brain gene expression profiles in the wild-derived strain MZM-A41 and captive raised strain MZM-0410 of Nothobranchius furzeri ."
         ]
     },
 
-    {
-        "Strain": ["N. furzeri (MZM-04/10)"],
-        "Tissue": ["liver","skin"],
-        "Sex": ["male"],
-        "Library": ["bulk RNA-seq"],
-        "Condition": ["5 weeks", "12 weeks", "20 weeks", "27 weeks", "39 weeks"],
-        "Theme": ["aging"],
-        "title": ["Longitudinal RNA-Seq Analysis of Vertebrate Aging Identifies Mitochondrial Complex I as a Small-Molecule-Sensitive Modifier of Lifespan"],
-        "href": ["bulk-rna-seq-23"],
-        "description": [
-            "RNA-seq datasets from male animals in 5 age-groups (5, 12, 20, 27, and 39 weeks). These ages correspond to sexual maturity, young adult, adult, median lifespan, and old in MZM-04/10 strain."
-        ]
-    },
-
+    
     {
         "Strain": ["N. furzeri (GRZ)"],
         "Tissue": ["eye"],
@@ -346,7 +346,7 @@
         "Library": ["bulk RNA-seq"],
         "Condition": ["5 weeks","7 weeks","10 weeks","14 weeks"],
         "Theme": ["aging"],
-        "title": ["Analysis of different strains of the turquoise killifish Nothobranchius furzeri identifies transcriptomic signatures associated with heritable lifespan differences"],
+        "title": ["Analysis of different strains of the turquoise killifish Nothobranchius furzeri identifies transcriptomic signatures associated with heritable lifespan differences"],
         "href": ["bulk-rna-seq-26"],
         "description": [
             "RNA-seq datasets from brain of male animals in 4 age-groups (5, 7, 10, and 14 weeks)."
@@ -374,7 +374,7 @@
         "Library": ["bulk RNA-seq"],
         "Condition": ["single housed","group housed", "3 weeks", "5 weeks","8 weeks","10 weeks","11 weeks"],
         "Theme": ["aging"],
-        "title": ["Single housing of juveniles accelerates early-stage growth but extends adult lifespan in African turquoise killifish"],
+        "title": ["Single housing of juveniles accelerates early-stage growth but extends adult lifespan in African turquoise killifish (part I)"],
         "href": ["bulk-rna-seq-28"],
         "description": [
             "RNA-seq datasets from gonads of single housed and group housed animals."
@@ -389,7 +389,7 @@
         "Library": ["bulk RNA-seq"],
         "Condition": ["single housed","group housed","13 dph","17 dph","21 dph","28 dph","35 dph"],
         "Theme": ["aging"],
-        "title": ["Single housing of juveniles accelerates early-stage growth but extends adult lifespan in African turquoise killifish"],
+        "title": ["Single housing of juveniles accelerates early-stage growth but extends adult lifespan in African turquoise killifish (part II)"],
         "href": ["bulk-rna-seq-29"],
         "description": [
             "Whole-body RNA-seq datasets from single housed and group housed animals."
@@ -403,7 +403,7 @@
         "Library": ["bulk RNA-seq"],
         "Condition": ["single housed","group housed", "7 weeks", "14 weeks"],
         "Theme": ["aging"],
-        "title": ["Single housing of juveniles accelerates early-stage growth but extends adult lifespan in African turquoise killifish"],
+        "title": ["Single housing of juveniles accelerates early-stage growth but extends adult lifespan in African turquoise killifish (part III)"],
         "href": ["bulk-rna-seq-30"],
         "description": [
             "RNA-seq datasets from liver of single housed and group housed male animals."
@@ -418,7 +418,7 @@
         "Library": ["scRNA-seq"],
         "Condition": ["dnd1 mutant","4 weeks"],
         "Theme": ["aging"],
-        "title": ["The killifish germline regulates longevity and somatic repair in a sex-specific manner"],
+        "title": ["The killifish germline regulates longevity and somatic repair in a sex-specific manner (part I)"],
         "href": ["sc-rna-seq-31"],
         "description": [
             "Single cell RNA-seq dataset from ovary of WT and dnd1 knock-out 1 month old fish."
@@ -432,7 +432,7 @@
         "Library": ["scRNA-seq"],
         "Condition": ["dnd1 mutant","4 weeks"],
         "Theme": ["aging"],
-        "title": ["The killifish germline regulates longevity and somatic repair in a sex-specific manner"],
+        "title": ["The killifish germline regulates longevity and somatic repair in a sex-specific manner (part II)"],
         "href": ["sc-rna-seq-32"],
         "description": [
             "Single cell RNA-seq dataset from testis of WT and dnd1 knock-out 1 month old fish."
@@ -447,7 +447,7 @@
         "Library": ["scRNA-seq"],
         "Condition": ["4 weeks"],
         "Theme": ["aging"],
-        "title": ["The killifish germline regulates longevity and somatic repair in a sex-specific manner"],
+        "title": ["The killifish germline regulates longevity and somatic repair in a sex-specific manner (part III)"],
         "href": ["sc-rna-seq-33"],
         "description": [
             "Single cell RNA-seq dataset from ovary and testis of 1 month old fish."
@@ -461,7 +461,7 @@
         "Library": ["scRNA-seq"],
         "Condition": ["4 weeks"],
         "Theme": ["aging"],
-        "title": ["The killifish germline regulates longevity and somatic repair in a sex-specific manner"],
+        "title": ["The killifish germline regulates longevity and somatic repair in a sex-specific manner (part IV)"],
         "href": ["sc-rna-seq-34"],
         "description": [
             "Single cell RNA-seq dataset of somatic cells from ovary and testis of 1 month old fish."
