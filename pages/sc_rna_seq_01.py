@@ -50,18 +50,16 @@ summary = dbc.Tab(label='Summary', children=[
             tools and models that can be leveraged to decipher the mechanisms underlying sex
             differences in aging are also briefly discussed.
             '''),
+        
+        html.A("DOI: 10.1016/j.celrep.2023.113237", 
+               href="https://doi.org/10.1016/j.celrep.2023.113237", 
+               target="_blank"),
+
+        html.Br(),
 
         html.A("Link to Seurat object (figshare.com)", 
                href="https://figshare.com/articles/dataset/Annotated_Seurat_object_containing_cells_for_a_single-cell_transcriptomic_atlas_of_adult_female_and_male_African_turquoise_killifish_/22766894", 
-               target="_blank"),
-        
-        html.Br(),
-
-        html.A("DOI: https://doi.org/10.1016/j.celrep.2023.113237", 
-               href="https://doi.org/10.1016/j.celrep.2023.113237", 
                target="_blank")
-        
-        
     ])
 ])
 
