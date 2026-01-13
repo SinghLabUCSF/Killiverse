@@ -359,7 +359,7 @@ def load_file(layout_id, flag_data):
 
     if bulk_df_counts_13 is None or bulk_df_tpm_13 is None:
 
-        bulk_df_counts_13 = pd.read_parquet('./assets/study_13/normalized_counts_df.parquet')
+        bulk_df_counts_13 = pd.read_parquet('./assets/study_13/normalized_counts_df_13.parquet')
         bulk_df_tpm_13 = pd.read_parquet('./assets/study_13/tpm_df.parquet')
     
         bulk_df_13 = bulk_df_counts_13.drop('condition', axis=1)
