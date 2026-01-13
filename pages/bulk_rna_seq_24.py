@@ -788,18 +788,22 @@ def update_grid(clicks, conditions, rowdata):
 def update_box_plot(clicks, conditions, genes, radio_value, metric):
     global bulk_df_counts_24, bulk_df_tpm_24
 
-    if bulk_df_tpm_24 is None or bulk_df_counts_24 is None:
-        return {}
+    #if bulk_df_tpm_24 is None or bulk_df_counts_24 is None:
+    #    return {}
 
     if metric=="Normalized counts":
         df_transposed = bulk_df_counts_24
     elif metric=="TPM (transcripts per million)":
         df_transposed = bulk_df_tpm_24
 
+    if conditions==None or len(genes)==0 or df_transposed is None:
+        return {} 
+
     if type(genes)==str:
         cols = [genes] + ['condition']
     else:
         cols = genes + ['condition']
+
     df_tmp = df_transposed[cols].copy()
 
     # This is done to resolve the issue of log(0) = infinity
