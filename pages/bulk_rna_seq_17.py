@@ -12,7 +12,7 @@ import ast
 
 pd.set_option('future.no_silent_downcasting', True) 
 
-dash.register_page(__name__, title="")
+dash.register_page(__name__, title="Circular RNAs in the ageing African turquoise killifish")
 
 bulk_df_counts_17 = None
 bulk_df_tpm_17 = None

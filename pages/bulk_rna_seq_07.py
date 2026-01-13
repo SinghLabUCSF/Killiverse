@@ -12,7 +12,7 @@ import ast
 
 pd.set_option('future.no_silent_downcasting', True) 
 
-dash.register_page(__name__, title="")
+dash.register_page(__name__, title="Genetic perturbation of AMP biosynthesis extends lifespan and restores metabolic health in a naturally short-lived vertebrate")
 
 bulk_df_counts_07 = None
 bulk_df_tpm_07 = None

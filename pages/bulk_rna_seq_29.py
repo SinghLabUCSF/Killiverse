@@ -14,7 +14,7 @@ import gcsfs
 
 pd.set_option('future.no_silent_downcasting', True) 
 
-dash.register_page(__name__, title="")
+dash.register_page(__name__, title="Single housing of juveniles accelerates early-stage growth but extends adult lifespan in African turquoise killifish (part II)")
 
 bulk_df_counts_29 = None
 bulk_df_tpm_29 = None

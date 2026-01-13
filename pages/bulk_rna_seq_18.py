@@ -12,7 +12,7 @@ import ast
 
 pd.set_option('future.no_silent_downcasting', True) 
 
-dash.register_page(__name__, title="")
+dash.register_page(__name__, title="The Effect of Meclofenoxate on the Transcriptome of Aging Brain of Nothobranchius guentheri Annual Killifish")
 
 bulk_df_counts_18 = None
 bulk_df_tpm_18 = None

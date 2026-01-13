@@ -52,7 +52,7 @@ summary = dbc.Tab(label='Summary', children=[
                href=x['summary']['link_to_publication'], 
                target="_blank"),
         html.Br(),
-        html.A("GEO: " + x['summary']['dataset_id'], 
+        html.A(x['summary']['dataset_id'], 
                href=x['summary']['link_to_dataset'], 
                target="_blank"),
     ])
@@ -350,17 +350,17 @@ def load_file(layout_id, flag_data):
         or bulk_df_25_rho_pval is None):
             
             #path_parquet = "gs://killiverse_data/study_25/norm_counts_df.parquet"
-            path_parquet = "./assets/study_25/normalized_counts_df.parquet"
+            path_parquet = "./assets/study_25/normalized_counts_df_25.parquet"
             bulk_df_counts_25 = pd.read_parquet(path_parquet)
             #print(bulk_df_counts_25)
 
             #path_parquet = "gs://killiverse_data/study_25/tpm_df.parquet"
-            path_parquet = "./assets/study_25/tpm_df.parquet"
+            path_parquet = "./assets/study_25/tpm_df_25.parquet"
             bulk_df_tpm_25 = pd.read_parquet(path_parquet)
             #print(bulk_df_tpm_25)
             
             #path_parquet = "gs://killiverse_data/study_25/rho_pval_norm_counts.parquet"
-            path_parquet = "./assets/study_25/rho_pval_norm_counts.parquet"
+            path_parquet = "./assets/study_25/rho_pval_norm_counts_25.parquet"
             bulk_df_25_rho_pval = pd.read_parquet(path_parquet)
             #print(bulk_df_25_rho_pval)
             

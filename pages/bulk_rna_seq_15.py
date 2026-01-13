@@ -12,7 +12,7 @@ import ast
 
 pd.set_option('future.no_silent_downcasting', True) 
 
-dash.register_page(__name__, title="")
+dash.register_page(__name__, title="Aging triggers H3K27 trimethylation hoarding in the chromatin of Nothobranchius furzeri skeletal muscle")
 
 bulk_df_counts_15 = None
 bulk_df_tpm_15 = None

@@ -14,7 +14,7 @@ from scipy.io import mmread
 import shared
 import json
 
-dash.register_page(__name__, title="The killifish germline regulates longevity and somatic repair in a sex-specific manner")
+dash.register_page(__name__, title="The killifish germline regulates longevity and somatic repair in a sex-specific manner (part I)")
 
 custom_colors = (
     px.colors.qualitative.Plotly + 
@@ -41,16 +41,16 @@ summary = dbc.Tab(label='Summary', children=[
         dcc.Markdown('''
             Classical evolutionary theories propose tradeoffs among reproduction, damage repair and lifespan. However, the specific role of the germline in shaping vertebrate aging remains largely unknown. In this study, we used the turquoise killifish (*Nothobranchius furzeri*) to genetically arrest germline development at discrete stages and examine how different modes of infertility impact life history. We first constructed a comprehensive single-cell gonadal atlas, providing cell-type-specific markers for downstream phenotypic analysis. We show here that germline depletion—but not arresting germline differentiation—enhances damage repair in female killifish. Conversely, germline-depleted males instead showed an extension in lifespan and rejuvenated metabolic functions. Through further transcriptomic analysis, we highlight enrichment of pro-longevity pathways and genes in germline-depleted male killifish and demonstrate functional conservation of how these factors may regulate longevity in germline-depleted Caenorhabditis elegans. Our results, therefore, demonstrate that different germline manipulation paradigms can yield pronounced sexually dimorphic phenotypes, implying alternative responses to classical evolutionary tradeoffs.    
             '''),
-
-        html.A("GEO: GSE248741", 
-               href="", 
+            
+        html.A("DOI: 10.1346/j.celrep.2023.113437", 
+               href="https://doi.org/10.1346/j.celrep.2023.113437", 
                target="_blank"),
-        
+
         html.Br(),
 
-        html.A("DOI: https://doi.org/10.1316/j.celrep.2023.113237", 
-               href="https://doi.org/10.1316/j.celrep.2023.113237", 
-               target="_blank")
+        html.A("GEO: GSE248741", 
+               href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE248741", 
+               target="_blank"),
         
         
     ])

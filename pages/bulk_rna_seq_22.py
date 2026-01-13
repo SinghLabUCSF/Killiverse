@@ -12,7 +12,7 @@ import ast
 
 pd.set_option('future.no_silent_downcasting', True) 
 
-dash.register_page(__name__, title="")
+dash.register_page(__name__, title="RNAseq analysis of brain aging in wild specimens of short-lived turquoise killifish: commonalities and differences with aging under laboratory conditions (part III)")
 
 bulk_df_counts_22 = None
 bulk_df_tpm_22 = None

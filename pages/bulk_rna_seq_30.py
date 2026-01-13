@@ -12,7 +12,7 @@ import ast
 
 pd.set_option('future.no_silent_downcasting', True) 
 
-dash.register_page(__name__, title="")
+dash.register_page(__name__, title="Single housing of juveniles accelerates early-stage growth but extends adult lifespan in African turquoise killifish (part III)")
 
 bulk_df_counts_30 = None
 bulk_df_tpm_30 = None
@@ -41,7 +41,7 @@ summary = dbc.Tab(label='Summary', children=[
                href= x['summary']['link_to_publication'], 
                target="_blank"),
         html.Br(),
-        html.A(x['summary']['dataset_id'], 
+        html.A("GEO: " + x['summary']['dataset_id'], 
                href=x['summary']['link_to_dataset'], 
                target="_blank"),
     ])

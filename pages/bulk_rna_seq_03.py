@@ -41,7 +41,7 @@ summary = dbc.Tab(label='Summary', children=[
                href= x['summary']['link_to_publication'], 
                target="_blank"),
         html.Br(),
-        html.A("GEO: " + x['summary']['dataset_id'], 
+        html.A(x['summary']['dataset_id'], 
                href=x['summary']['link_to_dataset'], 
                target="_blank"),
     ])

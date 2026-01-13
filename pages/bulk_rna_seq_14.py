@@ -12,7 +12,7 @@ import ast
 
 pd.set_option('future.no_silent_downcasting', True) 
 
-dash.register_page(__name__, title="")
+dash.register_page(__name__, title="Reduced proteasome activity in the aging brain results in ribosome stoichiometry loss and aggregation")
 
 bulk_df_counts_14 = None
 bulk_df_tpm_14 = None

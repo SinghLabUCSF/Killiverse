@@ -14,7 +14,7 @@ import gcsfs
 
 pd.set_option('future.no_silent_downcasting', True) 
 
-dash.register_page(__name__, title="Longitudinal RNA-Seq Analysis of Vertebrate Aging Identifies Mitochondrial Complex I as a Small-Molecule-Sensitive Modifier of Lifespan")
+dash.register_page(__name__, title="Longitudinal RNA-Seq analysis of vertebrate aging identifies mitochondrial complex I as a small-molecule-sensitive modifier of lifespan (part IV)")
 
 bulk_df_counts_23 = None
 bulk_df_tpm_23 = None
