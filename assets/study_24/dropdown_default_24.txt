@@ -39,7 +39,7 @@
             ],
             "list_of_conditions_default_value": ['6_weeks', '12_weeks'
             ],
-            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            "list_of_genes_default_value": ['sephs1','rpa1'
             ]
         },
         "table": {

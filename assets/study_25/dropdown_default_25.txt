@@ -7,7 +7,7 @@
             ''',
             "doi": "10.1126/science.aaz3090",
             "link_to_publication": "https://doi.org/10.1126/science.aaz3090",
-            "dataset_id": "BioProject PRJNA559885",
+            "dataset_id": "BioProject: PRJNA559885",
             "link_to_dataset": "https://www.ncbi.nlm.nih.gov/bioproject/?term=PRJNA559885"
         },
         "linegraph": {

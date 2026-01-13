@@ -2,7 +2,7 @@
     "00": {
         "volcanoplot": {
             "list_of_conditions": [
-                {'label':'pre-diapause vs diapause day-3', 'value':'PreD_vs_D3d'
+                {'label':'pre-diapause(PreD) vs diapause day-3(D3d)', 'value':'PreD_vs_D3d'
                 },
                 {'label':'pre-diapause(PreD) vs diapause 6-day(D6d)', 'value':'PreD_vs_D6d'
                 },
@@ -112,7 +112,7 @@
                 regulators, and this has implications for long-term organism preservation.
                 ''',
             "doi": "10.1126/science.aaw2601",
-            "link_to_publication": "https: //www.science.org/doi/10.1126/science.aaw2601",
+            "link_to_publication": "https://www.science.org/doi/10.1126/science.aaw2601",
             "dataset_id": "PRJNA503701",
             "link_to_dataset": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA503701"
         },

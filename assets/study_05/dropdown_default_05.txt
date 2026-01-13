@@ -20,7 +20,7 @@
             ''',
             "doi": "https://doi.org/10.7554/eLife.69008",
             "link_to_publication": "https://doi.org/10.7554/eLife.69008",
-            "dataset_id": "GEO GSE216369",
+            "dataset_id": "GSE216369",
             "link_to_dataset": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE216369"
         },
         "volcanoplot": {
