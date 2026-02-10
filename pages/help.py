@@ -8,9 +8,18 @@ dash.register_page(__name__)
 navigation = html.Div(dbc.Nav(
     [   
         
-        dbc.NavItem(dbc.NavLink(html.B("Bulk RNA-seq"), active=True, href="#help-bulk-rnaseq-intro", external_link=True)),
+        dbc.NavItem(dbc.NavLink(html.B("Bulk RNA-seq (differential gene expression analysis)"), active=True, href="#help-bulk-rnaseq-intro-dge", external_link=True)),
+        dbc.NavItem(dbc.NavLink("Summary", active=True, href="#help-bulk-rnaseq-summary-dge", external_link=True)),
+        dbc.NavItem(dbc.NavLink("Volcano plot", active=True, href="#help-bulk-rnaseq-volcano-dge", external_link=True)),
+        dbc.NavItem(dbc.NavLink("Heatmap", active=True, href="#help-bulk-rnaseq-heatmap-dge", external_link=True)),
+        dbc.NavItem(dbc.NavLink("Table", active=True, href="#help-bulk-rnaseq-table-dge", external_link=True)),
+        dbc.NavItem(dbc.NavLink("Box plot", active=True, href="#help-bulk-rnaseq-box-dge", external_link=True)),
+
+        dbc.NavItem(dbc.NavLink(dcc.Markdown(''' --- '''), active=False, href="")),
+ 
+        dbc.NavItem(dbc.NavLink(html.B("Bulk RNA-seq (longitudinal gene expression analysis)"), active=True, href="#help-bulk-rnaseq-intro", external_link=True)),
         dbc.NavItem(dbc.NavLink("Summary", active=True, href="#help-bulk-rnaseq-summary", external_link=True)),
-        dbc.NavItem(dbc.NavLink("Volcano plot", active=True, href="#help-bulk-rnaseq-volcano", external_link=True)),
+        dbc.NavItem(dbc.NavLink("Volcano plot", active=True, href="#help-bulk-rnaseq-linegraph", external_link=True)),
         dbc.NavItem(dbc.NavLink("Heatmap", active=True, href="#help-bulk-rnaseq-heatmap", external_link=True)),
         dbc.NavItem(dbc.NavLink("Table", active=True, href="#help-bulk-rnaseq-table", external_link=True)),
         dbc.NavItem(dbc.NavLink("Box plot", active=True, href="#help-bulk-rnaseq-box", external_link=True)),
@@ -39,14 +48,14 @@ navigation = html.Div(dbc.Nav(
 ), style={"overflow-y": "auto", "height": "80vh"}, className="sticky-top")
 
 a_1 = dcc.Markdown('''
-    ## Bulk RNA-seq
+    ## Bulk RNA-seq (differential gene expression analysis)
     Raw reads were processed using [nf-core/rnaseq 3.18.0](https://nf-co.re/rnaseq/3.18.0/) (_Nat Biotechnol_ **38**, 276-278 (2020)) pipeline. They were processed against [GCF_001465895.1_Nfu_20140520](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_001465895.1/) _N.furzeri_ genome assembly. Read alignment and quantification were performed with STAR (_Bioinformatics_. 2013 Jan 1;29(1):15-21) and RSEM (_BMC Bioinformatics_ 12, 323 (2011)) respectively. Differential gene expression analysis was performed using PyDESeq2 package (_Bioinformatics_. 2023 Sep 2;39(9):btad547). Genes with counts less than 10 in more than 80% of the samples were excluded from the analysis.  
-    ''', id="help-bulk-rnaseq-intro")                
+    ''', id="help-bulk-rnaseq-intro-dge")                
 
 a_2 = dcc.Markdown('''
     ### Summary
     1. The publication abstract is accompanied by links to the raw sequencing data deposited in the Gene Expression Omnibus (GEO) or the Sequence Read Archive (SRA), along with the digital object identifier (DOI) of the original article.
-    ''', id="help-bulk-rnaseq-summary")
+    ''', id="help-bulk-rnaseq-summary-dge")
 
 a_3 = dcc.Markdown('''
     ### Volcano plot
@@ -55,27 +64,66 @@ a_3 = dcc.Markdown('''
     3. Perform 'Box select' on the plot by clicking ![](../assets/other/box_select.png " ") icon in the modebar on upper right corner. Expression data for genes within the selected area will be displayed in the table below the volcano plot. Double-clicking on the plot will clear the current selection.       
     4. Users can copy list of genes to the clipboard by clicking the icon below the drop down menu.
     5. Zoom in and out using the scroll wheel on the mouse and/or a two-finger scroll.
-    ''', id="help-bulk-rnaseq-volcano")
+    ''', id="help-bulk-rnaseq-volcano-dge")
 
 a_4 = dcc.Markdown('''
     ### Heatmap
     1. Select one or more samples from the dropdown.
     2. Select genes from the dropdown or paste them as comma separated list in the textbox.
-    ''', id="help-bulk-rnaseq-heatmap")
+    ''', id="help-bulk-rnaseq-heatmap-dge")
 
 a_5 = dcc.Markdown('''                
     ### Table
     1. Select a condition from the dropdown.
     2. Set the number of records per page via the input field in the upper left corner. 
     3. Download the table as a csv file by clicking on 'Download CSV' button.
-    ''', id="help-bulk-rnaseq-table")
+    ''', id="help-bulk-rnaseq-table-dge")
 
 a_6 = dcc.Markdown('''                
     ### Box plot
     1. Select the conditions of interest and genes from the respective dropdown menus.
     2. Select between linear and logarithmic scales using radio buttons.
     ---
+    ''', id="help-bulk-rnaseq-box-dge")
+
+#-----------------------------------------------------------
+
+e_1 = dcc.Markdown('''
+    ## Bulk RNA-seq (longitudinal gene expression analysis)
+    Raw reads were processed using [nf-core/rnaseq 3.18.0](https://nf-co.re/rnaseq/3.18.0/) (_Nat Biotechnol_ **38**, 276-278 (2020)) pipeline. They were processed against [GCF_001465895.1_Nfu_20140520](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_001465895.1/) _N.furzeri_ genome assembly. Read alignment and quantification were performed with STAR (_Bioinformatics_. 2013 Jan 1;29(1):15-21) and RSEM (_BMC Bioinformatics_ 12, 323 (2011)) respectively. Normalized counts were generated using PyDESeq2 package (_Bioinformatics_. 2023 Sep 2;39(9):btad547).
+    ### Summary
+    1. The publication abstract is accompanied by links to the raw sequencing data deposited in the Gene Expression Omnibus (GEO) or the Sequence Read Archive (SRA), along with the digital object identifier (DOI) of the original article.
+    ''', id="help-bulk-rnaseq-summary")
+
+e_2 = dcc.Markdown('''
+    ### Line Graph
+    1. Select one or more conditions from the dropdown. 
+    2. Select genes from the dropdown.
+    3. Users can copy list of genes to the clipboard by clicking the icon below the drop down menu.
+    ''', id="help-bulk-rnaseq-linegraph")
+
+e_3 = dcc.Markdown('''
+    ### Heatmap
+    1. Select one or more samples from the dropdown.
+    2. Select genes from the dropdown or paste them as comma separated list in the textbox.
+    ''', id="help-bulk-rnaseq-heatmap")
+
+e_4 = dcc.Markdown('''                
+    ### Table
+    1. Select a tissue/condition from the dropdown.
+    2. Set the number of records per page via the input field in the upper left corner. 
+    3. Download the table as a csv file by clicking on 'Download CSV' button.
+    4. Copy the list of genes to the clipboard by clicking the icon below the table.
+    ''', id="help-bulk-rnaseq-table")
+
+e_5 = dcc.Markdown('''                
+    ### Box plot
+    1. Select the conditions of interest and genes from the respective dropdown menus.
+    2. Select between linear and logarithmic scales using radio buttons.
+    ---
     ''', id="help-bulk-rnaseq-box")
+
+#-----------------------------------------------------------
 
 b_1 = dcc.Markdown('''
     ## Single cell RNA-seq
@@ -130,6 +178,17 @@ b_6 = dcc.Markdown('''
     ----         
     ''', id="help-sc-rnaseq-proportion-table")
 
+#-----------------------------------------------------------
+
+f_1 = dcc.Markdown('''
+    ## Orthologs
+    This section provides information on orthologous genes between _Nothobranchius furzeri_ and other model organisms.
+    These orthologs have been identified through bidirectional best BLAST hits using the following databases:
+    --- 
+    ''', id="help-orthologs")
+
+#-----------------------------------------------------------
+
 c_1 = dcc.Markdown('''
     ## Interacting with graphs
 
@@ -157,7 +216,7 @@ d_1 = dcc.Markdown('''
 
 #vspace = html.Div(style={"height":"5vh"})
 
-text_new = [html.Br(),a_1, a_2, a_3, a_4, a_5, a_6, b_1, b_2, b_3, b_4, b_5, b_6, c_1, d_1]
+text_new = [html.Br(),a_1, a_2, a_3, a_4, a_5, a_6, e_1, e_2, e_3, e_4, e_5, b_1, b_2, b_3, b_4, b_5, b_6, c_1, d_1]
 
 layout = html.Div([
     html.Div([ 
