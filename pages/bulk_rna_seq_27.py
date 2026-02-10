@@ -114,6 +114,7 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                             id="textarea-genes-27",
                             value='',
                             style={'width': '100%', 'height': 200}),
+                        html.Div(style={"height": "10px"}),
                         dbc.Row([
                             dbc.Col(dcc.Clipboard(
                                 id="gene-list-text-copy-27", 
@@ -143,7 +144,11 @@ linegraph = dbc.Tab(label='Line graph', children=[
                             style={ 
                                 'height': '90vh'
                             }
-                        )
+                        ),
+                        dbc.Card(
+                            dbc.CardBody("1: Dispersed cell stage \u00A0\u00A0 2: Neural keel stage \u00A0\u00A0 3: 6 pairs of somites \u00A0\u00A0 4: 10 pairs of somites \u00A0\u00A0 5: 16 pairs of somites \u00A0\u00A0 6: 20 pairs of somites \u00A0\u00A0 7: 24 pairs of somites"),
+                            style={"maxWidth": "80%", "margin": "auto", "marginTop": "1em", "backgroundColor": "#E1E9F5", "border": "1px solid black", "color": "black", 'fontSize': 14}
+                        ),
                     ], width=9),
                     dbc.Col([
                         html.Br(),
@@ -168,10 +173,15 @@ linegraph = dbc.Tab(label='Line graph', children=[
                             dbc.Col(dcc.Clipboard(
                                 id="lg-gene-list-dd-copy-27", 
                                 style={"fontSize":20}), width=1),
-                            dbc.Col(html.Button("Plot", 
-                                id="lg-plot-genes-drop-down-button-27", 
-                                n_clicks=0)),
                         ]),
+                        html.Br(),
+                        "Scale",
+                        dcc.RadioItems(
+                            ['Linear', 'Log'], 
+                            'Linear', 
+                            id="lg-radio-item-yaxis-scale-27",
+                        ),
+
                         html.Br(),
                         "Gene expression metric",
                         dcc.RadioItems(
@@ -179,6 +189,10 @@ linegraph = dbc.Tab(label='Line graph', children=[
                             'Normalized counts', 
                             id="lg-radio-item-yaxis-metric-27",
                         ),
+                        html.Div(style={"height": "10px"}),
+                        dbc.Col(html.Button("Plot", 
+                                id="lg-plot-genes-drop-down-button-27", 
+                                n_clicks=0)),
                         html.Br(),
                         dag.AgGrid(
                             id="grid-slope-pval-27",
@@ -198,6 +212,7 @@ linegraph = dbc.Tab(label='Line graph', children=[
                             },
                             style={'height': '35vh'}
                         ),
+                        html.Div(style={"height": "10px"}),
                         html.Button("Download CSV", id="button-download-slope-27", n_clicks=0),
                     ])
                 ])
@@ -257,7 +272,7 @@ box_plot = dbc.Tab(label='Box plot', children=[
                     'Normalized counts', 
                     id="radio-item-yaxis-metric-27",
                 ),
-                html.Br(),
+                html.Div(style={"height": "10px"}),
                 html.Button("Plot", 
                         id="plot-button-boxplot-27", 
                         n_clicks=0)
@@ -288,6 +303,7 @@ table = dbc.Tab(label='Table', children=[
                         "rowSelection":"multiple"},
                     style={'height': '75vh'}
                 ),
+                html.Div(style={"height": "10px"}),
                 dbc.Row([
                     dbc.Col(html.Button("Download as CSV", 
                         id="button-download-csv-27", 
@@ -311,7 +327,7 @@ table = dbc.Tab(label='Table', children=[
                     multi=True,
                     id="drop-down-condition-for-table-27"
                 ),
-                html.Br(),
+                html.Div(style={"height": "10px"}),
                 html.Button("View", 
                     id="plot-button-table-27", 
                     n_clicks=0),
@@ -346,10 +362,11 @@ layout = html.Div(id="layout-27", children=[
     [State("store-flag-27", "data")]
 )
 def load_file(layout_id, flag_data):
-    global bulk_df_counts_27, bulk_df_tpm_27, bulk_df_27_rho_pval
+    global bulk_df_counts_27, bulk_df_tpm_27, bulk_df_27_rho_pval #stage_names_27
 
     if (bulk_df_counts_27 is None \
         or bulk_df_tpm_27 is None \
+        # or stage_names_27 is None \
         or bulk_df_27_rho_pval is None):
             
             #path_parquet = "gs://killiverse_data/study_27/norm_counts_df.parquet"
@@ -367,6 +384,9 @@ def load_file(layout_id, flag_data):
             bulk_df_27_rho_pval = pd.read_parquet(path_parquet)
             #print(bulk_df_27_rho_pval)
             
+            #stage_names_27 = pd.read_csv("./assets/study_27/stage_names.csv")
+            #print(stage_names_27)
+
             flag_data=[{"completed":True}]
             
             return flag_data
@@ -496,10 +516,13 @@ def custom_copy(n_clicks, value):
         [Input("lg-plot-genes-drop-down-button-27", "n_clicks")],
         [State("lg-drop-down-conditions-27", "value"), 
         State("lg-drop-down-genes-27", "value"), 
-        State("lg-radio-item-yaxis-metric-27","value")]
+        State("lg-radio-item-yaxis-metric-27","value"),
+        State("lg-radio-item-yaxis-scale-27","value")]
 )
-def update_lg(clicks_dd, list_of_conditions, list_of_genes_dd, gene_count_metric):
-    global bulk_df_counts_27, bulk_df_tpm_27
+def update_lg(clicks_dd, list_of_conditions, list_of_genes_dd, gene_count_metric, scale):
+    global bulk_df_counts_27, bulk_df_tpm_27, stage_names_27
+
+    # Select bulk_df based on gene expression metric
     if (gene_count_metric=='Normalized counts'):
         df = bulk_df_counts_27    
     elif(gene_count_metric=='TPM (transcripts per million)'):
@@ -515,8 +538,9 @@ def update_lg(clicks_dd, list_of_conditions, list_of_genes_dd, gene_count_metric
                     )
                 )
         
-        #df['age'] = df['condition'].str.split("_", expand=True)[0].astype(int)
         df['age'] = df['stage_int']
+
+        #df = df.merge(stage_names_27, on="stage_int", how="inner")
 
         df_lg = pd.DataFrame(columns=['condition','gene','slope', 'R²', 'p-value'])
     
@@ -525,6 +549,7 @@ def update_lg(clicks_dd, list_of_conditions, list_of_genes_dd, gene_count_metric
           
             for i in list_of_conditions:
                 for j in list_of_genes_dd:
+
                     df_filter = df[df['trajectory']==i]
                     df_filter = df_filter[[j, 'age']]
                      
@@ -539,13 +564,17 @@ def update_lg(clicks_dd, list_of_conditions, list_of_genes_dd, gene_count_metric
                         opacity=0.7,
                         marker=dict(size=10,color=color_m)
                     ))
-                    coeffs = np.polyfit(df_filter["age"], df_filter[j], 1)  
-                    slope, intercept, r_value, p_value, std_err = linregress(df_filter["age"], df_filter[j])
 
+                    # To bring order in line chart. See https://plotly.com/python/line-charts/#data-order-in-line-charts
+                    df_filter = df_filter.sort_values(by="age")
+
+                    slope, intercept, r_value, p_value, std_err = linregress(df_filter["age"], df_filter[j])
+                    
                     y_fit = slope * df_filter["age"] + intercept
                     
+                    # For the table showing slope, R² and p-value
                     df_lg.loc[len(df_lg)] = [i, j, round(slope, 2), "{:.2g}".format(r_value**2), "{:.2g}".format(p_value)]
-
+                    
                     fig.add_trace(go.Scatter(
                         x=df_filter["age"],
                         y=y_fit,
@@ -553,6 +582,11 @@ def update_lg(clicks_dd, list_of_conditions, list_of_genes_dd, gene_count_metric
                         name=f"{i}_{j}",
                         line=dict(color=color_m)
                     ))
+
+            if(scale=='Log'):
+                fig.update_yaxes(type='log')
+            elif(scale=='Linear'):
+                fig.update_yaxes(type='linear')        
 
         return fig, [{'field': f} for f in df_lg.columns], df_lg.to_dict("records")
 
@@ -589,7 +623,7 @@ def export_data_as_csv(n_clicks):
         State("radio-item-yaxis-metric-27", "value"),
     ]
 )
-def update_box_plot(clicks, conditions, genes, radio_value, metric):
+def update_box_plot(clicks, conditions, genes, scale, metric):
     global bulk_df_counts_27, bulk_df_tpm_27
     if metric=="Normalized counts":
         df_transposed = bulk_df_counts_27
@@ -605,8 +639,6 @@ def update_box_plot(clicks, conditions, genes, radio_value, metric):
         cols = genes + ['condition']
         
     df_tmp = df_transposed[cols].copy()
-
-    #df_tmp['condition'] = df_tmp['condition'].str[:-2]
     
     # This is done to resolve the issue of log(0) = infinity
     df_tmp.replace(0.0, 0.01, inplace=True)
@@ -636,7 +668,7 @@ def update_box_plot(clicks, conditions, genes, radio_value, metric):
             'orientation': 'h' 
         },
         #autosize=True,
-        plot_bgcolor='#FAF9F6',  # White background
+        plot_bgcolor='#FFFFFF',  # White background
         xaxis=dict(
             linecolor='black',  # Black x-axis
             gridcolor='lightgray',  # Light gray grid lines
@@ -649,8 +681,10 @@ def update_box_plot(clicks, conditions, genes, radio_value, metric):
             gridcolor='lightgray',  # Light gray grid lines
         )  
     )
-    if(radio_value=='Log'):
+    if(scale=='Log'):
         figure.update_yaxes(type='log')
+    elif(scale=='Linear'):
+        figure.update_yaxes(type='linear')
     return figure
 
 @callback(
