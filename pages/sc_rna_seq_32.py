@@ -14,7 +14,7 @@ from scipy.io import mmread
 import shared
 import json
 
-dash.register_page(__name__, title="The killifish germline regulates longevity and somatic repair in a sex-specific manner (part II)")
+dash.register_page(__name__, title="The killifish germline regulates longevity and somatic repair in a sex-specific manner (Dataset 2)")
 
 custom_colors = (
     px.colors.qualitative.Plotly + 
@@ -105,7 +105,7 @@ umap = dbc.Tab(label='UMAP', children=[
                                 clearable=False, 
                                 placeholder="Select condition",
                                 id="condition-selector-32"),
-                            html.Br(), 
+                            html.Div(style={"height": "10px"}), 
                             dbc.Row([
                                 dbc.Col(html.Button("Plot", 
                                     id="plot-conditions-drop-down-umap-32", 
@@ -131,7 +131,7 @@ umap = dbc.Tab(label='UMAP', children=[
                                 placeholder="Select genes",
                                 id="gene-selector-32",
                             ),                        
-                            html.Br(),
+                            html.Div(style={"height": "10px"}),
                             dbc.Row([
                                 dbc.Col(dcc.Clipboard(
                                     id="copy-genes-drop-down-umap-32", 
@@ -146,7 +146,7 @@ umap = dbc.Tab(label='UMAP', children=[
                                 id="textarea-genes-umap-32",
                                 value='',
                                 style={'width': '100%', 'height': 200}),
-                            html.Br(),
+                            html.Div(style={"height": "5px"}),
                             dbc.Row([
                                 dbc.Col(dcc.Clipboard(
                                     id="gene-list-text-copy-umap-32", 
@@ -198,7 +198,7 @@ bubbleplot = dbc.Tab(label='Bubble plot', children=[
                                 placeholder="Select genes",
                                 id="gene-selector-bubble-plot-32",
                             ),
-                            html.Br(),
+                            html.Div(style={"height": "10px"}),
                             dbc.Row([
                                 dbc.Col(dcc.Clipboard(
                                     id="gene-list-drop-down-copy-bubble-plot-32", 
@@ -213,7 +213,7 @@ bubbleplot = dbc.Tab(label='Bubble plot', children=[
                                 id="textarea-genes-32",
                                 value="ncf1,ncf2,ncf4",
                                 style={'width': '100%', 'height': 200}),
-                            html.Br(),
+                            html.Div(style={"height": "5px"}),
                             dbc.Row([
                                 dbc.Col(dcc.Clipboard(
                                     id="gene-list-text-copy-32", 
@@ -268,7 +268,7 @@ barplot = dbc.Tab(label='Proportion plot', children=[
                             dcc.RadioItems(['Counts', 'Percent'], 
                                        'Counts',
                                        id="radio-bar-plot-32"),
-                            html.Br(),
+                            html.Div(style={"height": "10px"}),
                             dbc.Row([
                                 dbc.Col(html.Button("Plot", 
                                     id="plot-bar-plot-32", 
@@ -304,6 +304,7 @@ table = dbc.Tab(label='Table', children=[
                                 "columnDefs": [{"hideable": True}],},
                             style={'height': '75vh'}
                         ),
+                        html.Div(style={"height": "10px"}),
                         html.Button("Download CSV", id="button-download-csv-32", n_clicks=0),
                     ], width=9),
                     dbc.Col([
@@ -326,7 +327,7 @@ table = dbc.Tab(label='Table', children=[
                             clearable=False, 
                             id="drop-down-genes-for-table-32"
                         ),
-                        html.Br(),
+                        html.Div(style={"height": "10px"}),
                         dbc.Row([
                             dbc.Col(html.Button("View", 
                                 id="plot-genes-button-table-32", 
