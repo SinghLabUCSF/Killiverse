@@ -113,6 +113,7 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                             id="textarea-genes-10",
                             value='',
                             style={'width': '100%', 'height': 200}),
+                        html.Div(style={"height": "5px"}),
                         dbc.Row([
                             dbc.Col(dcc.Clipboard(
                                 id="gene-list-text-copy-10", 
@@ -197,6 +198,7 @@ linegraph = dbc.Tab(label='Line graph', children=[
                             },
                             style={'height': '35vh'}
                         ),
+                        html.Div(style={"height": "10px"}),
                         html.Button("Download CSV", id="button-download-slope-10", n_clicks=0),
                     ])
                 ])
@@ -256,7 +258,7 @@ box_plot = dbc.Tab(label='Box plot', children=[
                     'Normalized counts', 
                     id="radio-item-yaxis-metric-10",
                 ),
-                html.Br(),
+                html.Div(style={"height": "10px"}), 
                 html.Button("Plot", 
                         id="plot-button-boxplot-10", 
                         n_clicks=0)
@@ -287,8 +289,9 @@ table = dbc.Tab(label='Table', children=[
                         "rowSelection":"multiple"},
                     style={'height': '75vh'}
                 ),
+                html.Div(style={"height": "10px"}),
                 dbc.Row([
-                    dbc.Col(html.Button("Download as CSV", 
+                    dbc.Col(html.Button("Download as CSV",
                         id="button-download-csv-10", 
                         n_clicks=0), width=1),
                     "Copy genes",
@@ -310,7 +313,7 @@ table = dbc.Tab(label='Table', children=[
                     multi=True,
                     id="drop-down-condition-for-table-10"
                 ),
-                html.Br(),
+                html.Div(style={"height": "10px"}),
                 html.Button("View", 
                     id="plot-button-table-10", 
                     n_clicks=0),
@@ -631,7 +634,7 @@ def update_box_plot(clicks, conditions, genes, radio_value, metric):
             'orientation': 'h' 
         },
         #autosize=True,
-        plot_bgcolor='#FAF9F6',  # White background
+        plot_bgcolor='#FFFFFF',  # White background
         xaxis=dict(
             linecolor='black',  # Black x-axis
             gridcolor='lightgray',  # Light gray grid lines

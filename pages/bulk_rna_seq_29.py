@@ -14,7 +14,7 @@ import gcsfs
 
 pd.set_option('future.no_silent_downcasting', True) 
 
-dash.register_page(__name__, title="Single housing of juveniles accelerates early-stage growth but extends adult lifespan in African turquoise killifish (part II)")
+dash.register_page(__name__, title="Single housing of juveniles accelerates early-stage growth but extends adult lifespan in African turquoise killifish (Dataset 2)")
 
 bulk_df_counts_29 = None
 bulk_df_tpm_29 = None
@@ -113,6 +113,7 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                             id="textarea-genes-29",
                             value='',
                             style={'width': '100%', 'height': 200}),
+                        html.Div(style={"height": "5px"}),
                         dbc.Row([
                             dbc.Col(dcc.Clipboard(
                                 id="gene-list-text-copy-29", 
@@ -256,7 +257,7 @@ box_plot = dbc.Tab(label='Box plot', children=[
                     'Normalized counts', 
                     id="radio-item-yaxis-metric-29",
                 ),
-                html.Br(),
+                html.Div(style={"height": "10px"}),
                 html.Button("Plot", 
                         id="plot-button-boxplot-29", 
                         n_clicks=0)
@@ -287,8 +288,9 @@ table = dbc.Tab(label='Table', children=[
                         "rowSelection":"multiple"},
                     style={'height': '75vh'}
                 ),
+                html.Div(style={"height": "10px"}),
                 dbc.Row([
-                    dbc.Col(html.Button("Download as CSV", 
+                    dbc.Col(html.Button("Download as CSV",
                         id="button-download-csv-29", 
                         n_clicks=0), width=1),
                     "Copy genes",
@@ -310,7 +312,7 @@ table = dbc.Tab(label='Table', children=[
                     multi=True,
                     id="drop-down-condition-for-table-29"
                 ),
-                html.Br(),
+                html.Div(style={"height": "10px"}),
                 html.Button("View", 
                     id="plot-button-table-29", 
                     n_clicks=0),
@@ -637,7 +639,7 @@ def update_box_plot(clicks, conditions, genes, radio_value, metric):
             'orientation': 'h' 
         },
         #autosize=True,
-        plot_bgcolor='#FAF9F6',  # White background
+        plot_bgcolor='#FFFFFF',  # White background
         xaxis=dict(
             linecolor='black',  # Black x-axis
             gridcolor='lightgray',  # Light gray grid lines

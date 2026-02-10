@@ -12,7 +12,7 @@ import ast
 
 pd.set_option('future.no_silent_downcasting', True) 
 
-dash.register_page(__name__, title="Longitudinal RNA-seq analysis of vertebrate aging identifies mitochondrial complex I as a small-molecule-sensitive modifier of lifespan (part I)")
+dash.register_page(__name__, title="Longitudinal RNA-seq analysis of vertebrate aging identifies mitochondrial complex I as a small-molecule-sensitive modifier of lifespan (Dataset 1)")
 
 bulk_df_counts_20 = None
 bulk_df_tpm_20 = None
@@ -129,8 +129,7 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                     value=2,
                     id="slider-log2fc-20"
                 ),
-
-                html.Br(),
+                html.Div(style={"height": "10px"}),
                 html.Button("Plot", 
                         id="plot-button-volcanoplot-20", 
                         n_clicks=0)
@@ -193,6 +192,7 @@ heatmap = dbc.Tab(label='Heatmap', children=[
                             id="textarea-genes-20",
                             value='',
                             style={'width': '100%', 'height': 200}),
+                        html.Div(style={"height": "10px"}),
                         dbc.Row([
                             dbc.Col(dcc.Clipboard(
                                 id="gene-list-text-copy-20", 
@@ -259,7 +259,7 @@ box_plot = dbc.Tab(label='Box plot', children=[
                     'Normalized counts', 
                     id="radio-item-yaxis-metric-20",
                 ),
-                html.Br(),
+                html.Div(style={"height": "10px"}),
                 html.Button("Plot", 
                         id="plot-button-boxplot-20", 
                         n_clicks=0)
@@ -290,6 +290,7 @@ table = dbc.Tab(label='Table', children=[
                         "rowSelection":"multiple"},
                     style={'height': '75vh'}
                 ),
+                html.Div(style={"height": "10px"}),
                 dbc.Row([
                     dbc.Col(html.Button("Download as CSV", 
                         id="button-download-csv-20", 
@@ -321,7 +322,7 @@ table = dbc.Tab(label='Table', children=[
                     multi=True,
                     id="drop-down-columns-for-table-20"
                 ),
-                html.Br(),
+                html.Div(style={"height": "10px"}),
                 html.Button("View", 
                     id="plot-button-table-20", 
                     n_clicks=0)
@@ -463,7 +464,7 @@ def update_volcano_plot(clicks, value_genes, value_drop_down, value_p, value_log
             'orientation': 'h' 
         },
         autosize=True,
-        plot_bgcolor='#FAF9F6',  # White background
+        plot_bgcolor='#FFFFFF',  # White background
         xaxis=dict(
             linecolor='black',  # Black x-axis
             gridcolor='lightgray'  # Light gray grid lines
@@ -856,7 +857,7 @@ def update_box_plot(clicks, conditions, genes, radio_value, metric):
             'orientation': 'h' 
         },
         #autosize=True,
-        plot_bgcolor='#FAF9F6',  # White background
+        plot_bgcolor='#FFFFFF',  # White background
         xaxis=dict(
             linecolor='black',  # Black x-axis
             gridcolor='lightgray',  # Light gray grid lines

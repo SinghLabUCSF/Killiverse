@@ -12,7 +12,7 @@ import ast
 
 pd.set_option('future.no_silent_downcasting', True) 
 
-dash.register_page(__name__, title="RNAseq analysis of brain aging in wild specimens of short-lived turquoise killifish: commonalities and differences with aging under laboratory conditions (part III)")
+dash.register_page(__name__, title="RNAseq analysis of brain aging in wild specimens of short-lived turquoise killifish: commonalities and differences with aging under laboratory conditions (Dataset 2)")
 
 bulk_df_counts_22 = None
 bulk_df_tpm_22 = None
@@ -130,7 +130,7 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                     id="slider-log2fc-22"
                 ),
 
-                html.Br(),
+                html.Div(style={"height": "10px"}),
                 html.Button("Plot", 
                         id="plot-button-volcanoplot-22", 
                         n_clicks=0)
@@ -259,7 +259,7 @@ box_plot = dbc.Tab(label='Box plot', children=[
                     'Normalized counts', 
                     id="radio-item-yaxis-metric-22",
                 ),
-                html.Br(),
+                html.Div(style={"height": "10px"}),
                 html.Button("Plot", 
                         id="plot-button-boxplot-22", 
                         n_clicks=0)
@@ -290,8 +290,9 @@ table = dbc.Tab(label='Table', children=[
                         "rowSelection":"multiple"},
                     style={'height': '75vh'}
                 ),
+                html.Div(style={"height": "10px"}),
                 dbc.Row([
-                    dbc.Col(html.Button("Download as CSV", 
+                    dbc.Col(html.Button("Download as CSV",
                         id="button-download-csv-22", 
                         n_clicks=0), width=1),
                     "Copy genes",
@@ -321,7 +322,7 @@ table = dbc.Tab(label='Table', children=[
                     multi=True,
                     id="drop-down-columns-for-table-22"
                 ),
-                html.Br(),
+                html.Div(style={"height": "10px"}),
                 html.Button("View", 
                     id="plot-button-table-22", 
                     n_clicks=0)
@@ -463,7 +464,7 @@ def update_volcano_plot(clicks, value_genes, value_drop_down, value_p, value_log
             'orientation': 'h' 
         },
         autosize=True,
-        plot_bgcolor='#FAF9F6',  # White background
+        plot_bgcolor='#FFFFFF',  # White background
         xaxis=dict(
             linecolor='black',  # Black x-axis
             gridcolor='lightgray'  # Light gray grid lines
@@ -856,7 +857,7 @@ def update_box_plot(clicks, conditions, genes, radio_value, metric):
             'orientation': 'h' 
         },
         #autosize=True,
-        plot_bgcolor='#FAF9F6',  # White background
+        plot_bgcolor='#FFFFFF',  # White background
         xaxis=dict(
             linecolor='black',  # Black x-axis
             gridcolor='lightgray',  # Light gray grid lines
