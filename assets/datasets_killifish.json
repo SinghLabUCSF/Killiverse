@@ -3,11 +3,11 @@
 [   
     {
         "Strain": ["N. furzeri (GRZ)"],
-        "Tissue": ["bone","brain","eye","fat", "gut","heart","kidney","liver","muscle","ovary","skin","spinal cord","spleen","testis"],
-        "Sex": ["male","female"],
-        "Library": ["bulk RNA-seq"],
+        "Tissue": ["Bone","Brain","Eye","Fat", "Gut","Heart","Kidney","Liver","Muscle","Ovary","Skin","Spinal cord","Spleen","Testis"],
+        "Sex": ["Male","Female"],
+        "Library": ["Bulk RNA-seq"],
         "Condition": ["7 weeks", "11 weeks", "15 weeks", "19 weeks", "21.5 weeks", "23 weeks"],
-        "Theme": ["aging"],
+        "Theme": ["Aging"],
         "title": ["Multi-tissue transcriptomic aging atlas reveals predictive aging biomarkers in the killifish"],
         "href": ["bulk-rna-seq-10"],
         "description": [
@@ -17,11 +17,11 @@
 
     {
         "Strain": ["N. furzeri (GRZ)"],
-        "Tissue": ["embryo"],
-        "Sex": ["not determined"],
-        "Library": ["bulk RNA-seq"],
+        "Tissue": ["Embryo"],
+        "Sex": ["Not determined"],
+        "Library": ["Bulk RNA-seq"],
         "Condition": ["without diapause", "diapause", "pre-diapause"],
-        "Theme": ["development"],
+        "Theme": ["Development"],
         "title": ["Vertebrate diapause preserves organisms long term through Polycomb complex members"],
         "href": ["bulk-rna-seq-00"],
         "description": [
@@ -31,11 +31,11 @@
 
     {
         "Strain": ["N. furzeri (GRZ)"],
-        "Tissue": ["blood","kidney","liver","spleen"],
-        "Sex": ["male","female"],
-        "Library": ["scRNA-seq"],
+        "Tissue": ["Blood","Kidney","Liver","Spleen"],
+        "Sex": ["Male","Female"],
+        "Library": ["Single-cell RNA-seq"],
         "Condition": ["6 weeks"],
-        "Theme": ["aging"],
+        "Theme": ["Aging"],
         "title": ["Widespread sex dimorphism across single-cell transcriptomes of adult African turquoise killifish tissues"],
         "href": ["sc-rna-seq-01"],
         "description": [
@@ -45,11 +45,11 @@
 
     {
         "Strain": ["N. furzeri (GRZ)"],
-        "Tissue": ["brain","heart","muscle","spleen"],
-        "Sex": ["male","female"],
-        "Library": ["bulk RNA-seq"],
+        "Tissue": ["Brain","Heart","Muscle","Spleen"],
+        "Sex": ["Male","Female"],
+        "Library": ["Bulk RNA-seq"],
         "Condition": ["6 weeks", "16 weeks"],
-        "Theme": ["aging"],
+        "Theme": ["Aging"],
         "title": ["Transcriptomes of aging brain, heart, muscle, and spleen from female and male African turquoise killifish"],
         "href": ["bulk-rna-seq-02"],
         "description": [
@@ -59,11 +59,11 @@
 
     {
         "Strain": ["N. furzeri (GRZ)"],
-        "Tissue": ["liver"],
-        "Sex": ["male","female"],
-        "Library": ["bulk RNA-seq"],
+        "Tissue": ["Liver"],
+        "Sex": ["Male","Female"],
+        "Library": ["Bulk RNA-seq"],
         "Condition": ["5 weeks", "25 weeks", "dnd1 mutant"],
-        "Theme": ["aging"],
+        "Theme": ["Aging"],
         "title": ["The killifish germline regulates longevity and somatic repair in a sex-specific manner"],
         "href": ["bulk-rna-seq-03"],
         "description": [
@@ -73,11 +73,11 @@
 
     {
         "Strain": ["N. furzeri (GRZ)"],
-        "Tissue": ["intestine"],
-        "Sex": ["male"],
-        "Library": ["bulk RNA-seq"],
+        "Tissue": ["Intestine"],
+        "Sex": ["Male"],
+        "Library": ["Bulk RNA-seq"],
         "Condition": ["6 weeks", "16 weeks", "Old microbiota transfer (Omt)", "Young microbiota transfer (Ymt)"],
-        "Theme": ["aging"],
+        "Theme": ["Aging"],
         "title": ["Regulation of life span by the gut microbiota in the short-lived African turquoise killifish"],
         "href": ["bulk-rna-seq-04"],
         "description": [
@@ -87,11 +87,11 @@
 
     {
         "Strain": ["N. furzeri (GRZ)"],
-        "Tissue": ["brain", "liver"],
-        "Sex": ["male","female"],
-        "Library": ["bulk RNA-seq"],
+        "Tissue": ["Brain", "Liver"],
+        "Sex": ["Male","Female"],
+        "Library": ["Bulk RNA-seq"],
         "Condition": ["dietary restriction", "ad libitum", "9 weeks"],
-        "Theme": ["aging"],
+        "Theme": ["Aging"],
         "title": ["An automated feeding system for the African killifish reveals effects of dietary restriction on lifespan and allows scalable assessment of associative learning"],
         "href": ["bulk-rna-seq-05"],
         "description": [
@@ -101,11 +101,11 @@
 
     {
         "Strain": ["N. furzeri (GRZ)"],
-        "Tissue": ["visceral adipose tissue"],
-        "Sex": ["male"],
-        "Library": ["bulk RNA-seq"],
+        "Tissue": ["Visceral adipose tissue"],
+        "Sex": ["Male"],
+        "Library": ["Bulk RNA-seq"],
         "Condition": ["7 weeks", "18 weeks"],
-        "Theme": ["aging"],
+        "Theme": ["Aging"],
         "title": ["Refeeding-associated AMPKγ1 complex activity is a hallmark of health and longevity"],
         "href": ["bulk-rna-seq-06"],
         "description": [
@@ -116,11 +116,11 @@
 
     {
         "Strain": ["N. furzeri (GRZ)"],
-        "Tissue": ["liver", "muscle"],
-        "Sex": ["male","female"],
-        "Library": ["bulk RNA-seq"],
+        "Tissue": ["Liver", "Muscle"],
+        "Sex": ["Male","Female"],
+        "Library": ["Bulk RNA-seq"],
         "Condition": ["6.5 weeks", "15 weeks", "fasted", "fully fed", "APRT mutant"],
-        "Theme": ["aging"],
+        "Theme": ["Aging"],
         "title": ["Genetic perturbation of AMP biosynthesis extends lifespan and restores metabolic health in a naturally short-lived vertebrate"],
         "href": ["bulk-rna-seq-07"],
         "description": [
@@ -130,11 +130,11 @@
 
     {
         "Strain": ["N. furzeri (MZM-04/10)"],
-        "Tissue": ["brain"],
-        "Sex": ["male"],
-        "Library": ["bulk RNA-seq"],
+        "Tissue": ["Brain"],
+        "Sex": ["Male"],
+        "Library": ["Bulk RNA-seq"],
         "Condition": ["5 weeks","12 weeks", "20 weeks", "27 weeks", "39 weeks"],
-        "Theme": ["aging"],
+        "Theme": ["Aging"],
         "title": ["RNA-seq of the aging brain in the short-lived fish N. furzeri - conserved pathways and novel genes associated with neurogenesis"],
         "href": ["bulk-rna-seq-08"],
         "description": [
@@ -144,11 +144,11 @@
 
     {
         "Strain": ["N. furzeri (GRZ)"],
-        "Tissue": ["embryo"],
-        "Sex": ["not determined"],
-        "Library": ["bulk RNA-seq"],
+        "Tissue": ["Embryo"],
+        "Sex": ["Not determined"],
+        "Library": ["Bulk RNA-seq"],
         "Condition": ["diapause", "without diapause"],
-        "Theme": ["development"],
+        "Theme": ["Development"],
         "title": ["Evolution of diapause in the African turquoise killifish by remodeling the ancient gene regulatory landscape"],
         "href": ["bulk-rna-seq-09"],
         "description": [
@@ -158,11 +158,11 @@
 
     {
         "Strain": ["N. furzeri (MZM-04/10)"],
-        "Tissue": ["brain"],
-        "Sex": ["male"],
-        "Library": ["bulk RNA-seq"],
+        "Tissue": ["Brain"],
+        "Sex": ["Male"],
+        "Library": ["Bulk RNA-seq"],
         "Condition": ["12 weeks","miR-29 knock-down"],
-        "Theme": ["aging"],
+        "Theme": ["Aging"],
         "title": ["MicroRNA miR-29 controls a compensatory response to limit neuronal iron accumulation during adult life and aging"],
         "href": ["bulk-rna-seq-13"],
         "description": [
@@ -172,11 +172,11 @@
 
     {
         "Strain": ["N. furzeri (MZM-04/10)"],
-        "Tissue": ["fin"],
-        "Sex": ["male"],
-        "Library": ["bulk RNA-seq"],
+        "Tissue": ["Fin"],
+        "Sex": ["Male"],
+        "Library": ["Bulk RNA-seq"],
         "Condition": ["10 weeks","20 weeks"],
-        "Theme": ["aging"],
+        "Theme": ["Aging"],
         "title": ["Reduced proteasome activity in the aging brain results in ribosome stoichiometry loss and aggregation"],
         "href": ["bulk-rna-seq-14"],
         "description": [
@@ -186,11 +186,11 @@
 
     {
         "Strain": ["N. furzeri (MZM-04/10)"],
-        "Tissue": ["muscle"],
-        "Sex": ["male"],
-        "Library": ["bulk RNA-seq"],
+        "Tissue": ["Muscle"],
+        "Sex": ["Male"],
+        "Library": ["Bulk RNA-seq"],
         "Condition": ["5 weeks","20 weeks", "35 weeks"],
-        "Theme": ["aging"],
+        "Theme": ["Aging"],
         "title": ["Aging triggers H3K27 trimethylation hoarding in the chromatin of Nothobranchius furzeri skeletal muscle"],
         "href": ["bulk-rna-seq-15"],
         "description": [
@@ -200,11 +200,11 @@
 
     {
         "Strain": ["N. furzeri (GRZ)"],
-        "Tissue": ["ovary","testis"],
-        "Sex": ["male","female"],
-        "Library": ["bulk RNA-seq"],
+        "Tissue": ["Ovary","Testis"],
+        "Sex": ["Male","Female"],
+        "Library": ["Bulk RNA-seq"],
         "Condition": ["5 weeks","10 weeks", "15 weeks"],
-        "Theme": ["aging"],
+        "Theme": ["Aging"],
         "title": ["Dynamic regulation of gonadal transposon control across the lifespan of the naturally short-lived African turquoise killifish"],
         "href": ["bulk-rna-seq-16"],
         "description": [
@@ -214,11 +214,11 @@
 
     {
         "Strain": ["N. furzeri (GRZ)"],
-        "Tissue": ["brain","muscle"],
-        "Sex": ["male"],
-        "Library": ["bulk RNA-seq"],
+        "Tissue": ["Brain","Muscle"],
+        "Sex": ["Male"],
+        "Library": ["Bulk RNA-seq"],
         "Condition": ["3.5 weeks","8.5 weeks", "14 weeks"],
-        "Theme": ["aging"],
+        "Theme": ["Aging"],
         "title": ["Circular RNAs in the ageing African turquoise killifish"],
         "href": ["bulk-rna-seq-17"],
         "description": [
@@ -228,11 +228,11 @@
     
     {
         "Strain": ["N. guentheri (Zanzibar TAN 14-02)"],
-        "Tissue": ["brain"],
-        "Sex": ["male","female"],
-        "Library": ["bulk RNA-seq"],
+        "Tissue": ["Brain"],
+        "Sex": ["Male","Female"],
+        "Library": ["Bulk RNA-seq"],
         "Condition": ["3 months", "7 months","12 months", "meclofenoxate treatment"],
-        "Theme": ["aging"],
+        "Theme": ["Aging"],
         "title": ["The effect of meclofenoxate on the transcriptome of aging brain of Nothobranchius guentheri annual killifish"],
         "href": ["bulk-rna-seq-18"],
         "description": [
@@ -242,11 +242,11 @@
 
     {
         "Strain": ["N. furzeri (MZM-04/10)"],
-        "Tissue": ["brain", "liver", "muscle", "skin"],
-        "Sex": ["male","female"],
-        "Library": ["bulk RNA-seq"],
+        "Tissue": ["Brain", "Liver", "Muscle", "Skin"],
+        "Sex": ["Male","Female"],
+        "Library": ["Bulk RNA-seq"],
         "Condition": ["9 weeks", "27 weeks","exercise"],
-        "Theme": ["aging"],
+        "Theme": ["Aging"],
         "title": ["Exercise datasets"],
         "href": ["bulk-rna-seq-19"],
         "description": [
@@ -256,12 +256,12 @@
 
     {
         "Strain": ["N. furzeri (MZM-04/10)"],
-        "Tissue": ["brain","liver","skin"],
-        "Sex": ["male"],
-        "Library": ["bulk RNA-seq"],
+        "Tissue": ["Brain","Liver","Skin"],
+        "Sex": ["Male"],
+        "Library": ["Bulk RNA-seq"],
         "Condition": ["9 weeks", "27 weeks","DMSO","Rotenone"],
-        "Theme": ["aging"],
-        "title": ["Longitudinal RNA-seq analysis of vertebrate aging identifies mitochondrial complex I as a small-molecule-sensitive modifier of lifespan (part I)"],
+        "Theme": ["Aging"],
+        "title": ["Longitudinal RNA-seq analysis of vertebrate aging identifies mitochondrial complex I as a small-molecule-sensitive modifier of lifespan (Dataset 1)"],
         "href": ["bulk-rna-seq-20"],
         "description": [
             "Comparison of gene expression profiles from Nothobranchius furzeri (strain: MZM-04/10p) brain, liver and skin for 2 age groups after treatment with DMSO (control) and rotenone (mitochondrial complex I inhibitor)."
@@ -270,12 +270,12 @@
 
     {
         "Strain": ["N. furzeri (MZM-04/10)"],
-        "Tissue": ["liver","skin"],
-        "Sex": ["male"],
-        "Library": ["bulk RNA-seq"],
+        "Tissue": ["Liver","Skin"],
+        "Sex": ["Male"],
+        "Library": ["Bulk RNA-seq"],
         "Condition": ["5 weeks", "12 weeks", "20 weeks", "27 weeks", "39 weeks"],
-        "Theme": ["aging"],
-        "title": ["Longitudinal RNA-seq analysis of vertebrate aging identifies mitochondrial complex I as a small-molecule-sensitive modifier of lifespan (part II)"],
+        "Theme": ["Aging"],
+        "title": ["Longitudinal RNA-seq analysis of vertebrate aging identifies mitochondrial complex I as a small-molecule-sensitive modifier of lifespan (Dataset 2)"],
         "href": ["bulk-rna-seq-23"],
         "description": [
             "RNA-seq datasets from male animals in 5 age-groups (5, 12, 20, 27, and 39 weeks). These ages correspond to sexual maturity, young adult, adult, median lifespan, and old in MZM-04/10 strain."
@@ -284,12 +284,12 @@
 
     {
         "Strain": ["N. furzeri (MZM-A41)"],
-        "Tissue": ["brain"],
-        "Sex": ["male","female"],
-        "Library": ["bulk RNA-seq"],
+        "Tissue": ["Brain"],
+        "Sex": ["Male","Female"],
+        "Library": ["Bulk RNA-seq"],
         "Condition": ["39 dph", "73 dph","108 dph"],
-        "Theme": ["aging"],
-        "title": ["RNAseq analysis of brain aging in wild specimens of short-lived turquoise killifish: Commonalities and differences with aging under laboratory conditions (part I)"],
+        "Theme": ["Aging"],
+        "title": ["RNAseq analysis of brain aging in wild specimens of short-lived turquoise killifish: Commonalities and differences with aging under laboratory conditions (Dataset 1)"],
         "href": ["bulk-rna-seq-21"],
         "description": [
             "Comparison of brain gene expression profiles across three age groups in the wild-derived Nothobranchius furzeri strain MZM-A41."
@@ -298,12 +298,12 @@
 
     {
         "Strain": ["N. furzeri (MZM-A41)","N. furzeri (MZM-04/10)"],
-        "Tissue": ["brain"],
-        "Sex": ["male"],
-        "Library": ["bulk RNA-seq"],
+        "Tissue": ["Brain"],
+        "Sex": ["Male"],
+        "Library": ["Bulk RNA-seq"],
         "Condition": ["35 dph", "39 dph"],
-        "Theme": ["aging"],
-        "title": ["RNAseq analysis of brain aging in wild specimens of short-lived turquoise killifish: Commonalities and differences with aging under laboratory conditions (part II)"],
+        "Theme": ["Aging"],
+        "title": ["RNAseq analysis of brain aging in wild specimens of short-lived turquoise killifish: Commonalities and differences with aging under laboratory conditions (Dataset 2)"],
         "href": ["bulk-rna-seq-22"],
         "description": [
             "Comparison of brain gene expression profiles in the wild-derived strain MZM-A41 and captive raised strain MZM-0410 of Nothobranchius furzeri ."
@@ -313,11 +313,11 @@
     
     {
         "Strain": ["N. furzeri (GRZ)"],
-        "Tissue": ["eye"],
-        "Sex": ["female"],
-        "Library": ["bulk RNA-seq"],
+        "Tissue": ["Eye"],
+        "Sex": ["Female"],
+        "Library": ["Bulk RNA-seq"],
         "Condition": ["6 weeks", "12 weeks", "18 weeks"],
-        "Theme": ["aging"],
+        "Theme": ["Aging"],
         "title": ["Age-related dysregulation of the retinal transcriptome in African turquoise killifish"],
         "href": ["bulk-rna-seq-24"],
         "description": [
@@ -327,11 +327,11 @@
 
     {
         "Strain": ["N. furzeri (GRZ)"],
-        "Tissue": ["fin"],
-        "Sex": ["not clear"],
-        "Library": ["bulk RNA-seq"],
+        "Tissue": ["Fin"],
+        "Sex": ["Not clear"],
+        "Library": ["Bulk RNA-seq"],
         "Condition": ["8 weeks","post-amputation"],
-        "Theme": ["regeneration"],
+        "Theme": ["Regeneration"],
         "title": ["Changes in regeneration-responsive enhancers shape regenerative capacities in vertebrates"],
         "href": ["bulk-rna-seq-25"],
         "description": [
@@ -341,11 +341,11 @@
     
     {     
         "Strain": ["N. furzeri (GRZ)"],
-        "Tissue": ["brain"],
-        "Sex": ["male"],
-        "Library": ["bulk RNA-seq"],
+        "Tissue": ["Brain"],
+        "Sex": ["Male"],
+        "Library": ["Bulk RNA-seq"],
         "Condition": ["5 weeks","7 weeks","10 weeks","14 weeks"],
-        "Theme": ["aging"],
+        "Theme": ["Aging"],
         "title": ["Analysis of different strains of the turquoise killifish Nothobranchius furzeri identifies transcriptomic signatures associated with heritable lifespan differences"],
         "href": ["bulk-rna-seq-26"],
         "description": [
@@ -355,11 +355,11 @@
 
     {
         "Strain": ["A. limnaeus (Quisiro)"],
-        "Tissue": ["embryo"],
-        "Sex": ["not determined"],
-        "Library": ["bulk RNA-seq"],
+        "Tissue": ["Embryo"],
+        "Sex": ["Not determined"],
+        "Library": ["Bulk RNA-seq"],
         "Condition": ["diapause","escape"],
-        "Theme": ["development"],
+        "Theme": ["Development"],
         "title": ["Temperature-dependent vitamin D signaling regulates developmental trajectory associated with diapause in an annual killifish"],
         "href": ["bulk-rna-seq-27"],
         "description": [
@@ -369,12 +369,12 @@
 
     {
         "Strain": ["N. furzeri (GRZ)"],
-        "Tissue": ["testis","ovary"],
-        "Sex": ["male","female"],
-        "Library": ["bulk RNA-seq"],
+        "Tissue": ["Testis","Ovary"],
+        "Sex": ["Male","Female"],
+        "Library": ["Bulk RNA-seq"],
         "Condition": ["single housed","group housed", "3 weeks", "5 weeks","8 weeks","10 weeks","11 weeks"],
-        "Theme": ["aging"],
-        "title": ["Single housing of juveniles accelerates early-stage growth but extends adult lifespan in African turquoise killifish (part I)"],
+        "Theme": ["Aging"],
+        "title": ["Single housing of juveniles accelerates early-stage growth but extends adult lifespan in African turquoise killifish (Dataset 1)"],
         "href": ["bulk-rna-seq-28"],
         "description": [
             "RNA-seq datasets from gonads of single housed and group housed animals."
@@ -384,12 +384,12 @@
 
     {
         "Strain": ["N. furzeri (GRZ)"],
-        "Tissue": ["whole body"],
-        "Sex": ["male","female"],
-        "Library": ["bulk RNA-seq"],
+        "Tissue": ["Whole body"],
+        "Sex": ["Male","Female"],
+        "Library": ["Bulk RNA-seq"],
         "Condition": ["single housed","group housed","13 dph","17 dph","21 dph","28 dph","35 dph"],
-        "Theme": ["aging"],
-        "title": ["Single housing of juveniles accelerates early-stage growth but extends adult lifespan in African turquoise killifish (part II)"],
+        "Theme": ["Aging"],
+        "title": ["Single housing of juveniles accelerates early-stage growth but extends adult lifespan in African turquoise killifish (Dataset 2)"],
         "href": ["bulk-rna-seq-29"],
         "description": [
             "Whole-body RNA-seq datasets from single housed and group housed animals."
@@ -398,12 +398,12 @@
 
     {
         "Strain": ["N. furzeri (GRZ)"],
-        "Tissue": ["liver"],
-        "Sex": ["male"],
-        "Library": ["bulk RNA-seq"],
+        "Tissue": ["Liver"],
+        "Sex": ["Male"],
+        "Library": ["Bulk RNA-seq"],
         "Condition": ["single housed","group housed", "7 weeks", "14 weeks"],
-        "Theme": ["aging"],
-        "title": ["Single housing of juveniles accelerates early-stage growth but extends adult lifespan in African turquoise killifish (part III)"],
+        "Theme": ["Aging"],
+        "title": ["Single housing of juveniles accelerates early-stage growth but extends adult lifespan in African turquoise killifish (Dataset 3)"],
         "href": ["bulk-rna-seq-30"],
         "description": [
             "RNA-seq datasets from liver of single housed and group housed male animals."
@@ -413,12 +413,12 @@
 
     {
         "Strain": ["N. furzeri (GRZ)"],
-        "Tissue": ["ovary"],
-        "Sex": ["female"],
-        "Library": ["scRNA-seq"],
+        "Tissue": ["Ovary"],
+        "Sex": ["Female"],
+        "Library": ["Single-cell RNA-seq"],
         "Condition": ["dnd1 mutant","4 weeks"],
-        "Theme": ["aging"],
-        "title": ["The killifish germline regulates longevity and somatic repair in a sex-specific manner (part I)"],
+        "Theme": ["Aging"],
+        "title": ["The killifish germline regulates longevity and somatic repair in a sex-specific manner (Dataset 1)"],
         "href": ["sc-rna-seq-31"],
         "description": [
             "Single cell RNA-seq dataset from ovary of WT and dnd1 knock-out 1 month old fish."
@@ -427,12 +427,12 @@
 
     {
         "Strain": ["N. furzeri (GRZ)"],
-        "Tissue": ["testis"],
-        "Sex": ["male"],
-        "Library": ["scRNA-seq"],
+        "Tissue": ["Testis"],
+        "Sex": ["Male"],
+        "Library": ["Single-cell RNA-seq"],
         "Condition": ["dnd1 mutant","4 weeks"],
-        "Theme": ["aging"],
-        "title": ["The killifish germline regulates longevity and somatic repair in a sex-specific manner (part II)"],
+        "Theme": ["Aging"],
+        "title": ["The killifish germline regulates longevity and somatic repair in a sex-specific manner (Dataset 2)"],
         "href": ["sc-rna-seq-32"],
         "description": [
             "Single cell RNA-seq dataset from testis of WT and dnd1 knock-out 1 month old fish."
@@ -442,12 +442,12 @@
 
     {
         "Strain": ["N. furzeri (GRZ)"],
-        "Tissue": ["ovary","testis"],
-        "Sex": ["female","male"],
-        "Library": ["scRNA-seq"],
+        "Tissue": ["Ovary","Testis"],
+        "Sex": ["Female","Male"],
+        "Library": ["Single-cell RNA-seq"],
         "Condition": ["4 weeks"],
-        "Theme": ["aging"],
-        "title": ["The killifish germline regulates longevity and somatic repair in a sex-specific manner (part III)"],
+        "Theme": ["Aging"],
+        "title": ["The killifish germline regulates longevity and somatic repair in a sex-specific manner (Dataset 3)"],
         "href": ["sc-rna-seq-33"],
         "description": [
             "Single cell RNA-seq dataset from ovary and testis of 1 month old fish."
@@ -456,12 +456,12 @@
 
     {
         "Strain": ["N. furzeri (GRZ)"],
-        "Tissue": ["ovary","testis"],
-        "Sex": ["female","male"],
-        "Library": ["scRNA-seq"],
+        "Tissue": ["Ovary","Testis"],
+        "Sex": ["Female","Male"],
+        "Library": ["Single-cell RNA-seq"],
         "Condition": ["4 weeks"],
-        "Theme": ["aging"],
-        "title": ["The killifish germline regulates longevity and somatic repair in a sex-specific manner (part IV)"],
+        "Theme": ["Aging"],
+        "title": ["The killifish germline regulates longevity and somatic repair in a sex-specific manner (Dataset 4)"],
         "href": ["sc-rna-seq-34"],
         "description": [
             "Single cell RNA-seq dataset of somatic cells from ovary and testis of 1 month old fish."

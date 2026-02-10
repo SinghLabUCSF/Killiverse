@@ -2,12 +2,12 @@
         
 [   
     {
-        "Strain": ["human (Homo sapiens)"],
-        "Tissue": ["Adipose Tissue","Adrenal Gland","Bladder","Blood","Blood Vessel",	"Bone Marrow", "Brain",	"Breast","Cervix Uteri","Colon","Esophagus","Fallopian Tube","Heart","Kidney","Liver","Lung","Muscle","Nerve","Ovary","Pancreas","Pituitary","Prostate","Skin","Spleen","Stomach","Testis","Thyroid","Uterus","Vagina"],
-        "Sex": ["male","female"],
-        "Library": ["bulk RNA-seq"],
+        "Strain": ["Human (Homo sapiens)"],
+        "Tissue": ["Adipose tissue", "Adrenal gland", "Bladder", "Blood", "Blood vessel", "Bone marrow", "Brain", "Breast", "Cervix uteri", "Colon", "Esophagus", "Fallopian tube", "Heart", "Kidney", "Liver", "Lung", "Muscle", "Nerve", "Ovary", "Pancreas", "Pituitary", "Prostate", "Skin", "Spleen", "Stomach", "Testis", "Thyroid", "Uterus", "Vagina"],
+        "Sex": ["Male","Female"],
+        "Library": ["Bulk RNA-seq"],
         "Condition": ["20-29 years", "30-39 years", "40-49 years", "50-59 years", "60-69 years", "70-79 years"],
-        "Theme": ["aging"],
+        "Theme": ["Aging"],
         "title": ["The human and non-human primate developmental GTEx projects"],
         "href": ["bulk-rna-seq-12"],
         "description": [
@@ -15,12 +15,12 @@
         ]
     },
     {
-        "Strain": ["mouse (Mus musculus)"],
-        "Tissue": ["Mesenteric Fat", "Subcutaneous Fat", "WBC", "Pancreas", "Lung", "Kidney", "Marrow", "Spleen", "Heart", "Brain", "Gonadal Fat", "Skin", "Liver", "Bone", "Brown Fat", "Limb Muscle", "Small Intestine"],
-        "Sex": ["male","female"],
-        "Library": ["bulk RNA-seq"],
+        "Strain": ["House mouse (Mus musculus)"],
+        "Tissue": ["Mesenteric fat", "Subcutaneous fat", "WBC", "Pancreas", "Lung", "Kidney", "Marrow", "Spleen", "Heart", "Brain", "Gonadal fat", "Skin", "Liver", "Bone", "Brown fat", "Limb muscle", "Small intestine"],
+        "Sex": ["Male","Female"],
+        "Library": ["Bulk RNA-seq"],
         "Condition": ["1 month", "3 months", "6 months", "9 months", "12 months", "15 months", "18 months", "21 months", "24 months", "27 months"],
-        "Theme": ["aging"],
+        "Theme": ["Aging"],
         "title": ["Ageing hallmarks exhibit organ-specific temporal signatures"],
         "href": ["bulk-rna-seq-11"],
         "description": [
