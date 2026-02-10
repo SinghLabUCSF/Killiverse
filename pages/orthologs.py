@@ -19,6 +19,7 @@ dash.register_page(__name__, title="Orthologs")
 homolog_symbol_table = None
 homolog_id_table = None
 homo_sapiens_function_table = None
+homo_sapiens_go_term_table = None
 
 # We only want 22,207 protein coding genes
 gene_list_homologs = sorted(pd.read_csv('./assets/study_homologs/gene_symbol_homologs.csv')['nothobranchius_furzeri'].tolist(), key=str.lower)
@@ -38,25 +39,13 @@ summary = dbc.Tab(label='Summary', children=[
         ], width=3),
         dbc.Col([html.Br(), html.Div([dbc.Button("View", id="button-summary-homologs", n_clicks=0 )])], width=7),
         dbc.Col([       
-            #html.Br(),
             html.Div([
-                dbc.Card(
-                    dbc.CardBody([
-                        html.I("Homo sapiens"),
-                        html.P(""),
-                        dbc.CardLink("MTHFR", href="https://www.ncbi.nlm.nih.gov/gene/4524", target="_blank"),
-                        html.P(""),
-                        html.P(	
-                            "The protein encoded by this gene catalyzes the conversion of 5,10-methylenetetrahydrofolate to 5-methyltetrahydrofolate, a co-substrate for homocysteine remethylation to methionine. Genetic variation in this gene influences susceptibility to occlusive vascular disease, neural tube defects, colon cancer and acute leukemia, and mutations in this gene are associated with methylenetetrahydrofolate reductase deficiency.[provided by RefSeq, Oct 2009]"
-                        )
-                    ]),
-                ),
             ], id="html-div-gene-summary-homologs"),
         ], width=9),    
     ])
 ])
 
-table_1 = dbc.Tab(label='Table I', children=[
+table_1 = dbc.Tab(label='Orthologs across species', children=[
     html.Div([
         dbc.Row([
             dbc.Col([
@@ -92,7 +81,7 @@ table_1 = dbc.Tab(label='Table I', children=[
 
 #--------------------------------------------------------------------------------
 
-table_2 = dbc.Tab(label='Table II', children=[
+table_2 = dbc.Tab(label='Ortholog details', children=[
     html.Div([
         dbc.Row([
             dbc.Col([
@@ -130,7 +119,9 @@ table_2 = dbc.Tab(label='Table II', children=[
                 html.Br(),
                 "Select a species:",
                 dcc.Dropdown(
-                    [ {'label': 'Danio rerio', 'value': 'danio_rerio'}, 
+                    [ 
+                      {'label': 'Austrofundulus limnaeus', 'value': 'austrofundulus_limnaeus'}, 
+                      {'label': 'Danio rerio', 'value': 'danio_rerio'}, 
                       {'label': 'Gallus gallus', 'value': 'gallus_gallus'},
                       {'label': 'Homo sapiens', 'value': 'homo_sapiens'},
                       {'label': 'Mus musculus', 'value': 'mus_musculus'},
@@ -142,7 +133,7 @@ table_2 = dbc.Tab(label='Table II', children=[
                     multi=False,
                     id="drop-down-condition-for-table-metrics"
                 ),
-                html.Br(),
+                html.Div(style={"height": "10px"}), 
                 dbc.Button("View", 
                     id="load-table-button-metrics", 
                     n_clicks=0),
@@ -191,7 +182,7 @@ def load_file(layout_id, flag_data):
     State("drop-down-genes-homologs", "value")
 )
 def update_gene_summary(nclicks, selected_gene):
-    global homolog_symbol_table, homolog_id_table, homo_sapiens_function_table
+    global homolog_symbol_table, homolog_id_table, homo_sapiens_function_table, homo_sapiens_go_term_table
     
     if homolog_id_table is None or homolog_symbol_table is None: 
         return []
@@ -199,35 +190,48 @@ def update_gene_summary(nclicks, selected_gene):
     # can be moved to google cloud or loaded with layout
     homo_sapiens_function_table = pd.read_csv('./assets/study_homologs/function_homo_sapiens.tsv', sep='\t')
 
+    homo_sapiens_go_term_table = pd.read_csv('./assets/study_homologs/go_term_homo_sapiens.tsv', sep='\t')
+
     if homo_sapiens_function_table is None:
         return [html.Br(), html.I("Loading...")]
 
+    # row number of the gene selected from dropdown in symbol table
     row_number = homolog_symbol_table.index[homolog_symbol_table['nothobranchius_furzeri']==selected_gene].tolist()[0]
 
+    # retrieving description of the gene from function_table using row number
     homo_sapiens_gene_info = homo_sapiens_function_table[homo_sapiens_function_table['GeneID'] == homolog_id_table.at[row_number, 'homo_sapiens']]
 
+    # retrieving go terms for the human gene from go_term_table using row number
+    homo_sapiens_go_terms = homo_sapiens_go_term_table[homo_sapiens_go_term_table['GeneID'] == homolog_id_table.at[row_number, 'homo_sapiens']]
+    
+    if(homo_sapiens_go_terms.empty):
+        go_terms = "No annotations available"
+    else:
+        go_terms = homo_sapiens_go_terms['term'].iloc[0]
+
+    # retriving gene ids of homologs from other species from homolog_id_table
     other_species_homologs_ids = homolog_id_table.loc[row_number].tolist()
 
+    # retriving gene symbols/names of homologs from other species from homolog_symbol_table
     other_species_homologs_symbols = homolog_symbol_table.loc[row_number].tolist()
 
     links_div = []
-    # exluding 0 [N furzeri] and 3 [Homo sapiens]
-    for i in [1,2,4,5,6]:
+   
+    for i in [0,1,2,3,4,5,6,7]:
         if not pd.isna(other_species_homologs_ids[i]):
             symbol = other_species_homologs_symbols[i]
             species = homolog_id_table.columns[i].replace("_"," ").capitalize() 
             link = "https://www.ncbi.nlm.nih.gov/gene/" + str(int(other_species_homologs_ids[i])) 
             links_div.append(dbc.CardLink(symbol + " (" + species + ")", href=link, target="_blank"))
-                
+    
+
+    # Human gene description available and homolog in human not NaN           
     if (not homo_sapiens_gene_info.empty) and (not np.isnan(other_species_homologs_ids[3])):
         div_gene_info = html.Div([
                     html.Br(),
                     dbc.Card(
                         dbc.CardBody([
-                            html.I("Homo sapiens"),
-                            html.P(""),
-                            dbc.CardLink(homo_sapiens_gene_info['gene'], href="https://www.ncbi.nlm.nih.gov/gene/"+ str(homo_sapiens_gene_info['GeneID'].values[0]), target="_blank"),
-                            html.P(""),
+                            html.B("Description (from UniProtKB "), html.B(html.I("Homo sapiens)")),
                             dcc.Markdown(	
                                 homo_sapiens_gene_info['function']
                             )
@@ -236,55 +240,69 @@ def update_gene_summary(nclicks, selected_gene):
                     html.Br(),
                     dbc.Card(
                         dbc.CardBody([
-                           # "Orthologs in other species",
-                           # html.P(""),
+                            html.B("GO annotations (from PAN-GO Human Functionome)"),
+                            html.Div(go_terms)
+                        ]),
+                    ),
+                    html.Br(),
+                    dbc.Card(
+                        dbc.CardBody([
+                            html.B("Links to NCBI Gene"),
                             html.Div(links_div)
                         ]),
                     ),
                 ], id="html-div-gene-summary-homologs")
+    # Human gene description NOT available and homolog in human not NaN           
     elif (homo_sapiens_gene_info.empty) and (not np.isnan(other_species_homologs_ids[3])):
         div_gene_info = html.Div([
                     html.Br(),
                     dbc.Card(
                         dbc.CardBody([
-                            html.I("Homo sapiens"),
-                            html.P(""),
-                            dbc.CardLink(other_species_homologs_symbols[3], href="https://www.ncbi.nlm.nih.gov/gene/"+ str(int(other_species_homologs_ids[3])), target="_blank"),            
-                            html.P(""),
-                            dcc.Markdown(	
-                                "No information available"
-                            )
+                            html.B("Description (from UniProtKB "), html.B(html.I("Homo sapiens)")),
+                            dcc.Markdown("No information available")
                         ]),
                     ),
                     html.Br(),
                     dbc.Card(
                         dbc.CardBody([
-                            "Other species",
-                            html.P(""),
-                            html.Div(links_div)
+                            html.B("GO annotations (from PAN-GO Human Functionome)"),
+                            html.Div(go_terms)
                         ]),
                     ),
+                    html.Br(),
+                    dbc.Card(
+                        dbc.CardBody([
+                            html.B("Links to NCBI Gene"),
+                            html.Div(links_div)
+                        ]),
+                    )
                 ], id="html-div-gene-summary-homologs")
-    
+    # Human gene description NOT available and homolog in human NaN
     else:
         div_gene_info = html.Div([
                     html.Br(),
                     dbc.Card(
                         dbc.CardBody([
-                            html.I("Homo sapiens"),
-                            html.P(""),
-                            html.P("No homolog found")
+                            html.B("Description (from UniProtKB "), html.B(html.I("Homo sapiens)")),
+                            dcc.Markdown("No information available")
                         ]),
                     ),
                     html.Br(),
                     dbc.Card(
                         dbc.CardBody([
-                            "Other species",
-                            html.P(""),
+                            html.B("GO annotations (from PAN-GO Human Functionome)"),
+                            html.Div(go_terms)
+                        ]),
+                    ),
+                    html.Br(),
+                    dbc.Card(
+                       dbc.CardBody([
+                            html.B("Links to NCBI Gene"),
                             html.Div(links_div)
                         ]),
                     ),
                 ], id="html-div-gene-summary-homologs")
+        
     return div_gene_info
     
 #--------------------------------------------------------------------------------
@@ -329,34 +347,20 @@ def update_page_size(page_size, grid_options):
     Input("load-table-button-metrics", "n_clicks"),
 )
 def update_grid(species, clicks):
-    df = pd.read_csv("./assets/study_homologs/nothobranchius_furzeri_vs_" + species + "_hits_gene_names.tsv", sep='\t')
+    df = pd.read_csv("./assets/study_homologs/nothobranchius_furzeri_vs_" + species + "_hits_gene_names_2.tsv", sep='\t')
     
     df['pident'] = df['pident'].round(1)
-    df['pident_r'] = df['pident_r'].round(1)
-
-    df['evalue'] = df['evalue'].apply(sci_round)
-    df['evalue_r'] = df['evalue_r'].apply(sci_round)
-    #df['evalue_r'] = np.ceil(df['evalue_r'] * 1e165) / 1e165
-
+    #df['pident_r'] = df['pident_r'].round(1)
+    df["evalue"] = df["evalue"].apply(lambda x: float(f"{x:.1e}"))
+    #df["evalue_r"] = df["evalue_r"].apply(lambda x: float(f"{x:.1e}"))
+    
     columnDefs = [
-    {"field": df.columns[0], "pinned": "left"},
-    {"field": df.columns[1], "pinned": "left"},    
-    {
-        'headerName': 'N. furzeri to ' + df.columns[1],
-        'children': [
-            {'field': "qcovs", 'headerName': 'qcovs(%)'},
-            {'field': "pident", 'headerName': 'identity(%)'},
-            {'field': "evalue", 'headerName': 'e-value'},
-        ]
-    },
-    {
-        'headerName': df.columns[1] + " to N. furzeri",
-        'children': [
-            {'field': "qcovs_r", 'headerName': 'qcovs(%)'},
-            {'field': "pident_r", 'headerName': 'identity(%)'},
-            {'field': "evalue_r", 'headerName': 'e-value'},
-        ]
-    }
+        {"field": df.columns[0]},
+        {"field": df.columns[1]},    
+        {'field': "qcov", 'headerName': 'query coverage(%)'},
+        {'field': "pident", 'headerName': 'identity(%)'},
+        {'field': "evalue", 'headerName': 'e-value'},
+        {'field': "reciprocal_best_hit", 'headerName': 'reciprocal best hit'}
     ]
     #return [{'field': f} for f in df.columns], df.to_dict("records")
     return columnDefs, df.to_dict("records")
