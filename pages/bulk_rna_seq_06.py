@@ -103,6 +103,7 @@ volcano_plot = dbc.Tab(label='Volcano plot', children=[
                     placeholder="Select genes",
                     id="drop-down-genes-volcano-06",
                 ),
+                html.Div(style={"height": "10px"}),
                 dbc.Row([
                     dbc.Col(dcc.Clipboard(
                         id="gene-list-dd-copy-volcano-06", 
@@ -299,6 +300,7 @@ box_plot = dbc.Tab(label='Box plot', children=[
                     multi=True,
                     id="drop-down-genes-for-bargraph-06",
                 ),
+                html.Div(style={"height": "10px"}),
                 dcc.Clipboard(
                     id="gene-list-dd-copy-boxplot-06", 
                     style={"fontSize":20}
