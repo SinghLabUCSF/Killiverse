@@ -168,10 +168,14 @@ linegraph = dbc.Tab(label='Line graph', children=[
                             dbc.Col(dcc.Clipboard(
                                 id="lg-gene-list-dd-copy-11", 
                                 style={"fontSize":20}), width=1),
-                            dbc.Col(html.Button("Plot", 
-                                id="lg-plot-genes-drop-down-button-11", 
-                                n_clicks=0)),
                         ]),
+                        html.Br(),
+                        "Scale",
+                        dcc.RadioItems(
+                            ['Linear', 'Log'], 
+                            'Linear', 
+                            id="lg-radio-item-yaxis-scale-11",
+                        ),
                         html.Br(),
                         "Gene expression metric",
                         dcc.RadioItems(
@@ -179,6 +183,10 @@ linegraph = dbc.Tab(label='Line graph', children=[
                             'Normalized counts', 
                             id="lg-radio-item-yaxis-metric-11",
                         ),
+                        html.Div(style={"height": "10px"}),
+                        dbc.Col(html.Button("Plot", 
+                                id="lg-plot-genes-drop-down-button-11", 
+                                n_clicks=0)),
                         html.Br(),
                         dag.AgGrid(
                             id="grid-slope-pval-11",
@@ -198,6 +206,7 @@ linegraph = dbc.Tab(label='Line graph', children=[
                             },
                             style={'height': '35vh'}
                         ),
+                        html.Div(style={"height": "10px"}),
                         html.Button("Download CSV", id="button-download-slope-11", n_clicks=0),
                     ])
                 ])
@@ -239,6 +248,7 @@ box_plot = dbc.Tab(label='Box plot', children=[
                     multi=True,
                     id="drop-down-genes-for-bargraph-11",
                 ),
+                html.Div(style={"height": "10px"}),
                 dcc.Clipboard(
                     id="gene-list-dd-copy-boxplot-11", 
                     style={"fontSize":20}
@@ -289,6 +299,7 @@ table = dbc.Tab(label='Table', children=[
                     style={'height': '75vh'}
                 ),
                 #html.Button("Download CSV", id="button-download-csv-11", n_clicks=0),
+                html.Div(style={"height": "10px"}),
                 dbc.Row([
                     dbc.Col(html.Button("Download as CSV", 
                         id="button-download-csv-11", 
@@ -481,9 +492,10 @@ def custom_copy(n_clicks, value):
         [Input("lg-plot-genes-drop-down-button-11", "n_clicks")],
         [State("lg-drop-down-conditions-11", "value"), 
         State("lg-drop-down-genes-11", "value"), 
-        State("lg-radio-item-yaxis-metric-11","value")]
+        State("lg-radio-item-yaxis-metric-11","value"),
+        State("lg-radio-item-yaxis-scale-11","value")]
 )
-def update_lg(clicks_dd, list_of_conditions, list_of_genes_dd, gene_count_metric):
+def update_lg(clicks_dd, list_of_conditions, list_of_genes_dd, gene_count_metric, scale):
     global bulk_df_counts_11, bulk_df_tpm_11
     if (gene_count_metric=='Normalized counts'):
         df = bulk_df_counts_11    
@@ -531,7 +543,10 @@ def update_lg(clicks_dd, list_of_conditions, list_of_genes_dd, gene_count_metric
                         opacity=0.7,
                         marker=dict(size=10,color=color_m)
                     ))
-                    coeffs = np.polyfit(df_filter["age"], df_filter[j], 1)  
+
+                    # To bring order in line chart. See https://plotly.com/python/line-charts/#data-order-in-line-charts
+                    df_filter = df_filter.sort_values(by="age")
+                    
                     slope, intercept, r_value, p_value, std_err = linregress(df_filter["age"], df_filter[j])
 
                     y_fit = slope * df_filter["age"] + intercept
@@ -545,6 +560,26 @@ def update_lg(clicks_dd, list_of_conditions, list_of_genes_dd, gene_count_metric
                         name=f"{i}_{j}",
                         line=dict(color=color_m)
                     ))
+
+            fig.update_layout(
+                plot_bgcolor='#FFFFFF',  # White background
+                xaxis=dict(
+                    linecolor='black',  # Black x-axis
+                    gridcolor='lightgray',  # Light gray grid lines
+                    tickfont=dict(
+                        style='italic',  # Italicizes text
+                    )
+                ),
+                yaxis=dict(
+                    linecolor='black',  # Black y-axis
+                    gridcolor='lightgray',  # Light gray grid lines
+                )  
+            )
+
+            if(scale=='Log'):
+                fig.update_yaxes(type='log')
+            elif(scale=='Linear'):
+                fig.update_yaxes(type='linear') 
 
         return fig, [{'field': f} for f in df_lg.columns], df_lg.to_dict("records")
 
