@@ -181,7 +181,7 @@ linegraph = dbc.Tab(label='Line graph', children=[
                             'Linear', 
                             id="lg-radio-item-yaxis-scale-27",
                         ),
-
+                        
                         html.Br(),
                         "Gene expression metric",
                         dcc.RadioItems(
@@ -254,6 +254,7 @@ box_plot = dbc.Tab(label='Box plot', children=[
                     multi=True,
                     id="drop-down-genes-for-bargraph-27",
                 ),
+                html.Div(style={"height": "10px"}),
                 dcc.Clipboard(
                     id="gene-list-dd-copy-boxplot-27", 
                     style={"fontSize":20}

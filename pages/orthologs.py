@@ -65,6 +65,7 @@ table_1 = dbc.Tab(label='Orthologs across species', children=[
                         "rowSelection":"multiple"},
                     style={'height': '75vh', "margin-top": "10px"}
                 ),
+                html.Div(style={"height": "5px"}),
                 dbc.Row([
                     dbc.Col(html.Button("Load Table", 
                         id="button-load-table-homologs", 
