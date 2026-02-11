@@ -237,6 +237,7 @@ box_plot = dbc.Tab(label='Box plot', children=[
                     multi=True,
                     id="drop-down-genes-for-bargraph-25",
                 ),
+                html.Div(style={"height": "10px"}),
                 dcc.Clipboard(
                     id="gene-list-dd-copy-boxplot-25", 
                     style={"fontSize":20}
