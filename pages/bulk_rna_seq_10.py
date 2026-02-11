@@ -168,10 +168,14 @@ linegraph = dbc.Tab(label='Line graph', children=[
                             dbc.Col(dcc.Clipboard(
                                 id="lg-gene-list-dd-copy-10", 
                                 style={"fontSize":20}), width=1),
-                            dbc.Col(html.Button("Plot", 
-                                id="lg-plot-genes-drop-down-button-10", 
-                                n_clicks=0)),
                         ]),
+                        html.Br(),
+                        "Scale",
+                        dcc.RadioItems(
+                            ['Linear', 'Log'], 
+                            'Linear', 
+                            id="lg-radio-item-yaxis-scale-10",
+                        ),
                         html.Br(),
                         "Gene expression metric",
                         dcc.RadioItems(
@@ -179,6 +183,10 @@ linegraph = dbc.Tab(label='Line graph', children=[
                             'Normalized counts', 
                             id="lg-radio-item-yaxis-metric-10",
                         ),
+                        html.Div(style={"height": "10px"}),
+                        dbc.Col(html.Button("Plot", 
+                                id="lg-plot-genes-drop-down-button-10", 
+                                n_clicks=0)),
                         html.Br(),
                         dag.AgGrid(
                             id="grid-slope-pval-10",
@@ -240,6 +248,7 @@ box_plot = dbc.Tab(label='Box plot', children=[
                     multi=True,
                     id="drop-down-genes-for-bargraph-10",
                 ),
+                html.Div(style={"height": "10px"}),
                 dcc.Clipboard(
                     id="gene-list-dd-copy-boxplot-10", 
                     style={"fontSize":20}
@@ -492,9 +501,10 @@ def custom_copy(n_clicks, value):
         [Input("lg-plot-genes-drop-down-button-10", "n_clicks")],
         [State("lg-drop-down-conditions-10", "value"), 
         State("lg-drop-down-genes-10", "value"), 
-        State("lg-radio-item-yaxis-metric-10","value")]
+        State("lg-radio-item-yaxis-metric-10","value"),
+        State("lg-radio-item-yaxis-scale-10","value")]
 )
-def update_lg(clicks_dd, list_of_conditions, list_of_genes_dd, gene_count_metric):
+def update_lg(clicks_dd, list_of_conditions, list_of_genes_dd, gene_count_metric, scale):
     global bulk_df_counts_10, bulk_df_tpm_10
     if (gene_count_metric=='Normalized counts'):
         df = bulk_df_counts_10    
@@ -539,7 +549,10 @@ def update_lg(clicks_dd, list_of_conditions, list_of_genes_dd, gene_count_metric
                         opacity=0.7,
                         marker=dict(size=10,color=color_m)
                     ))
-                    coeffs = np.polyfit(df_filter["dph"], df_filter[j], 1)  
+
+                    # To bring order in line chart. See https://plotly.com/python/line-charts/#data-order-in-line-charts
+                    df_filter = df_filter.sort_values(by="dph")
+
                     slope, intercept, r_value, p_value, std_err = linregress(df_filter["dph"], df_filter[j])
 
                     y_fit = slope * df_filter["dph"] + intercept
@@ -553,6 +566,11 @@ def update_lg(clicks_dd, list_of_conditions, list_of_genes_dd, gene_count_metric
                         name=f"{i}_{j}",
                         line=dict(color=color_m)
                     ))
+
+                    if(scale=='Log'):
+                        fig.update_yaxes(type='log')
+                    elif(scale=='Linear'):
+                        fig.update_yaxes(type='linear') 
 
         return fig, [{'field': f} for f in df_lg.columns], df_lg.to_dict("records")
 
