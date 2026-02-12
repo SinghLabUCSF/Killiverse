@@ -95,17 +95,12 @@ table_2 = dbc.Tab(label='Ortholog details', children=[
                     columnDefs=[],
                     defaultColDef={"resizable": True, "sortable": True, "filter": True},
                     columnSize="sizeToFit",
-                    #columnSize=None,
                     csvExportParams={"fileName": "Killiverse_gene_expression.csv"},
                     dashGridOptions={
-                        #"suppressFieldDotNotation": True,
-                        #"suppressColumnMoveAnimation": True,
                         "maintainColumnOrder": True,        
                         "pagination": True, 
-                        #"skipHeaderOnAutoSize": True,
                         "paginationPageSizeSelector": False, 
-                        "animateRows": False,
-                        #"rowSelection":"multiple"
+                        "animateRows": False
                     },
                     style={'height': '75vh', "margin-top": "10px"}
                 ),
@@ -356,8 +351,8 @@ def update_grid(species, clicks):
     #df["evalue_r"] = df["evalue_r"].apply(lambda x: float(f"{x:.1e}"))
     
     columnDefs = [
-        {"field": df.columns[0]},
-        {"field": df.columns[1]},    
+        {"field": df.columns[0], "pinned": "left"},
+        {"field": df.columns[1], "pinned": "left"},    
         {'field': "qcov", 'headerName': 'query coverage(%)'},
         {'field': "pident", 'headerName': 'identity(%)'},
         {'field': "evalue", 'headerName': 'e-value'},
