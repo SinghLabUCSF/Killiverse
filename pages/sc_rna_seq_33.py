@@ -50,8 +50,7 @@ summary = dbc.Tab(label='Summary', children=[
         html.A("GEO: GSE248741", 
                href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE248741", 
                target="_blank"),
-        
-        
+               
     ])
 ])
 
@@ -76,7 +75,7 @@ umap = dbc.Tab(label='UMAP', children=[
                             html.Br(),
                             "Set marker size",
                             html.Br(),
-                            dcc.Slider(1, 10, 1, value=3, marks=None,
+                            dcc.Slider(1, 10, 1, value=6, marks=None          ,
                                 tooltip={"placement": "bottom", "always_visible": True},
                                 id="slider-marker-size-umap-33"),
                             html.Hr(),
@@ -410,9 +409,6 @@ def update_grid(click, conditions, genes):
                  [f'{gene}_positive_percent' for gene in gene_columns] + \
                  [f'{gene}_positive_avg' for gene in gene_columns]
 
-    # Show result
-    # print(result)
-
     return result.to_dict("records"),[{"field": i} for i in result]
        
 @callback(
@@ -516,19 +512,40 @@ def update_bar_plot(clicks, x_value, y_value, radio_value):
     total_counts_per_conditionx = df_for_bar_plot.groupby(x_value, observed=False)["Counts"].transform("sum")
 
     df_for_bar_plot['combined'] = df_for_bar_plot[x_value].agg('-'.join, axis=1)
-    #print(df_for_bar_plot)
+  
     # Compute the percentage within each conditionA group
     df_for_bar_plot["Percent"] = (df_for_bar_plot["Counts"] / total_counts_per_conditionx) * 100
     df_for_bar_plot["Percent"] = df_for_bar_plot["Percent"].round(2)
 
-    #print(df_for_bar_plot)
- 
-    # print(df_for_bar_plot)
-    
     fig_1 = px.bar(df_for_bar_plot, x="combined", y="Percent", color=y_value, 
                  color_discrete_sequence=custom_colors)
     fig_2 = px.bar(df_for_bar_plot, x="combined", y="Counts", color=y_value, 
                  color_discrete_sequence=custom_colors)
+    
+    fig_1.update_layout(
+                plot_bgcolor='#F7F8F9',  # White background
+                xaxis=dict(
+                    linecolor='black',  # Black x-axis
+                    gridcolor='lightgray',  # Light gray grid lines
+                ),
+                yaxis=dict(
+                    linecolor='black',  # Black y-axis
+                    gridcolor='lightgray',  # Light gray grid lines
+                )  
+            )
+    
+    fig_2.update_layout(
+                plot_bgcolor='#F7F8F9',  # White background
+                xaxis=dict(
+                    linecolor='black',  # Black x-axis
+                    gridcolor='lightgray',  # Light gray grid lines
+                ),
+                yaxis=dict(
+                    linecolor='black',  # Black y-axis
+                    gridcolor='lightgray',  # Light gray grid lines
+                )  
+            )
+
     if (radio_value=="Percent"):
         return fig_1
     else:
@@ -589,6 +606,17 @@ def update_bubbleplot(nclciks_dd, nclciks_ta, condition, dd_genes, ta_value):
             )
         )
     )
+    dd_fig.update_layout(
+                plot_bgcolor='#F7F8F9',  # White background
+                xaxis=dict(
+                    linecolor='black',  # Black x-axis
+                    gridcolor='lightgray',  # Light gray grid lines
+                ),
+                yaxis=dict(
+                    linecolor='black',  # Black y-axis
+                    gridcolor='lightgray',  # Light gray grid lines
+                )  
+            )
 
     ta_genes = ta_value
     ta_genes = ta_genes.replace(" ","")
@@ -630,6 +658,17 @@ def update_bubbleplot(nclciks_dd, nclciks_ta, condition, dd_genes, ta_value):
             )
         )
     )
+    ta_fig.update_layout(
+                plot_bgcolor='#F7F8F9',  # White background
+                xaxis=dict(
+                    linecolor='black',  # Black x-axis
+                    gridcolor='lightgray',  # Light gray grid lines
+                ),
+                yaxis=dict(
+                    linecolor='black',  # Black y-axis
+                    gridcolor='lightgray',  # Light gray grid lines
+                )  
+            )
 
     if(trigger_id=="plot-genes-drop-down-bubble-plot-33"):
         fig = dd_fig
@@ -694,6 +733,17 @@ def update_umap(n_clicks_condition, n_clicks_gene, n_clicks_ta,
             )
             fig_condition.update_layout(coloraxis_colorbar=dict(title="Expression"), uirevision=True)
             fig_condition.update_traces(marker_size=marker_size_slider, visible=True)
+            fig_condition.update_layout(
+                plot_bgcolor='#F7F8F9',  # White background
+                xaxis=dict(
+                    linecolor='black',  # Black x-axis
+                    gridcolor='lightgray',  # Light gray grid lines
+                ),
+                yaxis=dict(
+                    linecolor='black',  # Black y-axis
+                    gridcolor='lightgray',  # Light gray grid lines
+                )  
+            )
             return fig_condition, current
 
         # plot for drop down menu genes    
@@ -709,6 +759,17 @@ def update_umap(n_clicks_condition, n_clicks_gene, n_clicks_ta,
             )
             fig_gene_1.update_layout(coloraxis_colorbar=dict(title="avg. expression"), uirevision=True)
             fig_gene_1.update_traces(marker_size=marker_size_slider, visible=True)
+            fig_gene_1.update_layout(
+                plot_bgcolor='#F7F8F9',  # White background
+                xaxis=dict(
+                    linecolor='black',  # Black x-axis
+                    gridcolor='lightgray',  # Light gray grid lines
+                ),
+                yaxis=dict(
+                    linecolor='black',  # Black y-axis
+                    gridcolor='lightgray',  # Light gray grid lines
+                )  
+            )
             return fig_gene_1, current
 
         # plot for text area genes
@@ -738,6 +799,17 @@ def update_umap(n_clicks_condition, n_clicks_gene, n_clicks_ta,
             )
             fig_gene_2.update_layout(coloraxis_colorbar=dict(title="avg. expression"), uirevision=True)
             fig_gene_2.update_traces(marker_size=marker_size_slider, visible=True)
+            fig_gene_2.update_layout(
+                plot_bgcolor='#F7F8F9',  # White background
+                xaxis=dict(
+                    linecolor='black',  # Black x-axis
+                    gridcolor='lightgray',  # Light gray grid lines
+                ),
+                yaxis=dict(
+                    linecolor='black',  # Black y-axis
+                    gridcolor='lightgray',  # Light gray grid lines
+                )  
+            )
             return fig_gene_2, current
         else:
             return px.scatter(), checklist_store_data
