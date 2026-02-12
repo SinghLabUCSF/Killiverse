@@ -450,7 +450,7 @@ def update_volcano_plot(clicks, value_genes, value_drop_down, value_p, value_log
             'orientation': 'h' 
         },
         autosize=True,
-        plot_bgcolor='#FFFFFF',  # White background
+        plot_bgcolor='#F7F8F9',  # White background
         xaxis=dict(
             linecolor='black',  # Black x-axis
             gridcolor='lightgray'  # Light gray grid lines
@@ -773,7 +773,7 @@ def update_box_plot(clicks, conditions, genes, radio_value, metric):
             'orientation': 'h' 
         },
         #autosize=True,
-        plot_bgcolor='#FFFFFF',  # White background
+        plot_bgcolor='#F7F8F9',  # White background
         xaxis=dict(
             linecolor='black',  # Black x-axis
             gridcolor='lightgray',  # Light gray grid lines

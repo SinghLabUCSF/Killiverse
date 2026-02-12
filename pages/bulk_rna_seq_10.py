@@ -567,10 +567,22 @@ def update_lg(clicks_dd, list_of_conditions, list_of_genes_dd, gene_count_metric
                         line=dict(color=color_m)
                     ))
 
-                    if(scale=='Log'):
-                        fig.update_yaxes(type='log')
-                    elif(scale=='Linear'):
-                        fig.update_yaxes(type='linear') 
+            fig.update_layout(
+                plot_bgcolor='#F7F8F9',  # White background
+                xaxis=dict(
+                    linecolor='black',  # Black x-axis
+                    gridcolor='lightgray',  # Light gray grid lines
+                ),
+                yaxis=dict(
+                    linecolor='black',  # Black y-axis
+                    gridcolor='lightgray',  # Light gray grid lines
+                )  
+            )
+            
+            if(scale=='Log'):
+                fig.update_yaxes(type='log')
+            elif(scale=='Linear'):
+                fig.update_yaxes(type='linear') 
 
         return fig, [{'field': f} for f in df_lg.columns], df_lg.to_dict("records")
 
@@ -652,7 +664,7 @@ def update_box_plot(clicks, conditions, genes, radio_value, metric):
             'orientation': 'h' 
         },
         #autosize=True,
-        plot_bgcolor='#FFFFFF',  # White background
+        plot_bgcolor='#F7F8F9',  # White background
         xaxis=dict(
             linecolor='black',  # Black x-axis
             gridcolor='lightgray',  # Light gray grid lines

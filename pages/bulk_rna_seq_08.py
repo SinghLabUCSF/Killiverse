@@ -516,7 +516,7 @@ def update_lg(clicks_dd, list_of_conditions, list_of_genes_dd, gene_count_metric
                     layout=go.Layout(
                         xaxis_title="weeks",
                         yaxis_title="expression",
-                        plot_bgcolor='#FFFFFF',
+                        plot_bgcolor='#F7F8F9',
                         xaxis=dict(
                             linecolor='black',  # Black x-axis
                             gridcolor='lightgray'  # Light gray grid lines
@@ -655,7 +655,7 @@ def update_box_plot(clicks, conditions, genes, radio_value, metric):
             'orientation': 'h' 
         },
         #autosize=True,
-        plot_bgcolor='#FFFFFF',  # White background
+        plot_bgcolor='#F7F8F9',  # White background
         xaxis=dict(
             linecolor='black',  # Black x-axis
             gridcolor='lightgray',  # Light gray grid lines
