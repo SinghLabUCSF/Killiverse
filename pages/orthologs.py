@@ -58,7 +58,7 @@ table_1 = dbc.Tab(label='Orthologs across species', children=[
                     columnDefs=[],
                     defaultColDef={"resizable": True, "sortable": True, "filter": True},
                     columnSize="autoSize",
-                    csvExportParams={"fileName": "Killiverse_gene_expression.csv"},
+                    csvExportParams={"fileName": "orthologs_across_species.csv"},
                     dashGridOptions={"pagination": True, 
                         "paginationPageSizeSelector": False, 
                         "animateRows": False,
@@ -95,7 +95,7 @@ table_2 = dbc.Tab(label='Ortholog details', children=[
                     columnDefs=[],
                     defaultColDef={"resizable": True, "sortable": True, "filter": True},
                     columnSize="sizeToFit",
-                    csvExportParams={"fileName": "Killiverse_gene_expression.csv"},
+                    csvExportParams={"fileName": "ortholog_details.csv"},
                     dashGridOptions={
                         "maintainColumnOrder": True,        
                         "pagination": True, 
