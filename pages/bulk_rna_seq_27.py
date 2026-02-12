@@ -583,6 +583,21 @@ def update_lg(clicks_dd, list_of_conditions, list_of_genes_dd, gene_count_metric
                         name=f"{i}_{j}",
                         line=dict(color=color_m)
                     ))
+            
+            fig.update_layout(
+                plot_bgcolor='#FFFFFF',  # White background
+                xaxis=dict(
+                    linecolor='black',  # Black x-axis
+                    gridcolor='lightgray',  # Light gray grid lines
+                    tickfont=dict(
+                        style='italic',  # Italicizes text
+                    )
+                ),
+                yaxis=dict(
+                    linecolor='black',  # Black y-axis
+                    gridcolor='lightgray',  # Light gray grid lines
+                )  
+            )
 
             if(scale=='Log'):
                 fig.update_yaxes(type='log')
