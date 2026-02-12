@@ -570,9 +570,6 @@ def update_lg(clicks_dd, list_of_conditions, list_of_genes_dd, gene_count_metric
                 xaxis=dict(
                     linecolor='black',  # Black x-axis
                     gridcolor='lightgray',  # Light gray grid lines
-                    tickfont=dict(
-                        style='italic',  # Italicizes text
-                    )
                 ),
                 yaxis=dict(
                     linecolor='black',  # Black y-axis
