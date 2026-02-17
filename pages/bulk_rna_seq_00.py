@@ -321,18 +321,7 @@ table = dbc.Tab(label='Table', children=[
 #---------------------------------------------
 
 summary = dbc.Tab(label='Summary', children=[
-    html.Div([
-        html.Br(),
-        dcc.Markdown(x['summary']['abstract']),
-        html.A("DOI: " + x['summary']['doi'], 
-               href= x['summary']['link_to_publication'], 
-               target="_blank"),
-        html.Br(),
-        html.A("BioProject: " + x['summary']['dataset_id'], 
-               href=x['summary']['link_to_dataset'], 
-               target="_blank"),
-    ])
-])
+], id="summary-content-00")
 
 
 #---------------------------------------------
@@ -404,7 +393,31 @@ def load_file(layout_id, flag_data):
     return flag_data
 
 #---------------------------------------------
+# Callback to load summary
+@callback(
+    Output("summary-content-00", "children"),
+    Input("store-flag-00", "data")
+)
+def load_summary(flag_data):
+    global bulk_df_00
 
+    if bulk_df_00 is None:
+        return 
+    else:
+        div = html.Div([
+            html.Br(),
+            dcc.Markdown(x['summary']['abstract']),
+            html.A("DOI: " + x['summary']['doi'], 
+                href= x['summary']['link_to_publication'], 
+                target="_blank"),
+            html.Br(),
+            html.A("BioProject: " + x['summary']['dataset_id'], 
+                href=x['summary']['link_to_dataset'], 
+                target="_blank"),
+        ])    
+        return div
+        
+#---------------------------------------------
 # callback to plot volcano plot
 @callback(
     Output("volcano-plot-00", "figure"),    
@@ -795,6 +808,9 @@ def update_box_plot(clicks, conditions, genes, radio_value, metric):
         cols = [genes] + ['condition']
     else:
         cols = genes + ['condition']
+    
+    # Retain only the genes that are present in df_transposed
+    cols = [x for x in cols if x in df_transposed.columns]
     df_tmp = df_transposed[cols].copy()
 
     # This is done to resolve the issue of log(0) = infinity

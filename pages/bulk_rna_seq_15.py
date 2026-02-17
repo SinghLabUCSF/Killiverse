@@ -33,19 +33,7 @@ gene_list_15 = shared.gene_list
 
 #--------------------------------------------------------------------------------
 
-summary = dbc.Tab(label='Summary', children=[
-    html.Div([
-        html.Br(),
-        dcc.Markdown(x['summary']['abstract']),
-        html.A("DOI: " + x['summary']['doi'], 
-               href= x['summary']['link_to_publication'], 
-               target="_blank"),
-        html.Br(),
-        html.A(x['summary']['dataset_id'], 
-               href=x['summary']['link_to_dataset'], 
-               target="_blank"),
-    ])
-])
+summary = dbc.Tab(label='Summary', id="summary-content-15")
 
 #--------------------------------------------------------------------------------
 
@@ -401,6 +389,30 @@ def load_file(layout_id, flag_data):
         return flag_data
 
     return flag_data
+
+#---------------------------------------------
+# Callback to load summary
+@callback(
+    Output("summary-content-15", "children"),
+    Input("store-flag-15", "data")
+)
+def load_summary(flag_data):
+    global bulk_df_15
+    if bulk_df_15 is None:
+        return []
+    else:
+        div = html.Div([
+        html.Br(),
+        dcc.Markdown(x['summary']['abstract']),
+        html.A("DOI: " + x['summary']['doi'], 
+               href= x['summary']['link_to_publication'], 
+               target="_blank"),
+        html.Br(),
+        html.A(x['summary']['dataset_id'], 
+               href=x['summary']['link_to_dataset'], 
+               target="_blank"),
+        ])
+        return [div]
 
 #---------------------------------------------
 
@@ -804,6 +816,8 @@ def update_box_plot(clicks, conditions, genes, radio_value, metric):
         cols = [genes] + ['condition']
     else:
         cols = genes + ['condition']
+    # Retain only the genes that are present in df_transposed
+    cols = [x for x in cols if x in df_transposed.columns]
     df_tmp = df_transposed[cols].copy()
 
     # This is done to resolve the issue of log(0) = infinity
