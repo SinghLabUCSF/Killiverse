@@ -681,6 +681,8 @@ def update_box_plot(clicks, conditions, genes, radio_value, metric):
     else:
         cols = genes + ['tissue_sex_age']
         
+    # Retain only the genes that are present in df_transposed
+    cols = [x for x in cols if x in df_transposed.columns]
     df_tmp = df_transposed[cols].copy()
     
     # This is done to resolve the issue of log(0) = infinity
