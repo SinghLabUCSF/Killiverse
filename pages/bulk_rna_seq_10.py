@@ -526,6 +526,7 @@ def update_lg(clicks_dd, list_of_conditions, list_of_genes_dd, gene_count_metric
                     )
                 )
             color_pos = 0
+            list_of_genes_dd = [f for f in list_of_genes_dd if f in df.columns]
             for i in list_of_conditions:
                 for j in list_of_genes_dd:
     
