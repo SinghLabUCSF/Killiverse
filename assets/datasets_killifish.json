@@ -466,6 +466,34 @@
         "description": [
             "Single cell RNA-seq dataset of somatic cells from ovary and testis of 1 month old fish."
         ]
-    }  
+    },
+    
+    {
+        "Strain": ["A. limnaeus (Quisiro)"],
+        "Tissue": ["Embryo"],
+        "Sex": ["Not determined"],
+        "Library": ["Bulk RNA-seq"],
+        "Condition": ["diapause","anoxia","normoxia"],
+        "Theme": ["Development"],
+        "title": ["The genome of Austrofundulus limnaeus offers insights into extreme vertebrate stress tolerance and embryonic development"],
+        "href": ["bulk-rna-seq-35"],
+        "description": [
+            "RNA-seq dataset of embryos in diapause from A. limnaeus under anoxic conditions."
+        ]
+    },
+
+    {
+        "Strain": ["N. furzeri (GRZ)"],
+        "Tissue": ["Kidney"],
+        "Sex": ["Male"],
+        "Library": ["Single-cell RNA-seq"],
+        "Condition": ["8 weeks", "21 weeks"],
+        "Theme": ["Aging"],
+        "title": ["Spontaneous onset of cellular markers of inflammation and genome instability during aging in the immune niche of the naturally short-lived turquoise killifish (Nothobranchius furzeri)"],
+        "href": ["sc-rna-seq-36"],
+        "description": [
+            "Single-cell RNA sequencing data from head kidney samples across different age groups."
+        ]
+    }
 
 ]
