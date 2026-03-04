@@ -367,7 +367,7 @@ def load_file(layout_id, flag_data):
             path_parquet = "gs://killiverse_data/study_10/library_ID_dph_sex_tissue_bin_sample_tpm.parquet"
             bulk_df_tpm_10 = pd.read_parquet(path_parquet, filesystem=gcsfs.GCSFileSystem())
             
-            path_parquet = "gs://killiverse_data/study_10/gene_id_rho_pval_pval_adj_norm_counts.parquet"
+            path_parquet = "gs://killiverse_data/study_10/gene_id_rho_pval_pval_adj_norm_counts_replace.parquet"
             bulk_df_10_rho_pval = pd.read_parquet(path_parquet, filesystem=gcsfs.GCSFileSystem())
 
             flag_data=[{"completed":True}]

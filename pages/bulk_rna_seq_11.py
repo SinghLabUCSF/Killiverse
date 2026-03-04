@@ -366,7 +366,7 @@ def load_file(layout_id, flag_data):
             path_parquet = "gs://killiverse_data/study_11/sample_tissue_age_sex_norm_counts.parquet" 
             bulk_df_counts_11 = pd.read_parquet(path_parquet, filesystem=gcsfs.GCSFileSystem())
             
-            path_parquet = "gs://killiverse_data/study_11/gene_id_rho_pval_pval_adj_norm_counts.parquet" 
+            path_parquet = "gs://killiverse_data/study_11/gene_id_rho_pval_pval_adj_norm_counts_replace.parquet" 
             bulk_df_11_rho_pval = pd.read_parquet(path_parquet, filesystem=gcsfs.GCSFileSystem())
 
             flag_data=[{"completed":True}]
@@ -739,4 +739,5 @@ def get_virtual_data(nclicks, virtual):
         return ""
     result = [d['gene_id'] for d in virtual]
     return str(result).replace("[","").replace("]","").replace("'","")
+
 #--------------------------------------------------------------------------------

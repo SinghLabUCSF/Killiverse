@@ -374,7 +374,7 @@ def load_file(layout_id, flag_data):
             #print(bulk_df_tpm_23)
             
             #path_parquet = "gs://killiverse_data/study_23/rho_pval_norm_counts.parquet"
-            path_parquet = "./assets/study_23/rho_pval_norm_counts_23.parquet"
+            path_parquet = "./assets/study_23/rho_pval_norm_counts_23_replace.parquet"
             bulk_df_23_rho_pval = pd.read_parquet(path_parquet)
             #print(bulk_df_23_rho_pval)
             

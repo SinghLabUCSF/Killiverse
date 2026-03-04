@@ -756,7 +756,7 @@ def update_grid(clicks, conditions):
     # This is used in table
     df_to_retrieve = []
     for i in conditions:
-            df_to_retrieve.append(i + "_gene_id_rho_pval_pval_adj_norm_counts.parquet")
+            df_to_retrieve.append(i + "_gene_id_rho_pval_pval_adj_norm_counts_replace.parquet")
     
     # Start with empty DataFrame
     merged_df = pd.DataFrame()
@@ -770,7 +770,7 @@ def update_grid(clicks, conditions):
         content = blob.download_as_bytes()  # download as bytes
         df_i = pd.read_parquet(io.BytesIO(content))
         """
-        path_parquet = "gs://killiverse_data/human_gtex/rho_pval_parquet/" + i 
+        path_parquet = "gs://killiverse_data/human_gtex/rho_pval_replace_nan/" + i 
         df_i = pd.read_parquet(path_parquet, filesystem=gcsfs.GCSFileSystem())
         
         if merged_df.empty:

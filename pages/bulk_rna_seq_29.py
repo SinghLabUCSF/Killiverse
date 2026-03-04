@@ -373,7 +373,7 @@ def load_file(layout_id, flag_data):
             bulk_df_tpm_29 = pd.read_parquet(path_parquet)
             #print(bulk_df_tpm_29)
             
-            path_parquet = "./assets/study_29/rho_pval_norm_counts_29.parquet"
+            path_parquet = "./assets/study_29/rho_pval_norm_counts_29_replace.parquet"
             bulk_df_29_rho_pval = pd.read_parquet(path_parquet)
             
             

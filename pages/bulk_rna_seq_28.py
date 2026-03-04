@@ -371,7 +371,7 @@ def load_file(layout_id, flag_data):
             path_parquet = "./assets/study_28/tpm_df_28.parquet"
             bulk_df_tpm_28 = pd.read_parquet(path_parquet)
             
-            path_parquet = "./assets/study_28/rho_pval_norm_counts_28.parquet"
+            path_parquet = "./assets/study_28/rho_pval_norm_counts_28_replace.parquet"
             bulk_df_28_rho_pval = pd.read_parquet(path_parquet)
                         
             flag_data=[{"completed":True}]
