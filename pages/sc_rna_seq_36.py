@@ -1,3 +1,4 @@
+import random
 import dash
 from dash import Dash, html, dcc, Input, Output, callback, State, ctx, exceptions
 import dash_bootstrap_components as dbc
@@ -14,7 +15,7 @@ from scipy.io import mmread
 import shared
 import json
 
-dash.register_page(__name__, title="")
+dash.register_page(__name__, title="Spontaneous onset of cellular markers of inflammation and genome instability during aging in the immune niche of the naturally short-lived turquoise killifish (Nothobranchius furzeri)")
 
 custom_colors = (
     px.colors.qualitative.Plotly + 
@@ -23,6 +24,8 @@ custom_colors = (
     px.colors.qualitative.Pastel + 
     px.colors.qualitative.Dark24   
 )  
+
+random.shuffle(custom_colors)
 
 colorscales = px.colors.named_colorscales()
 
@@ -126,7 +129,7 @@ umap = dbc.Tab(label='tSNE', children=[
                             dcc.Dropdown(
                                 #options=adata.var_names.tolist(),
                                 options=gene_list_36,
-                                value=['ncf1', 'ncf2', 'ncf4'],
+                                value=['ncf2', 'ncf4'],
                                 multi=True,
                                 clearable=False, 
                                 placeholder="Select genes",
@@ -193,7 +196,7 @@ bubbleplot = dbc.Tab(label='Bubble plot', children=[
                             dcc.Dropdown(
                             #   options=[{"label": gene, "value": gene} for gene in adata.var_names],
                                 options=gene_list_36,
-                                value=['ncf1','ncf2','ncf4'],
+                                value=['ncf2','ncf4'],
                                 multi=True,
                                 clearable=False, 
                                 placeholder="Select genes",
@@ -212,7 +215,7 @@ bubbleplot = dbc.Tab(label='Bubble plot', children=[
                             "Paste genes as CSV",
                             dcc.Textarea(
                                 id="textarea-genes-36",
-                                value="ncf1,ncf2,ncf4",
+                                value="ncf2,ncf4",
                                 style={'width': '100%', 'height': 200}),
                             html.Div(style={"height": "5px"}),
                             dbc.Row([
@@ -323,7 +326,7 @@ table = dbc.Tab(label='Table', children=[
                         "Select genes",
                         dcc.Dropdown(
                             options=gene_list_36,
-                            value=['ncf1','ncf2','ncf4'],
+                            value=['ncf2','ncf4'],
                             multi=True,
                             clearable=False, 
                             id="drop-down-genes-for-table-36"
@@ -366,7 +369,7 @@ layout = html.Div(id="layout-36", children=[
 def load_file(layout_id, flag_data):
     global umap_df_36
     if umap_df_36 is None:
-            umap_df_36 = pd.read_parquet("./assets/study_36/test_5.parquet", engine="pyarrow") 
+            umap_df_36 = pd.read_parquet("./assets/study_36/test_8.parquet", engine="pyarrow") 
             flag_data =[{"completed":True}]
             return flag_data
     return flag_data    
