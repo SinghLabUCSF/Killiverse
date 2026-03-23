@@ -67,3 +67,7 @@ pages/__pycache__/sc_rna_seq_33.cpython-313.pyc
 pages/__pycache__/sc_rna_seq_34.cpython-313.pyc
 pages/__pycache__/homologs.cpython-313.pyc
 pages/__pycache__/orthologs.cpython-313.pyc
+pages/__pycache__/bulk_rna_seq_35.cpython-313.pyc
+.gitignore
+pages/__pycache__/sc_rna_seq_36.cpython-313.pyc
+pages/__pycache__/sc_rna_seq_37.cpython-313.pyc

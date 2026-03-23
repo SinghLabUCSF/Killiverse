@@ -2,3 +2,7 @@ assets/study_01/umap_df_01.parquet filter=lfs diff=lfs merge=lfs -text
 assets/study_11/sample_tissue_age_sex_norm_counts.csv filter=lfs diff=lfs merge=lfs -text
 assets/study_11/gene_id_rho_pval_pval_adj_norm_counts.csv filter=lfs diff=lfs merge=lfs -text
 assets/study_homologs/function_homo_sapiens.tsv filter=lfs diff=lfs merge=lfs -text
+assets/study_35/normalized_counts_df_35.parquet filter=lfs diff=lfs merge=lfs -text
+assets/study_35/tpm_df_35.parquet filter=lfs diff=lfs merge=lfs -text
+assets/study_36/umap_df_36.parquet filter=lfs diff=lfs merge=lfs -text
+assets/study_37/df_umap_metadata_37.parquet filter=lfs diff=lfs merge=lfs -text
