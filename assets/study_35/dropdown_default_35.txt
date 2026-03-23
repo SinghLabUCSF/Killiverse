@@ -1,0 +1,63 @@
+{
+    "35": {
+        "summary": {
+            "abstract":
+            '''
+            Background:
+            The annual killifish *Austrofundulus limnaeus* inhabits ephemeral ponds in northern Venezuela, South America, and is an emerging extremophile model for vertebrate diapause, stress tolerance, and evolution. Embryos of *A. limnaeus* regularly experience extended periods of desiccation and anoxia as a part of their natural history and have unique metabolic and developmental adaptations. Currently, there are limited genomic resources available for gene expression and evolutionary studies that can take advantage of *A. limnaeus* as a unique model system.
+
+            Results:
+            We describe the first draft genome sequence of *A. limnaeus*. The genome was assembled de novo using a merged assembly strategy and was annotated using the NCBI Eukaryotic Annotation Pipeline. We show that the assembled genome has a high degree of completeness in genic regions that is on par with several other teleost genomes. Using RNA-seq and phylogenetic-based approaches, we identify several candidate genes that may be important for embryonic stress tolerance and post-diapause development in *A. limnaeus*. Several of these genes include heat shock proteins that have unique expression patterns in *A. limnaeus* embryos and at least one of these may be under positive selection.
+
+            Conclusion:
+            The *A. limnaeus* genome is the first South American annual killifish genome made publicly available. This genome will be a valuable resource for comparative genomics to determine the genetic and evolutionary mechanisms that support the unique biology of annual killifishes. In a broader context, this genome will be a valuable tool for exploring genome-environment interactions and their impacts on vertebrate physiology and evolution.
+            ''',
+            "doi": "10.1186/s12864-018-4539-7",
+            "link_to_publication": "https://doi.org/10.1186/s12864-018-4539-7",
+            "dataset_id": "PRJNA272154",
+            "link_to_dataset": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA272154"
+        },
+        "volcanoplot": {
+            "list_of_conditions": [
+                {'label':'4 days post diapause normoxia vs diapause II anoxia','value':'4_days_post_diapause_normoxia_vs_diapause_II_anoxia'},
+                {'label':'4 days post diapause normoxia vs diapause II normoxia','value':'4_days_post_diapause_normoxia_vs_diapause_II_normoxia'},
+                {'label':'diapause II anoxia vs diapause II normoxia','value':'diapause_II_anoxia_vs_diapause_II_normoxia'}               
+            ],
+            "list_of_conditions_default_value":'diapause_II_anoxia_vs_diapause_II_normoxia',
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        },
+        "heatmap": {
+            "list_of_conditions": [
+                {'label': '4 days post diapause normoxia', 'value': '4_days_post_diapause_normoxia'},
+                {'label': 'diapause II anoxia', 'value': 'diapause_II_anoxia'},
+                {'label': 'diapause II normoxia', 'value': 'diapause_II_normoxia'},
+            ],
+            "list_of_conditions_default_value": ['diapause_II_anoxia', 'diapause_II_normoxia'
+            ],
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        },
+        "boxplot": {
+            "list_of_conditions": [
+                {'label': '4 days post diapause normoxia', 'value': '4_days_post_diapause_normoxia'},
+                {'label': 'diapause II anoxia', 'value': 'diapause_II_anoxia'},
+                {'label': 'diapause II normoxia', 'value': 'diapause_II_normoxia'},
+            ],
+            "list_of_conditions_default_value": ['diapause_II_anoxia', 'diapause_II_normoxia'
+            ],
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        },
+        "table": {
+            "list_of_conditions": [
+                {'label':'4 days post diapause normoxia vs diapause II anoxia','value':'4_days_post_diapause_normoxia_vs_diapause_II_anoxia'},
+                {'label':'4 days post diapause normoxia vs diapause II normoxia','value':'4_days_post_diapause_normoxia_vs_diapause_II_normoxia'},
+                {'label':'diapause II anoxia vs diapause II normoxia','value':'diapause_II_anoxia_vs_diapause_II_normoxia'}               
+            ],
+            "list_of_conditions_default_value":'diapause_II_anoxia_vs_diapause_II_normoxia',
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        }
+    }
+}
