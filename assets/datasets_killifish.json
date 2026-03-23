@@ -494,6 +494,20 @@
         "description": [
             "Single-cell RNA sequencing data from head kidney samples across different age groups."
         ]
+    },
+
+    {
+        "Strain": ["N. furzeri (GRZ)"],
+        "Tissue": ["Kidney"],
+        "Sex": ["Male", "Female"],
+        "Library": ["Single-nucleus RNA-seq"],
+        "Condition": ["6 weeks", "18 weeks", "SGLT2 inhibition","dapagliflozin"],
+        "Theme": ["Aging"],
+        "title": ["Sodium-glucose co-transporter 2 inhibition improves age-dependent kidney microvascular rarefaction"],
+        "href": ["sc-rna-seq-37"],
+        "description": [
+            "Single-cell RNA sequencing data from young and old kidneys and impact of SGLT2 inhibition with dapagliflozin."
+        ]
     }
 
 ]
