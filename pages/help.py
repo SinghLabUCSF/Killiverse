@@ -48,17 +48,17 @@ navigation = html.Div(dbc.Nav(
 ), style={"overflow-y": "auto", "height": "80vh"}, className="sticky-top")
 
 a_1 = dcc.Markdown('''
-    ## Bulk RNA-seq (differential gene expression analysis)
+    ### Bulk RNA-seq (differential gene expression analysis)
     Raw reads were processed using [nf-core/rnaseq 3.18.0](https://nf-co.re/rnaseq/3.18.0/) (_Nat Biotechnol_ **38**, 276-278 (2020)) pipeline. They were processed against [GCF_001465895.1_Nfu_20140520](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_001465895.1/) _N.furzeri_ genome assembly. Read alignment and quantification were performed with STAR (_Bioinformatics_. 2013 Jan 1;29(1):15-21) and RSEM (_BMC Bioinformatics_ 12, 323 (2011)) respectively. Differential gene expression analysis was performed using PyDESeq2 package (_Bioinformatics_. 2023 Sep 2;39(9):btad547). Genes with counts less than 10 in more than 80% of the samples were excluded from the analysis.  
     ''', id="help-bulk-rnaseq-intro-dge")                
 
 a_2 = dcc.Markdown('''
-    ### Summary
+    #### Summary
     1. The publication abstract is accompanied by links to the raw sequencing data deposited in the Gene Expression Omnibus (GEO) or the Sequence Read Archive (SRA), along with the digital object identifier (DOI) of the original article.
     ''', id="help-bulk-rnaseq-summary-dge")
 
 a_3 = dcc.Markdown('''
-    ### Volcano plot
+    #### Volcano plot
     1. Select the condition of interest and genes from the respective dropdown menus. One can choose the desired adjusted p-value using radio buttons and set the required log2(fold change) via the slider.
     2. Hover over points in the plot to see gene names. Clicking a point labels it on the plot and adds the gene to the selected genes list. Removing a gene from the list removes its label from the plot, while adding a gene via the dropdown also adds its label to the plot.
     3. Perform 'Box select' on the plot by clicking ![](../assets/other/box_select.png " ") icon in the modebar on upper right corner. Expression data for genes within the selected area will be displayed in the table below the volcano plot. Double-clicking on the plot will clear the current selection.       
@@ -67,20 +67,20 @@ a_3 = dcc.Markdown('''
     ''', id="help-bulk-rnaseq-volcano-dge")
 
 a_4 = dcc.Markdown('''
-    ### Heatmap
+    #### Heatmap
     1. Select one or more samples from the dropdown.
     2. Select genes from the dropdown or paste them as comma separated list in the textbox.
     ''', id="help-bulk-rnaseq-heatmap-dge")
 
 a_5 = dcc.Markdown('''                
-    ### Table
+    #### Table
     1. Select a condition from the dropdown.
     2. Set the number of records per page via the input field in the upper left corner. 
     3. Download the table as a csv file by clicking on 'Download CSV' button.
     ''', id="help-bulk-rnaseq-table-dge")
 
 a_6 = dcc.Markdown('''                
-    ### Box plot
+    #### Box plot
     1. Select the conditions of interest and genes from the respective dropdown menus.
     2. Select between linear and logarithmic scales using radio buttons.
     ---
@@ -89,27 +89,27 @@ a_6 = dcc.Markdown('''
 #-----------------------------------------------------------
 
 e_1 = dcc.Markdown('''
-    ## Bulk RNA-seq (longitudinal gene expression analysis)
+    ### Bulk RNA-seq (longitudinal gene expression analysis)
     Raw reads were processed using [nf-core/rnaseq 3.18.0](https://nf-co.re/rnaseq/3.18.0/) (_Nat Biotechnol_ **38**, 276-278 (2020)) pipeline. They were processed against [GCF_001465895.1_Nfu_20140520](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_001465895.1/) _N.furzeri_ genome assembly. Read alignment and quantification were performed with STAR (_Bioinformatics_. 2013 Jan 1;29(1):15-21) and RSEM (_BMC Bioinformatics_ 12, 323 (2011)) respectively. Normalized counts were generated using PyDESeq2 package (_Bioinformatics_. 2023 Sep 2;39(9):btad547).
-    ### Summary
+    #### Summary
     1. The publication abstract is accompanied by links to the raw sequencing data deposited in the Gene Expression Omnibus (GEO) or the Sequence Read Archive (SRA), along with the digital object identifier (DOI) of the original article.
     ''', id="help-bulk-rnaseq-summary")
 
 e_2 = dcc.Markdown('''
-    ### Line Graph
+    #### Line Graph
     1. Select one or more conditions from the dropdown. 
     2. Select genes from the dropdown.
     3. Users can copy list of genes to the clipboard by clicking the icon below the drop down menu.
     ''', id="help-bulk-rnaseq-linegraph")
 
 e_3 = dcc.Markdown('''
-    ### Heatmap
+    #### Heatmap
     1. Select one or more samples from the dropdown.
     2. Select genes from the dropdown or paste them as comma separated list in the textbox.
     ''', id="help-bulk-rnaseq-heatmap")
 
 e_4 = dcc.Markdown('''                
-    ### Table
+    #### Table
     1. Select a tissue/condition from the dropdown.
     2. Set the number of records per page via the input field in the upper left corner. 
     3. Download the table as a csv file by clicking on 'Download CSV' button.
@@ -117,7 +117,7 @@ e_4 = dcc.Markdown('''
     ''', id="help-bulk-rnaseq-table")
 
 e_5 = dcc.Markdown('''                
-    ### Box plot
+    #### Box plot
     1. Select the conditions of interest and genes from the respective dropdown menus.
     2. Select between linear and logarithmic scales using radio buttons.
     ---
@@ -126,17 +126,17 @@ e_5 = dcc.Markdown('''
 #-----------------------------------------------------------
 
 b_1 = dcc.Markdown('''
-    ## Single cell RNA-seq
+    ### Single cell RNA-seq
     Plots were generated using Seurat/AnnData objects provided by the authors.
     ''', id="help-sc-rnaseq-intro")
 
 b_2 = dcc.Markdown('''
-    ### Summary
+    #### Summary
     1. The publication abstract is accompanied by links to the raw sequencing data deposited in the Gene Expression Omnibus (GEO) or the Sequence Read Archive (SRA), along with the digital object identifier (DOI) of the original article.
     ''', id="help-sc-rnaseq-summary")
 
 b_3 = html.Div(dcc.Markdown('''                                
-    ### UMAP
+    #### UMAP
     1. Set marker size using slider. 
     2. Use the dropdown to pick an annotation for the UMAP visualization.
     3. Select color theme from drop down for gene expression in UMAP. Learn more about the themes listed [here](https://plotly.com/python/builtin-colorscales/#builtin-sequential-color-scales). 
@@ -145,7 +145,7 @@ b_3 = html.Div(dcc.Markdown('''
     '''), id="help-sc-rnaseq-umap")    
 
 b_4 = dcc.Markdown('''                                
-    ### Bubble plot
+    #### Bubble plot
     In this plot, the color of each bubble represents the average expression level of the gene among the cells expressing it, while the bubble size reflects the proportion of cells in which the gene is expressed.
                         
     1. Select condition from the dropdown by which gene expression data will be grouped.
@@ -154,7 +154,7 @@ b_4 = dcc.Markdown('''
     ''', id="help-sc-rnaseq-bubble")
 
 b_5 = dcc.Markdown('''
-    ### Proportionl plot
+    #### Proportionl plot
     1. The first dropdown allows selection of a grouping variable (e.g., cell type, tissue, or sex).
     2. The second dropdown selects the variable to summarize. 
     3. Toggle radio buttons to display values as either counts or percentages.
@@ -163,7 +163,7 @@ b_5 = dcc.Markdown('''
     ''', id="help-sc-rnaseq-proportion")                    
 
 b_6 = dcc.Markdown('''
-    ### Table
+    #### Table
     1. The first dropdown allows selection of one or more grouping variables (e.g., cell type, tissue, or sex).
     2. Select genes of interest from second drop down.
 
@@ -181,7 +181,7 @@ b_6 = dcc.Markdown('''
 #-----------------------------------------------------------
 
 f_1 = dcc.Markdown('''
-    ## Orthologs
+    ### Orthologs
     This section provides information on orthologous genes between _Nothobranchius furzeri_ and other model organisms.
     These orthologs have been identified through bidirectional best BLAST hits using the following databases:
     --- 
@@ -190,7 +190,7 @@ f_1 = dcc.Markdown('''
 #-----------------------------------------------------------
 
 c_1 = dcc.Markdown('''
-    ## Interacting with graphs
+    ### Interacting with graphs
 
     Killiverse is developed using the [Dash framework](https://dash.plotly.com/), which leverages the open-source Plotly.py library to create interactive graphs. 
     Every graph features a modebar in the top right corner. 
@@ -205,7 +205,7 @@ c_1 = dcc.Markdown('''
     ''', id="help-graphs")
 
 d_1 = dcc.Markdown('''
-    ## Interacting with tables
+    ### Interacting with tables
     Dash wraps [AG Grid](https://www.ag-grid.com/) for tables.
                     
     1. Columns can be rearranged by dragging them to a new position in the table.
