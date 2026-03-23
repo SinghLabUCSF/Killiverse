@@ -1,0 +1,1 @@
+df_umap_metadata.parquet  has column names changed from 'cluster' to 'cell_type' and 'orig.ident' to 'condition'
