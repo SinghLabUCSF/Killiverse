@@ -3,25 +3,12 @@
         "summary": {
             "abstract":
             '''
-            Aging is associated with progressive tissue dysfunction, leading to frailty and mortality. 
-            Characterizing aging features, such as changes in gene expression and dynamics, shared 
-            across tissues or specific to each tissue, is crucial for understanding systemic and local factors 
-            contributing to the aging process. We performed RNA-sequencing on 13 tissues at 6 different 
-            ages in the African turquoise killifish, the shortest-lived vertebrate that can be raised in captivity. 
-            This comprehensive, sex-balanced 'atlas' dataset reveals the varying strength of sex-age 
-            interactions across killifish tissues and identifies age-altered biological pathways that are 
-            evolutionarily conserved. Demonstrating the utility of this resource, we discovered that the 
-            killifish head kidney exhibits a myeloid bias during aging, a phenomenon more pronounced in 
-            females than in males. In addition, we developed tissue-specific 'transcriptomic clocks' and 
-            identified biomarkers predictive of chronological age. We show the importance of sex-specific 
-            clocks for selected tissues and use the tissue clocks to evaluate a dietary intervention in the 
-            killifish. Our work provides a comprehensive resource for studying aging dynamics across 
-            tissues in the killifish, a powerful vertebrate aging model.
+            Aging is associated with progressive tissue dysfunction, leading to frailty and mortality. Characterizing aging features, such as changes in gene expression and dynamics, shared across tissues or specific to each tissue, is crucial for understanding systemic and local factors contributing to the aging process. We performed RNA sequencing on 13 tissues at six different ages in male and female African turquoise killifish, the shortest-lived vertebrate that can be raised in captivity. This comprehensive, sex-balanced ‘atlas’ dataset revealed varying strength of sex–age interactions across killifish tissues and age-altered genes and biological pathways that are evolutionarily conserved in mice and humans. We discovered a female-biased myeloid shift with age in the killifish hematopoietic organ, developed tissue-specific ‘transcriptomic clocks’ and identified biomarkers predictive of chronological age. We showed the importance of sex-specific clocks for selected tissues, validated the tissue clocks with an independent transcriptomic dataset and used them to evaluate different lifespan interventions in the killifish. Our work provides a comprehensive resource for studying aging dynamics across tissues in the killifish, a powerful vertebrate aging model.
             ''',
-            "doi": "10.1101/2025.01.28.635350",
-            "link_to_publication": "https://doi.org/10.1101/2025.01.28.635350",
-            "dataset_id": "",
-            "link_to_dataset": ""
+            "doi": "10.1038/s43587-026-01074-6",
+            "link_to_publication": "https://doi.org/10.1038/s43587-026-01074-6",
+            "dataset_id": "BioProject: PRJNA1274512",
+            "link_to_dataset": "https://www.ncbi.nlm.nih.gov/Traces/study/?acc=PRJNA1274512"
         },
         "linegraph": {
             "list_of_conditions": [
