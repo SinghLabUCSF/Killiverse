@@ -508,6 +508,48 @@
         "description": [
             "Single-cell RNA sequencing data from young and old kidneys and impact of SGLT2 inhibition with dapagliflozin."
         ]
+    },
+
+    {
+        "Strain": ["N. furzeri (GRZ)"],
+        "Tissue": ["Brain", "Gut", "Heart", "Liver", "Muscle", "Skin", "Testis"],
+        "Sex": ["Male"],
+        "Library": ["Proteomics"],
+        "Condition": ["3.5 months", "7 months", "TERT mutant"],
+        "Theme": ["Aging"],
+        "title": ["Tissue-specific landscape of protein aggregation and quality control in an aging vertebrate (part I)"],
+        "href": ["proteome-38"],
+        "description": [
+            "Killifish aggregate proteome data for three young (3.5 months) and three old (7 months) wild-type killifish as well as three old (7 months) telomerase-deficient (TERTΔ8/Δ8) killifish."
+        ]
+    },
+
+    {
+        "Strain": ["N. furzeri (GRZ)"],
+        "Tissue": ["Brain", "Gut", "Heart", "Liver", "Muscle", "Skin", "Testis"],
+        "Sex": ["Male"],
+        "Library": ["Proteomics"],
+        "Condition": ["3.5 months", "7 months", "TERT mutant"],
+        "Theme": ["Aging"],
+        "title": ["Tissue-specific landscape of protein aggregation and quality control in an aging vertebrate (part II)"],
+        "href": ["proteome-39"],
+        "description": [
+            "Killifish total lysate proteome data for three young (3.5 months) and three old (7 months) wild-type killifish as well as three old (7 months) telomerase-deficient (TERTΔ8/Δ8) killifish."
+        ]
+    },
+
+    {
+        "Strain": ["N. furzeri (GRZ)"],
+        "Tissue": ["Brain", "Gut", "Heart", "Liver", "Muscle", "Skin", "Testis"],
+        "Sex": ["Male"],
+        "Library": ["Proteomics"],
+        "Condition": ["3.5 months", "7 months", "TERT mutant"],
+        "Theme": ["Aging"],
+        "title": ["Tissue-specific landscape of protein aggregation and quality control in an aging vertebrate (part III)"],
+        "href": ["proteome-40"],
+        "description": [
+            "Killifish aggregate propensity proteome data for three young (3.5 months) and three old (7 months) wild-type killifish as well as three old (7 months) telomerase-deficient (TERTΔ8/Δ8) killifish."
+        ]
     }
 
 ]
