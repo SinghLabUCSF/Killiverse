@@ -6,3 +6,6 @@ assets/study_35/normalized_counts_df_35.parquet filter=lfs diff=lfs merge=lfs -t
 assets/study_35/tpm_df_35.parquet filter=lfs diff=lfs merge=lfs -text
 assets/study_36/umap_df_36.parquet filter=lfs diff=lfs merge=lfs -text
 assets/study_37/df_umap_metadata_37.parquet filter=lfs diff=lfs merge=lfs -text
+assets/study_38/normalized_counts_df_38.parquet filter=lfs diff=lfs merge=lfs -text
+assets/study_39/normalized_counts_df_39.parquet filter=lfs diff=lfs merge=lfs -text
+assets/study_40/normalized_counts_df_40.parquet filter=lfs diff=lfs merge=lfs -text
