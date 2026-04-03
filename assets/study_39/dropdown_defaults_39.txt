@@ -1,0 +1,128 @@
+{
+    "39": {
+        "summary": {
+            "abstract":
+            '''
+            Protein aggregation is a hallmark of age-related neurodegeneration. Yet, aggregation during normal aging and in tissues other than the brain is poorly understood. Here, we leverage the African turquoise killifish to systematically profile protein aggregates in seven tissues of an aging vertebrate. Age-dependent aggregation is strikingly tissue specific and not simply driven by protein expression differences. Experimental interrogation in killifish and yeast, combined with machine learning, indicates that this specificity is linked to protein-autonomous biophysical features and tissue-selective alterations in protein quality control. Co-aggregation of protein quality control machinery during aging may further reduce proteostasis capacity, exacerbating aggregate burden. A segmental progeria model with accelerated aging in specific tissues exhibits selectively increased aggregation in these same tissues. Intriguingly, many age-related protein aggregates arise in wild-type proteins that, when mutated, drive human diseases. Our data chart a comprehensive landscape of protein aggregation during vertebrate aging and identify strong, tissue-specific associations with dysfunction and disease.
+            ''',
+            "doi": "10.1016/j.devcel.2024.04.014",
+            "link_to_publication": "https://doi.org/10.1016/j.devcel.2024.04.014",
+            "dataset_id": "Supplementary Information: Table S2 ",
+            "link_to_dataset": "https://www.sciencedirect.com/science/article/pii/S1534580724002661?via%3Dihub#app2"
+        },
+        "volcanoplot": {
+            "list_of_conditions": [
+                {'label': 'Old Brain vs Young Brain', 'value': 'Old_Brain_vs_Young_Brain'},
+                {'label': 'Old Gut vs Young Gut', 'value': 'Old_Gut_vs_Young_Gut'},
+                {'label': 'Old Heart vs Young Heart', 'value': 'Old_Heart_vs_Young_Heart'},
+                {'label': 'Old Liver vs Young Liver', 'value': 'Old_Liver_vs_Young_Liver'},
+                {'label': 'Old Muscle vs Young Muscle', 'value': 'Old_Muscle_vs_Young_Muscle'},
+                {'label': 'Old Skin vs Young Skin', 'value': 'Old_Skin_vs_Young_Skin'},
+                {'label': 'Old Testis vs Young Testis', 'value': 'Old_Testis_vs_Young_Testis'},
+                {'label': 'TERT Brain vs Old Brain', 'value': 'TERT_Brain_vs_Old_Brain'},
+                {'label': 'TERT Brain vs Young Brain', 'value': 'TERT_Brain_vs_Young_Brain'},
+                {'label': 'TERT Gut vs Old Gut', 'value': 'TERT_Gut_vs_Old_Gut'},
+                {'label': 'TERT Gut vs Young Gut', 'value': 'TERT_Gut_vs_Young_Gut'},
+                {'label': 'TERT Heart vs Old Heart', 'value': 'TERT_Heart_vs_Old_Heart'},
+                {'label': 'TERT Heart vs Young Heart', 'value': 'TERT_Heart_vs_Young_Heart'},
+                {'label': 'TERT Liver vs Old Liver', 'value': 'TERT_Liver_vs_Old_Liver'},
+                {'label': 'TERT Liver vs Young Liver', 'value': 'TERT_Liver_vs_Young_Liver'},
+                {'label': 'TERT Muscle vs Old Muscle', 'value': 'TERT_Muscle_vs_Old_Muscle'},
+                {'label': 'TERT Muscle vs Young Muscle', 'value': 'TERT_Muscle_vs_Young_Muscle'},
+                {'label': 'TERT Skin vs Old Skin', 'value': 'TERT_Skin_vs_Old_Skin'},
+                {'label': 'TERT Skin vs Young Skin', 'value': 'TERT_Skin_vs_Young_Skin'},
+                {'label': 'TERT Testis vs Old Testis', 'value': 'TERT_Testis_vs_Old_Testis'},
+                {'label': 'TERT Testis vs Young Testis', 'value': 'TERT_Testis_vs_Young_Testis'},       
+            ],
+            "list_of_conditions_default_value":'Old_Brain_vs_Young_Brain',
+            "list_of_genes_default_value": ['lmnb2','commd10','LOC107392296'
+            ]
+        },
+        "heatmap": {
+            "list_of_conditions": [
+                {'label': 'Old Brain', 'value': 'Old_Brain'},
+                {'label': 'Old Gut', 'value': 'Old_Gut'},
+                {'label': 'Old Heart', 'value': 'Old_Heart'},
+                {'label': 'Old Liver', 'value': 'Old_Liver'},
+                {'label': 'Old Muscle', 'value': 'Old_Muscle'},
+                {'label': 'Old Skin', 'value': 'Old_Skin'},
+                {'label': 'Old Testis', 'value': 'Old_Testis'},
+                {'label': 'TERT Brain', 'value': 'TERT_Brain'},
+                {'label': 'TERT Gut', 'value': 'TERT_Gut'},
+                {'label': 'TERT Heart', 'value': 'TERT_Heart'},
+                {'label': 'TERT Liver', 'value': 'TERT_Liver'},
+                {'label': 'TERT Muscle', 'value': 'TERT_Muscle'},
+                {'label': 'TERT Skin', 'value': 'TERT_Skin'},
+                {'label': 'TERT Testis', 'value': 'TERT_Testis'},
+                {'label': 'Young Brain', 'value': 'Young_Brain'},
+                {'label': 'Young Gut', 'value': 'Young_Gut'},
+                {'label': 'Young Heart', 'value': 'Young_Heart'},
+                {'label': 'Young Liver', 'value': 'Young_Liver'},
+                {'label': 'Young Muscle', 'value': 'Young_Muscle'},
+                {'label': 'Young Skin', 'value': 'Young_Skin'},
+                {'label': 'Young Testis', 'value': 'Young_Testis'},
+            ],
+            "list_of_conditions_default_value": ['Young_Brain', 'Old_Brain', 
+            ],
+            "list_of_genes_default_value": ['lmnb2','commd10','LOC107392296'
+            ]
+        },
+        "boxplot": {
+            "list_of_conditions": [
+                {'label': 'Old Brain', 'value': 'Old_Brain'},
+                {'label': 'Old Gut', 'value': 'Old_Gut'},
+                {'label': 'Old Heart', 'value': 'Old_Heart'},
+                {'label': 'Old Liver', 'value': 'Old_Liver'},
+                {'label': 'Old Muscle', 'value': 'Old_Muscle'},
+                {'label': 'Old Skin', 'value': 'Old_Skin'},
+                {'label': 'Old Testis', 'value': 'Old_Testis'},
+                {'label': 'TERT Brain', 'value': 'TERT_Brain'},
+                {'label': 'TERT Gut', 'value': 'TERT_Gut'},
+                {'label': 'TERT Heart', 'value': 'TERT_Heart'},
+                {'label': 'TERT Liver', 'value': 'TERT_Liver'},
+                {'label': 'TERT Muscle', 'value': 'TERT_Muscle'},
+                {'label': 'TERT Skin', 'value': 'TERT_Skin'},
+                {'label': 'TERT Testis', 'value': 'TERT_Testis'},
+                {'label': 'Young Brain', 'value': 'Young_Brain'},
+                {'label': 'Young Gut', 'value': 'Young_Gut'},
+                {'label': 'Young Heart', 'value': 'Young_Heart'},
+                {'label': 'Young Liver', 'value': 'Young_Liver'},
+                {'label': 'Young Muscle', 'value': 'Young_Muscle'},
+                {'label': 'Young Skin', 'value': 'Young_Skin'},
+                {'label': 'Young Testis', 'value': 'Young_Testis'},
+            ],
+            "list_of_conditions_default_value": ['Young_Brain', 'Old_Brain', 
+            ],
+            "list_of_genes_default_value": ['lmnb2','commd10','LOC107392296'
+            ]
+        },
+        "table": {
+            "list_of_conditions": [
+                {'label': 'Old Brain vs Young Brain', 'value': 'Old_Brain_vs_Young_Brain'},
+                {'label': 'Old Gut vs Young Gut', 'value': 'Old_Gut_vs_Young_Gut'},
+                {'label': 'Old Heart vs Young Heart', 'value': 'Old_Heart_vs_Young_Heart'},
+                {'label': 'Old Liver vs Young Liver', 'value': 'Old_Liver_vs_Young_Liver'},
+                {'label': 'Old Muscle vs Young Muscle', 'value': 'Old_Muscle_vs_Young_Muscle'},
+                {'label': 'Old Skin vs Young Skin', 'value': 'Old_Skin_vs_Young_Skin'},
+                {'label': 'Old Testis vs Young Testis', 'value': 'Old_Testis_vs_Young_Testis'},
+                {'label': 'TERT Brain vs Old Brain', 'value': 'TERT_Brain_vs_Old_Brain'},
+                {'label': 'TERT Brain vs Young Brain', 'value': 'TERT_Brain_vs_Young_Brain'},
+                {'label': 'TERT Gut vs Old Gut', 'value': 'TERT_Gut_vs_Old_Gut'},
+                {'label': 'TERT Gut vs Young Gut', 'value': 'TERT_Gut_vs_Young_Gut'},
+                {'label': 'TERT Heart vs Old Heart', 'value': 'TERT_Heart_vs_Old_Heart'},
+                {'label': 'TERT Heart vs Young Heart', 'value': 'TERT_Heart_vs_Young_Heart'},
+                {'label': 'TERT Liver vs Old Liver', 'value': 'TERT_Liver_vs_Old_Liver'},
+                {'label': 'TERT Liver vs Young Liver', 'value': 'TERT_Liver_vs_Young_Liver'},
+                {'label': 'TERT Muscle vs Old Muscle', 'value': 'TERT_Muscle_vs_Old_Muscle'},
+                {'label': 'TERT Muscle vs Young Muscle', 'value': 'TERT_Muscle_vs_Young_Muscle'},
+                {'label': 'TERT Skin vs Old Skin', 'value': 'TERT_Skin_vs_Old_Skin'},
+                {'label': 'TERT Skin vs Young Skin', 'value': 'TERT_Skin_vs_Young_Skin'},
+                {'label': 'TERT Testis vs Old Testis', 'value': 'TERT_Testis_vs_Old_Testis'},
+                {'label': 'TERT Testis vs Young Testis', 'value': 'TERT_Testis_vs_Young_Testis'},       
+            ],
+            "list_of_conditions_default_value":'Old_Brain_vs_Young_Brain',
+            "list_of_genes_default_value": ['lmnb2','commd10','LOC107392296'
+            ]
+        }
+    }
+}
