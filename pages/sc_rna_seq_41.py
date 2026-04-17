@@ -370,7 +370,7 @@ layout = html.Div(id="layout-41", children=[
 def load_file(layout_id, flag_data):
     global umap_df_41, summary, umap, bubbleplot, barplot, table
     if umap_df_41 is None:
-            umap_df_41 = pd.read_csv("./assets/study_41/df_umap_metadata_41.csv")
+            umap_df_41 = pd.read_parquet("./assets/study_41/df_umap_metadata_41.parquet")
             umap_df_41 = umap_df_41.set_index("names") 
             flag_data =[{"completed":True}]
             return flag_data
