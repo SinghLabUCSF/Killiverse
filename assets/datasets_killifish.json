@@ -506,7 +506,7 @@
         "title": ["Sodium-glucose co-transporter 2 inhibition improves age-dependent kidney microvascular rarefaction"],
         "href": ["sc-rna-seq-37"],
         "description": [
-            "Single-cell RNA sequencing data from young and old kidneys and impact of SGLT2 inhibition with dapagliflozin."
+            "Single-nucleus RNA sequencing data from young and old kidneys and impact of SGLT2 inhibition with dapagliflozin."
         ]
     },
 
@@ -517,7 +517,7 @@
         "Library": ["Proteomics"],
         "Condition": ["3.5 months", "7 months", "TERT mutant"],
         "Theme": ["Aging"],
-        "title": ["Tissue-specific landscape of protein aggregation and quality control in an aging vertebrate (part I)"],
+        "title": ["Tissue-specific landscape of protein aggregation and quality control in an aging vertebrate (Dataset 1)"],
         "href": ["proteome-38"],
         "description": [
             "Killifish aggregate proteome data for three young (3.5 months) and three old (7 months) wild-type killifish as well as three old (7 months) telomerase-deficient (TERTΔ8/Δ8) killifish."
@@ -531,7 +531,7 @@
         "Library": ["Proteomics"],
         "Condition": ["3.5 months", "7 months", "TERT mutant"],
         "Theme": ["Aging"],
-        "title": ["Tissue-specific landscape of protein aggregation and quality control in an aging vertebrate (part II)"],
+        "title": ["Tissue-specific landscape of protein aggregation and quality control in an aging vertebrate (Dataset 2)"],
         "href": ["proteome-39"],
         "description": [
             "Killifish total lysate proteome data for three young (3.5 months) and three old (7 months) wild-type killifish as well as three old (7 months) telomerase-deficient (TERTΔ8/Δ8) killifish."
@@ -545,10 +545,24 @@
         "Library": ["Proteomics"],
         "Condition": ["3.5 months", "7 months", "TERT mutant"],
         "Theme": ["Aging"],
-        "title": ["Tissue-specific landscape of protein aggregation and quality control in an aging vertebrate (part III)"],
+        "title": ["Tissue-specific landscape of protein aggregation and quality control in an aging vertebrate (Dataset 3)"],
         "href": ["proteome-40"],
         "description": [
             "Killifish aggregate propensity proteome data for three young (3.5 months) and three old (7 months) wild-type killifish as well as three old (7 months) telomerase-deficient (TERTΔ8/Δ8) killifish."
+        ]
+    },
+
+    {
+        "Strain": ["N. furzeri (GRZ)", "N. furzeri (ZMZ-1001)"],
+        "Tissue": ["Brain"],
+        "Sex": ["Male","Female"],
+        "Library": ["Single-nucleus RNA-seq"],
+        "Condition": ["6 weeks", "10 weeks", "16 weeks", "26 weeks"],
+        "Theme": ["Aging"],
+        "title": ["A multi-omic atlas in the African turquoise killifish reveals increased glucocorticoid signaling as a hallmark of brain aging."],
+        "href": ["sc-rna-seq-41"],
+        "description": [
+            "Single nucleus RNA-seq data from the brains of male and female N. furzeri (GRZ and ZMZ-1001 strains) across different age groups."
         ]
     }
 
