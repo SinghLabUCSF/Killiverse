@@ -1,3 +1,6 @@
+import re
+#from turtle import color
+
 import dash
 from dash import Dash, html, dcc, Input, Output, callback, State, ctx
 import dash_bootstrap_components as dbc
@@ -20,6 +23,7 @@ homolog_symbol_table = None
 homolog_id_table = None
 homo_sapiens_function_table = None
 homo_sapiens_go_term_table = None
+go_terms_with_namespace = None
 
 # We only want 22,207 protein coding genes
 gene_list_homologs = sorted(pd.read_csv('./assets/study_homologs/gene_symbol_homologs.csv')['nothobranchius_furzeri'].tolist(), key=str.lower)
@@ -162,10 +166,11 @@ layout = html.Div(id="layout-homologs", children=[
     [State("store-flag-homologs", "data")]
 )
 def load_file(layout_id, flag_data):
-    global homolog_symbol_table, homolog_id_table
-    if homolog_symbol_table is None or homolog_id_table is None:
+    global homolog_symbol_table, homolog_id_table, go_terms_with_namespace
+    if homolog_symbol_table is None or homolog_id_table is None or go_terms_with_namespace is None: 
         homolog_symbol_table = pd.read_csv('./assets/study_homologs/gene_symbol_homologs.csv')
         homolog_id_table = pd.read_csv('./assets/study_homologs/merged_GeneID.tsv',sep='\t')
+        go_terms_with_namespace = pd.read_csv('./assets/study_homologs/go_terms_with_namespace.tsv', sep='\t')
         flag_data=[{"completed":True}]
         return flag_data
     return flag_data
@@ -178,7 +183,7 @@ def load_file(layout_id, flag_data):
     State("drop-down-genes-homologs", "value")
 )
 def update_gene_summary(nclicks, selected_gene):
-    global homolog_symbol_table, homolog_id_table, homo_sapiens_function_table, homo_sapiens_go_term_table
+    global homolog_symbol_table, homolog_id_table, homo_sapiens_function_table, homo_sapiens_go_term_table, go_terms_with_namespace
     
     if homolog_id_table is None or homolog_symbol_table is None: 
         return []
@@ -201,10 +206,67 @@ def update_gene_summary(nclicks, selected_gene):
     homo_sapiens_go_terms = homo_sapiens_go_term_table[homo_sapiens_go_term_table['GeneID'] == homolog_id_table.at[row_number, 'homo_sapiens']]
     
     if(homo_sapiens_go_terms.empty):
-        go_terms = "No annotations available"
+        # go_terms = "No annotations available"
+        go_annotation_card = dbc.Card(
+            dbc.CardBody([
+            html.B("GO annotations (from PAN-GO Human Functionome)"),
+                html.Div("No annotations available"),
+            ]),
+        )
     else:
         go_terms = homo_sapiens_go_terms['term'].iloc[0]
 
+        #print(go_terms)
+
+        go_terms_list = go_terms.split(",")
+        go_terms_list = [x.strip() for x in go_terms_list]
+        # ['chromatin binding (GO:0003682)', 'histone H3K27 methyltransferase activity (GO:0046976)']
+        #print(go_terms_list)
+
+        go_terms_codes = re.findall(r"\(GO:\d+\)", go_terms)
+        go_terms_codes = [term.replace("(", "").replace(")", "") for term in go_terms_codes]
+        # ['GO:0003682', 'GO:0046976', 'GO:0031507', 'GO:0005634', 'GO:0035098']
+        # print(go_terms_codes)
+
+        go_dict = dict(zip(go_terms_codes, go_terms_list))
+        # {'GO:0003682': 'chromatin binding (GO:0003682)', 'GO:0046976': 'histone H3K27 methyltransferase activity (GO:0046976)'}
+        # print(go_dict)
+
+        go_terms_cc = []
+        go_terms_bp = []
+        go_terms_mf = []
+        
+        #print(go_terms_with_namespace)
+
+        for key,value in go_dict.items():
+            if go_terms_with_namespace.loc[
+                go_terms_with_namespace['go_term'] == key, 'namespace'].eq('cellular_component').any():
+                    go_terms_cc.append(value)
+            elif go_terms_with_namespace.loc[
+                go_terms_with_namespace['go_term'] == key, 'namespace'].eq('biological_process').any():
+                    go_terms_bp.append(value)
+            elif go_terms_with_namespace.loc[
+                go_terms_with_namespace['go_term'] == key, 'namespace'].eq('molecular_function').any():
+                    go_terms_mf.append(value)
+        
+        #print(go_terms_cc)
+        #print(go_terms_bp)
+        #print(go_terms_mf)
+
+        go_annotation_card = dbc.Card(dbc.CardBody([
+                            html.B("GO annotations (from PAN-GO Human Functionome)"),
+                            html.Br(),
+                            html.Br(),
+                            html.B(html.Div("cellular component")),
+                            html.Div(', '.join(go_terms_cc) if go_terms_cc else ''),
+                            html.Br(),
+                            html.B(html.Div("biological process")),
+                            html.Div(', '.join(go_terms_bp) if go_terms_bp else ''),
+                            html.Br(),
+                            html.B(html.Div("molecular function")),
+                            html.Div(', '.join(go_terms_mf) if go_terms_mf else ''),
+                        ]))
+        
     # retriving gene ids of homologs from other species from homolog_id_table
     other_species_homologs_ids = homolog_id_table.loc[row_number].tolist()
 
@@ -234,12 +296,7 @@ def update_gene_summary(nclicks, selected_gene):
                         ]),
                     ),
                     html.Br(),
-                    dbc.Card(
-                        dbc.CardBody([
-                            html.B("GO annotations (from PAN-GO Human Functionome)"),
-                            html.Div(go_terms)
-                        ]),
-                    ),
+                    go_annotation_card,
                     html.Br(),
                     dbc.Card(
                         dbc.CardBody([
@@ -259,12 +316,7 @@ def update_gene_summary(nclicks, selected_gene):
                         ]),
                     ),
                     html.Br(),
-                    dbc.Card(
-                        dbc.CardBody([
-                            html.B("GO annotations (from PAN-GO Human Functionome)"),
-                            html.Div(go_terms)
-                        ]),
-                    ),
+                    go_annotation_card,                 
                     html.Br(),
                     dbc.Card(
                         dbc.CardBody([
@@ -284,12 +336,7 @@ def update_gene_summary(nclicks, selected_gene):
                         ]),
                     ),
                     html.Br(),
-                    dbc.Card(
-                        dbc.CardBody([
-                            html.B("GO annotations (from PAN-GO Human Functionome)"),
-                            html.Div(go_terms)
-                        ]),
-                    ),
+                    go_annotation_card,   
                     html.Br(),
                     dbc.Card(
                        dbc.CardBody([
