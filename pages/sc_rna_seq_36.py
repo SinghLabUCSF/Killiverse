@@ -369,7 +369,7 @@ layout = html.Div(id="layout-36", children=[
 def load_file(layout_id, flag_data):
     global umap_df_36
     if umap_df_36 is None:
-            umap_df_36 = pd.read_parquet("./assets/study_36/test_8.parquet", engine="pyarrow") 
+            umap_df_36 = pd.read_parquet("./assets/study_36/umap_df_36.parquet", engine="pyarrow") 
             flag_data =[{"completed":True}]
             return flag_data
     return flag_data    

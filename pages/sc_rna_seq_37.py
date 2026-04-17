@@ -356,7 +356,7 @@ layout = html.Div(id="layout-37", children=[
 def load_file(layout_id, flag_data):
     global umap_df_37, summary, umap, bubbleplot, barplot, table
     if umap_df_37 is None:
-            umap_df_37 = pd.read_parquet("./assets/study_37/df_umap_metadata.parquet", engine="pyarrow") 
+            umap_df_37 = pd.read_parquet("./assets/study_37/df_umap_metadata_37.parquet", engine="pyarrow") 
             flag_data =[{"completed":True}]
             return flag_data
     return flag_data    
