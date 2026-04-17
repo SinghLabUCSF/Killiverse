@@ -4,10 +4,6 @@ import dash_bootstrap_components as dbc
 
 dash.register_page(__name__, path="/")
 
-# In contrast, closely related species living in large rivers and lakes tend to have longer lifespans and lack the ability to undergo diapause. 
-# ##### Mittal, A. & Singh, P. P. (2025). **Killiverse: A Transcriptomic Browser for Killifish**. _Journal of Killifish Biology_.
-
-# Landing page
 carousel_visualizations = dbc.Carousel(
     items=[     
                     {
@@ -17,32 +13,34 @@ carousel_visualizations = dbc.Carousel(
                        # "caption": "UMAP plot",
                     },
                     
-                    {
-                        "key": "2", 
-                        "src": "./assets/about/volcano.svg", 
-                        "img_style": {"height": "35vh", "width": "100%", "objectFit": "contain"},
-                      #  "caption": "volcano plot",
-                    },
+                    #{
+                    #    "key": "2", 
+                    #    "src": "./assets/about/volcano.svg", 
+                    #    "img_style": {"height": "35vh", "width": "100%", "objectFit": "contain"},
+                    #  #  "caption": "volcano plot",
+                    #},
 
-                    {   "key": "3", 
-                        "src": "./assets/about/boxplot.svg", 
-                        "img_style": {"height": "35vh", "width": "100%", "objectFit": "contain"},
-                       # "caption": "box plot",
-                    },
+                    #{   "key": "3", 
+                    #    "src": "./assets/about/boxplot.svg", 
+                    #    "img_style": {"height": "35vh", "width": "100%", "objectFit": "contain"},
+                    #    "caption": "box plot",
+                    #},
 
                     {   "key": "4", 
                         "src": "./assets/about/heatmap.svg", 
                         "img_style": {"height": "35vh", "width": "100%", "objectFit": "contain"},
-                       # "caption": "box plot",
+                        #"caption": "box plot",
                     },
                 ],
-        controls=True,
-        indicators=True,
+        #controls=True,
+        #indicators=True,
         interval=4000,
         #ride="carousel",
         style={"height": "35vh" },
         variant="dark"
 )
+
+carousel_visualizations_2 = html.Div([html.Img(src='./assets/about/umap.svg', style={'height': '30vh'})], style = {'textAlign':'center'})
 
 carousel_furzeri = dbc.Carousel(
     items=[     
@@ -88,76 +86,59 @@ carousel_furzeri = dbc.Carousel(
         variant="dark"
 )
 
-carousel_killifsh = dbc.Carousel(
-    items=[     
-                    {
-                        "key": "1", 
-                        "src": "./assets/about/pps_variety.png", 
-                        "img_style": {"height": "30vh", "width": "100%", "objectFit": "contain"},
-                    },
+carousel_kill = html.Div([html.Img(src='./assets/about/pps_variety.png', style={'height': '30vh'})], style = {'textAlign':'center'})
 
-                    {   "key": "4", 
-                        "src": "./assets/about/pps_1.png", 
-                        "img_style": {"height": "30vh", "width": "100%", "objectFit": "contain"},
-                        #"caption": "Young and old male turquoise killifish | https://elifesciences.org/articles/41548 ",
-                        # https://davidson.weizmann.ac.il/en/online/sciencenews/genetic-shortcut-longevity 
-                        
-                    }
-                ],
-        controls=True,
-        indicators=True,
-        interval=4000,
-        #ride="carousel",
-        style={"height": "35vh" },
-        variant="dark"
+logo = html.Div(
+    style={"display": "flex", "alignItems": "center"},
+    children=[
+        html.Img(src="./assets/other/verse3.svg",
+                 style={"height": "6vh", "marginLeft":"5px", 'marginTop':'5px', 'marginBottom':'5px'}),
+
+        html.Div(style={
+            "borderLeft": "0.5px dotted #0F63FD",
+            "height": "4vh",
+            "marginRight": "10px",
+            "marginLeft": "10px",
+            "color":"#0F63FD",
+        }),
+
+        html.Span("Version 1.0 (April 5, 2026)", style={"color":"#0F63FD", 'marginTop': '7px', 'fontSize':'0.9em'}),
+    ]
 )
 
-about = html.Div([
-                dcc.Markdown(
-                    ''' 
-                     ## About 
-           
-                    ###### Killiverse is a transcriptomic browser designed for exploring gene expression data in killifish. It includes both single-cell and bulk RNA-seq datasets and provides interactive visualizations such as volcano plots, UMAPs, box plots, bar graphs, and heatmaps to aid in data interpretation. Currently, it hosts 5 single-cell RNA-seq dataset and 30 bulk RNA-seq datasets with plans to add more in the near future.
+about = html.Div(
+    [   html.Br(),
+        html.H4(
+            "Welcome"
+        , style={'color':'#0F63FD'}),
+        html.P(
+            "Killiverse is an interactive multiome browser for killifish. Currently, it hosts 7 single-cell/nucleus RNA-seq datasets, 31 bulk RNA-seq datasets, and 3 proteomics datasets with plans to add more in the near future. It provides interactive visualizations such as volcano plots, UMAPs, box plots, bar graphs, and heatmaps to aid data exploration."
+        ,style={"textAlign": "justify"}),
+        dbc.Button("Explore", color="primary", size="md", className="me-2", href="datasets"),
+    ],
+)
 
-                    '''),
-                    dbc.Button("Explore", color="primary", size="md", className="me-2", href="datasets"),
-            ], style = {'textAlign':'left'})
-
-killifish_desc = html.Div([
-                dcc.Markdown(
-                    '''
-                    ## Why study killifish?
-
-                    ###### Killifish, comprising over 1,200 species, are small teleost fish (bony fish) in the Order Cyprinodontiformes. They are remarkably resilient and thrive in a variety of environments. Some of the species that inhabit ephemeral ponds have evolved short lifespans, with embryos capable of surviving dry seasons by entering a state of suspended animation known as diapause. Killifish also exhibit impressive regenerative capabilities, such as fin repair. These traits make them a valuable model for diverse areas of biological research.
-
-                    ''')
-            ], style = {'textAlign':'left'})
-
+killifish_desc = html.Div([            
+        html.H4("Why study killifish?", style={'color':'#0F63FD'}),            
+        html.P(["Killifish, comprising ", html.Strong("over 1,200 species"), ", are small teleost fish (bony fish) in the Order Cyprinodontiformes. They are remarkably resilient and thrive in a variety of environments. Some of the species that inhabit ephemeral ponds have evolved ", html.Strong("short lifespans"), ", with embryos capable of surviving dry seasons by entering a state of suspended animation known as ", html.Strong("diapause"), ". Killifish also exhibit impressive regenerative capabilities, such as ", html.Strong("fin repair"), ". These traits make them a valuable model for diverse areas of biological research."])         
+    ],
+)
+                      
 furzeri_desc =  html.Div([
-                dcc.Markdown(
-                    '''
-                    ## What makes _Nothobranchius furzeri_ special? 
-
-                    ###### The African turquoise killifish (_Nothobranchius furzeri_) stands out for having the shortest known lifespan of any vertebrate in captivity—around six months. Despite its rapid aging, it mirrors many hallmarks of human aging, including neurodegeneration and cognitive decline. Remarkably, its embryos can remain in diapause for extended periods, even years, without compromising their future development—offering a unique window into aging, regeneration, and developmental biology.
-
-                    ''')
-            ], style = {'textAlign':'left'})  
+                    html.H4("What makes African turquoise killifish so special?", style={'color':'#0F63FD'}),
+                    html.P(["The African turquoise killifish ", html.I("Nothobranchius furzeri"), " stands out for having the ", html.Strong("shortest known lifespan"), " of any vertebrate in captivity—around six months. Despite its rapid aging, it mirrors many hallmarks of human aging, including neurodegeneration and cognitive decline. Remarkably, its embryos can remain in diapause for extended periods, even years, without compromising their future development—offering a unique window into aging, regeneration, and developmental biology."])
+                ],               
+)  
 
 carousel_vis = html.Div([
-                html.Br(),
-                html.Br(),
                 carousel_visualizations
             ], style = {'textAlign':'center'})
 
 carousel_kill = html.Div([
-                html.Br(),
-                html.Br(),
-                carousel_killifsh
+                carousel_kill
             ], style = {'textAlign':'center'})
 
 carousel_fur = html.Div([
-                html.Br(),
-                html.Br(),
                 carousel_furzeri
             ], style = {'textAlign':'center'})
 
@@ -165,48 +146,43 @@ carousel_fur = html.Div([
 
 layout = html.Div(
 
-    children=[
-        html.Br(),
+    children=[    
+        html.Div([
 
-        html.Div([html.Img(src='./assets/other/verse6.svg', style={'height': '15vh'})], style = {'textAlign':'center'}),
-        
-        dbc.Col([
-            dbc.Row([dbc.Col(about, md=5), dbc.Col(carousel_vis, md=7)]), 
-            
-            html.Hr(), 
-
-            dbc.Row([dbc.Col(killifish_desc, md=5), dbc.Col(carousel_kill, md=7)]), 
-
-            html.Hr(),
-            
-            dbc.Row([dbc.Col(furzeri_desc, md=5), dbc.Col(carousel_fur, md=7)]),
-            
-            html.Hr(),
-
+         dbc.Col([
+            dbc.Row([dbc.Col(about), dbc.Col(carousel_vis)]),
+            html.Hr(style={"height": "1px", "border-width": "0", "background-color": "#0F63FD"}),
+            dbc.Row([dbc.Col(killifish_desc), dbc.Col(carousel_kill)]), 
+            html.Hr(style={"height": "1px", "border-width": "0", "background-color": "#0F63FD"}),
+            dbc.Row([dbc.Col(furzeri_desc), dbc.Col(carousel_fur)]),
+            html.Hr(style={"height": "1px", "border-width": "0", "background-color": "#0F63FD"}),
             html.Div([
-                dcc.Markdown(
-                    '''
-                    ## **Reference**  
-
-                    ##### Research benefiting from this website should please cite: 
-
-                    
-                    '''
-                )], style = {'textAlign':'justify'}),
-                
-            html.Hr(),
-
+                html.H4(
+                  "Reference"
+                , style={'color':'#0F63FD'}),
+                html.P([
+                  "Research benefiting from this website should please cite:" 
+                ])
+            ]),   
+            html.Hr(style={"height": "1px", "border-width": "0", "background-color": "#0F63FD"}),
             html.Div([
                 dcc.Markdown(
                     '''
                     ###### © [Param Singh Lab](https://www.singhlabucsf.org/) @ University of California, San Francisco 
-                    
-                    ###### Version 1.0
-                    
-                    ###### _Last_ _updated_ _on_ _Jan_ _5,_ _2026_       
-                    ''')
+                    '''       
+                )
             ], style = {'textAlign':'center'})
 
-        ],md=8, className="mx-auto" )
+            ],md=8, className="mx-auto", style={ 
+                        #"border": "1px solid #ddd",
+                        #"borderRadius": "8px",
+                        "padding": "12px",
+                        #"borderLeft": "0.5px solid #0F63FD",
+                        #"borderRight": "0.5px solid #0F63FD",
+                        #"boxShadow": "0 2px 6px rgba(0,0,0,0.1)"
+                        #"boxShadow": "0 1px 3px #0F63FD"
+                        
+                    })
+        ], style = {'textAlign':'justify'})
     ],
    )
