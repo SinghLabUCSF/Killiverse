@@ -1,0 +1,54 @@
+{
+    "41": {
+        "summary": {
+            "abstract":
+            """
+            Aging is the leading risk factor for cognitive impairment and neurodegeneration, yet molecular changes that unfold in the brain over time, and how they drive this vulnerability, remain unclear. The naturally short-lived African turquoise killifish (Nothobranchius furzeri) offers a powerful model to understand brain aging on an accelerated timescale and test the impact of potential interventions. Here, we present a multi-omic atlas of brain aging of female and male African turquoise killifish from 2 independent genetic strains of different captive lifespans, encompassing single-nuclei RNA-seq, single nuclei ATAC-seq, and bulk ATAC-seq to capture transcriptional and regulatory changes. Interestingly, our atlas indicates that aging leads to a significant expansion of microglia numbers, regardless of sex or strain, which we independently validate using in-situ hybridization. In addition, we identify robust and conserved gene regulation changes, that are consistent with activation of glucocorticoid signalling as a hallmark (and potential driver) of vertebrate brain aging. Furthermore, pharmacological inhibition of glucocorticoid receptor activity starting at middle-age led to significant rescue of key molecular and cellular aging phenotypes. Thus, our study provides a powerful resource and framework to leverage the African turquoise killifish and rapidly uncover actionable pathways driving brain aging.
+            """,
+            "doi": "10.64898/2026.04.09.717549",
+            "link_to_publication": "https://www.biorxiv.org/content/10.64898/2026.04.09.717549v1.full",
+            "dataset_id": "Figshare: 10.6084/m9.figshare.31847155",
+            "link_to_dataset": "https://figshare.com/articles/dataset/Annotated_Seurat_object_for_a_single-nuclei_transcriptomic_atlas_of_aging_female_and_male_African_turquoise_killifish_brains_of_the_GRZ_and_ZMZ-1001_strains/31847155"
+        },
+
+        "list_of_conditions":["Strain", "Sex", "Age_Group", "Cell_Identity"],
+
+        "umap":{
+            "annotation_list": {
+                "Strain":{
+                    "options":['GRZ','ZMZ'],
+                    "values":['GRZ','ZMZ']
+                },
+                "Sex":{
+                    "options":[{'label':'Female','value':'F'},{'label':'Male','value':'M'}],
+                    "values":['F','M']
+                },
+                "Age_Group":{
+                    "options":[{'label':'Young (6 weeks)', 'value':'Y'},{'label':'Middle-aged (10 weeks)', 'value':'M'}, {'label':'Old (16 weeks)','value':'O'}, {'label':'Geriatric (26 weeks)', 'value':'G'}],
+                    "values":['Y','M','O','G']
+                },
+                "Cell_Identity":{
+                    "options":['Astrocytes_Radial_Glia', 'Ependymal_cells', 'Erythrocytes', 'GABAergic_neurons', 'Granule_Excitatory_Neurons', 'Microglia', 'NSPCs', 'Neurons_misc_1', 'Neurons_misc_2', 'Neurons_misc_3', 'Neurons_misc_4', 'OPCs', 'Oligodendrocytes', 'PV_interneurons', 'Purkinje_cells', 'Vascular_smooth_muscle_cells'],
+                    "values":['Astrocytes_Radial_Glia', 'Ependymal_cells', 'Erythrocytes', 'GABAergic_neurons', 'Granule_Excitatory_Neurons', 'Microglia', 'NSPCs', 'Neurons_misc_1', 'Neurons_misc_2', 'Neurons_misc_3', 'Neurons_misc_4', 'OPCs', 'Oligodendrocytes', 'PV_interneurons', 'Purkinje_cells', 'Vascular_smooth_muscle_cells']
+                }
+            },
+            "list_of_genes_default_value_1":["ncf2","ncf4"],
+            "list_of_genes_default_value_2":"ncf2,ncf4"
+        },
+
+        "bubble_plot":{
+            "list_of_conditions_default_value":["Strain"],
+            "list_of_genes_default_value":["piezo1", "piezo2"],
+        },
+
+        "bar_plot":{
+            "list_of_conditions_default_value_1":["Strain"],
+            "list_of_conditions_default_value_2":["Sex"]
+        },
+
+        "table":{
+            "list_of_conditions_default_value":["Age_Group"],
+            "list_of_genes_default_value":["ncf2","ncf4"]
+        }
+    }
+}
