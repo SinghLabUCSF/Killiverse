@@ -10,8 +10,27 @@ app = Dash(__name__, use_pages=True, external_stylesheets=[dbc.themes.BOOTSTRAP]
 server = app.server  # Get the underlying Flask server
 Compress(server)  # Enable Gzip compression
 
+navx = html.Div(
+    style={"display": "flex", "alignItems": "center"},
+    children=[
+        html.Img(src="./assets/other/verse3.svg",
+                 style={"height": "6vh", "marginLeft":"5px", 'marginTop':'5px', 'marginBottom':'5px'}),
+
+        html.Div(style={
+            "borderLeft": "0.5px dotted #0F63FD",
+            "height": "4vh",
+            "marginRight": "10px",
+            "marginLeft": "10px",
+            "color":"#0F63FD",
+        }),
+
+        html.Span("Version 1.0 (April 5, 2026)", style={"color":"#0F63FD", 'marginTop': '7px', 'fontSize':'0.9em'}),
+    ]
+)
+
 navbar = dbc.Nav(
-    [
+    [   
+       # dbc.NavItem([html.Img(src='./assets/other/verse3.svg', style={'height': '4vh'})], style = {'textAlign':'center'}),
         dbc.NavItem(dbc.NavLink("About", href="/")),
         dbc.NavItem(dbc.NavLink("Datasets (killifish)", href="/datasets")),
         dbc.NavItem(dbc.NavLink("Datasets (human and mouse)", href="/datasets_others")),
@@ -20,7 +39,7 @@ navbar = dbc.Nav(
         dbc.NavItem(dbc.NavLink("Help", href="/help")),
     ],
     pills=True,  # Adds active tab styling
-    className="bg-light text-dark p-2"
+    className="bg-light text-dark"
 )
 
 footer = html.Footer(
@@ -36,7 +55,8 @@ footer = html.Footer(
             }
         )
 
-app.layout = html.Div([             
+app.layout = html.Div([
+    html.Div([navx]),             
     html.Div([navbar]),
     dcc.Loading(
         id="loading-landing",
@@ -46,7 +66,6 @@ app.layout = html.Div([
             html.Div(id="page-content", children=dash.page_container, style={'padding-left': '1.5em', 'padding-right': '1.5em'})
         ]
     ),
-  #  html.Div([footer])
 ])
 
 if __name__ == '__main__':
