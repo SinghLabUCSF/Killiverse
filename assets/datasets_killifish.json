@@ -149,10 +149,38 @@
         "Library": ["Bulk RNA-seq"],
         "Condition": ["diapause", "without diapause"],
         "Theme": ["Development"],
-        "title": ["Evolution of diapause in the African turquoise killifish by remodeling the ancient gene regulatory landscape"],
+        "title": ["Evolution of diapause in the African turquoise killifish by remodeling the ancient gene regulatory landscape (Dataset 1)"],
         "href": ["bulk-rna-seq-09"],
         "description": [
             "RNA-seq datasets were generated from embryos in various stages of development - pre-diapause, 6-day diapause, 1 month diapause, and 1 day old developing (without diapause). Authors note upregulated expression of ancient paralogs during diapause."
+        ]
+    },
+
+    {
+        "Strain": ["N. furzeri (GRZ)"],
+        "Tissue": ["Embryo"],
+        "Sex": ["Not determined"],
+        "Library": ["Lipidomics"],
+        "Condition": ["pre-diapause","diapause", "development"],
+        "Theme": ["Development"],
+        "title": ["Evolution of diapause in the African turquoise killifish by remodeling the ancient gene regulatory landscape (Dataset 2)"],
+        "href": ["lipidomics-42"],
+        "description": [
+            "Lipidomics data were generated from embryos of N. furzeri across pre-diapause, 6-day diapause, 1-month diapause, and 1-day-old developing embryos."
+        ]
+    },
+
+    {
+        "Strain": ["N. furzeri (GRZ)", "A. striatum (Aquarium)"],
+        "Tissue": ["Embryo"],
+        "Sex": ["Not determined"],
+        "Library": ["Lipidomics"],
+        "Condition": ["pre-diapause"],
+        "Theme": ["Development"],
+        "title": ["Evolution of diapause in the African turquoise killifish by remodeling the ancient gene regulatory landscape (Dataset 3)"],
+        "href": ["lipidomics-43"],
+        "description": [
+            "Lipidomics data were generated from embryos of N. furzeri and A. striatum during pre-diapause."
         ]
     },
 
@@ -559,7 +587,7 @@
         "Library": ["Single-nucleus RNA-seq"],
         "Condition": ["6 weeks", "10 weeks", "16 weeks", "26 weeks"],
         "Theme": ["Aging"],
-        "title": ["A multi-omic atlas in the African turquoise killifish reveals increased glucocorticoid signaling as a hallmark of brain aging."],
+        "title": ["A multi-omic atlas in the African turquoise killifish reveals increased glucocorticoid signaling as a hallmark of brain aging"],
         "href": ["sc-rna-seq-41"],
         "description": [
             "Single nucleus RNA-seq data from the brains of male and female N. furzeri (GRZ and ZMZ-1001 strains) across different age groups."
