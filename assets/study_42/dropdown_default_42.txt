@@ -1,0 +1,64 @@
+{
+    "42": {
+        "summary": {
+            "abstract":
+            '''
+            Suspended animation states allow organisms to survive extreme environments. The African turquoise killifish has evolved diapause as a form of suspended development to survive a complete drought. However, the mechanisms underlying the evolution of extreme survival states are unknown. To understand diapause evolution, we performed integrative multi-omics (gene expression, chromatin accessibility, and lipidomics) in the embryos of multiple killifish species. We find that diapause evolved by a recent remodeling of regulatory elements at very ancient gene duplicates (paralogs) present in all vertebrates. CRISPR-Cas9-based perturbations identify the transcription factors REST/NRSF and FOXOs as critical for the diapause gene expression program, including genes involved in lipid metabolism. Indeed, diapause shows a distinct lipid profile, with an increase in triglycerides with very-long-chain fatty acids. Our work suggests a mechanism for the evolution of complex adaptations and offers strategies to promote long-term survival by activating suspended animation programs in other species.
+            ''',
+            "doi": "10.1016/j.cell.2024.04.048",
+            "link_to_publication": "https://doi.org/10.1016/j.cell.2024.04.048",
+            "dataset_id": "Supplemental information S7",
+            "link_to_dataset": "https://www.cell.com/cell/fulltext/S0092-8674(24)00474-4#supplementary-material"
+        },
+        "volcanoplot": {
+            "list_of_conditions": [
+                {'label': 'Dev vs Pre Dia', 'value': 'Dev_vs_Pre_Dia'},
+                {'label': 'Dia (1m) vs Dev', 'value': 'Dia_(1m)_vs_Dev'},
+                {'label': 'Dia (1m) vs Dia (6d)', 'value': 'Dia_(1m)_vs_Dia_(6d)'},
+                {'label': 'Dia (1m) vs Pre Dia', 'value': 'Dia_(1m)_vs_Pre_Dia'},
+                {'label': 'Dia (6d) vs Dev', 'value': 'Dia_(6d)_vs_Dev'},
+                {'label': 'Dia (6d) vs Pre Dia', 'value': 'Dia_(6d)_vs_Pre_Dia'}
+            ],
+            "list_of_conditions_default_value":'Dia_(6d)_vs_Pre_Dia',
+            "list_of_genes_default_value": ["PG(15:0/14:0)","PG(18:0/19:0)","PG(18:0/18:1)"
+            ]
+        },
+        "heatmap": {
+            "list_of_conditions": [
+                {'label': 'Pre Dia', 'value': 'Pre_Dia'},
+                {'label': 'Dia (6d)', 'value': 'Dia_(6d)'},
+                {'label': 'Dia (1m)', 'value': 'Dia_(1m)'},
+                {'label': 'Dev', 'value': 'Dev'},
+            ],
+            "list_of_conditions_default_value": ['Pre_Dia', 'Dev'
+            ],
+            "list_of_genes_default_value": ["PG(15:0/14:0)","PG(18:0/19:0)","PG(18:0/18:1)"
+            ]
+        },
+        "boxplot": {
+            "list_of_conditions": [
+                {'label': 'Pre Dia', 'value': 'Pre_Dia'},
+                {'label': 'Dia (6d)', 'value': 'Dia_(6d)'},
+                {'label': 'Dia (1m)', 'value': 'Dia_(1m)'},
+                {'label': 'Dev', 'value': 'Dev'},
+            ],
+            "list_of_conditions_default_value": ['Pre_Dia', 'Dev'
+            ],
+            "list_of_genes_default_value": ["PG(15:0/14:0)","PG(18:0/19:0)","PG(18:0/18:1)"
+            ]
+        },
+        "table": {
+                "list_of_conditions": [
+                {'label': 'Dev vs Pre Dia', 'value': 'Dev_vs_Pre_Dia'},
+                {'label': 'Dia (1m) vs Dev', 'value': 'Dia_(1m)_vs_Dev'},
+                {'label': 'Dia (1m) vs Dia (6d)', 'value': 'Dia_(1m)_vs_Dia_(6d)'},
+                {'label': 'Dia (1m) vs Pre Dia', 'value': 'Dia_(1m)_vs_Pre_Dia'},
+                {'label': 'Dia (6d) vs Dev', 'value': 'Dia_(6d)_vs_Dev'},
+                {'label': 'Dia (6d) vs Pre Dia', 'value': 'Dia_(6d)_vs_Pre_Dia'}
+            ],
+            "list_of_conditions_default_value":'Dia_(6d)_vs_Pre_Dia',
+            "list_of_genes_default_value": ["PG(15:0/14:0)","PG(18:0/19:0)","PG(18:0/18:1)"
+            ]  
+        }
+    }
+}
