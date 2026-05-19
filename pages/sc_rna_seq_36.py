@@ -720,11 +720,6 @@ def update_umap(n_clicks_condition, n_clicks_gene, n_clicks_ta,
         if(checklist_store_data != current):
         # Add column x based on condition
             umap_df_36['x'] = (umap_df_36['condition'].isin(checklist_sex)) & (umap_df_36['cell_type'].isin(checklist_cell_type))
-
-        trigger_id = ctx.triggered_id
-        
-        # plot based on annotation selected from drop down menu:
-        if trigger_id=="plot-conditions-drop-down-umap-36":
             if type(condition_value)==str:
                 tmp = condition_value
                 condition_value = [tmp]
@@ -733,6 +728,19 @@ def update_umap(n_clicks_condition, n_clicks_gene, n_clicks_ta,
                 umap_df_36["combined"] = umap_df_36[condition_value].astype(str).agg("-".join, axis=1)
             elif len(condition_value)==1:
                 umap_df_36["combined"] = umap_df_36[condition_value]
+
+        trigger_id = ctx.triggered_id
+        
+        # plot based on annotation selected from drop down menu:
+        if trigger_id=="plot-conditions-drop-down-umap-36":
+            #if type(condition_value)==str:
+            #    tmp = condition_value
+            #    condition_value = [tmp]
+
+            #if len(condition_value) > 1:    
+            #    umap_df_36["combined"] = umap_df_36[condition_value].astype(str).agg("-".join, axis=1)
+            #elif len(condition_value)==1:
+            #    umap_df_36["combined"] = umap_df_36[condition_value]
 
             fig_condition = px.scatter(
                 umap_df_36.loc[umap_df_36['x'],["tSNE_1","tSNE_2","combined"]], x="tSNE_1", y="tSNE_2",
