@@ -1,0 +1,19 @@
+div.responsive-height {
+    height: 28vh;
+}
+
+@media (max-width: 768px) {
+    .responsive-height {
+        height: 32vh;
+    }
+}
+
+.changing-align {
+    text-align:left;
+}
+
+@media (max-width: 768px) {
+    .changing-align {
+        text-align:center;
+    }
+}
