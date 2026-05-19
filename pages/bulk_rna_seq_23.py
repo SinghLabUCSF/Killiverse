@@ -520,6 +520,10 @@ def update_lg(clicks_dd, list_of_conditions, list_of_genes_dd, gene_count_metric
     if df is None:
         return px.imshow(np.array([[]])),[],[]
     else:
+        condition = ['skin','liver']
+        
+        df_lg = pd.DataFrame(columns=['condition','gene','slope', 'R²', 'p-value'])
+
         fig = go.Figure(
                     layout=go.Layout(
                         xaxis_title="weeks",
@@ -529,15 +533,22 @@ def update_lg(clicks_dd, list_of_conditions, list_of_genes_dd, gene_count_metric
         
         df['age'] = df['condition'].str.split("_", expand=True)[0].astype(int)
 
-        df_lg = pd.DataFrame(columns=['condition','gene','slope', 'R²', 'p-value'])
-    
+        #print(df)
+
         if len(list_of_conditions) > 0 and len(list_of_genes_dd) > 0:
             color_pos = 0
             list_of_genes_dd = [f for f in list_of_genes_dd if f in df.columns]
             for i in list_of_conditions:
                 for j in list_of_genes_dd:
-                    df_filter = df[[j, 'age']]
+
+                    if(i == condition[0]):
+                        df_filter = df[df['condition'].str.split("_", expand=True)[2] == i][[j, 'age']]
+                    elif(i == condition[1]):
+                        df_filter = df[df['condition'].str.split("_", expand=True)[2] == i][[j, 'age']]
                     
+                    #print(df_filter)
+                    #df_filter = df[[j, 'age']]
+                    #print(df_filter)
                     color_m = custom_colors[color_pos]
                     color_pos = color_pos + 1
 
