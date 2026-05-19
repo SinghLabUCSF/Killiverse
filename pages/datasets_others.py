@@ -108,7 +108,6 @@ dropdown_filters = html.Div([
 #----------------------------accordian-----------------------------------------------
 
 accordion = dbc.Col(dbc.Container([
-    html.Br(),
     dbc.Accordion(
         [
             dbc.AccordionItem(
@@ -141,11 +140,11 @@ layout = html.Div(
             children=[
                 dcc.Store(id="store-flag-datasets-others", data=[{"completed": False}]), 
                 dbc.Row([
-                    # accordion,
                     accordion,
                     list_of_cards
                 ])
-            ]
+            ],
+            style={'padding-left': '1.5em', 'padding-top': '1.5em', 'padding-right': '1.5em'}
         )
 
 #--------------------------------------render dict to card---------------------------
@@ -268,7 +267,7 @@ def filter_datasets(filter_clicks, clear_clicks, cards, strain, tissue, sex, lib
     
     if datasets is not None:
         
-        all_datasets_cards = [html.Br()]
+        all_datasets_cards = []
 
         for i in datasets:
             all_datasets_cards.append(render_dict_to_card(i))
