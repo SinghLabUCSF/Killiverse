@@ -326,7 +326,6 @@ table = dbc.Tab(label='Table', children=[
 
 layout = html.Div(id="layout-25", children=[
             dcc.Store(id="store-flag-25", data=[{"completed": False}]),    
-            html.Br(style={"margin": "0", "padding": "0"}),
             dbc.Tabs([
                 summary,
                 linegraph,
@@ -334,9 +333,9 @@ layout = html.Div(id="layout-25", children=[
                 table,
                 box_plot
             ]),
-            html.Br(),
-            html.Br()
-        ])
+        ],
+        style={'padding-left': '1.5em', 'padding-top': '1.5em', 'padding-right': '1.5em'}
+        )
 
 #--------------------------------------------------------------------------------
 
