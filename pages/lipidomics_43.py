@@ -340,7 +340,6 @@ table = dbc.Tab(label='Table', children=[
 
 layout = html.Div(id="layout-43", children=[
             dcc.Store(id="store-flag-43", data=[{"completed": False}]),    
-            html.Br(style={"margin": "0", "padding": "0"}),
             dbc.Tabs([
                 summary,
                 volcano_plot,
@@ -348,9 +347,9 @@ layout = html.Div(id="layout-43", children=[
                 table,
                 box_plot
             ]),
-            html.Br(),
-            html.Br()
-        ])
+        ],
+        style={'padding-left': '1.5em', 'padding-top': '1.5em', 'padding-right': '1.5em'}
+        )
 
 #--------------------------------------------------------------------------------
 

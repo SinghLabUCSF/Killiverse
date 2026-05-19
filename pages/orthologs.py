@@ -148,15 +148,14 @@ table_2 = dbc.Tab(label='Ortholog details', children=[
 
 layout = html.Div(id="layout-homologs", children=[
             dcc.Store(id="store-flag-homologs", data=[{"completed": False}]),    
-            html.Br(style={"margin": "0", "padding": "0"}),
             dbc.Tabs([
-                summary,
-                table_1,
-                table_2,
-            ]),
-            html.Br(),
-            html.Br()
-        ])
+                    summary,
+                    table_1,
+                    table_2,
+                ]),
+            ],
+            style={'padding-left': '1.5em', 'padding-top': '1.5em', 'padding-right': '1.5em'}
+        )
 
 #--------------------------------------------------------------------------------
 
