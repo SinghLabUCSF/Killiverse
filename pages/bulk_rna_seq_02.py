@@ -334,7 +334,6 @@ summary = dbc.Tab(label='Summary', children=[
 
 layout = html.Div(id="layout-02", children=[
             dcc.Store(id="store-flag-02", data=[{"completed": False}]),    
-            html.Br(style={"margin": "0", "padding": "0"}),
             dbc.Tabs([
                 summary,
                 volcano_plot,
@@ -342,9 +341,9 @@ layout = html.Div(id="layout-02", children=[
                 table,
                 box_plot
             ]),
-            html.Br(),
-            html.Br()
-        ])
+        ],
+        style={'padding-left': '1.5em', 'padding-top': '1.5em', 'padding-right': '1.5em'} 
+        )
 
 #---------------------------------------------
 
@@ -359,11 +358,12 @@ def load_file(layout_id, flag_data):
 
     if bulk_df_02 is None or bulk_df_T_counts_02 is None or bulk_df_T_tpm_02 is None:
 
-        bulk_df_T_counts_02 = pd.read_csv('./assets/study_02/df_T_counts.csv')
+        bulk_df_T_counts_02 = pd.read_csv('./assets/study_02/test2.csv')
 
         bulk_df_T_tpm_02 = pd.read_csv('./assets/study_02/df_T_tpm.csv')
 
-        bulk_df_02 = pd.read_csv('./assets/study_02/df_T_counts.csv')
+        #bulk_df_02 = pd.read_csv('./assets/study_02/df_T_counts.csv')
+        bulk_df_02 = pd.read_csv('./assets/study_02/test2.csv')
 
         bulk_df_02 = bulk_df_02.drop('condition', axis=1)
         bulk_df_02 = bulk_df_02.T
