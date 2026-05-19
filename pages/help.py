@@ -2,12 +2,10 @@ import dash
 from dash import html, dcc, callback, Input, Output
 import dash_bootstrap_components as dbc
 
-
 dash.register_page(__name__)
 
 navigation = html.Div(dbc.Nav(
-    [   
-        
+    [    
         dbc.NavItem(dbc.NavLink(html.B("Bulk RNA-seq (differential gene expression analysis)"), active=True, href="#help-bulk-rnaseq-intro-dge", external_link=True)),
         dbc.NavItem(dbc.NavLink("Summary", active=True, href="#help-bulk-rnaseq-summary-dge", external_link=True)),
         dbc.NavItem(dbc.NavLink("Volcano plot", active=True, href="#help-bulk-rnaseq-volcano-dge", external_link=True)),
@@ -35,11 +33,9 @@ navigation = html.Div(dbc.Nav(
 
         dbc.NavItem(dbc.NavLink(dcc.Markdown(''' --- '''), active=False, href="")),
 
-
         dbc.NavItem(dbc.NavLink(html.B("Interacting with graphs"), active=True, href="#help-graphs", external_link=True)),
 
         dbc.NavItem(dbc.NavLink(dcc.Markdown(''' --- '''), active=False, href="")),
-
 
         dbc.NavItem(dbc.NavLink(html.B("Interacting with tables"), active=True, href="#help-table", external_link=True)),
     ],
@@ -214,12 +210,10 @@ d_1 = dcc.Markdown('''
     ---
     ''', id="help-table")
 
-#vspace = html.Div(style={"height":"5vh"})
+text_new = [a_1, a_2, a_3, a_4, a_5, a_6, e_1, e_2, e_3, e_4, e_5, b_1, b_2, b_3, b_4, b_5, b_6, c_1, d_1]
 
-text_new = [html.Br(),a_1, a_2, a_3, a_4, a_5, a_6, e_1, e_2, e_3, e_4, e_5, b_1, b_2, b_3, b_4, b_5, b_6, c_1, d_1]
-
-layout = html.Div([
-    html.Div([ 
-        dbc.Row([dbc.Col([html.Br(), navigation], md=2), dbc.Col(text_new, md=10)])
-    ])
-])
+layout = html.Div([ 
+        dbc.Row([dbc.Col([navigation], md=2), dbc.Col(text_new, md=10)])
+    ], style={'padding-left': '1.5em', 'padding-top': '1.5em', 'padding-right': '1.5em'}
+    )
+ 
