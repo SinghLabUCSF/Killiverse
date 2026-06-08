@@ -1,0 +1,56 @@
+{
+    "44": {
+        "summary": {
+            "abstract":
+            '''
+            The killifish *Nothobranchius furzeri* is the shortest-lived vertebrate that can be bred in the laboratory. Its rapid growth, early sexual maturation, fast aging, and arrested embryonic development (diapause) make it an attractive model organism in biomedical research. Here, we report a draft sequence of its genome that allowed us to uncover an intra-species Y chromosome polymorphism representing—in real time—different stages of sex chromosome formation that display features of early mammalian XY evolution “in action.” Our data suggest that gdf6Y, encoding a TGF-β family growth factor, is the master sex-determining gene in N. furzeri. Moreover, we observed genomic clustering of aging-related genes, identified genes under positive selection, and revealed significant similarities of gene expression profiles between diapause and aging, particularly for genes controlling cell cycle and translation. The annotated genome sequence is provided as an online resource (http://www.nothobranchius.info/NFINgb).
+            ''',
+            "doi": "10.1016/j.cell.2015.10.071",
+            "link_to_publication": "https://doi.org/10.1016/j.cell.2015.10.071",
+            "dataset_id": "BioProject: PRJEB5837",
+            "link_to_dataset": "https://www.ncbi.nlm.nih.gov/bioproject/?term=PRJEB5837"
+        },
+        "volcanoplot": {
+            "list_of_conditions": [
+                {'label': 'diapause GRZ vs non diapause GRZ', 'value': 'diapause_GRZ_vs_non_diapause_GRZ'},
+                {'label': 'diapause MZM vs non diapause MZM', 'value': 'diapause_MZM_vs_non_diapause_MZM'}
+            ],
+            "list_of_conditions_default_value":'diapause_GRZ_vs_non_diapause_GRZ',
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        },
+        "heatmap": {
+            "list_of_conditions": [
+                {'label': 'diapause GRZ', 'value': 'diapause_GRZ'},
+                {'label': 'diapause MZM', 'value': 'diapause_MZM'},
+                {'label': 'non diapause GRZ', 'value': 'non_diapause_GRZ'},
+                {'label': 'non diapause MZM', 'value': 'non_diapause_MZM'}
+            ],
+            "list_of_conditions_default_value": ['diapause_GRZ', 'non_diapause_GRZ'
+            ],
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        },
+        "boxplot": {
+            "list_of_conditions": [
+                {'label': 'diapause GRZ', 'value': 'diapause_GRZ'},
+                {'label': 'diapause MZM', 'value': 'diapause_MZM'},
+                {'label': 'non diapause GRZ', 'value': 'non_diapause_GRZ'},
+                {'label': 'non diapause MZM', 'value': 'non_diapause_MZM'}
+            ],
+            "list_of_conditions_default_value": ['diapause_GRZ', 'non_diapause_GRZ'
+            ],
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        },
+        "table": {
+            "list_of_conditions": [
+                {'label': 'diapause GRZ vs non diapause GRZ', 'value': 'diapause_GRZ_vs_non_diapause_GRZ'},
+                {'label': 'diapause MZM vs non diapause MZM', 'value': 'diapause_MZM_vs_non_diapause_MZM'}
+            ],
+            "list_of_conditions_default_value":'diapause_GRZ_vs_non_diapause_GRZ',
+            "list_of_genes_default_value": ['sephs1','rpa1','stard10'
+            ]
+        }
+    }
+}
