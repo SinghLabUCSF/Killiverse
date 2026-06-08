@@ -10,3 +10,7 @@ assets/study_38/normalized_counts_df_38.parquet filter=lfs diff=lfs merge=lfs -t
 assets/study_39/normalized_counts_df_39.parquet filter=lfs diff=lfs merge=lfs -text
 assets/study_40/normalized_counts_df_40.parquet filter=lfs diff=lfs merge=lfs -text
 assets/study_41/df_umap_metadata_41.parquet filter=lfs diff=lfs merge=lfs -text
+assets/about/IMG_0078.jpg filter=lfs diff=lfs merge=lfs -text
+assets/about/Untitled_Artwork.png filter=lfs diff=lfs merge=lfs -text
+/assets/study_44/normalized_counts_df_44.parquet filter=lfs diff=lfs merge=lfs -text
+/assets/study_44/tpm_df_44.parquet filter=lfs diff=lfs merge=lfs -text
