@@ -358,12 +358,11 @@ def load_file(layout_id, flag_data):
 
     if bulk_df_02 is None or bulk_df_T_counts_02 is None or bulk_df_T_tpm_02 is None:
 
-        bulk_df_T_counts_02 = pd.read_csv('./assets/study_02/test2.csv')
+        bulk_df_T_counts_02 = pd.read_csv('./assets/study_02/df_T_counts.csv') 
 
         bulk_df_T_tpm_02 = pd.read_csv('./assets/study_02/df_T_tpm.csv')
 
-        #bulk_df_02 = pd.read_csv('./assets/study_02/df_T_counts.csv')
-        bulk_df_02 = pd.read_csv('./assets/study_02/test2.csv')
+        bulk_df_02 = pd.read_csv('./assets/study_02/df_T_counts.csv')
 
         bulk_df_02 = bulk_df_02.drop('condition', axis=1)
         bulk_df_02 = bulk_df_02.T
