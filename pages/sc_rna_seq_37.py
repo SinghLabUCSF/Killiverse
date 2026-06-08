@@ -332,7 +332,6 @@ layout = html.Div(id="layout-37", children=[
             dcc.Store(id="store-flag-37", data=[{"completed": False}]),
             dcc.Store(id="store-checklist-37", data=[{}]),
             html.Div([
-                html.Br(style={"margin": "0", "padding": "0"}),
                 dbc.Tabs([
                     summary,
                     umap,
@@ -342,9 +341,7 @@ layout = html.Div(id="layout-37", children=[
                 ])
             ], 
             id="layout-tabs-37"),
-            html.Br(),
-            html.Br()
-        ])
+        ], style={'padding-left': '1.5em', 'padding-top': '1.5em', 'padding-right': '1.5em'})
 
 # Load data when user visits this page
 
