@@ -8,7 +8,7 @@
             "doi": "10.1016/j.cell.2015.10.071",
             "link_to_publication": "https://doi.org/10.1016/j.cell.2015.10.071",
             "dataset_id": "BioProject: PRJEB5837",
-            "link_to_dataset": "https://www.ncbi.nlm.nih.gov/bioproject/?term=PRJEB5837"
+            "link_to_dataset": "https://www.ncbi.nlm.nih.gov/Traces/study/?acc=PRJEB5837"
         },
         "volcanoplot": {
             "list_of_conditions": [
