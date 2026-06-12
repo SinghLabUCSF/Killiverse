@@ -74,27 +74,11 @@ logo = html.Div(
 
 about = html.Div([   
         html.H4(
-            "Multiome Browser for Killifish"
+            "Multiome Atlas for Killifish"
         , style={'color':'#0F63FD'}),
-        html.P([
-            "Killifish, comprising ", 
-            html.Strong("over 1,200 species"), 
-            ", are remarkably resilient and thrive in a variety of environments. Some of the species have evolved ", 
-            html.Strong("short lifespans"), 
-            ", with embryos capable of surviving dry seasons by entering a state of suspended animation known as ", 
-            html.Strong("diapause"), 
-            ". Some species also exhibit ", 
-            html.Strong(" fin repair "), 
-            "capabilities.",
-            " The African turquoise killifish ", 
-            html.Strong(html.I("Nothobranchius furzeri")), 
-            " stands out for having the ", 
-            html.Strong("shortest lifespan"), 
-            " of around six months.", 
-            " Despite its rapid aging, it mirrors hallmarks of human aging. ",
-            # "Its embryos can remain in diapause for years, without compromising their future development.",
-            " These traits make killifish a valuable model for biological research."
-        ]),
+        html.P(
+            "Killiverse is an interactive discovery platform that that brings together multi-omics datasets for diverse killifish species. Killifish, comprising over 1,200 species, are remarkably resilient animals and can thrive in a variety of extreme environments. Some killifish species have extremely short lifespans, and their embryos can enter a state of suspended animation known as diapause. Despite their compressed lifespan, they mirror several hallmarks of human aging. These traits make killifish avaluable model for biological research.", style={"textAlign": "justify"}
+        ),
     ],
 )
 
@@ -102,7 +86,7 @@ datasets = html.Div([
         html.H4("Datasets", style={'color':'#0F63FD'}),
         html.Hr(style={"height": "2px", "border-width": "0", "background-color": "#0F63FD"}),
         html.P(
-            "Currently, Killiverse hosts 7 single-cell/nucleus RNA-seq datasets, 31 bulk RNA-seq datasets, 3 proteomics datasets and 2 lipidomics datasets with plans to add more in the near future."
+            "Killiverse hosts a growing collection of multi-modal omics datasets including single-cell and single-nucleus RNA-seq, bulk RNA-seq, proteomics, lipidomics datasets with plans continuous expansion."
             , style={"textAlign": "justify"}
         ),
     ])
@@ -112,7 +96,19 @@ visualizations = html.Div(
         html.H4("Visualizations", style={'color':'#0F63FD'}),
         html.Hr(style={"height": "2px", "border-width": "0", "background-color": "#0F63FD"}),
         html.P(
-            "Killiverse provides interactive visualizations such as volcano plots, bubble plots, UMAP plots, box plots, line graphs, bar graphs, heatmaps, and tables for data exploration."
+            "Killiverse provides tailored study specific and interactive visualizations including volcano plots, bubble plots, UMAPs, and heatmaps etc. All the processed data can be explored and downloaded through interactive tables"
+        ,style={"textAlign": "justify"}),
+    ],
+)
+
+publication = html.Div(
+   [   
+        html.H4("Publication", style={'color':'#0F63FD'}),
+        html.Hr(style={"height": "2px", "border-width": "0", "background-color": "#0F63FD"}),
+        html.P([
+            "If you use killiverse for your research, please cite:" , html.Br(),
+            "Killiverse: an interactive multi-omics web resource for killifish. Mittal A and Singh PP. bioRxiv."
+            ]
         ,style={"textAlign": "justify"}),
     ],
 )
@@ -129,12 +125,10 @@ layout =  html.Div([
                                      [html.A('Killiverse', style={'color': 'white', 'fontSize': '5vh','fontWeight': 'bold'})], 
                                      style={
                                          'marginTop':'5vh',
-                                         #'alignItems': 'center'
                                          }
-                                     ), #style={'alignItems': 'center'}
+                                     ), 
                                      )
                                     ], md=3, 
-                                    #style={'alignItems': 'center'},
                                     className="changing-align"
                                     ),
                             dbc.Col(
@@ -167,6 +161,8 @@ layout =  html.Div([
                             html.Br(),
                             visualizations,
                             vis, 
+
+                            publication
                         ], 
                         md=8, style={'textAlign':'justify'}),
                     ], 
