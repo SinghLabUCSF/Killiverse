@@ -14,3 +14,4 @@ assets/about/IMG_0078.jpg filter=lfs diff=lfs merge=lfs -text
 assets/about/Untitled_Artwork.png filter=lfs diff=lfs merge=lfs -text
 /assets/study_44/normalized_counts_df_44.parquet filter=lfs diff=lfs merge=lfs -text
 /assets/study_44/tpm_df_44.parquet filter=lfs diff=lfs merge=lfs -text
+/assets/study_02/df_T_counts.csv filter=lfs diff=lfs merge=lfs -text
