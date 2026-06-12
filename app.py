@@ -1,13 +1,41 @@
 import dash
-from dash import Dash, html, dcc, Input, Output, callback, State
+from dash import Dash, html, dcc, Input, Output, callback, State, page_registry
 import dash_bootstrap_components as dbc
 import plotly.express as px
 from flask_compress import Compress
+from flask import Response
+import datetime
 import shared
 
 app = Dash(__name__, use_pages=True, external_stylesheets=[dbc.themes.BOOTSTRAP])
-
 server = app.server  # Get the underlying Flask server
+
+# Generates sitemap.xml
+@server.route("/sitemap.xml")
+def generate_sitemap():
+
+    base_url = "https://killiverse.org"
+
+    xml = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+    ]
+
+    for page in page_registry.values():
+        path = page["path"]
+
+        xml.append(f"""
+        <url>
+            <loc>{base_url}{path}</loc>
+            <lastmod>{datetime.date.today()}</lastmod>
+        </url>
+        """)
+
+    xml.append("</urlset>")
+
+    return Response("\n".join(xml),
+                    mimetype="application/xml")
+
 Compress(server)  # Enable Gzip compression
 
 navx = html.Div(
@@ -37,7 +65,6 @@ navbar = dbc.Nav(
     style={'alignItems': 'center'},
 )
 
-
 app.layout = html.Div([             
     #html.Div(navbar),
     dbc.Row([dbc.Col(md=12)], style={'height': '0.12vh'}, className="bg-light"),  
@@ -56,6 +83,6 @@ app.layout = html.Div([
 ])
 
 if __name__ == '__main__':
-    # app.run(debug=True)
+    app.run(debug=True)
     # For deployment on Google Cloud Run
-    app.run(debug=False, host="0.0.0.0", port=8080)
+    # app.run(debug=False, host="0.0.0.0", port=8080)
