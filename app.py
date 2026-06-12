@@ -3,7 +3,7 @@ from dash import Dash, html, dcc, Input, Output, callback, State, page_registry
 import dash_bootstrap_components as dbc
 import plotly.express as px
 from flask_compress import Compress
-from flask import Response
+from flask import Response, send_from_directory
 import datetime
 import shared
 
@@ -35,6 +35,10 @@ def generate_sitemap():
 
     return Response("\n".join(xml),
                     mimetype="application/xml")
+
+@server.route("/robots.txt")
+def robots():
+    return send_from_directory("assets", "robots.txt")
 
 Compress(server)  # Enable Gzip compression
 
