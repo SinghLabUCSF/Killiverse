@@ -152,7 +152,7 @@
         "title": ["Evolution of diapause in the African turquoise killifish by remodeling the ancient gene regulatory landscape (Dataset 1)"],
         "href": ["bulk-rna-seq-09"],
         "description": [
-            "RNA-seq datasets were generated from embryos in various stages of development - pre-diapause, 6-day diapause, 1 month diapause, and 1 day old developing (without diapause). Authors note upregulated expression of ancient paralogs during diapause."
+            "RNA-seq datasets were generated from embryos in 6 days diapause and development."
         ]
     },
 
@@ -591,6 +591,20 @@
         "href": ["sc-rna-seq-41"],
         "description": [
             "Single nucleus RNA-seq data from the brains of male and female N. furzeri (GRZ and ZMZ-1001 strains) across different age groups."
+        ]
+    },
+
+    {
+        "Strain": ["N. furzeri (GRZ)", "N. furzeri (MZM-0403)"],
+        "Tissue": ["Embryo"],
+        "Sex": ["Not determined"],
+        "Library": ["Bulk RNA-seq"],
+        "Condition": ["diapause", "without diapause"],
+        "Theme": ["Development"],
+        "title": ["Insights into Sex Chromosome Evolution and Aging from the Genome of a Short-Lived Fish"],
+        "href": ["bulk-rna-seq-44"],
+        "description": [
+            "RNA-seq datasets from embryos of N. furzeri (GRZ and MZM-0403 strains) during diapause and normal development."
         ]
     }
 
