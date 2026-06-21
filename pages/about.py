@@ -77,7 +77,7 @@ about = html.Div([
             "Multiome Atlas for Killifish"
         , style={'color':'#0F63FD'}),
         html.P(
-            "Killiverse is an interactive discovery platform that that brings together multi-omics datasets for diverse killifish species. Killifish, comprising over 1,200 species, are remarkably resilient animals and can thrive in a variety of extreme environments. Some killifish species have extremely short lifespans, and their embryos can enter a state of suspended animation known as diapause. Despite their compressed lifespan, they mirror several hallmarks of human aging. These traits make killifish avaluable model for biological research.", style={"textAlign": "justify"}
+            "Killiverse is an interactive discovery platform that that brings together multi-omics datasets for diverse killifish species. Killifish, comprising over 1,200 species, are remarkably resilient animals and can thrive in a variety of extreme environments. Some killifish species have extremely short lifespans, and their embryos can enter a state of suspended animation known as diapause. Despite their compressed lifespan, they mirror several hallmarks of human aging. These traits make killifish a valuable model for biological research.", style={"textAlign": "justify"}
         ),
     ],
 )
@@ -86,7 +86,7 @@ datasets = html.Div([
         html.H4("Datasets", style={'color':'#0F63FD'}),
         html.Hr(style={"height": "2px", "border-width": "0", "background-color": "#0F63FD"}),
         html.P(
-            "Killiverse hosts a growing collection of multi-modal omics datasets including single-cell and single-nucleus RNA-seq, bulk RNA-seq, proteomics, lipidomics datasets with plans continuous expansion."
+            "Killiverse hosts a growing collection of multi-modal omics datasets including single-cell and single-nucleus RNA-sequencing, bulk RNA-sequencing, proteomics, and lipidomics. New datasets and species are continuously integrated to expand the breadth and depth of the resource."
             , style={"textAlign": "justify"}
         ),
     ])
