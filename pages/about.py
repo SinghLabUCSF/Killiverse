@@ -107,7 +107,10 @@ publication = html.Div(
         html.Hr(style={"height": "2px", "border-width": "0", "background-color": "#0F63FD"}),
         html.P([
             "If you use killiverse for your research, please cite:" , html.Br(),
-            "Killiverse: an interactive multi-omics web resource for killifish. Mittal A and Singh PP. bioRxiv."
+            html.B("Killiverse: an interactive multi-omics web resource for killifish"), html.Br(),
+            "Abhinav Mittal, Param Priya Singh", html.Br(),
+            "bioRxiv 2026.06.16.731504; ",
+            html.A("https://doi.org/10.64898/2026.06.16.731504", href='https://doi.org/10.64898/2026.06.16.731504' ,target='_blank')
             ]
         ,style={"textAlign": "justify"}),
     ],
