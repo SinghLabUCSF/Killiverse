@@ -606,6 +606,20 @@
         "description": [
             "RNA-seq datasets from embryos of N. furzeri (GRZ and MZM-0403 strains) during diapause and normal development."
         ]
+    },
+
+    {
+        "Strain": ["K. marmoratus (Hon9)"],
+        "Tissue": ["Embryo"],
+        "Sex": ["Not determined"],
+        "Library": ["Bulk RNA-seq"],
+        "Condition": ["sibling", "nfr mutant", "WT"],
+        "Theme": ["Development"],
+        "title": ["Developmental defects in ectodermal appendages caused by missense mutation in edaradd gene in the nfr mangrove killifish kryptolebias marmoratus"],
+        "href": ["bulk-rna-seq-45"],
+        "description": [ 
+            "RNA-seq datasets from embryos of self-fertilizing killifish K. marmoratus (Hon9 strain) including sibling, nfr mutant, and wild-type samples."
+        ]
     }
 
 ]
