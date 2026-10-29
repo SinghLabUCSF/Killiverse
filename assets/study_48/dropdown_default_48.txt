@@ -1,0 +1,50 @@
+{
+    "48": {
+        "summary": {
+            "abstract":
+            '''
+            Adult fish produce new cells throughout their central nervous system during the course of their lives and maintain a tremendous capacity to repair damaged neural tissue. Much of the focus on understanding brain repair and regeneration in adult fish has been directed at regions of the brainstem and forebrain; however, the mesencephalon (midbrain) and diencephalon have received little attention. We sought to examine differential gene expression in the midbrain/diencephalon in response to injury in the adult fish using RNA-seq. Using the mummichog (*Fundulus heteroclitus*), we administered a mechanical lesion to the midbrain/diencephalon and examined differentially expressed genes (DEGs) at an acute recovery time of 1 h post-injury. Comparisons of whole transcriptomes derived from isolated RNA of intact and injured midbrain/diencephalic tissue identified 404 DEGs with the vast majority being upregulated. Using qPCR, we validated the upregulation of DEGs pim-2-like, syndecan-4-like, and cd83. Based on genes both familiar and novel regarding the adult brain response to injury, these data provide an extensive molecular profile giving insight into a range of cellular processes involved in the injury response of a brain regenerative-capable vertebrate.
+            ''',
+            "doi": "10.1186/s13041-019-0542-4",
+            "link_to_publication": "https://doi.org/10.1186/s13041-019-0542-4",
+            "dataset_id": "GSE137451",
+            "link_to_dataset": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE137451"
+        },
+        "volcanoplot": {
+            "list_of_conditions": [
+                {'label': 'intact vs lesioned', 'value': 'intact_vs_lesioned'},
+            ],
+            "list_of_conditions_default_value":'intact_vs_lesioned',
+            "list_of_genes_default_value": ['dusp2','ckma','ckmb'
+            ]
+        },
+        "heatmap": {
+            "list_of_conditions": [
+                {'label': 'intact', 'value': 'intact'},
+                {'label': 'lesioned', 'value': 'lesioned'}
+            ],
+            "list_of_conditions_default_value": ['intact', 'lesioned'
+            ],
+            "list_of_genes_default_value": ['dusp2','ckma','ckmb'
+            ]
+        },
+        "boxplot": {
+            "list_of_conditions": [
+                {'label': 'intact', 'value': 'intact'},
+                {'label': 'lesioned', 'value': 'lesioned'}
+            ],
+            "list_of_conditions_default_value": ['intact', 'lesioned'
+            ],
+            "list_of_genes_default_value": ['dusp2','ckma','ckmb'
+            ]
+        },
+        "table": {
+            "list_of_conditions": [
+                {'label': 'intact vs lesioned', 'value': 'intact_vs_lesioned'},
+            ],
+            "list_of_conditions_default_value":'intact_vs_lesioned',
+            "list_of_genes_default_value": ['dusp2','ckma','ckmb'
+            ]
+        }
+    }
+}
