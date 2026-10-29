@@ -620,6 +620,47 @@
         "description": [ 
             "RNA-seq datasets from embryos of self-fertilizing killifish K. marmoratus (Hon9 strain) including sibling, nfr mutant, and wild-type samples."
         ]
-    }
+    },
 
+    {
+        "Strain": ["Fundulus heteroclitus"],
+        "Tissue": ["Ovary"],
+        "Sex": ["Female"],
+        "Library": ["Bulk RNA-seq"],
+        "Condition": ["PNX-20","PT-91","A8535","DMSO"],
+        "Theme": ["Development"],
+        "title": ["Characterization of the G protein-coupled receptor family SREB across fish evolution"],
+        "href": ["bulk-rna-seq-46"],
+        "description": [ 
+            "RNA-seq datasets from ovaries treated with SREB1 agonists PNX-20, PT-91, and A8535 in vitro."
+        ]
+    },
+
+    {
+        "Strain": ["Fundulus heteroclitus"],
+        "Tissue": ["Embryo"],
+        "Sex": ["Not determined"],
+        "Library": ["Bulk RNA-seq"],
+        "Condition": ["PCB 153 exposure"],
+        "Theme": ["Toxicology"],
+        "title": ["Gene expression and DNA methylation changes in response to hypoxia in toxicant-adapted Atlantic killifish (Fundulus heteroclitus)"],
+        "href": ["bulk-rna-seq-47"],
+        "description": [ 
+            "RNA-seq datasets from embryos of toxicant-adapted Atlantic killifish exposed to PCB 153."
+        ]
+    },
+
+    {
+        "Strain": ["Fundulus heteroclitus"],
+        "Tissue": ["Brain"],
+        "Sex": ["Not clear"],
+        "Library": ["Bulk RNA-seq"],
+        "Condition": ["Injury"],
+        "Theme": ["Regeneration"],
+        "title": ["The acute transcriptome response of the midbrain/diencephalon to injury in the adult mummichog (Fundulus heteroclitus)"],
+        "href": ["bulk-rna-seq-48"],
+        "description": [ 
+            "RNA-seq datasets from midbrains of adult mummichog (Fundulus heteroclitus) following injury."
+        ]
+    }
 ]
