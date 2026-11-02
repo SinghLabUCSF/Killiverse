@@ -1,0 +1,74 @@
+{
+    "47": {
+        "summary": {
+            "abstract":
+            '''
+            Coastal fish populations are threatened by multiple anthropogenic impacts, including the accumulation of industrial contaminants and the increasing frequency of hypoxia. Some populations of the Atlantic killifish (Fundulus heteroclitus), like those in New Bedford Harbor (NBH), Massachusetts, USA, have evolved a resistance to dioxin-like polychlorinated biphenyls (PCBs) that may influence their ability to cope with secondary stressors. To address this question, we compared hepatic gene expression and DNA methylation patterns in response to mild or severe hypoxia in killifish from NBH and Scorton Creek (SC), a reference population from a relatively pristine environment. We hypothesized that NBH fish would show altered responses to hypoxia due to trade-offs linked to toxicant resistance. Our results revealed substantial differences between populations. SC fish demonstrated dose-dependent changes in gene expression in response to hypoxia, while NBH fish exhibited a muted transcriptional response to severe hypoxia. Interestingly, NBH fish showed significant DNA methylation changes in response to hypoxia, while SC fish did not exhibit notable epigenetic alterations. These findings suggest that toxicant-adapted killifish may face trade-offs in their molecular response to environmental stress, potentially impacting their ability to survive severe hypoxia in coastal habitats. Further research is needed to elucidate the functional implications of these epigenetic modifications and their role in adaptive stress responses.
+            ''',
+            "doi": "https://doi.org/10.1242/bio.061801",
+            "link_to_publication": "10.1242/bio.061801",
+            "dataset_id": "GSE: GSE278569",
+            "link_to_dataset": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE278569"
+        },
+        "volcanoplot": {
+            "list_of_conditions": [
+                            {'label':'reference control vs reference 5pct hypoxia','value':'reference_control_vs_reference_5pct_hypoxia'},
+                            {'label':'reference control vs resistant 10pct hypoxia','value':'reference_control_vs_resistant_10pct_hypoxia'},
+                            {'label':'reference 5pct hypoxia vs resistant 10pct hypoxia','value':'reference_5pct_hypoxia_vs_resistant_10pct_hypoxia'},
+                            {'label':'resistant control vs resistant 5pct hypoxia','value':'resistant_control_vs_resistant_5pct_hypoxia'},
+                            {'label':'resistant control vs reference 10pct hypoxia','value':'resistant_control_vs_reference_10pct_hypoxia'},
+                            {'label':'resistant 5pct hypoxia vs reference 10pct hypoxia','value':'resistant_5pct_hypoxia_vs_reference_10pct_hypoxia'},
+                            {'label':'reference control vs resistant control','value':'reference_control_vs_resistant_control'},
+                            {'label':'reference 5pct hypoxia vs resistant 5pct hypoxia','value':'reference_5pct_hypoxia_vs_resistant_5pct_hypoxia'},
+                            {'label':'resistant 10pct hypoxia vs reference 10pct hypoxia','value':'resistant_10pct_hypoxia_vs_reference_10pct_hypoxia'}
+                        ],
+            "list_of_conditions_default_value":'resistant_10pct_hypoxia_vs_reference_10pct_hypoxia',
+            "list_of_genes_default_value": ['osmr','ccn1'
+            ]
+        },
+        "heatmap": {
+            "list_of_conditions": [
+                {'label':'resistant control','value':'resistant_control'},
+                {'label':'resistant 5pct hypoxia','value':'resistant_5pct_hypoxia'},
+                {'label':'resistant 10pct hypoxia','value':'resistant_10pct_hypoxia'},
+                {'label':'reference control','value':'reference_control'},
+                {'label':'reference 5pct hypoxia','value':'reference_5pct_hypoxia'},
+                {'label':'reference 10pct hypoxia','value':'reference_10pct_hypoxia'}
+            ],
+            "list_of_conditions_default_value": ['resistant_10pct_hypoxia', 'reference_10pct_hypoxia'
+            ],
+            "list_of_genes_default_value": ['osmr','ccn1'
+            ]
+        },
+        "boxplot": {
+            "list_of_conditions": [
+                
+                {'label':'resistant control','value':'resistant_control'},
+                {'label':'resistant 5pct hypoxia','value':'resistant_5pct_hypoxia'},
+                {'label':'resistant 10pct hypoxia','value':'resistant_10pct_hypoxia'},
+                {'label':'reference control','value':'reference_control'},
+                {'label':'reference 5pct hypoxia','value':'reference_5pct_hypoxia'},
+                {'label':'reference 10pct hypoxia','value':'reference_10pct_hypoxia'}
+            ],
+            "list_of_conditions_default_value": ['resistant_10pct_hypoxia', 'reference_10pct_hypoxia'
+            ],
+            "list_of_genes_default_value": ['osmr','ccn1'
+            ]
+        },
+       
+        "table": {
+            "list_of_conditions": [
+                            {'label':'reference control vs reference 5pct hypoxia','value':'reference_control_vs_reference_5pct_hypoxia'},
+                            {'label':'reference control vs resistant 10pct hypoxia','value':'reference_control_vs_resistant_10pct_hypoxia'},
+                            {'label':'reference 5pct hypoxia vs resistant 10pct hypoxia','value':'reference_5pct_hypoxia_vs_resistant_10pct_hypoxia'},
+                            {'label':'resistant control vs resistant 5pct hypoxia','value':'resistant_control_vs_resistant_5pct_hypoxia'},
+                            {'label':'resistant control vs reference 10pct hypoxia','value':'resistant_control_vs_reference_10pct_hypoxia'},
+                            {'label':'resistant 5pct hypoxia vs reference 10pct hypoxia','value':'resistant_5pct_hypoxia_vs_reference_10pct_hypoxia'},
+                            {'label':'reference control vs resistant control','value':'reference_control_vs_resistant_control'},
+                            {'label':'reference 5pct hypoxia vs resistant 5pct hypoxia','value':'reference_5pct_hypoxia_vs_resistant_5pct_hypoxia'},
+                            {'label':'resistant 10pct hypoxia vs reference 10pct hypoxia','value':'resistant_10pct_hypoxia_vs_reference_10pct_hypoxia'}
+                        ],
+            "list_of_conditions_default_value":'resistant_10pct_hypoxia_vs_reference_10pct_hypoxia'
+        }
+    }
+}
