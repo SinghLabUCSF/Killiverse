@@ -627,26 +627,26 @@
         "Tissue": ["Ovary"],
         "Sex": ["Female"],
         "Library": ["Bulk RNA-seq"],
-        "Condition": ["PNX-20","PT-91","A8535","DMSO"],
+        "Condition": ["PNX-20","PT-91","A8535"],
         "Theme": ["Development"],
         "title": ["Characterization of the G protein-coupled receptor family SREB across fish evolution"],
         "href": ["bulk-rna-seq-46"],
         "description": [ 
-            "RNA-seq datasets from ovaries treated with SREB1 agonists PNX-20, PT-91, and A8535 in vitro."
+            "RNA-seq datasets from ovaries treated with SREB1 agonists PNX-20, PT-91, and A8535."
         ]
     },
 
     {
         "Strain": ["Fundulus heteroclitus"],
-        "Tissue": ["Embryo"],
-        "Sex": ["Not determined"],
+        "Tissue": ["Liver"],
+        "Sex": ["Not clear"],
         "Library": ["Bulk RNA-seq"],
-        "Condition": ["PCB 153 exposure"],
-        "Theme": ["Toxicology"],
+        "Condition": ["hypoxia"],
+        "Theme": ["Development"],
         "title": ["Gene expression and DNA methylation changes in response to hypoxia in toxicant-adapted Atlantic killifish (Fundulus heteroclitus)"],
         "href": ["bulk-rna-seq-47"],
         "description": [ 
-            "RNA-seq datasets from embryos of toxicant-adapted Atlantic killifish exposed to PCB 153."
+            "RNA-seq datasets from livers of Atlantic killifish exposed to hypoxia."
         ]
     },
 
@@ -661,6 +661,20 @@
         "href": ["bulk-rna-seq-48"],
         "description": [ 
             "RNA-seq datasets from midbrains of adult mummichog (Fundulus heteroclitus) following injury."
+        ]
+    },
+
+    {
+        "Strain": ["Fundulus heteroclitus"],
+        "Tissue": ["Embryo"],
+        "Sex": ["Not determined"],
+        "Library": ["Bulk RNA-seq"],
+        "Condition": ["PCB-153 exposure"],
+        "Theme": ["Toxicology"],
+        "title": ["Population specific and shared transcriptional responses of fish embryos exposed to PCB153"],
+        "href": ["bulk-rna-seq-49"],
+        "description": [ 
+            "RNA-seq datasets from Atlantic killifish embryos exposed to PCB-153, comparing populations with different levels of tolerance."
         ]
     }
 ]
