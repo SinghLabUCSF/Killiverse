@@ -49,7 +49,7 @@ summary = dbc.Tab(label='Summary', children=[
     ])
 ])
 
-table_1 = dbc.Tab(label='Orthologs across species', children=[
+table_1 = dbc.Tab(label='One-to-one orthologs across species', children=[
     html.Div([
         dbc.Row([
             dbc.Col([
@@ -85,7 +85,7 @@ table_1 = dbc.Tab(label='Orthologs across species', children=[
 ])
 
 #--------------------------------------------------------------------------------
-
+"""
 table_2 = dbc.Tab(label='Ortholog details', children=[
     html.Div([
         dbc.Row([
@@ -143,8 +143,83 @@ table_2 = dbc.Tab(label='Ortholog details', children=[
         ])       
     ])
 ])
+"""
+#--------------------------------------------------------------------------------
+
+table_2 = dbc.Tab(label='Ortholog details', children=[
+    html.Div([
+        dbc.Row([
+            dbc.Col([
+                html.Br(),
+                "Enter no. of records per page ",
+                dcc.Input(id="input-page-size-metrics", type="number", min=1, max=200, value=20, debounce=True),
+                dag.AgGrid(
+                    id="grid-gene-expression-metrics",
+                    rowData=[],
+                    columnDefs=[],
+                    defaultColDef={"resizable": True, "sortable": True, "filter": True},
+                    #columnSize="sizeToFit",
+                    csvExportParams={"fileName": "ortholog_details.csv"},
+                    dashGridOptions={
+                        "maintainColumnOrder": True,        
+                        "pagination": True, 
+                        "paginationPageSizeSelector": False, 
+                        "animateRows": False
+                    },
+                    style={'height': '75vh', "margin-top": "10px"}
+                ),
+                dbc.Row([
+                    dbc.Col(html.Button("Download as CSV", 
+                        id="button-download-csv-metrics", 
+                        n_clicks=0, style={"margin-top": "10px"}), width="auto"),
+                    ]),                
+            ], width=9),
+            dbc.Col([
+                html.Br(),
+                html.Br(),
+                "Select a species:",
+                dcc.Dropdown(
+                    [ 
+                      {'label': 'Austrofundulus limnaeus', 'value': 'austrofundulus_limnaeus'}, 
+                      {'label': 'Callithrix jacchus', 'value': 'callithrix_jacchus'}, 
+                      {'label': 'Canis lupus familiaris', 'value': 'canis_lupus_familiaris'},
+                      {'label': 'Chrysemys picta bellii', 'value': 'chrysemys_picta_bellii'},
+                      {'label': 'Danio rerio', 'value': 'danio_rerio'},
+                      {'label': 'Fundulus heteroclitus', 'value': 'fundulus_heteroclitus'},
+                      {'label': 'Gallus gallus', 'value': 'gallus_gallus'},
+                      {'label': 'Gasterosteus aculeatus', 'value': 'gasterosteus_aculeatus'},
+                      {'label': 'Heterocephalus glaber', 'value': 'heterocephalus_glaber'},
+                      {'label': 'Homo sapiens', 'value': 'homo_sapiens'},
+                      {'label': 'Kryptolebias marmoratus', 'value': 'kryptolebias_marmoratus'},
+                      {'label': 'Lepidophthalmus oculatus', 'value': 'lepidophthalmus_oculatus'},
+                      {'label': 'Macaca mulatta', 'value': 'macaca_mulatta'},
+                      {'label': 'Mus musculus', 'value': 'mus_musculus'},
+                      {'label': 'Oryzias latipes', 'value': 'oryzias_latipes'},
+                      {'label': 'Poecilia reticulata', 'value': 'poecilia_reticulata'},
+                      {'label': 'Rattus norvegicus', 'value': 'rattus_norvegicus'},
+                      {'label': 'Scyliorhinus canicula', 'value': 'scyliorhinus_canicula'},
+                      {'label': 'Somniosus microcephalus', 'value': 'somniosus_microcephalus'},
+                      {'label': 'Xenopus tropicalis', 'value': 'xenopus_tropicalis'},
+                      {'label': 'Xiphophorus maculatus', 'value': 'xiphophorus_maculatus'}
+                     ],
+                    'danio_rerio',
+                    clearable=False,
+                    multi=False,
+                    id="drop-down-condition-for-table-metrics"
+                ),
+                html.Div(style={"height": "10px"}), 
+                dbc.Button("View", 
+                    id="load-table-button-metrics", 
+                    n_clicks=0),
+                html.Br(),
+                html.Div(id="div-virtual-row-data-example")
+            ]),
+        ])       
+    ])
+])
 
 #--------------------------------------------------------------------------------
+
 
 layout = html.Div(id="layout-homologs", children=[
             dcc.Store(id="store-flag-homologs", data=[{"completed": False}]),    
@@ -167,7 +242,10 @@ layout = html.Div(id="layout-homologs", children=[
 def load_file(layout_id, flag_data):
     global homolog_symbol_table, homolog_id_table, go_terms_with_namespace
     if homolog_symbol_table is None or homolog_id_table is None or go_terms_with_namespace is None: 
-        homolog_symbol_table = pd.read_csv('./assets/study_homologs/gene_symbol_homologs.csv')
+        
+        homolog_symbol_table = pd.read_csv('./assets/study_homologs_2/gene_symbol_homologs.csv')
+        homolog_symbol_table = homolog_symbol_table.drop(columns=['n_species_one_to_one'])
+
         homolog_id_table = pd.read_csv('./assets/study_homologs/merged_GeneID.tsv',sep='\t')
         go_terms_with_namespace = pd.read_csv('./assets/study_homologs/go_terms_with_namespace.tsv', sep='\t')
         flag_data=[{"completed":True}]
@@ -271,16 +349,19 @@ def update_gene_summary(nclicks, selected_gene):
 
     # retriving gene symbols/names of homologs from other species from homolog_symbol_table
     other_species_homologs_symbols = homolog_symbol_table.loc[row_number].tolist()
-
-    links_div = []
    
-    for i in [0,1,2,3,4,5,6,7]:
+    # print(other_species_homologs_symbols)
+    # print(len(other_species_homologs_symbols))
+   
+    links_div = []
+    """
+    for i in range(0, 22):
         if not pd.isna(other_species_homologs_ids[i]):
             symbol = other_species_homologs_symbols[i]
             species = homolog_id_table.columns[i].replace("_"," ").capitalize() 
             link = "https://www.ncbi.nlm.nih.gov/gene/" + str(int(other_species_homologs_ids[i])) 
             links_div.append(dbc.CardLink(symbol + " (" + species + ")", href=link, target="_blank"))
-    
+    """
 
     # Human gene description available and homolog in human not NaN           
     if (not homo_sapiens_gene_info.empty) and (not np.isnan(other_species_homologs_ids[3])):
@@ -297,12 +378,14 @@ def update_gene_summary(nclicks, selected_gene):
                     html.Br(),
                     go_annotation_card,
                     html.Br(),
-                    dbc.Card(
-                        dbc.CardBody([
-                            html.B("Links to NCBI Gene"),
-                            html.Div(links_div)
-                        ]),
-                    ),
+                    
+                    #dbc.Card(
+                    #    dbc.CardBody([
+                    #        html.B("Links to NCBI Gene"),
+                    #        html.Div(links_div)
+                    #    ]),
+                    #),
+                    
                 ], id="html-div-gene-summary-homologs")
     # Human gene description NOT available and homolog in human not NaN           
     elif (homo_sapiens_gene_info.empty) and (not np.isnan(other_species_homologs_ids[3])):
@@ -316,13 +399,7 @@ def update_gene_summary(nclicks, selected_gene):
                     ),
                     html.Br(),
                     go_annotation_card,                 
-                    html.Br(),
-                    dbc.Card(
-                        dbc.CardBody([
-                            html.B("Links to NCBI Gene"),
-                            html.Div(links_div)
-                        ]),
-                    )
+                    html.Br()
                 ], id="html-div-gene-summary-homologs")
     # Human gene description NOT available and homolog in human NaN
     else:
@@ -335,14 +412,7 @@ def update_gene_summary(nclicks, selected_gene):
                         ]),
                     ),
                     html.Br(),
-                    go_annotation_card,   
-                    html.Br(),
-                    dbc.Card(
-                       dbc.CardBody([
-                            html.B("Links to NCBI Gene"),
-                            html.Div(links_div)
-                        ]),
-                    ),
+                    go_annotation_card
                 ], id="html-div-gene-summary-homologs")
         
     return div_gene_info
@@ -389,22 +459,34 @@ def update_page_size(page_size, grid_options):
     Input("load-table-button-metrics", "n_clicks"),
 )
 def update_grid(species, clicks):
-    df = pd.read_csv("./assets/study_homologs/nothobranchius_furzeri_vs_" + species + "_hits_gene_names_2.tsv", sep='\t')
+    #df = pd.read_csv("./assets/study_homologs/nothobranchius_furzeri_vs_" + species + "_hits_gene_names_2.tsv", sep='\t')
+    df = pd.read_csv("./assets/study_homologs_2/nfur_orthologs_" + species + ".csv")
     
-    df['pident'] = df['pident'].round(1)
+    #df['pident'] = df['pident'].round(1)
     #df['pident_r'] = df['pident_r'].round(1)
-    df["evalue"] = df["evalue"].apply(lambda x: float(f"{x:.1e}"))
+    #df["evalue"] = df["evalue"].apply(lambda x: float(f"{x:.1e}"))
     #df["evalue_r"] = df["evalue_r"].apply(lambda x: float(f"{x:.1e}"))
     
+    #columnDefs = [
+    #    {"field": df.columns[0], "pinned": "left"},
+    #    {"field": df.columns[1], "pinned": "left"},    
+    #    {'field': "qcov", 'headerName': 'query coverage(%)'},
+    #    {'field': "pident", 'headerName': 'identity(%)'},
+    #    {'field': "evalue", 'headerName': 'e-value'},
+    #    {'field': "reciprocal_best_hit", 'headerName': 'reciprocal best hit'}
+    #]
+    # ['Orthogroup', 'nothobranchius_furzeri protein id','nothobranchius_furzeri gene id', 'canis_lupus_familiaris gene id','canis_lupus_familiaris protein id', 'Ortholog Type']
+   
     columnDefs = [
-        {"field": df.columns[0], "pinned": "left"},
-        {"field": df.columns[1], "pinned": "left"},    
-        {'field': "qcov", 'headerName': 'query coverage(%)'},
-        {'field': "pident", 'headerName': 'identity(%)'},
-        {'field': "evalue", 'headerName': 'e-value'},
-        {'field': "reciprocal_best_hit", 'headerName': 'reciprocal best hit'}
-    ]
+     {'field': 'Orthogroup', 'headerName': 'Orthogroup', 'pinned': 'left'},
+     {'field': 'nothobranchius_furzeri gene id', 'headerName': 'N. furzeri gene', 'pinned': 'left'},
+     {'field': species + ' gene id', 'headerName': species + ' gene', 'pinned': 'left'},
+     {'field': 'nothobranchius_furzeri protein id', 'headerName': 'N. furzeri protein'},
+     {'field': species + ' protein id', 'headerName': species + ' protein'},
+     {'field': 'Ortholog Type', 'headerName': 'type', 'pinned': 'right'},
+     ]
     #return [{'field': f} for f in df.columns], df.to_dict("records")
+    #print(columnDefs)
     return columnDefs, df.to_dict("records")
 
 @callback(
