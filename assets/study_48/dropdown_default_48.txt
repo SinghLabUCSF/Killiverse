@@ -7,7 +7,7 @@
             ''',
             "doi": "10.1186/s13041-019-0542-4",
             "link_to_publication": "https://doi.org/10.1186/s13041-019-0542-4",
-            "dataset_id": "GSE137451",
+            "dataset_id": "GEO: GSE137451",
             "link_to_dataset": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE137451"
         },
         "volcanoplot": {

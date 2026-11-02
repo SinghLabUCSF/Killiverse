@@ -13,7 +13,7 @@ import ast
 
 pd.set_option('future.no_silent_downcasting', True) 
 
-dash.register_page(__name__, title="")
+dash.register_page(__name__, title="The acute transcriptome response of the midbrain/diencephalon to injury in the adult mummichog (Fundulus heteroclitus)")
 
 bulk_df_counts_48 = None
 bulk_df_tpm_48 = None
