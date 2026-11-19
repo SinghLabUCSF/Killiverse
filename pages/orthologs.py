@@ -26,7 +26,8 @@ homo_sapiens_go_term_table = None
 go_terms_with_namespace = None
 
 # We only want 22,207 protein coding genes
-gene_list_homologs = sorted(pd.read_csv('./assets/study_homologs/gene_symbol_homologs.csv')['nothobranchius_furzeri'].tolist(), key=str.lower)
+#gene_list_homologs = sorted(pd.read_csv('./assets/study_homologs/gene_symbol_homologs.csv')['nothobranchius_furzeri'].tolist(), key=str.lower)
+gene_list_homologs = sorted(pd.read_csv('./assets/study_homologs_2/merged_gene_symbol.csv')['nothobranchius_furzeri'].tolist(), key=str.lower)
 
 summary = dbc.Tab(label='Summary', children=[
     dbc.Row([
@@ -243,10 +244,12 @@ def load_file(layout_id, flag_data):
     global homolog_symbol_table, homolog_id_table, go_terms_with_namespace
     if homolog_symbol_table is None or homolog_id_table is None or go_terms_with_namespace is None: 
         
-        homolog_symbol_table = pd.read_csv('./assets/study_homologs_2/gene_symbol_homologs.csv')
+        #homolog_symbol_table = pd.read_csv('./assets/study_homologs_2/gene_symbol_homologs.csv')
+        homolog_symbol_table = pd.read_csv('./assets/study_homologs_2/merged_gene_symbol.csv')
         homolog_symbol_table = homolog_symbol_table.drop(columns=['n_species_one_to_one'])
 
-        homolog_id_table = pd.read_csv('./assets/study_homologs/merged_GeneID.tsv',sep='\t')
+        #homolog_id_table = pd.read_csv('./assets/study_homologs/merged_GeneID.tsv',sep='\t')
+        homolog_id_table = pd.read_csv('./assets/study_homologs_2/merged_gene_id.csv')
         go_terms_with_namespace = pd.read_csv('./assets/study_homologs/go_terms_with_namespace.tsv', sep='\t')
         flag_data=[{"completed":True}]
         return flag_data
@@ -354,14 +357,14 @@ def update_gene_summary(nclicks, selected_gene):
     # print(len(other_species_homologs_symbols))
    
     links_div = []
-    """
+    
     for i in range(0, 22):
         if not pd.isna(other_species_homologs_ids[i]):
             symbol = other_species_homologs_symbols[i]
             species = homolog_id_table.columns[i].replace("_"," ").capitalize() 
             link = "https://www.ncbi.nlm.nih.gov/gene/" + str(int(other_species_homologs_ids[i])) 
             links_div.append(dbc.CardLink(symbol + " (" + species + ")", href=link, target="_blank"))
-    """
+    
 
     # Human gene description available and homolog in human not NaN           
     if (not homo_sapiens_gene_info.empty) and (not np.isnan(other_species_homologs_ids[3])):
@@ -379,12 +382,12 @@ def update_gene_summary(nclicks, selected_gene):
                     go_annotation_card,
                     html.Br(),
                     
-                    #dbc.Card(
-                    #    dbc.CardBody([
-                    #        html.B("Links to NCBI Gene"),
-                    #        html.Div(links_div)
-                    #    ]),
-                    #),
+                    dbc.Card(
+                        dbc.CardBody([
+                            html.B("Links to NCBI Gene"),
+                            html.Div(links_div)
+                        ]),
+                    ),
                     
                 ], id="html-div-gene-summary-homologs")
     # Human gene description NOT available and homolog in human not NaN           
@@ -399,7 +402,15 @@ def update_gene_summary(nclicks, selected_gene):
                     ),
                     html.Br(),
                     go_annotation_card,                 
-                    html.Br()
+                    html.Br(),
+                                        
+                    dbc.Card(
+                        dbc.CardBody([
+                            html.B("Links to NCBI Gene"),
+                            html.Div(links_div)
+                        ]),
+                    ),
+
                 ], id="html-div-gene-summary-homologs")
     # Human gene description NOT available and homolog in human NaN
     else:
@@ -412,7 +423,15 @@ def update_gene_summary(nclicks, selected_gene):
                         ]),
                     ),
                     html.Br(),
-                    go_annotation_card
+                    go_annotation_card,
+                    html.Br(),
+                                        
+                    dbc.Card(
+                        dbc.CardBody([
+                            html.B("Links to NCBI Gene"),
+                            html.Div(links_div)
+                        ]),
+                    ),
                 ], id="html-div-gene-summary-homologs")
         
     return div_gene_info
